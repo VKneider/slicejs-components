@@ -307,7 +307,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-10-25",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -352,6 +352,64 @@
               "position": 4,
               "name": "mini-inspector",
               "item": "https://components.slicejs.com/docs/developer/mini-inspector"
+            }
+          ]
+        }
+      ]
+    },
+    "/docs/display/animated-background": {
+      "title": "AnimatedBackground | Slice.js",
+      "description": "Seven CSS motion styles—aurora, mesh, orbs, beams, grid, waves and spotlight—with theme palettes, pause controls and automatic motion suspension.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "AnimatedBackground | Slice.js",
+          "description": "Seven CSS motion styles—aurora, mesh, orbs, beams, grid, waves and spotlight—with theme palettes, pause controls and automatic motion suspension.",
+          "url": "https://components.slicejs.com/docs/display/animated-background",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "display",
+              "item": "https://components.slicejs.com/docs/display"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "animated-background",
+              "item": "https://components.slicejs.com/docs/display/animated-background"
             }
           ]
         }
@@ -1111,6 +1169,64 @@
         }
       ]
     },
+    "/docs/display/marquee": {
+      "title": "Marquee | Slice.js",
+      "description": "A continuous informational strip with one accessible source list, inert native visual copies, pixel-based speed and static fallbacks for interactive content or reduced motion.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "Marquee | Slice.js",
+          "description": "A continuous informational strip with one accessible source list, inert native visual copies, pixel-based speed and static fallbacks for interactive content or reduced motion.",
+          "url": "https://components.slicejs.com/docs/display/marquee",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "display",
+              "item": "https://components.slicejs.com/docs/display"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "marquee",
+              "item": "https://components.slicejs.com/docs/display/marquee"
+            }
+          ]
+        }
+      ]
+    },
     "/docs/display/progress-bar": {
       "title": "ProgressBar | Slice.js",
       "description": "Accessible progress for uploads, imports and quotas, with reactive value/max, formatted output and an optional indeterminate state.",
@@ -1222,6 +1338,64 @@
               "position": 4,
               "name": "quote",
               "item": "https://components.slicejs.com/docs/display/quote"
+            }
+          ]
+        }
+      ]
+    },
+    "/docs/display/scroll-story": {
+      "title": "ScrollStory | Slice.js",
+      "description": "A native-scroll narrative with sticky previews, live component content, explicit chapter controls and a readable mobile stack.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "ScrollStory | Slice.js",
+          "description": "A native-scroll narrative with sticky previews, live component content, explicit chapter controls and a readable mobile stack.",
+          "url": "https://components.slicejs.com/docs/display/scroll-story",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "display",
+              "item": "https://components.slicejs.com/docs/display"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "scroll-story",
+              "item": "https://components.slicejs.com/docs/display/scroll-story"
             }
           ]
         }
@@ -1467,7 +1641,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-10-26",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -1525,7 +1699,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-10-29",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -1583,7 +1757,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-10",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -1641,7 +1815,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-10-29",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -2743,7 +2917,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-10-13",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -2801,7 +2975,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-17",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -2859,7 +3033,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-10-25",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -2917,7 +3091,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-10-25",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -2975,7 +3149,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-17",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -3033,7 +3207,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-10-25",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -3091,7 +3265,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-17",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -3149,7 +3323,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-10",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -3265,7 +3439,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-17",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -3489,24 +3663,24 @@
         }
       ]
     },
-    "/docs/navigation/link": {
-      "title": "Link | Slice.js",
-      "description": "Route-aware anchor with optional icon and subtitle — the one link primitive that navigates through slice.router.",
+    "/docs/navigation/mega-menu": {
+      "title": "MegaMenu | Slice.js",
+      "description": "A responsive grouped-navigation panel with disclosure or always-visible inline mode, nested pages, stable sidebar layouts, native anchors and keyboard support.",
       "robots": {
         "index": true,
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-18",
+        "lastmod": null,
         "priority": "0.7",
         "changefreq": "monthly"
       },
       "jsonLd": [
         {
           "@type": "TechArticle",
-          "headline": "Link | Slice.js",
-          "description": "Route-aware anchor with optional icon and subtitle — the one link primitive that navigates through slice.router.",
-          "url": "https://components.slicejs.com/docs/navigation/link",
+          "headline": "MegaMenu | Slice.js",
+          "description": "A responsive grouped-navigation panel with disclosure or always-visible inline mode, nested pages, stable sidebar layouts, native anchors and keyboard support.",
+          "url": "https://components.slicejs.com/docs/navigation/mega-menu",
           "author": {
             "@type": "Organization",
             "name": "vkneider.dev"
@@ -3540,8 +3714,8 @@
             {
               "@type": "ListItem",
               "position": 4,
-              "name": "link",
-              "item": "https://components.slicejs.com/docs/navigation/link"
+              "name": "mega-menu",
+              "item": "https://components.slicejs.com/docs/navigation/mega-menu"
             }
           ]
         }
@@ -3837,6 +4011,64 @@
         }
       ]
     },
+    "/docs/routing/link": {
+      "title": "Link | Slice.js",
+      "description": "Route-aware anchor with optional icon and subtitle — the one link primitive that navigates through slice.router.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": "2026-11-18",
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "Link | Slice.js",
+          "description": "Route-aware anchor with optional icon and subtitle — the one link primitive that navigates through slice.router.",
+          "url": "https://components.slicejs.com/docs/routing/link",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "routing",
+              "item": "https://components.slicejs.com/docs/routing"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "link",
+              "item": "https://components.slicejs.com/docs/routing/link"
+            }
+          ]
+        }
+      ]
+    },
     "/docs/routing/multi-route": {
       "title": "MultiRoute | Slice.js",
       "description": "MultiRoute container documentation with app-shell and dynamic route scenarios.",
@@ -3845,7 +4077,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-10-26",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -3903,7 +4135,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-05-31",
+        "lastmod": "2026-11-18",
         "priority": "0.7",
         "changefreq": "monthly"
       },

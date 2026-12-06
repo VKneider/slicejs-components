@@ -1,10 +1,10 @@
 ---
 title: Link
-route: /docs/navigation/link
+route: /docs/routing/link
 navLabel: Link
-section: Navigation Components
-group: Basic
-order: 30
+section: Routing
+group: Core
+order: 52
 description: Route-aware anchor with optional icon and subtitle — the one link primitive that navigates through slice.router.
 component: LinkDocumentation
 generate: true

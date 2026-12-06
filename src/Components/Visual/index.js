@@ -16,6 +16,7 @@ export { default as Icon } from './Icon/Icon.js';
 export { default as Input } from './Input/Input.js';
 export { default as Layout } from './Layout/Layout.js';
 export { default as Loading } from './Loading/Loading.js';
+export { default as MegaMenu } from './MegaMenu/MegaMenu.js';
 export { default as MultiRoute } from './MultiRoute/MultiRoute.js';
 export { default as Navbar } from './Navbar/Navbar.js';
 export { default as NotFound } from './NotFound/NotFound.js';

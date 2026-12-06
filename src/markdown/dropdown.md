@@ -58,6 +58,24 @@ Submenus open beside their item and flip to the other side at the screen edge. W
 
 When a submenu fits on neither side, as on a phone or several levels deep on a laptop, it **stacks**: it opens on top of its parent with a "‹ Back" row, like the drill-down menus of native apps. Hover never opens a stacked submenu; a tap or the keyboard does.
 
+## Choosing a submenu mode
+`submenuMode` is `auto` by default: submenus cascade when there is room and stack when space is tight. Use `drilldown` to always advance within the same floating surface, including on desktop. Only the active page is exposed to pointer, keyboard and screen readers; Back, ArrowLeft or Escape restore the previous opener and its scroll position. Async submenus show their loading row in the next page. No fixed depth is imposed.
+
+Changing `submenuMode` while a submenu is open returns to the root and restores opener focus. Invalid values fall back to `auto`.
+
+:::script label="Same-panel nested navigation on desktop" expected="Each click advances within the panel; Back restores the previous page and opener focus"
+return await slice.build('DropDown', {
+  label: 'Browse', submenuMode: 'drilldown', placement: 'bottom-start',
+  items: [
+    { label: 'Technology', items: [
+      { label: 'Computers', items: [{ label: 'Laptops', path: '/catalog/laptops' }, { label: 'Desktops', path: '/catalog/desktops' }] },
+      { label: 'Accessories', items: [{ label: 'Keyboards', path: '/catalog/keyboards' }, { label: 'Mice', path: '/catalog/mice' }] },
+    ] },
+    { label: 'Home', items: [{ label: 'Furniture', path: '/catalog/furniture' }] },
+  ],
+});
+:::
+
 ## Live Preview
 :::component name="DropDown"
 {

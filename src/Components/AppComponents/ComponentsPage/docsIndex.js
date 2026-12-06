@@ -176,6 +176,17 @@ const docsIndex = [
     tags: ['stepper', 'steps', 'process', 'wizard', 'onboarding', 'ordered list', 'navigation']
   },
   {
+    title: 'AnimatedBackground',
+    route: '/docs/display/animated-background',
+    description: 'Seven CSS motion styles—aurora, mesh, orbs, beams, grid, waves and spotlight—with theme palettes, pause controls and automatic motion suspension.',
+    section: 'Display',
+    group: 'Content',
+    order: 44,
+    navLabel: 'AnimatedBackground',
+    component: 'AnimatedBackgroundDocumentation',
+    tags: ['landing', 'background', 'animation', 'aurora', 'mesh', 'orbs', 'beams', 'grid', 'waves', 'spotlight', 'motion']
+  },
+  {
     title: 'Timeline',
     route: '/docs/display/timeline',
     description: 'Events in time on one line — a career, the history of an order, a changelog, the activity on a record. Dates in the app\'s language, groups by year, month or day, and done, current and upcoming events.',
@@ -198,6 +209,17 @@ const docsIndex = [
     tags: ['quote', 'testimonial', 'review', 'blockquote', 'rating', 'carousel', 'content', 'display']
   },
   {
+    title: 'ScrollStory',
+    route: '/docs/display/scroll-story',
+    description: 'A native-scroll narrative with sticky previews, live component content, explicit chapter controls and a readable mobile stack.',
+    section: 'Display',
+    group: 'Content',
+    order: 45,
+    navLabel: 'ScrollStory',
+    component: 'ScrollStoryDocumentation',
+    tags: ['landing', 'scroll', 'story', 'sticky', 'media', 'animation', 'showcase']
+  },
+  {
     title: 'JsonViewer',
     route: '/docs/display/json-viewer',
     description: 'A JSON value as a tree you can read — objects and arrays fold open, values coloured by type, search that opens the way to every match, and the path or value of any node one key away.',
@@ -207,6 +229,17 @@ const docsIndex = [
     navLabel: 'JsonViewer',
     component: 'JsonViewerDocumentation',
     tags: ['json', 'tree', 'viewer', 'inspector', 'api', 'payload', 'debug', 'data', 'display']
+  },
+  {
+    title: 'Marquee',
+    route: '/docs/display/marquee',
+    description: 'A continuous informational strip with one accessible source list, inert native visual copies, pixel-based speed and static fallbacks for interactive content or reduced motion.',
+    section: 'Display',
+    group: 'Content',
+    order: 46,
+    navLabel: 'Marquee',
+    component: 'MarqueeDocumentation',
+    tags: ['landing', 'marquee', 'logos', 'strip', 'animation', 'motion', 'cards']
   },
   {
     title: 'Heatmap',
@@ -671,6 +704,17 @@ const docsIndex = [
     tags: ['breadcrumbs', 'navigation', 'hierarchy']
   },
   {
+    title: 'MegaMenu',
+    route: '/docs/navigation/mega-menu',
+    description: 'A responsive grouped-navigation panel with disclosure or always-visible inline mode, nested pages, stable sidebar layouts, native anchors and keyboard support.',
+    section: 'Navigation',
+    group: 'Core',
+    order: 35,
+    navLabel: 'MegaMenu',
+    component: 'MegaMenuDocumentation',
+    tags: ['navigation', 'mega-menu', 'categories', 'navbar', 'disclosure']
+  },
+  {
     title: 'NotFound',
     route: '/docs/navigation/not-found',
     description: 'NotFound 404 page documentation with route fallback scenarios.',
@@ -704,17 +748,6 @@ const docsIndex = [
     tags: ['treeview', 'navigation', 'tree', 'files', 'checkbox', 'drag']
   },
   {
-    title: 'Link',
-    route: '/docs/navigation/link',
-    description: 'Route-aware anchor with optional icon and subtitle — the one link primitive that navigates through slice.router.',
-    section: 'Navigation Components',
-    group: 'Basic',
-    order: 30,
-    navLabel: 'Link',
-    component: 'LinkDocumentation',
-    tags: ['link', 'navigation', 'anchor']
-  },
-  {
     title: 'Route',
     route: '/docs/routing/route',
     description: 'Route container documentation with dynamic path and metadata scenarios.',
@@ -735,6 +768,17 @@ const docsIndex = [
     navLabel: 'MultiRoute',
     component: 'MultiRouteDocumentation',
     tags: ['multiroute', 'routing', 'app-shell']
+  },
+  {
+    title: 'Link',
+    route: '/docs/routing/link',
+    description: 'Route-aware anchor with optional icon and subtitle — the one link primitive that navigates through slice.router.',
+    section: 'Routing',
+    group: 'Core',
+    order: 52,
+    navLabel: 'Link',
+    component: 'LinkDocumentation',
+    tags: ['link', 'navigation', 'anchor']
   },
   {
     title: 'ToastProvider',

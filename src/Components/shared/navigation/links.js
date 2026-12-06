@@ -6,7 +6,7 @@
 // a click with a modifier (new tab, new window, download) or on an external URL is left
 // to the browser.
 //
-// Used by FeatureList, SectionHeader, Timeline and Quote.
+// Used by FeatureList, SectionHeader, Timeline, Quote, MegaMenu and Marquee.
 
 /**
  * An app path the router can handle: starts with one `/` (not `//cdn…`, not `https:`).

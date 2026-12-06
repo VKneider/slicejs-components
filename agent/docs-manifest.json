@@ -30,6 +30,28 @@
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/alert.md"
     },
     {
+      "id": "animated-background",
+      "title": "AnimatedBackground",
+      "kind": "Visual",
+      "component": "AnimatedBackground",
+      "sourcePath": "src/markdown/animated-background.md",
+      "route": "/docs/display/animated-background",
+      "section": "Display",
+      "group": "Content",
+      "order": 44,
+      "description": "Decorative aurora, mesh and orb motion behind persistent content, with pause controls, theme colors and automatic motion suspension.",
+      "tags": [
+        "landing",
+        "background",
+        "animation",
+        "aurora",
+        "mesh",
+        "orbs",
+        "motion"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/animated-background.md"
+    },
+    {
       "id": "avatar",
       "title": "Avatar",
       "kind": "Visual",
@@ -911,10 +933,10 @@
       "kind": "Visual",
       "component": "Link",
       "sourcePath": "src/markdown/link.md",
-      "route": "/docs/navigation/link",
-      "section": "Navigation Components",
-      "group": "Basic",
-      "order": 30,
+      "route": "/docs/routing/link",
+      "section": "Routing",
+      "group": "Core",
+      "order": 52,
       "description": "Route-aware anchor with optional icon and subtitle — the one link primitive that navigates through slice.router.",
       "tags": [
         "link",
@@ -961,6 +983,48 @@
         "localstorage"
       ],
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/local-storage-manager.md"
+    },
+    {
+      "id": "marquee",
+      "title": "Marquee",
+      "kind": "Visual",
+      "component": "Marquee",
+      "sourcePath": "src/markdown/marquee.md",
+      "route": "/docs/display/marquee",
+      "section": "Display",
+      "group": "Content",
+      "order": 46,
+      "description": "A continuous informational strip with one accessible source list, inert native visual copies, pixel-based speed and static fallbacks for interactive content or reduced motion.",
+      "tags": [
+        "landing",
+        "marquee",
+        "logos",
+        "strip",
+        "animation",
+        "motion",
+        "cards"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/marquee.md"
+    },
+    {
+      "id": "mega-menu",
+      "title": "MegaMenu",
+      "kind": "Visual",
+      "component": "MegaMenu",
+      "sourcePath": "src/markdown/mega-menu.md",
+      "route": "/docs/navigation/mega-menu",
+      "section": "Navigation",
+      "group": "Core",
+      "order": 35,
+      "description": "A responsive navigation disclosure with grouped links in columns, a footer, native anchors and keyboard support; compose it with Navbar.",
+      "tags": [
+        "navigation",
+        "mega-menu",
+        "categories",
+        "navbar",
+        "disclosure"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/mega-menu.md"
     },
     {
       "id": "mini-inspector",
@@ -1274,6 +1338,28 @@
         "container"
       ],
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/route.md"
+    },
+    {
+      "id": "scroll-story",
+      "title": "ScrollStory",
+      "kind": "Visual",
+      "component": "ScrollStory",
+      "sourcePath": "src/markdown/scroll-story.md",
+      "route": "/docs/display/scroll-story",
+      "section": "Display",
+      "group": "Content",
+      "order": 45,
+      "description": "A native-scroll narrative with sticky previews, live component content, explicit chapter controls and a readable mobile stack.",
+      "tags": [
+        "landing",
+        "scroll",
+        "story",
+        "sticky",
+        "media",
+        "animation",
+        "showcase"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/scroll-story.md"
     },
     {
       "id": "section-header",

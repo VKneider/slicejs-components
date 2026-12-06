@@ -59,10 +59,6 @@ const COMPACT_NAV_GROUPS = [
     sections: ['Services']
   },
   {
-    value: 'Docs Internals',
-    sections: ['Internal']
-  },
-  {
     value: 'Guides',
     sections: ['Guides']
   },
@@ -122,7 +118,12 @@ export const buildVisualRoutes = (documentationRoutes, docsIndex = []) => {
         .map((name) => sectionByName.get(name))
         .filter(Boolean);
 
-      if (groupedSections.length > 0) {
+      if (groupedSections.length === 1 && groupedSections[0].value === group.value) {
+        compact.push({
+          value: group.value,
+          items: groupedSections[0].items
+        });
+      } else if (groupedSections.length > 0) {
         compact.push({
           value: group.value,
           items: groupedSections
@@ -131,14 +132,11 @@ export const buildVisualRoutes = (documentationRoutes, docsIndex = []) => {
     });
 
     const coveredSections = new Set(COMPACT_NAV_GROUPS.flatMap((group) => group.sections));
-    const leftovers = sections.filter((section) => !coveredSections.has(section.value));
-
-    if (leftovers.length > 0) {
-      compact.push({
-        value: 'More',
-        items: leftovers
-      });
-    }
+    // Internal authoring contracts stay directly addressable, but do not belong in
+    // the public component sidebar. Any other future section is shown directly,
+    // rather than buried under a vague "More" bucket.
+    const leftovers = sections.filter((section) => !coveredSections.has(section.value) && section.value !== 'Internal');
+    compact.push(...leftovers.map((section) => ({ value: section.value, items: section.items })));
 
     return compact;
   };

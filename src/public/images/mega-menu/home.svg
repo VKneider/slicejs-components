@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Inicio</title>
+  <desc id="desc">Una página modular compuesta a partir de piezas</desc>
+  <rect width="640" height="420" fill="#eef5fb"/>
+  <path d="M140 204 320 58l180 146v162H140z" fill="#bedaf0"/>
+  <path d="M320 58 140 204h64l116-94 116 94h64z" fill="#163f74"/>
+  <rect x="174" y="224" width="104" height="142" rx="8" fill="#f7fafd"/>
+  <rect x="298" y="224" width="168" height="64" rx="8" fill="#63cdb7"/>
+  <rect x="298" y="308" width="78" height="58" rx="8" fill="#e4a74d"/>
+  <rect x="388" y="308" width="78" height="58" rx="8" fill="#f7fafd"/>
+</svg>

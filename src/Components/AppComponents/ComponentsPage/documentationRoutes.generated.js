@@ -63,6 +63,66 @@ const documentationRoutes = {
     path: '/docs/display',
     items: [
       {
+        title: 'SectionHeader',
+        path: '/docs/display/section-header',
+        component: 'SectionHeaderDocumentation'
+      },
+      {
+        title: 'FeatureList',
+        path: '/docs/display/feature-list',
+        component: 'FeatureListDocumentation'
+      },
+      {
+        title: 'Callout',
+        path: '/docs/display/callout',
+        component: 'CalloutDocumentation'
+      },
+      {
+        title: 'Stepper',
+        path: '/docs/display/stepper',
+        component: 'StepperDocumentation'
+      },
+      {
+        title: 'AnimatedBackground',
+        path: '/docs/display/animated-background',
+        component: 'AnimatedBackgroundDocumentation'
+      },
+      {
+        title: 'Timeline',
+        path: '/docs/display/timeline',
+        component: 'TimelineDocumentation'
+      },
+      {
+        title: 'Quote',
+        path: '/docs/display/quote',
+        component: 'QuoteDocumentation'
+      },
+      {
+        title: 'ScrollStory',
+        path: '/docs/display/scroll-story',
+        component: 'ScrollStoryDocumentation'
+      },
+      {
+        title: 'JsonViewer',
+        path: '/docs/display/json-viewer',
+        component: 'JsonViewerDocumentation'
+      },
+      {
+        title: 'Marquee',
+        path: '/docs/display/marquee',
+        component: 'MarqueeDocumentation'
+      },
+      {
+        title: 'Heatmap',
+        path: '/docs/display/heatmap',
+        component: 'HeatmapDocumentation'
+      },
+      {
+        title: 'Lightbox',
+        path: '/docs/display/lightbox',
+        component: 'LightboxDocumentation'
+      },
+      {
         title: 'Icon',
         path: '/docs/display/icon',
         component: 'IconDocumentation'
@@ -91,51 +151,6 @@ const documentationRoutes = {
         title: 'Chip',
         path: '/docs/display/chip',
         component: 'ChipDocumentation'
-      },
-      {
-        title: 'SectionHeader',
-        path: '/docs/display/section-header',
-        component: 'SectionHeaderDocumentation'
-      },
-      {
-        title: 'FeatureList',
-        path: '/docs/display/feature-list',
-        component: 'FeatureListDocumentation'
-      },
-      {
-        title: 'Callout',
-        path: '/docs/display/callout',
-        component: 'CalloutDocumentation'
-      },
-      {
-        title: 'Stepper',
-        path: '/docs/display/stepper',
-        component: 'StepperDocumentation'
-      },
-      {
-        title: 'Timeline',
-        path: '/docs/display/timeline',
-        component: 'TimelineDocumentation'
-      },
-      {
-        title: 'Quote',
-        path: '/docs/display/quote',
-        component: 'QuoteDocumentation'
-      },
-      {
-        title: 'JsonViewer',
-        path: '/docs/display/json-viewer',
-        component: 'JsonViewerDocumentation'
-      },
-      {
-        title: 'Heatmap',
-        path: '/docs/display/heatmap',
-        component: 'HeatmapDocumentation'
-      },
-      {
-        title: 'Lightbox',
-        path: '/docs/display/lightbox',
-        component: 'LightboxDocumentation'
       },
       {
         title: 'CodeVisualizer',
@@ -363,6 +378,11 @@ const documentationRoutes = {
         component: 'BreadcrumbsDocumentation'
       },
       {
+        title: 'MegaMenu',
+        path: '/docs/navigation/mega-menu',
+        component: 'MegaMenuDocumentation'
+      },
+      {
         title: 'NotFound',
         path: '/docs/navigation/not-found',
         component: 'NotFoundDocumentation'
@@ -379,21 +399,15 @@ const documentationRoutes = {
       },
     ]
   },
-  NavigationComponents: {
-    title: 'Navigation Components',
-    path: '/docs/navigation',
-    items: [
-      {
-        title: 'Link',
-        path: '/docs/navigation/link',
-        component: 'LinkDocumentation'
-      },
-    ]
-  },
   Routing: {
     title: 'Routing',
     path: '/docs/routing',
     items: [
+      {
+        title: 'Link',
+        path: '/docs/routing/link',
+        component: 'LinkDocumentation'
+      },
       {
         title: 'Route',
         path: '/docs/routing/route',

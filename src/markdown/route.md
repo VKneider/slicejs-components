@@ -122,6 +122,6 @@ Dynamic params use `${param}` syntax, not `:param`.
 
 :::related
 - [Multi route](/docs/routing/multi-route) - Several routes in one container.
-- [Link](/docs/navigation/link) - How people get to a route.
+- [Link](/docs/routing/link) - How people get to a route.
 - [Not found](/docs/navigation/not-found) - When a path matches nothing.
 :::

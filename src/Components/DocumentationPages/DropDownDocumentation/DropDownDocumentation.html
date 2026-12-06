@@ -22,25 +22,29 @@
 <h2 id="submenus-on-any-screen">Submenus on any screen</h2>
 <p>Submenus open beside their item and flip to the other side at the screen edge. With the mouse, hovering opens them after a short pause, so crossing an item on the way to a submenu does not shut it.</p>
 <p>When a submenu fits on neither side, as on a phone or several levels deep on a laptop, it <strong>stacks</strong>: it opens on top of its parent with a "‹ Back" row, like the drill-down menus of native apps. Hover never opens a stacked submenu; a tap or the keyboard does.</p>
+<h2 id="choosing-a-submenu-mode">Choosing a submenu mode</h2>
+<p><code>submenuMode</code> is <code>auto</code> by default: submenus cascade when there is room and stack when space is tight. Use <code>drilldown</code> to always advance within the same floating surface, including on desktop. Only the active page is exposed to pointer, keyboard and screen readers; Back, ArrowLeft or Escape restore the previous opener and its scroll position. Async submenus show their loading row in the next page. No fixed depth is imposed.</p>
+<p>Changing <code>submenuMode</code> while a submenu is open returns to the root and restores opener focus. Invalid values fall back to <code>auto</code>.</p>
+<div class="script-block" data-block-id="doc-block-1"></div>
 <h2 id="live-preview">Live Preview</h2>
-<div class="component-block" data-block-id="doc-block-1"></div>
+<div class="component-block" data-block-id="doc-block-2"></div>
 <h2 id="prop-scenarios">Prop Scenarios</h2>
-<div class="script-block" data-block-id="doc-block-2"></div>
 <div class="script-block" data-block-id="doc-block-3"></div>
 <div class="script-block" data-block-id="doc-block-4"></div>
 <div class="script-block" data-block-id="doc-block-5"></div>
 <div class="script-block" data-block-id="doc-block-6"></div>
+<div class="script-block" data-block-id="doc-block-7"></div>
 <h2 id="in-a-navbar">In a Navbar</h2>
 <p>Give a <code>Navbar</code> item an <code>items</code> array and it becomes a dropdown: plain text in the bar, opening on hover (click and keyboard work too), with any submenus you nest. <code>type: 'dropdown'</code> with <code>options</code> keeps working. Per item you can override <code>variant</code>, <code>trigger</code>, <code>placement</code> and <code>icon</code>.</p>
-<div class="script-block" data-block-id="doc-block-7"></div>
+<div class="script-block" data-block-id="doc-block-8"></div>
 <h2 id="best-practices">Best Practices</h2>
-<div class="callout-block" data-block-id="doc-block-8"></div>
+<div class="callout-block" data-block-id="doc-block-9"></div>
 <p>Keep menus shallow when you can: two or three levels read well. Go deeper for real hierarchies (a file tree, categories), not to hide options.</p>
 <h2 id="pitfalls">Pitfalls</h2>
-<div class="callout-block" data-block-id="doc-block-9"></div>
 <div class="callout-block" data-block-id="doc-block-10"></div>
+<div class="callout-block" data-block-id="doc-block-11"></div>
 <h2 id="language">Language</h2>
 <p>The built-in texts are <code>slice.dropDown.*</code> keys with English and Spanish defaults, registered by <code>shared/text/texts.js</code> in the translator's lowest layer: an app dictionary always wins, and the component keeps its English text when the translator is off. The text prop <code>texts</code> still wins over the dictionary. Keys: <code>noOptions</code>, <code>loading</code>, <code>backToPrevious</code>, <code>backToMenu</code>.</p>
-<div class="related-block" data-block-id="doc-block-11"></div>
-<div class="component-block" data-block-id="doc-block-12"></div>
+<div class="related-block" data-block-id="doc-block-12"></div>
+<div class="component-block" data-block-id="doc-block-13"></div>
 </div>

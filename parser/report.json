@@ -5,6 +5,10 @@
       "component": "AlertDocumentation"
     },
     {
+      "filePath": "src/markdown/animated-background.md",
+      "component": "AnimatedBackgroundDocumentation"
+    },
+    {
       "filePath": "src/markdown/avatar-group.md",
       "component": "AvatarGroupDocumentation"
     },
@@ -181,6 +185,14 @@
       "component": "LocalStorageManagerDocumentation"
     },
     {
+      "filePath": "src/markdown/marquee.md",
+      "component": "MarqueeDocumentation"
+    },
+    {
+      "filePath": "src/markdown/mega-menu.md",
+      "component": "MegaMenuDocumentation"
+    },
+    {
       "filePath": "src/markdown/mini-inspector.md",
       "component": "MiniInspectorDocumentation"
     },
@@ -239,6 +251,10 @@
     {
       "filePath": "src/markdown/route.md",
       "component": "RouteDocumentation"
+    },
+    {
+      "filePath": "src/markdown/scroll-story.md",
+      "component": "ScrollStoryDocumentation"
     },
     {
       "filePath": "src/markdown/section-header.md",
@@ -340,7 +356,7 @@
   "validationErrors": [],
   "markdownCandidates": [
     {
-      "filePath": "C:\\Users\\vkneider\\Desktop\\asdasd\\slice-workspace\\repos\\slicejs-components\\src\\Components\\DocumentationPages\\DetailsDocumentation\\DetailsDocumentation.js",
+      "filePath": "C:\\Users\\victo\\Desktop\\a\\slicejs-components\\src\\Components\\DocumentationPages\\DetailsDocumentation\\DetailsDocumentation.js",
       "reason": "Details-based FAQ can map to :::details blocks"
     }
   ],

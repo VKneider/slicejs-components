@@ -146,6 +146,8 @@ export default class DropDown extends HTMLElement {
          required: false,
          allowedValues: ['bottom-start', 'bottom-end', 'top-start', 'top-end']
       },
+      // auto: cascade when there is room; drilldown: always advance in-place.
+      submenuMode: { type: 'string', default: 'auto', allowedValues: ['auto', 'drilldown'] },
       disabled: {
          type: 'boolean',
          default: false,
@@ -337,6 +339,19 @@ export default class DropDown extends HTMLElement {
    }
 
    get disabled() { return this._disabled; }
+   get submenuMode() { return this._submenuMode; }
+   set submenuMode(value) {
+      const prop = DropDown.props.submenuMode;
+      const next = prop.allowedValues.includes(value) ? value : prop.default;
+      if (next === this._submenuMode) return;
+      this._submenuMode = next;
+      // Keep the root open, returning focus before disposing the old submenu.
+      if (this._open && this._levels.length > 1) {
+         const opener = this._levels[1].button;
+         this._closeFrom(1);
+         opener?.focus({ preventScroll: true });
+      }
+   }
    set disabled(value) {
       this._disabled = value === true;
       this.$trigger.disabled = this._disabled;
@@ -597,6 +612,7 @@ export default class DropDown extends HTMLElement {
 
    // A submenu that fits on neither side of its parent panel opens on top of it.
    _wouldStack(level) {
+      if (this._submenuMode === 'drilldown') return true;
       const parent = this._levels[level]?.panel;
       if (!parent) return false;
       const rect = this._box(parent);
@@ -686,6 +702,10 @@ export default class DropDown extends HTMLElement {
          if (stacked) panel.prepend(this._backRow(entry.label));
          this._showPanel(panel);
          this._positionLevel(level + 1);
+         if (stacked && this._submenuMode === 'drilldown') {
+            this._focusIn(level + 1, 'menu');
+            this._coverParent(parent.panel);
+         }
          try {
             children = await children(entry.item);
          } catch (error) {
@@ -702,6 +722,21 @@ export default class DropDown extends HTMLElement {
       this._showPanel(panel);
       this._positionLevel(level + 1);
       this._focusIn(level + 1, focus);
+      if (stacked && this._submenuMode === 'drilldown') this._coverParent(parent.panel);
+   }
+
+   _coverParent(panel) {
+      // Sibling panels stay measurable for positioning; only the current page
+      // participates in hit testing, Tab navigation and the accessibility tree.
+      panel.inert = true;
+      panel.setAttribute('aria-hidden', 'true');
+      panel.classList.add('slice_dropbox--covered');
+   }
+
+   _uncoverParent(panel) {
+      panel.inert = false;
+      panel.removeAttribute('aria-hidden');
+      panel.classList.remove('slice_dropbox--covered');
    }
 
    // Close every level from `level` down (submenus are removed from the DOM).
@@ -720,6 +755,10 @@ export default class DropDown extends HTMLElement {
          else record.panel.replaceChildren();
       }
       this._levels.length = Math.min(this._levels.length, level);
+      if (level > 0) {
+         const parent = this._levels[level - 1]?.panel;
+         if (parent) this._uncoverParent(parent);
+      } else this._uncoverParent(this.$box);
    }
 
    _closeAll(focusTrigger, notify = true) {

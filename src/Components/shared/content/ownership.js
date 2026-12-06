@@ -1,4 +1,4 @@
-// Tabs, SplitPane, DockLayout, OverflowList and TransferList: transfer live components without stale destroy ancestry.
+// Tabs, SplitPane, DockLayout, OverflowList, TransferList, MegaMenu, ScrollStory, AnimatedBackground and Marquee: transfer live components without stale destroy ancestry.
 // Controller 4.x stores ancestry separately; re-registering would wrap update() again.
 // Keep this compatibility bridge here until the framework exposes a reparent operation.
 export function reparentNodes(nodes, owner = null) {

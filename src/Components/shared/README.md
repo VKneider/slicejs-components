@@ -28,9 +28,9 @@ when something here starts drawing its own interface, it becomes a component
 | `validation/fieldRules.js` | The validation rules and messages of the text fields, and when an error may show. | Input, Textarea, DatePicker, FileUpload |
 | `tooltip/tooltipCore.js` | The tooltip engine: the bubble, where it goes, when it shows. | ToolTip, ToolTipProvider |
 | `color/hex.js` | Hex colour helpers (parse, convert, a readable text colour on a fill). | ColorPicker, ThemeCreator |
-| `content/nodes.js` | `iconName`, `toNodes` (a `content` prop → nodes; text is never markup), `destroyNodes`, `heading` / `headingLevel`: the pieces of a block that shows information. | Callout, FeatureList, Stepper, SectionHeader, Timeline, TourOverlay, SplitPane, Grid, Tabs, DockLayout |
-| `content/ownership.js` | `reparentNodes`, `captureView`: Controller 4.x ownership transfer and focus/selection/scroll restoration for live DOM moves. | Tabs, SplitPane, DockLayout |
-| `navigation/links.js` | `setLink`, `followLink`, `isInternalHref`: a real `<a href>` (through `slice.href()`) whose plain click on an app path goes through the router instead of reloading. | FeatureList, SectionHeader, Timeline, Quote |
+| `content/nodes.js` | `iconName`, `toNodes` (a `content` prop → nodes; text is never markup), `destroyNodes`, `heading` / `headingLevel`: the pieces of a block that shows information. | Callout, FeatureList, Stepper, SectionHeader, Timeline, TourOverlay, SplitPane, Grid, Tabs, DockLayout, MegaMenu, ScrollStory, AnimatedBackground, Marquee |
+| `content/ownership.js` | `reparentNodes`, `captureView`: Controller 4.x ownership transfer and focus/selection/scroll restoration for live DOM moves. | Tabs, SplitPane, DockLayout, OverflowList, TransferList, MegaMenu, ScrollStory, AnimatedBackground, Marquee |
+| `navigation/links.js` | `setLink`, `followLink`, `isInternalHref`: a real `<a href>` (through `slice.href()`) whose plain click on an app path goes through the router instead of reloading. | FeatureList, SectionHeader, Timeline, Quote, MegaMenu, Marquee |
 | `overlay/scrollLock.js` | `lockScroll()` → release: one page-scroll lock shared by every overlay, held while any of them is open and restored to the same position when the last closes. | Modal, Lightbox, TourService |
 | `props.js` | `SIZE_VALUES`, `applySize`, `applyClassName`: the `size` and `className` every control has. | Button, Input, Textarea, Checkbox, ColorPicker, FileUpload, Card, Details, Pagination, Loading, SideMenu |
 

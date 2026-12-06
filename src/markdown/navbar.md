@@ -26,6 +26,8 @@ tags: [navbar, navigation, header, menu, mobile]
 - `buttons` are Button configs (`{ value, onClick, icon, variant, color }`). `actions` takes the same configs or any node: a ThemeSwitcher, a search box, an avatar `DropDown`. They render in the order you give them.
 - Every prop is reactive: set `items`, `buttons`, `variant` or anything else at any time and the bar updates.
 
+For grouped destinations in a wide multi-column panel, build a [MegaMenu](/docs/navigation/mega-menu) and pass it through `actions`. Navbar owns the header; MegaMenu owns the grouped disclosure.
+
 ## Looks
 - `variant`:
   - `'filled'` (default): the primary colour, the original look. Same name as in `Button`; `'solid'` also works.

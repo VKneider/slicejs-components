@@ -507,3 +507,5 @@ slice-dropdown .slice_dropdown_loading::before {
     animation: none;
   }
 }
+/* Drilldown keeps ancestor geometry and scroll, while exposing only the active page. */
+slice-dropdown .slice_dropbox--covered { visibility: hidden; pointer-events: none; }
