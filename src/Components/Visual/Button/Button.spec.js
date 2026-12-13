@@ -153,6 +153,34 @@ test.describe('Button', () => {
       await expect(c.locator('.slice_button')).toHaveAttribute('type', 'button');
    });
 
+   test('loading prop shows spinner, sets aria-busy, blocks clicks, preserves width and restores disabled state', async ({ mount }) => {
+      const c = await mount('Button', { value: 'Save changes' }, { spies: ['onClick'] });
+      const btn = c.locator('.slice_button');
+      const spinner = c.locator('.slice_button_spinner');
+
+      const widthBefore = await btn.evaluate((el) => Math.round(el.getBoundingClientRect().width));
+      await expect(spinner).toBeHidden();
+
+      await c.component.evaluate((el) => { el.loading = true; });
+      await expect(c.component).toHaveAttribute('data-loading', 'true');
+      await expect(btn).toHaveAttribute('aria-busy', 'true');
+      await expect(btn).toBeDisabled();
+      await expect(spinner).toBeVisible();
+
+      const widthWhileLoading = await btn.evaluate((el) => Math.round(el.getBoundingClientRect().width));
+      expect(Math.abs(widthWhileLoading - widthBefore)).toBeLessThanOrEqual(1);
+
+      await c.locator('.slice_button_container').click({ force: true });
+      expect(await c.events('onClick')).toBe(0);
+
+      await c.component.evaluate((el) => { el.loading = false; });
+      await expect(btn).not.toHaveAttribute('aria-busy');
+      await expect(btn).toBeEnabled();
+      await expect(spinner).toBeHidden();
+      await c.locator('.slice_button_container').click();
+      await expect.poll(() => c.events('onClick')).toBe(1);
+   });
+
    // Opt-in visual regression. Runs only in the `visual` project
    // (`pnpm run test:e2e:visual`). Generate baselines with `:update`.
    test('visual: filled button @visual', async ({ mount }) => {

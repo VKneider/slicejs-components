@@ -71,6 +71,14 @@ function appConfig() {
    return config && typeof config === 'object' ? config : {};
 }
 
+// Monotonic clock so frozen Date.now() (Playwright setFixedTime, NTP jumps)
+// never traps stop() in an endless minVisibleMs retry loop.
+function monotonicNow() {
+   return typeof performance !== 'undefined' && typeof performance.now === 'function'
+      ? performance.now()
+      : Date.now();
+}
+
 export default class Loading extends HTMLElement {
    // Above every other layer the page can have: the toast stack (11000) and a
    // drag ghost (999999). Set inline, since the host is positioned from JS.
@@ -280,7 +288,7 @@ export default class Loading extends HTMLElement {
       if (welcome === undefined && wasLeaving && this._currentContainer === target) {
          this._running = true;
          this._visible = true;
-         this._minimumVisibleUntil = Date.now() + this._floor(this._welcomeShown);
+         this._minimumVisibleUntil = monotonicNow() + this._floor(this._welcomeShown);
          return;
       }
 
@@ -318,7 +326,7 @@ export default class Loading extends HTMLElement {
          return;
       }
 
-      const remaining = this._minimumVisibleUntil - Date.now();
+      const remaining = this._minimumVisibleUntil - monotonicNow();
       if (remaining > 0) {
          if (!this._pendingStopTimeout) {
             this._pendingStopTimeout = setTimeout(() => {
@@ -384,7 +392,7 @@ export default class Loading extends HTMLElement {
 
       target.appendChild(this);
       this._visible = true;
-      this._minimumVisibleUntil = Date.now() + this._floor(welcome);
+      this._minimumVisibleUntil = monotonicNow() + this._floor(welcome);
    }
 
    _teardown() {
@@ -396,8 +404,10 @@ export default class Loading extends HTMLElement {
          if (this._originalPosition !== undefined) target.style.position = this._originalPosition;
          if (this._originalOverflow !== undefined) target.style.overflow = this._originalOverflow;
       }
-      target?.removeAttribute('aria-busy');
       this.remove();
+      if (target && !target.querySelector(':scope > slice-loading:not(.is-leaving)')) {
+         target.removeAttribute('aria-busy');
+      }
       this.classList.remove('is-leaving', 'is-welcome');
       this._clearWelcome();
       this._running = false;

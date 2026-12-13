@@ -496,6 +496,47 @@ test.describe('DropDown — in a Navbar', () => {
       await expect(legacy.getByRole('menuitem', { name: 'Old' })).toHaveAttribute('href', '#old');
    });
 });
+test('DropDown mounts custom element icon directly without cloneNode breakage and preserves item custom icons across opens', async ({ mount }) => {
+   const c = await mount('DropDown', { label: 'Account' });
+   const result = await c.component.evaluate(async (dd) => {
+      const avatar = await slice.build('Avatar', { name: 'Ada Lovelace', size: 'sm' });
+      dd.icon = avatar;
+      const mountedSameInstance = dd.querySelector('.slice_dropdown_icon')?.firstElementChild === avatar;
+      const sliceIdIntact = Boolean(avatar.sliceId && slice.controller.activeComponents.has(avatar.sliceId));
+      // Mutating the live custom element reflects directly in the mounted trigger
+      avatar.name = 'Grace Hopper';
+      const liveUpdated = dd.querySelector('.slice_dropdown_icon')?.textContent?.includes('GH');
+
+      const itemAvatar = await slice.build('Avatar', { name: 'Alan Turing', size: 'sm' });
+      dd.items = [{ label: 'Switch user', icon: itemAvatar }];
+      await dd.open();
+      const itemMountedSame = dd.querySelector('.slice_dropdown_item_icon')?.firstElementChild === itemAvatar;
+      dd.close();
+      const itemStillAliveAfterClose = slice.controller.activeComponents.has(itemAvatar.sliceId);
+      await dd.open();
+      const itemMountedSameOnReopen = dd.querySelector('.slice_dropdown_item_icon')?.firstElementChild === itemAvatar;
+      dd.close();
+      slice.controller.destroyComponent(itemAvatar);
+
+      return {
+         mountedSameInstance,
+         sliceIdIntact,
+         liveUpdated,
+         itemMountedSame,
+         itemStillAliveAfterClose,
+         itemMountedSameOnReopen,
+      };
+   });
+   expect(result).toEqual({
+      mountedSameInstance: true,
+      sliceIdIntact: true,
+      liveUpdated: true,
+      itemMountedSame: true,
+      itemStillAliveAfterClose: true,
+      itemMountedSameOnReopen: true,
+   });
+});
+
 test('DropDown retains caller-owned custom nodes across close/reopen and destroys ordinary owned content',async({mount})=>{
  const c=await mount('DropDown');
  expect(await c.component.evaluate(async el=>{

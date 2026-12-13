@@ -105,6 +105,10 @@
       "component": "EmptyStateDocumentation"
     },
     {
+      "filePath": "src/markdown/error-state.md",
+      "component": "ErrorStateDocumentation"
+    },
+    {
       "filePath": "src/markdown/feature-list.md",
       "component": "FeatureListDocumentation"
     },
@@ -356,7 +360,7 @@
   "validationErrors": [],
   "markdownCandidates": [
     {
-      "filePath": "C:\\Users\\victo\\Desktop\\a\\slicejs-components\\src\\Components\\DocumentationPages\\DetailsDocumentation\\DetailsDocumentation.js",
+      "filePath": "C:\\Users\\vkneider\\Desktop\\Proyectos\\slicejs-workspace\\repos\\slicejs-components\\src\\Components\\DocumentationPages\\DetailsDocumentation\\DetailsDocumentation.js",
       "reason": "Details-based FAQ can map to :::details blocks"
     }
   ],

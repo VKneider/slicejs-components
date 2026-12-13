@@ -103,6 +103,42 @@ slice-button .slice_button:disabled:after {
   display: none;
 }
 
+/* Loading state: inline spinner centered while hiding label/icon with
+   visibility:hidden so the button keeps its exact width and height. */
+slice-button .slice_button_spinner {
+  display: none;
+  position: absolute;
+  width: 1em;
+  height: 1em;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: slice_button_spin 0.7s linear infinite;
+}
+
+slice-button .slice_button.is-loading {
+  opacity: 0.82;
+  cursor: progress;
+  transform: none;
+}
+
+slice-button .slice_button.is-loading > .slice_button_spinner {
+  display: inline-block;
+}
+
+slice-button .slice_button.is-loading > .slice_button_value,
+slice-button .slice_button.is-loading > slice-icon {
+  visibility: hidden;
+}
+
+@keyframes slice_button_spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 slice-button .slice_button:active:after {
   scale: 0;
   padding: 0;
@@ -190,6 +226,10 @@ slice-button .slice_button--soft:after {
   slice-button .slice_button:after {
     transition: none;
     animation: none;
+  }
+
+  slice-button .slice_button_spinner {
+    animation-duration: 1.6s;
   }
 
   slice-button .slice_button:active,

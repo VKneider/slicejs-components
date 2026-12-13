@@ -11,7 +11,7 @@
 <p>It behaves exactly like <span data-inline-link="0"></span>, because both run on the same code:</p>
 <ul><li>the delay and warm-up;</li><li>the top layer above Modals;</li><li>Escape, hovering the bubble, a long press on touch;</li><li>title and shortcut, twelve placements, the variants, and toggletips.</li></ul>
 <div class="code-block" data-block-id="doc-block-1"></div>
-<p><code>{ singleton: true }</code> makes every build return the same provider, so the whole app shares one. A second provider logs a warning.</p>
+<p><code>{ singleton: true }</code> makes every build return the same provider, so the whole app shares one. A second provider logs a warning. <code>init()</code> awaits stylesheet readiness automatically during <code>await slice.build('ToolTipProvider', ...)</code>, so callers can invoke <code>scope()</code> immediately without waiting on private internals.</p>
 <h3 id="tooltip-or-tooltipprovider">ToolTip or ToolTipProvider?</h3>
 <div class="table-block" data-block-id="doc-block-2"></div>
 <h2 id="api">API</h2>

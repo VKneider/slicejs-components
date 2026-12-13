@@ -71,6 +71,15 @@ export default class ToolTipProvider {
 
    static _cssPromise = null;
 
+   /**
+    * Await ToolTip stylesheet readiness during `await slice.build('ToolTipProvider', ...)`
+    * so callers never need to reach into the private `_cssPromise`.
+    */
+   async init() {
+      ToolTipProvider._ensureCSS();
+      await ToolTipProvider._cssPromise;
+   }
+
    // The bubble's styles live in ToolTip.css. Building one ToolTip loads them;
    // the instance itself is not needed, so it is destroyed at once.
    static _ensureCSS() {

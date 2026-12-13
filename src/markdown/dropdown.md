@@ -44,7 +44,7 @@ Any item can also take `icon` (an `Icon` name or a node), `description` (a secon
 ## The trigger
 - `variant`: `'outlined'` (default), `'filled'`, `'soft'`, `'ghost'` or `'plain'`. `'plain'` is bare text in the colour around it, made for navigation bars.
 - `size`: `'sm'`, `'md'` (default) or `'lg'`.
-- `icon` puts an `Icon` before the label. With no `label` the trigger is a square icon button; give it `ariaLabel` so screen readers can name it.
+- `icon` puts an `Icon` name or a live `Node` (including Slice custom elements like `Avatar`) before the label without cloning custom elements. With no `label` the trigger is a square icon button; give it `ariaLabel` so screen readers can name it.
 - `caret: false` hides the chevron. `disabled` turns the whole dropdown off.
 
 ## Keyboard

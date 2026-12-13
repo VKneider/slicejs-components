@@ -365,7 +365,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": null,
+        "lastmod": "2026-12-06",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -879,6 +879,64 @@
         }
       ]
     },
+    "/docs/display/error-state": {
+      "title": "ErrorState | Slice.js",
+      "description": "The recoverable failure state for page and widget fetches, with tone, surface, error code, retry reentrancy protection and secondary escape action.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "ErrorState | Slice.js",
+          "description": "The recoverable failure state for page and widget fetches, with tone, surface, error code, retry reentrancy protection and secondary escape action.",
+          "url": "https://components.slicejs.com/docs/display/error-state",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "display",
+              "item": "https://components.slicejs.com/docs/display"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "error-state",
+              "item": "https://components.slicejs.com/docs/display/error-state"
+            }
+          ]
+        }
+      ]
+    },
     "/docs/display/feature-list": {
       "title": "FeatureList | Slice.js",
       "description": "What something offers, item by item — an icon, a title and a sentence on one grid. Services, benefits, what a plan includes, a course's topics. Information, not a set of cards.",
@@ -1177,7 +1235,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": null,
+        "lastmod": "2026-12-06",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -1351,7 +1409,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": null,
+        "lastmod": "2026-12-06",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -1699,7 +1757,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-18",
+        "lastmod": "2026-12-13",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -3555,7 +3613,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-18",
+        "lastmod": "2026-12-06",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -3613,7 +3671,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-18",
+        "lastmod": "2026-12-06",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -3671,7 +3729,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": null,
+        "lastmod": "2026-12-06",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -3729,7 +3787,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-18",
+        "lastmod": "2026-12-06",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -4019,7 +4077,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-18",
+        "lastmod": "2026-12-06",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -4077,7 +4135,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-18",
+        "lastmod": "2026-12-13",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -4135,7 +4193,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-18",
+        "lastmod": "2026-12-06",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -5005,7 +5063,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-18",
+        "lastmod": "2026-12-13",
         "priority": "0.7",
         "changefreq": "monthly"
       },

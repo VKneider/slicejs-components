@@ -42,6 +42,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/display/animated-background</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -94,6 +95,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://components.slicejs.com/docs/display/error-state</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://components.slicejs.com/docs/display/feature-list</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -125,6 +131,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/display/marquee</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -142,6 +149,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/display/scroll-story</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -177,7 +185,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/feedback/loading</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -369,24 +377,25 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/navigation/breadcrumbs</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/navigation/dropdown</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/navigation/mega-menu</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/navigation/navbar</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -416,19 +425,19 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/routing/link</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/routing/multi-route</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/routing/route</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -518,7 +527,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/services/tooltip-provider</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

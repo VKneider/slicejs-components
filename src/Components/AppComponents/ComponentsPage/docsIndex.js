@@ -110,6 +110,17 @@ const docsIndex = [
     tags: ['badge', 'pill', 'status', 'count', 'dot', 'tag', 'label']
   },
   {
+    title: 'ErrorState',
+    route: '/docs/display/error-state',
+    description: 'The recoverable failure state for page and widget fetches, with tone, surface, error code, retry reentrancy protection and secondary escape action.',
+    section: 'Display',
+    group: 'Basic',
+    order: 25,
+    navLabel: 'ErrorState',
+    component: 'ErrorStateDocumentation',
+    tags: ['error', 'failure', 'retry', 'fallback', 'state']
+  },
+  {
     title: 'Chip',
     route: '/docs/display/chip',
     description: 'Compact label for filters, tags and selections, optionally removable.',

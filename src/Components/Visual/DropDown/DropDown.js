@@ -300,15 +300,34 @@ export default class DropDown extends HTMLElement {
 
    get icon() { return this._iconValue; }
    set icon(value) {
-      this._iconValue = value ?? null;
+      const next = value ?? null;
+      if (next instanceof Node && next === this._iconValue && this.$icon.contains(next)) {
+         return;
+      }
+      this._iconValue = next;
       const token = ++this._iconToken;
-      slice.controller.destroyByContainer(this.$icon);
+      if (this._iconOwned) {
+         slice.controller.destroyByContainer(this.$icon);
+      }
+      this._iconOwned = false;
       this.$icon.replaceChildren();
-      this.$icon.hidden = !value;
-      this.classList.toggle('slice_dropdown--has-icon', !!value);
-      if (!value) return;
-      this._makeIcon(value).then((node) => {
-         if (token !== this._iconToken || !node) return;
+      this.$icon.hidden = !next;
+      this.classList.toggle('slice_dropdown--has-icon', !!next);
+      if (!next) return;
+      if (next instanceof Node) {
+         // Mount Node icons directly (without cloneNode) so custom elements
+         // like Avatar keep their internal refs, sliceId, and event listeners.
+         this.$icon.appendChild(next);
+         return;
+      }
+      this._makeIcon(next).then((node) => {
+         if (token !== this._iconToken || !node) {
+            if (node && typeof node === 'object' && node.sliceId) {
+               slice.controller.destroyComponent(node);
+            }
+            return;
+         }
+         this._iconOwned = true;
          this.$icon.appendChild(node);
       });
    }
@@ -502,11 +521,12 @@ export default class DropDown extends HTMLElement {
    }
 
    _detachBorrowed(panel) {
-      for (const box of panel.querySelectorAll('.slice_dropdown_custom')) {
+      for (const box of panel.querySelectorAll('.slice_dropdown_custom, .slice_dropdown_item_icon')) {
          const content = box._borrowedContent;
-         if (content?.nodeType === 11) {
+         if (!content) continue;
+         if (content.nodeType === 11) {
             for (const node of box._borrowedNodes || []) if (node.parentNode === box) content.appendChild(node);
-         } else if (content?.parentNode === box) box.removeChild(content);
+         } else if (content.parentNode === box) box.removeChild(content);
       }
    }
 
@@ -583,7 +603,12 @@ export default class DropDown extends HTMLElement {
       if (item.icon) {
          const slot = this._el('span', 'slice_dropdown_item_icon', { 'aria-hidden': 'true' });
          const icon = await this._makeIcon(item.icon);
-         if (icon) slot.appendChild(icon);
+         if (icon) {
+            if (icon === item.icon) {
+               slot._borrowedContent = icon;
+            }
+            slot.appendChild(icon);
+         }
          node.appendChild(slot);
       } else {
          node.appendChild(this._el('span', 'slice_dropdown_item_icon slice_dropdown_item_icon--empty', { 'aria-hidden': 'true' }));
@@ -623,7 +648,14 @@ export default class DropDown extends HTMLElement {
    }
 
    async _makeIcon(value) {
-      if (value instanceof Node) return value.cloneNode(true);
+      if (value instanceof Node) {
+         // Custom elements (e.g. Slice Avatar, Badge) break when cloned via
+         // cloneNode(true) because internal refs/listeners/sliceId are lost.
+         if (value.sliceId || (value.nodeType === 1 && value.tagName.includes('-'))) {
+            return value;
+         }
+         return value.cloneNode(true);
+      }
       if (typeof value !== 'string' || value === '') return null;
       try {
          return await slice.build('Icon', { name: value, size: 'small' });

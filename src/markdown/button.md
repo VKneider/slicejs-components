@@ -23,6 +23,7 @@ The `Button` component renders an action trigger and supports text, callback, ic
 - `icon` takes either the object form `{ name, iconStyle }` or a bare name string, so `icon: 'trash-bin'` is enough when you do not need `iconStyle`.
 - `value: ''` with an `icon` makes an icon-only, square button; give it `ariaLabel` so it still has a name (and a [ToolTip](/docs/display/tooltip) to show it). `ariaLabel` also overrides the name of a labelled button.
 - `disabled: true` greys the button out, takes it out of the Tab order and ignores clicks. Set it again from code to turn the button back on, for example once a form is filled in.
+- `loading: true` shows a centered inline spinner, sets `aria-busy="true"`, blocks reentrant clicks/activation, and preserves the button's exact width and height so toolbars and forms never jump during async mutations.
 - Use script scenarios below as the living behavior contract; static props are documented in the generated props section.
 
 ## Live Preview

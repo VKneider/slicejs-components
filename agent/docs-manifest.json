@@ -551,6 +551,25 @@
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/empty-state.md"
     },
     {
+      "id": "error-state",
+      "title": "ErrorState",
+      "kind": "Documentation",
+      "sourcePath": "src/markdown/error-state.md",
+      "route": "/docs/display/error-state",
+      "section": "Display",
+      "group": "Basic",
+      "order": 25,
+      "description": "The recoverable failure state for page and widget fetches, with tone, surface, error code, retry reentrancy protection and secondary escape action.",
+      "tags": [
+        "error",
+        "failure",
+        "retry",
+        "fallback",
+        "state"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/error-state.md"
+    },
+    {
       "id": "feature-list",
       "title": "FeatureList",
       "kind": "Visual",

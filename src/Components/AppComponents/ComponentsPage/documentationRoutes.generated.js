@@ -148,6 +148,11 @@ const documentationRoutes = {
         component: 'BadgeDocumentation'
       },
       {
+        title: 'ErrorState',
+        path: '/docs/display/error-state',
+        component: 'ErrorStateDocumentation'
+      },
+      {
         title: 'Chip',
         path: '/docs/display/chip',
         component: 'ChipDocumentation'

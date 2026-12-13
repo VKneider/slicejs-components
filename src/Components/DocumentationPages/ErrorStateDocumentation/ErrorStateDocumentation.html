@@ -1,0 +1,23 @@
+<div class="documentation-content errorstatedocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="errorstate">
+    <span class="doc-title-text">ErrorState</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p>The sibling to <span data-inline-link="0"></span> for when a view or widget <strong>failed to load</strong>. Use <code>EmptyState</code> when an absence is expected ("No messages yet"), and <code>ErrorState</code> when a request broke and the user needs a clear recovery path.</p>
+<p><code>ErrorState</code> pairs a semantic <code>tone</code>, optional technical <code>code</code>, a built-in reentrancy-guarded retry action (automatically driving <code>Button.loading</code> while your async retry runs), and an optional secondary escape route or callback.</p>
+<h2 id="api">API</h2>
+<ul><li><code>tone</code> (<code>'danger' | 'warning' | 'neutral'</code>, default <code>'danger'</code>) — semantic severity and accent color. (<code>variant</code> is accepted as a deprecated alias.)</li><li><code>surface</code> (<code>'plain' | 'card' | 'inline'</code>, default <code>'plain'</code>) — <code>'plain'</code> for full sections, <code>'card'</code> for bordered panels, <code>'inline'</code> for compact horizontal widget errors.</li><li><code>size</code> (<code>'md' | 'sm'</code>, default <code>'md'</code>) — spacing and icon density.</li><li><code>icon</code> (string, default <code>''</code>) — <code>Icon</code> name; empty picks the tone's default icon; <code>false</code> or <code>'none'</code> hides the icon.</li><li><code>iconSize</code> (string, default <code>'large'</code>)</li><li><code>title</code> (string) — error heading. Hidden when empty.</li><li><code>description</code> (string) — human-readable explanation. Hidden when empty.</li><li><code>code</code> (string) — optional monospace status/error code pill (e.g. <code>'HTTP 503'</code>). Hidden when empty.</li><li><code>retryLabel</code> (string) — label for the retry <code>Button</code>. Defaults to localized <code>'Retry'</code> when <code>onRetry</code> is provided.</li><li><code>onRetry</code> (function) — async or sync retry handler. Guarded against double-clicks while running and toggles <code>loading: true</code> on the retry button automatically.</li><li><code>secondaryLabel</code> (string) — label for the optional secondary action <code>Button</code>.</li><li><code>secondaryRoute</code> (string) — route navigated by the secondary button.</li><li><code>onSecondary</code> (function) — secondary click handler (<strong>wins over <code>secondaryRoute</code></strong>).</li></ul>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-1"></div>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<div class="script-block" data-block-id="doc-block-3"></div>
+<h2 id="best-practices">Best Practices</h2>
+<div class="callout-block" data-block-id="doc-block-4"></div>
+<h2 id="pitfalls">Pitfalls</h2>
+<div class="callout-block" data-block-id="doc-block-5"></div>
+<div class="related-block" data-block-id="doc-block-6"></div>
+</div>

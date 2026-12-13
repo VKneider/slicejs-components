@@ -20,6 +20,7 @@ const routes = [
   { path: '/docs/display/code-visualizer', component: 'App', metadata: { title: "CodeVisualizer | Slice.js" } },
   { path: '/docs/display/confirm-action-modal', component: 'App', metadata: { title: "ConfirmActionModal | Slice.js" } },
   { path: '/docs/display/empty-state', component: 'App', metadata: { title: "EmptyState | Slice.js" } },
+  { path: '/docs/display/error-state', component: 'App', metadata: { title: "ErrorState | Slice.js" } },
   { path: '/docs/display/feature-list', component: 'App', metadata: { title: "FeatureList | Slice.js" } },
   { path: '/docs/display/heatmap', component: 'App', metadata: { title: "Heatmap | Slice.js" } },
   { path: '/docs/display/icon', component: 'App', metadata: { title: "Icon | Slice.js" } },

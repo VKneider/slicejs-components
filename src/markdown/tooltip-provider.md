@@ -28,7 +28,7 @@ tips.scope(document.querySelector('#toolbar'));         // every [data-tooltip] 
 tips.attach(saveButton, { text: 'Save', shortcut: '⌘S' });
 ```
 
-`{ singleton: true }` makes every build return the same provider, so the whole app shares one. A second provider logs a warning.
+`{ singleton: true }` makes every build return the same provider, so the whole app shares one. A second provider logs a warning. `init()` awaits stylesheet readiness automatically during `await slice.build('ToolTipProvider', ...)`, so callers can invoke `scope()` immediately without waiting on private internals.
 
 ### ToolTip or ToolTipProvider?
 | You have | Use |

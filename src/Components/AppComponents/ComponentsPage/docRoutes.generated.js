@@ -28,6 +28,7 @@ const docRoutes = [
   { path: '/docs/services/drag-drop', component: 'DragDropServiceDocumentation' },
   { path: '/docs/navigation/dropdown', component: 'DropDownDocumentation' },
   { path: '/docs/display/empty-state', component: 'EmptyStateDocumentation' },
+  { path: '/docs/display/error-state', component: 'ErrorStateDocumentation' },
   { path: '/docs/display/feature-list', component: 'FeatureListDocumentation' },
   { path: '/docs/services/fetch-manager', component: 'FetchManagerDocumentation' },
   { path: '/docs/services/file-download-service', component: 'FileDownloadServiceDocumentation' },

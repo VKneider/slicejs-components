@@ -66,6 +66,8 @@ const components = {
   "ElementCarrouselDocumentation": "DocumentationPages",
   "EmptyState": "Visual",
   "EmptyStateDocumentation": "DocumentationPages",
+  "ErrorState": "Visual",
+  "ErrorStateDocumentation": "DocumentationPages",
   "ExternalDepsProbe": "DemoComponents",
   "FeatureList": "Visual",
   "FeatureListDocumentation": "DocumentationPages",

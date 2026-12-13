@@ -133,6 +133,19 @@ test.describe('ToolTipProvider', () => {
       await expect(page.locator('#attached')).toHaveAttribute('title', 'Save draft');
    });
 
+   test('init() awaits ToolTip CSS readiness so stylesheet is loaded before slice.build resolves', async ({ page }) => {
+      await setup(page, '<button id="ready-btn" data-tooltip="Ready immediately" data-tooltip-show-delay="0">Ready</button>');
+      const cssReadyOnResolve = await page.evaluate(async () => {
+         const tips = await slice.build('ToolTipProvider', { singleton: true });
+         const ready = slice.controller.requestedStyles?.has('ToolTip') === true;
+         tips.scope(document.querySelector('#box'));
+         return ready;
+      });
+      expect(cssReadyOnResolve).toBe(true);
+      await page.locator('#ready-btn').hover();
+      await expect(bubble(page)).toBeVisible();
+   });
+
    test('destroying the provider stops it and removes the bubble', async ({ page }) => {
       await setup(page, '<button id="a" data-tooltip="Tip" data-tooltip-show-delay="0">A</button>');
       await provider(page, 'tips.scope(document.querySelector("#box"))');
