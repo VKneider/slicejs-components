@@ -2,7 +2,7 @@
 id: "0034"
 title: "ToolTipProvider native title handling and Loading route delay defaults"
 repo: "slicejs-components"
-status: proposed
+status: done
 area: components
 priority: medium
 created: 2026-12-13
@@ -74,9 +74,10 @@ Verified in `ToolTipProvider.js` and `Loading.js`:
 
 ## Open questions
 
-- [ ] For `ToolTipProvider`, should we strip `title` (moving to `aria-label` if missing) or only emit a dev warning?
-- [ ] For `Loading`, confirm whether `delayMs: 150` belongs strictly in starter `sliceConfig.json` (`slice.js:0004`) to avoid breaking imperative `Loading` callers that expect immediate visibility.
+- [x] For `ToolTipProvider`, strip native `title` at runtime, migrate it to `aria-label` on icon-only controls without an accessible name, warn once per element, and restore on `detach()`.
+- [x] For `Loading`, keep `delayMs: 0` / `minVisibleMs: 0` for imperative `slice.build('Loading')` instances and apply `150` / `300` fallback only when `this === slice.loading` (app route overlay) and `sliceConfig.loading` omits them (still honoring explicit `0`).
 
 ## Decision log
 
 - 2026-12-13 - Created as `proposed` after empirical reproduction against `ToolTipProvider.js` and `Loading.js`.
+- 2026-12-13 - Promoted to `in-progress`, implemented in `ToolTipProvider.js` and `Loading.js` with Playwright browser specs (42/42 passing across `MultiRoute`, `ToolTipProvider`, and `Loading`), documented in `tooltip-provider.md` / `loading.md` + skill `v1.38.0`, and marked `done`.

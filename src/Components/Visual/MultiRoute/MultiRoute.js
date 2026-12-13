@@ -74,32 +74,62 @@ export default class MultiRoute extends HTMLElement {
       };
    }
 
+   _swapContent(node) {
+      if (this.children.length === 1 && this.firstElementChild === node) {
+         return;
+      }
+      if (typeof this.replaceChildren === 'function') {
+         this.replaceChildren(node);
+         return;
+      }
+      this.innerHTML = '';
+      this.appendChild(node);
+   }
+
    async render() {
       const routePath = slice.path;
       const { route: routeMatch, params } = this.matchRoute(routePath);
 
       if (routeMatch) {
          const { component, metadata } = routeMatch;
+         const nextMetadata = metadata || {};
 
          if (this.renderedComponents.has(component)) {
             const cachedComponent = this.renderedComponents.get(component);
-            this.innerHTML = '';
 
-            // Actualizar props del componente cacheado
+            // Actualizar props del componente cacheado (legacy this.props + Pattern A static props)
             if (cachedComponent.props) {
                cachedComponent.props = {
                   ...cachedComponent.props,
                   params: params,
-                  metadata: metadata || {} // ✅ Incluir metadata
+                  metadata: nextMetadata // ✅ Incluir metadata
                };
             }
 
-            // Si el componente en caché tiene un método update, lo ejecutamos
+            const declaredProps = cachedComponent.constructor?.props;
+            if (declaredProps && typeof declaredProps === 'object') {
+               const patch = {};
+               if (Object.prototype.hasOwnProperty.call(declaredProps, 'params')) {
+                  patch.params = params;
+               }
+               if (Object.prototype.hasOwnProperty.call(declaredProps, 'metadata')) {
+                  patch.metadata = nextMetadata;
+               }
+               if (Object.keys(patch).length > 0) {
+                  if (typeof slice.setComponentProps === 'function') {
+                     slice.setComponentProps(cachedComponent, patch);
+                  } else if (typeof slice.controller?.setComponentProps === 'function') {
+                     slice.controller.setComponentProps(cachedComponent, patch);
+                  }
+               }
+            }
+
+            // Ejecutar update() manteniendo la vista actual en pantalla (sin frames en blanco)
             if (cachedComponent.update) {
                await cachedComponent.update();
             }
 
-            this.appendChild(cachedComponent);
+            this._swapContent(cachedComponent);
          } else {
             if (!slice.controller.componentCategories.has(component)) {
                slice.logger.logError(`${this.sliceId}`, `Component ${component} not found`);
@@ -109,11 +139,10 @@ export default class MultiRoute extends HTMLElement {
             // Crear el componente con los parámetros y metadata de la ruta
             const newComponent = await slice.build(component, {
                params: params,
-               metadata: metadata || {}
+               metadata: nextMetadata
             });
             
-            this.innerHTML = '';
-            this.appendChild(newComponent);
+            this._swapContent(newComponent);
             this.renderedComponents.set(component, newComponent);
             // Mark as intentionally cached so the dev LeakInspector does not flag it
             // while it sits detached from the DOM between section changes.
@@ -127,7 +156,7 @@ export default class MultiRoute extends HTMLElement {
                component, 
                path: routePath,
                params: params,
-               metadata: metadata || {} // ✅ Incluir metadata en el evento
+               metadata: nextMetadata // ✅ Incluir metadata en el evento
             }
          }));
       } else {
@@ -153,8 +182,7 @@ export default class MultiRoute extends HTMLElement {
          this._fallbackComponent = await slice.build(fallbackName, {});
       }
 
-      this.innerHTML = '';
-      this.appendChild(this._fallbackComponent);
+      this._swapContent(this._fallbackComponent);
       return true;
    }
 

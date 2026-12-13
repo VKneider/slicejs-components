@@ -260,6 +260,31 @@ test.describe('Loading — looks', () => {
       });
       expect(result).toEqual(['dots', 'Un momento…', 120, 'spinner']);
    });
+
+   test('app-level slice.loading defaults to non-flashing delayMs/minVisibleMs while imperative instances keep 0/0', async ({ mount, page }) => {
+      const t = await setup(mount, page);
+      const result = await t.run(async (el) => {
+         const savedConfig = slice.loadingConfig;
+         const savedLoading = slice.loading;
+         slice.loadingConfig = { enabled: true };
+         try {
+            const imperative = [el.delayMs, el.minVisibleMs];
+            slice.loading = el;
+            const appRoute = [el.delayMs, el.minVisibleMs];
+            slice.loadingConfig = { enabled: true, delayMs: 0, minVisibleMs: 0 };
+            const explicitZero = [el.delayMs, el.minVisibleMs];
+            return { imperative, appRoute, explicitZero };
+         } finally {
+            slice.loadingConfig = savedConfig;
+            slice.loading = savedLoading;
+         }
+      });
+      expect(result).toEqual({
+         imperative: [0, 0],
+         appRoute: [150, 300],
+         explicitZero: [0, 0],
+      });
+   });
 });
 
 test.describe('Loading — welcome', () => {

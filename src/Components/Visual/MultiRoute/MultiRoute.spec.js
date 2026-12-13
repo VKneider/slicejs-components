@@ -96,6 +96,71 @@ test.describe('MultiRoute', () => {
       expect(await c.component.evaluate((el) => el.innerHTML.trim())).toBe('');
    });
 
+   test('cached revisit keeps previous view during async update() and delivers updated params/metadata to Pattern A components', async ({ mount }) => {
+      const c = await mount('MultiRoute', {
+         routes: [
+            { path: '/item/${id}', component: 'PatternAProbe', metadata: { section: 'detail' } },
+         ],
+      });
+      const result = await c.component.evaluate(async (el) => {
+         // Inject a minimal Pattern A cached component directly into MultiRoute's cache
+         class PatternAProbe extends HTMLElement {
+            static props = {
+               params: { type: 'object', default: {} },
+               metadata: { type: 'object', default: {} },
+            };
+            constructor() {
+               super();
+               this._params = {};
+               this._metadata = {};
+               this.seenChildCountDuringUpdate = null;
+               this.seenConnectedDuringUpdate = null;
+            }
+            get params() { return this._params; }
+            set params(v) { this._params = v; }
+            get metadata() { return this._metadata; }
+            set metadata(v) { this._metadata = v; }
+            async update() {
+               this.seenChildCountDuringUpdate = el.children.length;
+               this.seenConnectedDuringUpdate = this.isConnected;
+               await new Promise((r) => setTimeout(r, 10));
+            }
+         }
+         if (!customElements.get('pattern-a-probe-mr')) {
+            customElements.define('pattern-a-probe-mr', PatternAProbe);
+         }
+         const probe = new PatternAProbe();
+         el.replaceChildren(probe);
+         el.renderedComponents.set('PatternAProbe', probe);
+
+         const origPath = Object.getOwnPropertyDescriptor(slice, 'path');
+         Object.defineProperty(slice, 'path', { value: '/item/99', configurable: true });
+         try {
+            await el.render();
+         } finally {
+            if (origPath) Object.defineProperty(slice, 'path', origPath);
+            else delete slice.path;
+         }
+
+         return {
+            params: probe.params,
+            metadata: probe.metadata,
+            seenChildCountDuringUpdate: probe.seenChildCountDuringUpdate,
+            seenConnectedDuringUpdate: probe.seenConnectedDuringUpdate,
+            stillSoleChild: el.children.length === 1 && el.firstElementChild === probe,
+         };
+      });
+
+      expect(result).toEqual({
+         params: { id: '99' },
+         metadata: { section: 'detail' },
+         seenChildCountDuringUpdate: 1,
+         seenConnectedDuringUpdate: true,
+         stillSoleChild: true,
+      });
+      expect(c.pageErrors()).toEqual([]);
+   });
+
    test('visual: empty multi-route on non-matching path @visual', async ({ mount }) => {
       const c = await mount('MultiRoute', { routes: ROUTES });
       await expect(c.component).toHaveScreenshot('multiroute-empty.png');

@@ -38,8 +38,8 @@ Slice also uses it for the app itself. With `"loading": { "enabled": true }` in 
 - While it shows, the container (or `<body>`) has `aria-busy="true"`, and screen readers hear `label` (or "Loading…") once.
 
 ### Timing
-- `delayMs`: work that ends before this does not show anything. 150–300 ms suits route changes and quick saves.
-- `minVisibleMs`: once shown, it stays at least this long, so it never blinks on and off.
+- `delayMs`: work that ends before this does not show anything. 150–300 ms suits route changes and quick saves. When `Loading` is the app-level route overlay (`slice.loading`) and `sliceConfig.loading` omits `delayMs`, it defaults to **150 ms** so fast local route swaps never flash. Imperative `slice.build('Loading')` instances default to `0` (immediate).
+- `minVisibleMs`: once shown, it stays at least this long, so it never blinks on and off (defaults to **300 ms** on the app-level `slice.loading` overlay when omitted from `sliceConfig.loading`, and `0` for imperative instances).
 - A `start()` while a stop is waiting keeps it on screen, so back-to-back requests show one steady overlay.
 
 ### The way out

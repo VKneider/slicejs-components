@@ -39,6 +39,8 @@ export default class ToolTipProvider {
    constructor() {
       this._configs = new WeakMap();   // element -> config given to attach()
       this._ownTabindex = new WeakSet(); // elements we made focusable
+      this._stashedTitles = new WeakMap(); // element -> { title, addedAriaLabel }
+      this._warnedTitle = new WeakSet(); // elements already warned about native title
       this._scopes = new Set();
       this._listening = false;
       this._hovered = null;
@@ -96,6 +98,7 @@ export default class ToolTipProvider {
       const previous = this._configs.get(element) || {};
       this._configs.set(element, { ...previous, ...config });
       this._makeReachable(element);
+      this._suppressNativeTitle(element);
       this._listen();
       return this;
    }
@@ -109,6 +112,16 @@ export default class ToolTipProvider {
          element.removeAttribute('tabindex');
          this._ownTabindex.delete(element);
       }
+      const stashed = this._stashedTitles.get(element);
+      if (stashed) {
+         if (!element.hasAttribute('title')) {
+            element.setAttribute('title', stashed.title);
+         }
+         if (stashed.addedAriaLabel) {
+            element.removeAttribute('aria-label');
+         }
+         this._stashedTitles.delete(element);
+      }
       return this;
    }
 
@@ -119,7 +132,10 @@ export default class ToolTipProvider {
    scope(container) {
       if (!(container instanceof Element || container instanceof Document)) return this;
       this._scopes.add(container);
-      /** @type {ParentNode} */ (container).querySelectorAll(SELECTOR).forEach((el) => this._makeReachable(el));
+      /** @type {ParentNode} */ (container).querySelectorAll(SELECTOR).forEach((el) => {
+         this._makeReachable(el);
+         this._suppressNativeTitle(el);
+      });
       this._listen();
       return this;
    }
@@ -133,6 +149,7 @@ export default class ToolTipProvider {
 
    /** Show an element's tooltip from code. */
    show(element) {
+      if (element instanceof Element) this._suppressNativeTitle(element);
       const config = this._configFor(element);
       if (config) this._core.show(element, config);
    }
@@ -200,6 +217,34 @@ export default class ToolTipProvider {
       this._ownTabindex.add(element);
    }
 
+   // Native `title="..."` on a tooltip trigger causes the browser to render an OS
+   // tooltip right over Slice's bubble. Strip it (preserving accessibility via
+   // aria-label on icon-only triggers) and restore on detach().
+   _suppressNativeTitle(element) {
+      if (!(element instanceof Element)) return;
+      const nativeTitle = element.getAttribute('title');
+      if (!nativeTitle || !nativeTitle.trim()) return;
+      const trimmed = nativeTitle.trim();
+      let addedAriaLabel = false;
+      const hasAccessibleLabel = element.hasAttribute('aria-label') || element.hasAttribute('aria-labelledby');
+      const hasVisibleText = Boolean((element.textContent || '').trim());
+      if (!hasAccessibleLabel && !hasVisibleText) {
+         element.setAttribute('aria-label', trimmed);
+         addedAriaLabel = true;
+      }
+      element.removeAttribute('title');
+      if (!this._stashedTitles.has(element)) {
+         this._stashedTitles.set(element, { title: nativeTitle, addedAriaLabel });
+      }
+      if (!this._warnedTitle.has(element)) {
+         this._warnedTitle.add(element);
+         slice.logger?.logWarning?.(
+            'ToolTipProvider',
+            'Removed native "title" attribute on tooltip trigger to prevent double tooltips; use data-tooltip (and aria-label for icon-only controls) instead.'
+         );
+      }
+   }
+
    // ── Document listeners ─────────────────────────────────────────
 
    _listen() {
@@ -233,6 +278,7 @@ export default class ToolTipProvider {
       const trigger = this._triggerFor(event.target);
       if (!trigger || trigger === this._hovered) return;
       this._hovered = trigger;
+      this._suppressNativeTitle(trigger);
       const config = this._configFor(trigger);
       if (config.mode === 'toggletip') return;
       this._core.queueShow(trigger, config);
@@ -260,6 +306,7 @@ export default class ToolTipProvider {
    _onFocusIn(event) {
       const trigger = this._triggerFor(event.target);
       if (!trigger) return;
+      this._suppressNativeTitle(trigger);
       const config = this._configFor(trigger);
       if (config.mode === 'toggletip') return;
       // Keyboard focus shows it; a mouse click that focuses the element does not.

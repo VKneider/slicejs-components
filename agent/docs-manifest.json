@@ -39,7 +39,7 @@
       "section": "Display",
       "group": "Content",
       "order": 44,
-      "description": "Decorative aurora, mesh and orb motion behind persistent content, with pause controls, theme colors and automatic motion suspension.",
+      "description": "Seven CSS motion styles—aurora, mesh, orbs, beams, grid, waves and spotlight—with theme palettes, pause controls and automatic motion suspension.",
       "tags": [
         "landing",
         "background",
@@ -47,6 +47,10 @@
         "aurora",
         "mesh",
         "orbs",
+        "beams",
+        "grid",
+        "waves",
+        "spotlight",
         "motion"
       ],
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/animated-background.md"
@@ -1016,7 +1020,7 @@
       "section": "Navigation",
       "group": "Core",
       "order": 35,
-      "description": "A responsive navigation disclosure with grouped links in columns, a footer, native anchors and keyboard support; compose it with Navbar.",
+      "description": "A responsive grouped-navigation panel with disclosure or always-visible inline mode, nested pages, stable sidebar layouts, native anchors and keyboard support.",
       "tags": [
         "navigation",
         "mega-menu",

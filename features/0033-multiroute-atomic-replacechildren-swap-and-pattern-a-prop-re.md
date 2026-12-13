@@ -2,7 +2,7 @@
 id: "0033"
 title: "MultiRoute atomic replaceChildren swap and Pattern A prop refresh"
 repo: "slicejs-components"
-status: proposed
+status: done
 area: components
 priority: high
 created: 2026-12-13
@@ -80,9 +80,10 @@ Verified directly in `src/Components/Visual/MultiRoute/MultiRoute.js` (lines 84â
 
 ## Open questions
 
-- [ ] Decide between Option A (attach before `update()` so `isConnected === true` always) vs Option B (update off-DOM then atomic `replaceChildren`, keeping current view on screen while awaiting).
-- [ ] Guard `slice.setComponentProps` call when a cached component does not declare `params`/`metadata` in `static props` so dev-mode unknown-prop warnings are not triggered!
+- [x] Chose Option B: keep the current view visible during `await cachedComponent.update()`, then swap atomically with `replaceChildren()` (skipping DOM mutation when the same view stays active, so same-component param changes stay connected).
+- [x] Guarded `slice.setComponentProps()` against `cachedComponent.constructor?.props` so only declared `params`/`metadata` props are refreshed (avoiding dev unknown-prop warnings).
 
 ## Decision log
 
 - 2026-12-13 - Created as `proposed` after empirical reproduction against `MultiRoute.js`.
+- 2026-12-13 - Promoted to `in-progress`, implemented in `MultiRoute.js` with Node unit tests (`MultiRoute.test.js`) and Playwright browser coverage (`MultiRoute.spec.js`), documented in `src/markdown/multi-route.md` + skill `v1.38.0`, and marked `done`.

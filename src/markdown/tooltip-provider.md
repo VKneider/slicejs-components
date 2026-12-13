@@ -73,6 +73,9 @@ These open and close a tooltip from code. `open` tells whether one is showing.
 ### Keyboard reach
 An element with nothing focusable in it (a `<span>`, an icon) gets `tabindex="0"` from `attach()` or `scope()`. Keyboard users can then reach its tooltip, and `detach` takes the tab stop back. Buttons and links already have one, and nothing is added.
 
+### Native `title` handling
+If a trigger handled by `attach()`, `scope()`, or `show()` carries a native HTML `title="..."` attribute, `ToolTipProvider` strips `title` so the browser does not paint an OS tooltip over Slice's bubble (logging a one-time warning). On icon-only triggers without an accessible label, the stripped `title` is moved to `aria-label` to preserve accessibility; `detach()` restores the original attributes.
+
 ### Cleanup
 Destroying the provider (`slice.controller.destroyComponent(tips)`) removes the bubble and the document listeners.
 

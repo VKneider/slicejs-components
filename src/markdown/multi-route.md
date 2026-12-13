@@ -19,7 +19,8 @@ tags: [multiroute, routing, app-shell]
 ## Core Behavior
 - Shows the child whose `path` matches the current URL; matching is case-insensitive and tolerant of a trailing slash (`/About` and `/about/` match `/about`).
 - Supports exact and dynamic `${param}` path matching.
-- Caches rendered components and calls `update()` when reusing.
+- Caches rendered components, keeps the current view visible while `await update()` runs, and swaps atomically via `replaceChildren()` (skipping redundant DOM mutations when the same view stays active).
+- Propagates updated `params` and `metadata` on cached revisits both on `cachedComponent.props` (legacy) and via `slice.setComponentProps()` for Pattern A components that declare `params` or `metadata` in `static props`.
 - Emits `route-rendered` with `path`, `component`, `params`, and `metadata`.
 - Does **not** register its paths with the Router. `routes.js` is the single source of truth, so every path a MultiRoute can show must also exist there (in the App Shell pattern they point at the shell). Otherwise a direct load, refresh, or deep-link to that URL resolves before the container mounts and falls through to `/404`.
 - `fallback: '<Component>'` renders that component when no route matches, instead of leaving the slot empty. It is built once and reused across paths, so switching between unknown URLs does not rebuild it. Opt-in: without it the container simply clears, which is what it always did. Use it for a container that *is* the whole view (a section with its own children); not in a shell that is updated on every route change, where it would fire the moment the user leaves for another section.

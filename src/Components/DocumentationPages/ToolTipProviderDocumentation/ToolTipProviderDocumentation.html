@@ -28,6 +28,8 @@
 <p>These open and close a tooltip from code. <code>open</code> tells whether one is showing.</p>
 <h3 id="keyboard-reach">Keyboard reach</h3>
 <p>An element with nothing focusable in it (a <code>&lt;span&gt;</code>, an icon) gets <code>tabindex="0"</code> from <code>attach()</code> or <code>scope()</code>. Keyboard users can then reach its tooltip, and <code>detach</code> takes the tab stop back. Buttons and links already have one, and nothing is added.</p>
+<h3 id="native-title-handling">Native <code>title</code> handling</h3>
+<p>If a trigger handled by <code>attach()</code>, <code>scope()</code>, or <code>show()</code> carries a native HTML <code>title="..."</code> attribute, <code>ToolTipProvider</code> strips <code>title</code> so the browser does not paint an OS tooltip over Slice's bubble (logging a one-time warning). On icon-only triggers without an accessible label, the stripped <code>title</code> is moved to <code>aria-label</code> to preserve accessibility; <code>detach()</code> restores the original attributes.</p>
 <h3 id="cleanup">Cleanup</h3>
 <p>Destroying the provider (<code>slice.controller.destroyComponent(tips)</code>) removes the bubble and the document listeners.</p>
 <h2 id="examples">Examples</h2>

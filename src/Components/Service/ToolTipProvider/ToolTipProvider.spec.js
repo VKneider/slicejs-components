@@ -115,6 +115,24 @@ test.describe('ToolTipProvider', () => {
       await expect(bubble(page)).toHaveCount(0);
    });
 
+   test('native title on tooltip triggers is stripped to avoid double tooltips, preserves aria-label on icon buttons, and restores on detach', async ({ page }) => {
+      await setup(page, '<button id="icon-btn" title="Delete item" data-tooltip="Delete item" data-tooltip-show-delay="0"></button><button id="attached" title="Save draft">Save</button>');
+      await provider(page, 'tips.scope(document.querySelector("#box"))');
+      // Scoped icon-only button: title removed, aria-label preserved
+      await expect(page.locator('#icon-btn')).not.toHaveAttribute('title');
+      await expect(page.locator('#icon-btn')).toHaveAttribute('aria-label', 'Delete item');
+      await page.locator('#icon-btn').hover();
+      await expect(bubble(page)).toContainText('Delete item');
+      await page.mouse.move(5, 500);
+
+      // Attached button with visible text: title removed without overwriting text; restored on detach
+      await provider(page, 'tips.attach(document.querySelector("#attached"), { text: "Save draft" })');
+      await expect(page.locator('#attached')).not.toHaveAttribute('title');
+      await expect(page.locator('#attached')).not.toHaveAttribute('aria-label');
+      await provider(page, 'tips.detach(document.querySelector("#attached"))');
+      await expect(page.locator('#attached')).toHaveAttribute('title', 'Save draft');
+   });
+
    test('destroying the provider stops it and removes the bubble', async ({ page }) => {
       await setup(page, '<button id="a" data-tooltip="Tip" data-tooltip-show-delay="0">A</button>');
       await provider(page, 'tips.scope(document.querySelector("#box"))');

@@ -40,6 +40,12 @@ const WELCOME_MIN_MS = 1200;
 // (.is-leaving); change both together.
 const EXIT_MS = 220;
 const WELCOME_EXIT_MS = 320;
+// Built-in defaults for the app-level route overlay (`slice.loading`) when
+// sliceConfig.loading omits them: fast local route swaps stay silent, while
+// slower transitions hold steady without flashing. Imperative Loading instances
+// keep 0/0 so `loading.start()` stays immediate unless configured.
+const ROUTE_DEFAULT_DELAY_MS = 150;
+const ROUTE_DEFAULT_MIN_VISIBLE_MS = 300;
 
 const TEXTS = {
    loading: 'Loading…',
@@ -168,10 +174,20 @@ export default class Loading extends HTMLElement {
    }
    set backdrop(value) { this._setGiven('backdrop', value); }
 
-   get delayMs() { return Math.max(0, Number(this._opt('delayMs', 0)) || 0); }
+   _isAppRouteOverlay() {
+      return typeof slice !== 'undefined' && slice.loading === this;
+   }
+
+   get delayMs() {
+      const fallback = this._isAppRouteOverlay() ? ROUTE_DEFAULT_DELAY_MS : 0;
+      return Math.max(0, Number(this._opt('delayMs', fallback)) || 0);
+   }
    set delayMs(value) { this._setGiven('delayMs', value); }
 
-   get minVisibleMs() { return Math.max(0, Number(this._opt('minVisibleMs', 0)) || 0); }
+   get minVisibleMs() {
+      const fallback = this._isAppRouteOverlay() ? ROUTE_DEFAULT_MIN_VISIBLE_MS : 0;
+      return Math.max(0, Number(this._opt('minVisibleMs', fallback)) || 0);
+   }
    set minVisibleMs(value) { this._setGiven('minVisibleMs', value); }
 
    get progress() {
