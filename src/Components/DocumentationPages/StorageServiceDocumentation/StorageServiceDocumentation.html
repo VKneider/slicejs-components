@@ -33,10 +33,10 @@
 <div class="code-block" data-block-id="doc-block-7"></div>
 <h3 id="remembering-a-lists-filters">Remembering a list's filters</h3>
 <div class="code-block" data-block-id="doc-block-8"></div>
-<h2 id="from-localstoragemanager">From LocalStorageManager</h2>
-<p><code>LocalStorageManager</code> is deprecated and keeps working as it was, with one warning.</p>
+<h2 id="migrating-from-localstoragemanager">Migrating from LocalStorageManager</h2>
+<p><code>LocalStorageManager</code> has been removed from the registry in favor of <code>StorageService</code>.</p>
 <div class="table-block" data-block-id="doc-block-9"></div>
-<p>Without a <code>namespace</code>, StorageService reads and writes the same keys as LocalStorageManager, so a move does not lose what users had.</p>
+<p>Without a <code>namespace</code>, StorageService reads and writes the same raw keys as the legacy <code>LocalStorageManager</code>, so migrating an existing app does not lose what users already had stored.</p>
 <h2 id="best-practices">Best practices</h2>
 <div class="callout-block" data-block-id="doc-block-10"></div>
 <h2 id="pitfalls">Pitfalls</h2>

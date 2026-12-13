@@ -96,6 +96,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/display/error-state</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -215,7 +216,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/input/button</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -383,7 +384,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/navigation/dropdown</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -479,12 +480,6 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/services/infinite-scroll</loc>
-    <lastmod>2026-11-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://components.slicejs.com/docs/services/local-storage-manager</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

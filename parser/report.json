@@ -185,10 +185,6 @@
       "component": "LoadingDocumentation"
     },
     {
-      "filePath": "src/markdown/local-storage-manager.md",
-      "component": "LocalStorageManagerDocumentation"
-    },
-    {
       "filePath": "src/markdown/marquee.md",
       "component": "MarqueeDocumentation"
     },

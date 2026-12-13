@@ -172,17 +172,17 @@ const orders = await slice.build('DataList', {
 });
 ```
 
-## From LocalStorageManager
-`LocalStorageManager` is deprecated and keeps working as it was, with one warning.
+## Migrating from LocalStorageManager
+`LocalStorageManager` has been removed from the registry in favor of `StorageService`.
 
-| LocalStorageManager | StorageService |
+| Legacy LocalStorageManager | StorageService |
 | --- | --- |
 | `getItem(key)` | `get(key, fallback)` |
 | `setItem(key, value)` | `set(key, value, { ttl })` |
 | `removeItem(key)` | `remove(key)` |
 | `clear()` (the whole origin) | `clear()` (only its namespace) |
 
-Without a `namespace`, StorageService reads and writes the same keys as LocalStorageManager, so a move does not lose what users had.
+Without a `namespace`, StorageService reads and writes the same raw keys as the legacy `LocalStorageManager`, so migrating an existing app does not lose what users already had stored.
 
 ## Best practices
 :::tip
@@ -201,7 +201,6 @@ Storage is not private: any script on the page can read it. Do not keep long-liv
 :::
 
 :::related
-- [LocalStorageManager](/docs/services/local-storage-manager) - The raw wrapper.
 - [IndexedDbManager](/docs/services/indexed-db-manager) - Structured data in the browser.
 - [RealtimeService](/docs/services/realtime-service) - Resuming a stream with `lastEventId`.
 :::

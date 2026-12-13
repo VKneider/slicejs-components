@@ -887,7 +887,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": null,
+        "lastmod": "2026-12-13",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -2047,7 +2047,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-11-18",
+        "lastmod": "2026-12-13",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -3671,7 +3671,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-12-06",
+        "lastmod": "2026-12-13",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -4644,64 +4644,6 @@
               "position": 4,
               "name": "infinite-scroll",
               "item": "https://components.slicejs.com/docs/services/infinite-scroll"
-            }
-          ]
-        }
-      ]
-    },
-    "/docs/services/local-storage-manager": {
-      "title": "LocalStorageManager | Slice.js",
-      "description": "Service wrapper over window.localStorage with automatic JSON serialization.",
-      "robots": {
-        "index": true,
-        "follow": true
-      },
-      "sitemap": {
-        "lastmod": "2026-11-18",
-        "priority": "0.7",
-        "changefreq": "monthly"
-      },
-      "jsonLd": [
-        {
-          "@type": "TechArticle",
-          "headline": "LocalStorageManager | Slice.js",
-          "description": "Service wrapper over window.localStorage with automatic JSON serialization.",
-          "url": "https://components.slicejs.com/docs/services/local-storage-manager",
-          "author": {
-            "@type": "Organization",
-            "name": "vkneider.dev"
-          },
-          "publisher": {
-            "@type": "Organization",
-            "name": "Slice.js"
-          }
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://components.slicejs.com"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Components Library",
-              "item": "https://components.slicejs.com/docs"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "services",
-              "item": "https://components.slicejs.com/docs/services"
-            },
-            {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "local-storage-manager",
-              "item": "https://components.slicejs.com/docs/services/local-storage-manager"
             }
           ]
         }

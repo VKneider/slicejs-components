@@ -264,7 +264,7 @@ Once you set `version`, never lower it: a browser that already has a higher vers
 :::
 
 :::related
-- [LocalStorageManager](/docs/services/local-storage-manager) - Small values, the simple case.
+- [StorageService](/docs/services/storage-service) - Small values, namespaced localStorage/sessionStorage with TTL and cross-tab watch.
 - [StorageService](/docs/services/storage-service) - Preferences with namespaces and expiry.
 - [QueryService](/docs/services/query-service) - Cached server data, in memory.
 :::

@@ -655,14 +655,6 @@
       "bytes": 40687,
       "kind": "demo"
     },
-    "/docs/services/local-storage-manager": {
-      "path": "/og/docs-services-local-storage-manager-2fdfacab8a.jpg",
-      "width": 1200,
-      "height": 630,
-      "type": "image/jpeg",
-      "bytes": 77665,
-      "kind": "page"
-    },
     "/docs/services/query-service": {
       "path": "/og/docs-services-query-service-be2533f29b.png",
       "width": 1200,

@@ -106,8 +106,6 @@ const components = {
   "LinkDocumentation": "DocumentationPages",
   "Loading": "Visual",
   "LoadingDocumentation": "DocumentationPages",
-  "LocalStorageManager": "Service",
-  "LocalStorageManagerDocumentation": "DocumentationPages",
   "MainMenu": "AppComponents",
   "MarkdownParserRulesDocumentation": "DocumentationPages",
   "Marquee": "Visual",

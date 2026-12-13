@@ -475,11 +475,6 @@ const documentationRoutes = {
         component: 'RealtimeServiceDocumentation'
       },
       {
-        title: 'LocalStorageManager',
-        path: '/docs/services/local-storage-manager',
-        component: 'LocalStorageManagerDocumentation'
-      },
-      {
         title: 'StorageService',
         path: '/docs/services/storage-service',
         component: 'StorageServiceDocumentation'

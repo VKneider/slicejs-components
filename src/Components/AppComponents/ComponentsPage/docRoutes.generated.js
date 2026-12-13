@@ -48,7 +48,6 @@ const docRoutes = [
   { path: '/docs/display/lightbox', component: 'LightboxDocumentation' },
   { path: '/docs/routing/link', component: 'LinkDocumentation' },
   { path: '/docs/feedback/loading', component: 'LoadingDocumentation' },
-  { path: '/docs/services/local-storage-manager', component: 'LocalStorageManagerDocumentation' },
   { path: '/docs/display/marquee', component: 'MarqueeDocumentation' },
   { path: '/docs/navigation/mega-menu', component: 'MegaMenuDocumentation' },
   { path: '/docs/developer/mini-inspector', component: 'MiniInspectorDocumentation' },

@@ -85,7 +85,6 @@ const routes = [
   { path: '/docs/services/html-service', component: 'App', metadata: { title: "HtmlService | Slice.js" } },
   { path: '/docs/services/indexed-db-manager', component: 'App', metadata: { title: "IndexedDbManager | Slice.js" } },
   { path: '/docs/services/infinite-scroll', component: 'App', metadata: { title: "InfiniteScrollService | Slice.js" } },
-  { path: '/docs/services/local-storage-manager', component: 'App', metadata: { title: "LocalStorageManager | Slice.js" } },
   { path: '/docs/services/query-service', component: 'App', metadata: { title: "QueryService | Slice.js" } },
   { path: '/docs/services/realtime-service', component: 'App', metadata: { title: "RealtimeService | Slice.js" } },
   { path: '/docs/services/shortcut-service', component: 'App', metadata: { title: "ShortcutService | Slice.js" } },

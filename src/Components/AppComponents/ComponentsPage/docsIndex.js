@@ -935,17 +935,6 @@ const docsIndex = [
     tags: ['service', 'unsaved', 'guard', 'navigation', 'beforeunload', 'confirm', 'dirty']
   },
   {
-    title: 'LocalStorageManager',
-    route: '/docs/services/local-storage-manager',
-    description: 'Service wrapper over window.localStorage with automatic JSON serialization.',
-    section: 'Services',
-    group: 'Storage',
-    order: 10,
-    navLabel: 'LocalStorageManager',
-    component: 'LocalStorageManagerDocumentation',
-    tags: ['service', 'storage', 'localstorage']
-  },
-  {
     title: 'StorageService',
     route: '/docs/services/storage-service',
     description: 'Small values the browser keeps for the app — preferences, the last filters, a draft. JSON in and out, a namespace per app, expiry per value, watch() that also hears other tabs, a full storage that does not throw, and a memory fallback when the browser refuses storage.',

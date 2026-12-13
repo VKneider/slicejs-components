@@ -166,23 +166,16 @@ test.describe('StorageService', () => {
       expect(out).toEqual({ initialError: 'boom', a: ['light', 'dark', 'light', 'light'], b: ['es', 'en', 'es'], stopped: [null] });
    });
 
-   test('without a namespace it shares keys with LocalStorageManager, which still works and warns once', async ({ mountHtml }) => {
+   test('without a namespace it reads and writes raw localStorage keys directly', async ({ mountHtml }) => {
       const h = await mountHtml('<div></div>');
       const out = await run(h.page, {}, `
-         const warnings = [];
-         const listener = slice.logger.onLog((log) => { if (String(log.message).includes('deprecated')) warnings.push(log.message); });
-         const legacy = await slice.build('LocalStorageManager', {});
-         const legacy2 = await slice.build('LocalStorageManager', {});
-         legacy.setItem('theme', { mode: 'dark' });
+         localStorage.setItem('theme', JSON.stringify({ mode: 'dark' }));
          const read = storage.get('theme');
          storage.set('lang', 'es');
-         const back = legacy2.getItem('lang');
-         const removed = legacy.removeItem('lang') && !storage.has('lang');
-         slice.controller.destroyComponent(legacy);
-         slice.controller.destroyComponent(legacy2);
-         slice.logger.offLog?.(listener);
-         return { read, back, removed, missing: legacy2.getItem('nothing'), warnings: warnings.length };
+         const back = JSON.parse(localStorage.getItem('lang'));
+         const removed = storage.remove('lang') && !storage.has('lang') && localStorage.getItem('lang') === null;
+         return { read, back, removed, missing: storage.get('nothing', null) };
       `);
-      expect(out).toEqual({ read: { mode: 'dark' }, back: 'es', removed: true, missing: null, warnings: 1 });
+      expect(out).toEqual({ read: { mode: 'dark' }, back: 'es', removed: true, missing: null });
    });
 });

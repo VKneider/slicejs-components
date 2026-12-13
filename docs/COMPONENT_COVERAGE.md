@@ -142,7 +142,7 @@ Legend: ✅ component · 🧩 composition · ⛔ gap · ➖ not a component.
 | Job | Slice answer | Status |
 | --- | --- | --- |
 | HTTP with retries, auth, errors | `FetchManager` | ✅ |
-| Local storage / IndexedDB | `LocalStorageManager`, `StorageService`, `IndexedDbManager` | ✅ |
+| Local storage / IndexedDB | `StorageService`, `IndexedDbManager` | ✅ |
 | DOM helpers | `DomService` | ✅ |
 | Drag and drop | `DragDropService` | ✅ |
 | Download / export | `FileDownloadService` | ✅ |

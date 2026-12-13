@@ -105,7 +105,7 @@ its helpers (the types are declared centrally in the harness) — no per-file ty
 The full guide, the `mount` API, and the gotchas are in
 **[`playwright/README.md`](./playwright/README.md)**.
 
-**Service components** (e.g. `FetchManager`, `LocalStorageManager`) are **not** Web Components, so
+**Service components** (e.g. `FetchManager`, `StorageService`) are **not** Web Components, so
 they are **not** mounted with the Playwright harness. Test their logic with `node:test` in a
 `*.test.js` file (run by `pnpm test`), mocking browser/storage APIs as needed.
 

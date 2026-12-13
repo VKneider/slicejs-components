@@ -553,7 +553,8 @@
     {
       "id": "error-state",
       "title": "ErrorState",
-      "kind": "Documentation",
+      "kind": "Visual",
+      "component": "ErrorState",
       "sourcePath": "src/markdown/error-state.md",
       "route": "/docs/display/error-state",
       "section": "Display",
@@ -988,24 +989,6 @@
         "feedback"
       ],
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/loading.md"
-    },
-    {
-      "id": "local-storage-manager",
-      "title": "LocalStorageManager",
-      "kind": "Service",
-      "component": "LocalStorageManager",
-      "sourcePath": "src/markdown/local-storage-manager.md",
-      "route": "/docs/services/local-storage-manager",
-      "section": "Services",
-      "group": "Storage",
-      "order": 10,
-      "description": "Service wrapper over window.localStorage with automatic JSON serialization.",
-      "tags": [
-        "service",
-        "storage",
-        "localstorage"
-      ],
-      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/local-storage-manager.md"
     },
     {
       "id": "marquee",

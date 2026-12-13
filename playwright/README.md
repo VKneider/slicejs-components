@@ -113,6 +113,6 @@ Returns a handle:
 - **IntelliSense for `mount`.** The `mount` fixture and its handle are typed centrally in
   `sliceFixtures.js`. As long as a spec imports `test`/`expect` from the harness, the editor
   autocompletes `mount`, `c.locator`, `c.events`, etc. — no per-spec typing needed.
-- **Service components are not tested here.** `FetchManager`, `LocalStorageManager`, etc. are not
+- **Service components are not tested here.** `FetchManager`, `StorageService`, etc. are not
   Web Components, so they aren't mounted. Test their logic with `node:test` in a `*.test.js` file
   (run by `pnpm test`), mocking browser/storage APIs as needed.
