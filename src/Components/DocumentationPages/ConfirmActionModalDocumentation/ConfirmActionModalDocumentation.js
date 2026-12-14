@@ -299,6 +299,21 @@ export default class ConfirmActionModalDocumentation extends HTMLElement {
          }
       }
       {
+         const container = this.querySelector('[data-block-id="doc-block-15"]');
+         if (container) {
+            let props = {};
+            if ("{\"props\":[{\"path\":\"confirmLabel\",\"type\":\"string\",\"required\":false,\"default\":\"null\",\"allowedValues\":[]},{\"path\":\"cancelLabel\",\"type\":\"string\",\"required\":false,\"default\":\"null\",\"allowedValues\":[]},{\"path\":\"confirmVariant\",\"type\":\"string\",\"required\":false,\"default\":\"filled\",\"allowedValues\":[]},{\"path\":\"eventName\",\"type\":\"string\",\"required\":false,\"default\":\"confirm:request\",\"allowedValues\":[]}]}") {
+               try {
+                  props = JSON.parse("{\"props\":[{\"path\":\"confirmLabel\",\"type\":\"string\",\"required\":false,\"default\":\"null\",\"allowedValues\":[]},{\"path\":\"cancelLabel\",\"type\":\"string\",\"required\":false,\"default\":\"null\",\"allowedValues\":[]},{\"path\":\"confirmVariant\",\"type\":\"string\",\"required\":false,\"default\":\"filled\",\"allowedValues\":[]},{\"path\":\"eventName\",\"type\":\"string\",\"required\":false,\"default\":\"confirm:request\",\"allowedValues\":[]}]}");
+               } catch (error) {
+                  console.warn('Invalid component props JSON:', error);
+               }
+            }
+            const component = await slice.build('PropsTable', props);
+            container.appendChild(component);
+         }
+       }
+      {
          const links = [{"text":"`Modal`","path":"/docs/display/modal"}];
          for (const [index, linkProps] of links.entries()) {
             const placeholder = this.querySelector('[data-inline-link="' + index + '"]');

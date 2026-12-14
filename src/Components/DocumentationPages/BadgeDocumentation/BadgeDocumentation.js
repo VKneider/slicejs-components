@@ -135,6 +135,21 @@ export default class BadgeDocumentation extends HTMLElement {
          }
       }
       {
+         const container = this.querySelector('[data-block-id="doc-block-12"]');
+         if (container) {
+            let props = {};
+            if ("{\"props\":[{\"path\":\"tone\",\"type\":\"string\",\"required\":false,\"default\":\"neutral\",\"allowedValues\":[\"neutral\",\"accent\",\"success\",\"warning\",\"danger\",\"info\"]},{\"path\":\"variant\",\"type\":\"string\",\"required\":false,\"default\":\"soft\",\"allowedValues\":[\"soft\",\"filled\",\"outlined\",\"neutral\",\"accent\",\"success\",\"warning\",\"danger\",\"info\"]},{\"path\":\"size\",\"type\":\"string\",\"required\":false,\"default\":\"md\",\"allowedValues\":[\"sm\",\"md\",\"lg\"]},{\"path\":\"shape\",\"type\":\"string\",\"required\":false,\"default\":\"pill\",\"allowedValues\":[\"pill\",\"rounded\"]},{\"path\":\"label\",\"type\":\"string\",\"required\":false,\"default\":\"\",\"allowedValues\":[]},{\"path\":\"value\",\"type\":\"number\",\"required\":false,\"default\":\"null\",\"allowedValues\":[]},{\"path\":\"max\",\"type\":\"number\",\"required\":false,\"default\":\"99\",\"allowedValues\":[]},{\"path\":\"showZero\",\"type\":\"boolean\",\"required\":false,\"default\":\"false\",\"allowedValues\":[]},{\"path\":\"icon\",\"type\":\"string\",\"required\":false,\"default\":\"\",\"allowedValues\":[]},{\"path\":\"indicator\",\"type\":\"boolean\",\"required\":false,\"default\":\"false\",\"allowedValues\":[]},{\"path\":\"pulse\",\"type\":\"boolean\",\"required\":false,\"default\":\"false\",\"allowedValues\":[]},{\"path\":\"dot\",\"type\":\"boolean\",\"required\":false,\"default\":\"false\",\"allowedValues\":[]},{\"path\":\"color\",\"type\":\"string\",\"required\":false,\"default\":\"\",\"allowedValues\":[]}]}") {
+               try {
+                  props = JSON.parse("{\"props\":[{\"path\":\"tone\",\"type\":\"string\",\"required\":false,\"default\":\"neutral\",\"allowedValues\":[\"neutral\",\"accent\",\"success\",\"warning\",\"danger\",\"info\"]},{\"path\":\"variant\",\"type\":\"string\",\"required\":false,\"default\":\"soft\",\"allowedValues\":[\"soft\",\"filled\",\"outlined\",\"neutral\",\"accent\",\"success\",\"warning\",\"danger\",\"info\"]},{\"path\":\"size\",\"type\":\"string\",\"required\":false,\"default\":\"md\",\"allowedValues\":[\"sm\",\"md\",\"lg\"]},{\"path\":\"shape\",\"type\":\"string\",\"required\":false,\"default\":\"pill\",\"allowedValues\":[\"pill\",\"rounded\"]},{\"path\":\"label\",\"type\":\"string\",\"required\":false,\"default\":\"\",\"allowedValues\":[]},{\"path\":\"value\",\"type\":\"number\",\"required\":false,\"default\":\"null\",\"allowedValues\":[]},{\"path\":\"max\",\"type\":\"number\",\"required\":false,\"default\":\"99\",\"allowedValues\":[]},{\"path\":\"showZero\",\"type\":\"boolean\",\"required\":false,\"default\":\"false\",\"allowedValues\":[]},{\"path\":\"icon\",\"type\":\"string\",\"required\":false,\"default\":\"\",\"allowedValues\":[]},{\"path\":\"indicator\",\"type\":\"boolean\",\"required\":false,\"default\":\"false\",\"allowedValues\":[]},{\"path\":\"pulse\",\"type\":\"boolean\",\"required\":false,\"default\":\"false\",\"allowedValues\":[]},{\"path\":\"dot\",\"type\":\"boolean\",\"required\":false,\"default\":\"false\",\"allowedValues\":[]},{\"path\":\"color\",\"type\":\"string\",\"required\":false,\"default\":\"\",\"allowedValues\":[]}]}");
+               } catch (error) {
+                  console.warn('Invalid component props JSON:', error);
+               }
+            }
+            const component = await slice.build('PropsTable', props);
+            container.appendChild(component);
+         }
+       }
+      {
          const links = [{"text":"Button","path":"/docs/input/button"},{"text":"Button","path":"/docs/input/button"},{"text":"Toast","path":"/docs/feedback/toast"},{"text":"Avatar","path":"/docs/display/avatar"},{"text":"Icon","path":"/docs/display/icon"},{"text":"Avatar","path":"/docs/display/avatar"}];
          for (const [index, linkProps] of links.entries()) {
             const placeholder = this.querySelector('[data-inline-link="' + index + '"]');

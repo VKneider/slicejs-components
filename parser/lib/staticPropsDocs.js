@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { extractStaticPropsFromSource as cliExtractStaticPropsFromSource } from 'slicejs-cli/commands/types/types.js';
 
 const parseRegistryObject = (fileContent) => {
   const match = fileContent.match(/const components = ({[\s\S]*?});/);
@@ -278,13 +279,34 @@ const extractStaticPropsObjectSource = (source) => {
   return null;
 };
 
+const formatTypeName = (rawType) => {
+  if (typeof rawType === 'string') return rawType.toLowerCase();
+  if (Array.isArray(rawType) && rawType.length > 0 && rawType.every((t) => typeof t === 'string')) {
+    return Array.from(new Set(rawType.map((t) => t.toLowerCase()))).join(' | ');
+  }
+  return 'any';
+};
+
+const formatDefaultValue = (value) => {
+  if (value === undefined) return null;
+  if (value === null) return 'null';
+  if (typeof value === 'object') {
+    try {
+      return JSON.stringify(value);
+    } catch {
+      return String(value);
+    }
+  }
+  return String(value);
+};
+
 const normalizePropConfig = (rawConfig) => {
   if (!rawConfig || typeof rawConfig !== 'object' || Array.isArray(rawConfig)) {
     return { type: 'any', required: false };
   }
 
   const config = {
-    type: typeof rawConfig.type === 'string' ? rawConfig.type.toLowerCase() : 'any',
+    type: formatTypeName(rawConfig.type),
     required: rawConfig.required === true
   };
 
@@ -311,7 +333,26 @@ const normalizePropConfig = (rawConfig) => {
   return config;
 };
 
-const extractStaticPropsFromSource = (source) => {
+const extractStaticPropsFromSource = (source, filePath = null, moduleCache = new Map()) => {
+  // Primary: use the full AST + constant/import/spread/union resolver shared with slicejs-cli.
+  if (typeof cliExtractStaticPropsFromSource === 'function') {
+    try {
+      const resolved = cliExtractStaticPropsFromSource(source, filePath, moduleCache, {
+        silent: true,
+        includeDefault: true
+      });
+      if (resolved && Object.keys(resolved).length > 0) {
+        const normalized = {};
+        Object.entries(resolved).forEach(([name, value]) => {
+          normalized[name] = normalizePropConfig(value);
+        });
+        return normalized;
+      }
+    } catch {
+      // Fall back to the lightweight literal parser below.
+    }
+  }
+
   const objectSource = extractStaticPropsObjectSource(source);
   if (!objectSource) return null;
 
@@ -404,9 +445,9 @@ const buildStaticPropsSectionFromProps = (props) => {
 
   const propsData = rows.map(({ path: propPath, meta }) => ({
     path: propPath,
-    type: meta.type || 'any',
+    type: formatTypeName(meta.type),
     required: meta.required === true,
-    default: meta.default !== undefined ? String(meta.default) : null,
+    default: formatDefaultValue(meta.default),
     allowedValues: Array.isArray(meta.allowedValues) && meta.allowedValues.length > 0
       ? meta.allowedValues.map(v => String(v))
       : []
@@ -468,7 +509,7 @@ const buildStaticPropsSectionForFrontMatter = ({ projectRoot, frontMatter }) => 
   }
 
   const source = fs.readFileSync(componentFile, 'utf8');
-  const props = extractStaticPropsFromSource(source);
+  const props = extractStaticPropsFromSource(source, componentFile);
   if (!props) {
     return '';
   }

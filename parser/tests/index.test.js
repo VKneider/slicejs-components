@@ -447,3 +447,66 @@ test('the callout budget ignores ::: inside a code fence', () => {
   assert.deepEqual(lintCalloutBudget(markdown, 'src/markdown/page.md'), []);
 });
 
+test('buildStaticPropsSectionForFrontMatter resolves constants, imports, spreads, Object.keys, and union types', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'slice-docs-static-props-resolved-'));
+  const srcDir = path.join(tmpRoot, 'src');
+  const visualDir = path.join(srcDir, 'Components', 'Visual', 'Tag');
+  fs.mkdirSync(visualDir, { recursive: true });
+
+  fs.writeFileSync(
+    path.join(srcDir, 'sliceConfig.json'),
+    JSON.stringify({
+      paths: {
+        components: {
+          Visual: { path: '/Components/Visual', type: 'Visual' }
+        }
+      }
+    }),
+    'utf8'
+  );
+  fs.writeFileSync(
+    path.join(srcDir, 'Components', 'components.js'),
+    'const components = { "Tag": "Visual" };\nexport default components;\n',
+    'utf8'
+  );
+  fs.writeFileSync(
+    path.join(visualDir, 'tokens.js'),
+    'export const TONES = Object.freeze({ info: "i", danger: "d" });\nexport const SHARED = { disabled: { type: "boolean", default: false } };\n',
+    'utf8'
+  );
+  fs.writeFileSync(
+    path.join(visualDir, 'Tag.js'),
+    [
+      'import { TONES, SHARED } from "./tokens.js";',
+      'const SIZES = ["sm", "md"];',
+      'export default class Tag extends HTMLElement {',
+      '  static props = {',
+      '    ...SHARED,',
+      '    tone: { type: "string", default: "info", allowedValues: Object.keys(TONES) },',
+      '    size: { type: "string", default: "md", allowedValues: SIZES },',
+      '    icon: { type: ["string", "object"], default: null }',
+      '  };',
+      '}'
+    ].join('\n'),
+    'utf8'
+  );
+
+  const section = buildStaticPropsSectionForFrontMatter({
+    projectRoot: tmpRoot,
+    frontMatter: { component: 'TagDocumentation' }
+  });
+
+  assert.match(section, /:::component name="PropsTable"/);
+  const jsonLine = section.split('\n')[1];
+  const parsed = JSON.parse(jsonLine);
+  const byPath = Object.fromEntries(parsed.props.map((p) => [p.path, p]));
+
+  assert.deepEqual(byPath.tone.allowedValues, ['info', 'danger']);
+  assert.equal(byPath.tone.default, 'info');
+  assert.deepEqual(byPath.size.allowedValues, ['sm', 'md']);
+  assert.equal(byPath.disabled.type, 'boolean');
+  assert.equal(byPath.disabled.default, 'false');
+  assert.equal(byPath.icon.type, 'string | object');
+  assert.equal(byPath.icon.default, 'null');
+});
+
