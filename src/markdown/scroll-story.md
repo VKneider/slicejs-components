@@ -19,7 +19,7 @@ Explain a product or process through a sequence of chapters while a preview rema
 :::component name="ScrollStory"
 {
   "ariaLabel": "Build with Slice.js",
-  "stepHeight": "320px",
+  "stepHeight": "60vh",
   "stickyOffset": 88,
   "mediaPosition": "end",
   "animation": "slide",
@@ -130,7 +130,8 @@ return slice.build('ScrollStory', {
   ariaLabel: 'From a component to a complete flow',
   mediaPosition: 'start',
   animation: 'slide',
-  stepHeight: '340px',
+  stickyOffset: 88,
+  stepHeight: '60vh',
   items: [
     { id: 'define', title: 'Define one useful outcome', text: 'The first preview is a real form. Type a name before moving to another chapter.', content: startCard, caption: 'The typed value survives chapter selection.' },
     { id: 'build', title: 'Build with visible progress', text: 'Advance the progress component, then continue. The preview does not reset.', content: buildCard, caption: 'Interactive state belongs to the supplied component.' },
