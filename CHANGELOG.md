@@ -13,10 +13,25 @@
   columns, column spans and automatic relayout when content changes.
 - Live documentation examples and allocation/packing tests. Browser validation and the new
   SplitPane OG card remain pending in the current environment.
+- `ErrorState` visual component, `Button.loading` state, `DropDown` custom icon mounting,
+  `ToolTipProvider.init` and native `title` suppression, `MultiRoute` atomic swap + Pattern A
+  refresh, and app-route `Loading` defaults.
+- Automatic generation of `agent/registry-manifest.json` (LF-normalized SHA-256 file/content
+  hashes, `lastChanged`, and up to 5 `recentChanges` per component) and
+  `agent/CHANGELOG.components.md` via `docs:agent` / `docs:registry`.
+- Component docs parser now resolves `static props` constants, imports, spreads, and unions, and
+  emits static bundle hints for `:::script` `slice.build()` calls.
 
 ### Fixed
 
 - Grid now destroys nested Slice components inside removed plain DOM wrappers.
+- `ScrollStory` docs demos restored `60vh` `stepHeight` and `stickyOffset` so chapters stick cleanly
+  through scroll.
+- Marked body-portaled `Toast` and `ToolTip` CSS selectors with `/* slice:unscoped */`.
+
+### Removed
+
+- Removed deprecated `LocalStorageManager` service in favor of `StorageService`.
 
 ## [2.0.0] - 2026-10-26
 
