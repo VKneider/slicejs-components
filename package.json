@@ -66,8 +66,8 @@
     "dompurify": "^3.4.16",
     "express": "^5.2.1",
     "gsap": "^3.15.0",
-    "slicejs-cli": "^4.6.0",
-    "slicejs-web-framework": "^4.3.0",
+    "slicejs-cli": "^4.7.0",
+    "slicejs-web-framework": "^4.4.0",
     "three": "^0.185.1"
   },
   "devDependencies": {
