@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "catalog": "slicejs-components",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "revision": "master",
-  "commit": "0ecf226",
+  "commit": "ab683da",
   "repository": "VKneider/slicejs-components",
   "rawBaseUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components",
   "components": {

@@ -1,6 +1,6 @@
 # Slice.js Components — Per-Component Changelog
 
-> Generated automatically from `agent/registry-manifest.json` (catalog `v2.0.0`, commit `0ecf226`). Do not edit manually.
+> Generated automatically from `agent/registry-manifest.json` (catalog `v2.1.0`, commit `ab683da`). Do not edit manually.
 
 ## Recently Updated Components
 

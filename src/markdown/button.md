@@ -81,6 +81,42 @@ for (const variant of ['filled', 'outlined', 'ghost', 'soft']) {
 return row;
 :::
 
+## Loading
+Set `loading: true` (or toggle `button.loading` during an async `onClick`) to show a centered inline spinner, set `aria-busy="true"`, block reentrant clicks, and keep the button's dimensions stable.
+
+:::script label="Loading state" expected="static loading buttons and an interactive async action button"
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;';
+
+const staticFilled = await slice.build('Button', {
+  value: 'Saving',
+  loading: true
+});
+
+const staticOutlined = await slice.build('Button', {
+  value: 'Syncing',
+  variant: 'outlined',
+  loading: true
+});
+
+const interactive = await slice.build('Button', {
+  value: 'Save changes',
+  onClick: async () => {
+    interactive.loading = true;
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+    } finally {
+      interactive.loading = false;
+    }
+  }
+});
+
+row.appendChild(staticFilled);
+row.appendChild(staticOutlined);
+row.appendChild(interactive);
+return row;
+:::
+
 ## Prop Scenarios
 :::script label="Primary and secondary variants" expected="renders two styled action buttons"
 const primary = await slice.build('Button', { value: 'Primary Action' });
