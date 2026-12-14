@@ -568,6 +568,18 @@ export default class StorageServiceDocumentation extends HTMLElement {
     }
       if (!inPlace) host.appendChild(section);
   }
+  // Static dependency hints for the production bundler (DependencyAnalyzer).
+  // Live :::script demos run via AsyncFunction from stringified source, so
+  // listing their slice.build() targets here keeps them in dist/bundles.
+  static _bundleScriptDependencies(props) {
+    return [
+      () => slice.build("Badge", props),
+      () => slice.build("Button", props),
+      () => slice.build("StorageService", props),
+      () => slice.build("Switch", props),
+      () => slice.build("Textarea", props)
+    ];
+  }
 }
 
 customElements.define('slice-storageservicedocumentation', StorageServiceDocumentation);

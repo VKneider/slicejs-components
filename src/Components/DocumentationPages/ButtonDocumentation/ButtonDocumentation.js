@@ -267,6 +267,15 @@ export default class ButtonDocumentation extends HTMLElement {
     }
       if (!inPlace) host.appendChild(section);
   }
+  // Static dependency hints for the production bundler (DependencyAnalyzer).
+  // Live :::script demos run via AsyncFunction from stringified source, so
+  // listing their slice.build() targets here keeps them in dist/bundles.
+  static _bundleScriptDependencies(props) {
+    return [
+      () => slice.build("Button", props),
+      () => slice.build("Card", props)
+    ];
+  }
 }
 
 customElements.define('slice-buttondocumentation', ButtonDocumentation);

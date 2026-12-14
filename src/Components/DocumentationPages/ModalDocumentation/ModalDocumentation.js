@@ -298,6 +298,27 @@ export default class ModalDocumentation extends HTMLElement {
     }
       if (!inPlace) host.appendChild(section);
   }
+  // Static dependency hints for the production bundler (DependencyAnalyzer).
+  // Live :::script demos run via AsyncFunction from stringified source, so
+  // listing their slice.build() targets here keeps them in dist/bundles.
+  static _bundleScriptDependencies(props) {
+    return [
+      () => slice.build("Button", props),
+      () => slice.build("Card", props),
+      () => slice.build("Chip", props),
+      () => slice.build("FileUpload", props),
+      () => slice.build("Form", props),
+      () => slice.build("Icon", props),
+      () => slice.build("Input", props),
+      () => slice.build("Modal", props),
+      () => slice.build("RadioGroup", props),
+      () => slice.build("Select", props),
+      () => slice.build("Switch", props),
+      () => slice.build("Table", props),
+      () => slice.build("Tabs", props),
+      () => slice.build("ToastProvider", props)
+    ];
+  }
 }
 
 customElements.define('slice-modaldocumentation', ModalDocumentation);

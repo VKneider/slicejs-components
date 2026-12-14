@@ -580,6 +580,15 @@ export default class FormDocumentation extends HTMLElement {
     }
       if (!inPlace) host.appendChild(section);
   }
+  // Static dependency hints for the production bundler (DependencyAnalyzer).
+  // Live :::script demos run via AsyncFunction from stringified source, so
+  // listing their slice.build() targets here keeps them in dist/bundles.
+  static _bundleScriptDependencies(props) {
+    return [
+      () => slice.build("Form", props),
+      () => slice.build("Modal", props)
+    ];
+  }
 }
 
 customElements.define('slice-formdocumentation', FormDocumentation);

@@ -631,7 +631,6 @@ export default class RealtimeServiceDocumentation extends HTMLElement {
       await executeScenario();
     }
       if (!inPlace) host.appendChild(section);
-  }
-}
+  }}
 
 customElements.define('slice-realtimeservicedocumentation', RealtimeServiceDocumentation);

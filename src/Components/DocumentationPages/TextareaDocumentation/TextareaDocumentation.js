@@ -252,6 +252,20 @@ export default class TextareaDocumentation extends HTMLElement {
     }
       if (!inPlace) host.appendChild(section);
   }
+  // Static dependency hints for the production bundler (DependencyAnalyzer).
+  // Live :::script demos run via AsyncFunction from stringified source, so
+  // listing their slice.build() targets here keeps them in dist/bundles.
+  static _bundleScriptDependencies(props) {
+    return [
+      () => slice.build("Button", props),
+      () => slice.build("Input", props),
+      () => slice.build("Modal", props),
+      () => slice.build("RadioGroup", props),
+      () => slice.build("Switch", props),
+      () => slice.build("Textarea", props),
+      () => slice.build("ToastProvider", props)
+    ];
+  }
 }
 
 customElements.define('slice-textareadocumentation', TextareaDocumentation);

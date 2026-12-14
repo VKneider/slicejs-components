@@ -310,6 +310,20 @@ export default class DatePickerDocumentation extends HTMLElement {
     }
       if (!inPlace) host.appendChild(section);
   }
+  // Static dependency hints for the production bundler (DependencyAnalyzer).
+  // Live :::script demos run via AsyncFunction from stringified source, so
+  // listing their slice.build() targets here keeps them in dist/bundles.
+  static _bundleScriptDependencies(props) {
+    return [
+      () => slice.build("Badge", props),
+      () => slice.build("Button", props),
+      () => slice.build("DatePicker", props),
+      () => slice.build("Form", props),
+      () => slice.build("Modal", props),
+      () => slice.build("Table", props),
+      () => slice.build("ToastProvider", props)
+    ];
+  }
 }
 
 customElements.define('slice-datepickerdocumentation', DatePickerDocumentation);

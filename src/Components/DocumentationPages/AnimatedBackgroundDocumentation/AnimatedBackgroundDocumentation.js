@@ -280,6 +280,16 @@ export default class AnimatedBackgroundDocumentation extends HTMLElement {
     }
       if (!inPlace) host.appendChild(section);
   }
+  // Static dependency hints for the production bundler (DependencyAnalyzer).
+  // Live :::script demos run via AsyncFunction from stringified source, so
+  // listing their slice.build() targets here keeps them in dist/bundles.
+  static _bundleScriptDependencies(props) {
+    return [
+      () => slice.build("AnimatedBackground", props),
+      () => slice.build("ElementCarrousel", props),
+      () => slice.build("Grid", props)
+    ];
+  }
 }
 
 customElements.define('slice-animatedbackgrounddocumentation', AnimatedBackgroundDocumentation);

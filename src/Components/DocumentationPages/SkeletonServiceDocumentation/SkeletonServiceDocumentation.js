@@ -253,6 +253,19 @@ export default class SkeletonServiceDocumentation extends HTMLElement {
     }
       if (!inPlace) host.appendChild(section);
   }
+  // Static dependency hints for the production bundler (DependencyAnalyzer).
+  // Live :::script demos run via AsyncFunction from stringified source, so
+  // listing their slice.build() targets here keeps them in dist/bundles.
+  static _bundleScriptDependencies(props) {
+    return [
+      () => slice.build("Avatar", props),
+      () => slice.build("Button", props),
+      () => slice.build("Card", props),
+      () => slice.build("Grid", props),
+      () => slice.build("SkeletonService", props),
+      () => slice.build("Table", props)
+    ];
+  }
 }
 
 customElements.define('slice-skeletonservicedocumentation', SkeletonServiceDocumentation);

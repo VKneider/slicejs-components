@@ -41,10 +41,38 @@ const buildScriptScenario = (attrs, content) => {
   };
 };
 
+// Collect static `slice.build('Name', ...)` targets from :::script blocks so
+// the generated documentation page can expose them to DependencyAnalyzer during
+// `slice build`. Without this, components demonstrated only inside stringified
+// :::script scenarios are omitted from production bundles and 404 at runtime.
+const extractScriptBuildDependencies = (scriptScenarios) => {
+  const names = new Set();
+  for (const scenario of scriptScenarios) {
+    if (typeof scenario?.content !== 'string') continue;
+    for (const match of scenario.content.matchAll(/\bslice\.build\(\s*['"]([A-Za-z][A-Za-z0-9_]*)['"]/g)) {
+      names.add(match[1]);
+    }
+  }
+  return Array.from(names).sort();
+};
+
 const generateJs = (componentClass, jsBlocks, tagName, markdownPath = '', markdownContent = '', enableCopy = true) => {
   const scriptScenarios = jsBlocks
     .filter((block) => block.type === 'script')
     .map((block) => buildScriptScenario(block.attrs || {}, block.content));
+  const scriptBuildDeps = extractScriptBuildDependencies(scriptScenarios);
+  const scriptBundleHints = scriptBuildDeps.length > 0
+    ? `
+  // Static dependency hints for the production bundler (DependencyAnalyzer).
+  // Live :::script demos run via AsyncFunction from stringified source, so
+  // listing their slice.build() targets here keeps them in dist/bundles.
+  static _bundleScriptDependencies(props) {
+    return [
+${scriptBuildDeps.map((name) => `      () => slice.build(${JSON.stringify(name)}, props)`).join(',\n')}
+    ];
+  }
+`
+    : '';
 
   const buildCodeBlocks = jsBlocks
     .map((block) => {
@@ -473,8 +501,7 @@ ${buildCodeBlocks || '    // No dynamic blocks'}
       await executeScenario();
     }
       if (!inPlace) host.appendChild(section);
-  }
-}
+  }${scriptBundleHints}}
 
 customElements.define('${tagName}', ${componentClass});
 `;

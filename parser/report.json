@@ -360,5 +360,14 @@
       "reason": "Details-based FAQ can map to :::details blocks"
     }
   ],
-  "requiresCustomBlocks": []
+  "requiresCustomBlocks": [
+    {
+      "filePath": "C:\\Users\\vkneider\\Desktop\\Proyectos\\slicejs-workspace\\repos\\slicejs-components\\src\\Components\\DocumentationPages\\BreadcrumbsDocumentation\\BreadcrumbsDocumentation.js",
+      "reason": "Interactive MultiRoute demo likely needs :::component or :::html block"
+    },
+    {
+      "filePath": "C:\\Users\\vkneider\\Desktop\\Proyectos\\slicejs-workspace\\repos\\slicejs-components\\src\\Components\\DocumentationPages\\MultiRouteDocumentation\\MultiRouteDocumentation.js",
+      "reason": "Interactive MultiRoute demo likely needs :::component or :::html block"
+    }
+  ]
 }

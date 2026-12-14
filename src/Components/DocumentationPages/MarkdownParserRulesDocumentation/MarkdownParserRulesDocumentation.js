@@ -281,7 +281,6 @@ export default class MarkdownParserRulesDocumentation extends HTMLElement {
       await executeScenario();
     }
       if (!inPlace) host.appendChild(section);
-  }
-}
+  }}
 
 customElements.define('slice-markdownparserrulesdocumentation', MarkdownParserRulesDocumentation);

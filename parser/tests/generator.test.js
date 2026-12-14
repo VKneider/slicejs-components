@@ -123,3 +123,47 @@ test('generated documentation builds internal markdown links with Link', () => {
   assert.match(generatedJs, /data-inline-link/);
   assert.match(generatedJs, /destroyComponent\(link\)/);
 });
+
+test('generated script scenarios emit static bundle dependency hints for slice.build calls', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'slice-docs-generator-bundle-hints-'));
+  const outputDir = path.join(tmpRoot, 'DocumentationPages');
+
+  writeComponentFiles({
+    frontMatter: {
+      title: 'Script Deps',
+      route: '/docs/test/script-deps',
+      section: 'Test',
+      group: 'Parser',
+      order: 4,
+      component: 'ScriptDepsDocumentation',
+      markdownSource: '# Script Deps'
+    },
+    html: '<div class="script-block"></div>',
+    jsBlocks: [
+      {
+        id: 'scenario-1',
+        type: 'script',
+        attrs: { label: 'uses ErrorState and ToastProvider' },
+        content: "const t = await slice.build('ToastProvider', { singleton: true }); return await slice.build(\"ErrorState\", { title: 'Oops' });"
+      },
+      {
+        id: 'scenario-2',
+        type: 'script',
+        attrs: { label: 'dedupes repeated builds' },
+        content: "return await slice.build('ErrorState', {});"
+      }
+    ]
+  }, outputDir, 'script-deps.md');
+
+  const generatedJs = fs.readFileSync(
+    path.join(outputDir, 'ScriptDepsDocumentation', 'ScriptDepsDocumentation.js'),
+    'utf8'
+  );
+
+  assert.match(generatedJs, /static _bundleScriptDependencies\(props\)/);
+  assert.match(generatedJs, /\(\) => slice\.build\("ErrorState", props\)/);
+  assert.match(generatedJs, /\(\) => slice\.build\("ToastProvider", props\)/);
+  // Deduplicated: ErrorState should appear only once inside the static hint array
+  const hintBlock = generatedJs.slice(generatedJs.indexOf('static _bundleScriptDependencies'));
+  assert.equal((hintBlock.match(/slice\.build\("ErrorState"/g) || []).length, 1);
+});

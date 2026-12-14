@@ -436,7 +436,6 @@ export default class DataComponentsDocumentation extends HTMLElement {
       await executeScenario();
     }
       if (!inPlace) host.appendChild(section);
-  }
-}
+  }}
 
 customElements.define('slice-datacomponentsdocumentation', DataComponentsDocumentation);

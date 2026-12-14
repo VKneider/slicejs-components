@@ -272,6 +272,16 @@ export default class BreadcrumbsDocumentation extends HTMLElement {
     }
       if (!inPlace) host.appendChild(section);
   }
+  // Static dependency hints for the production bundler (DependencyAnalyzer).
+  // Live :::script demos run via AsyncFunction from stringified source, so
+  // listing their slice.build() targets here keeps them in dist/bundles.
+  static _bundleScriptDependencies(props) {
+    return [
+      () => slice.build("Breadcrumbs", props),
+      () => slice.build("Button", props),
+      () => slice.build("MultiRoute", props)
+    ];
+  }
 }
 
 customElements.define('slice-breadcrumbsdocumentation', BreadcrumbsDocumentation);

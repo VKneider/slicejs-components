@@ -282,6 +282,19 @@ export default class ElementCarrouselDocumentation extends HTMLElement {
     }
       if (!inPlace) host.appendChild(section);
   }
+  // Static dependency hints for the production bundler (DependencyAnalyzer).
+  // Live :::script demos run via AsyncFunction from stringified source, so
+  // listing their slice.build() targets here keeps them in dist/bundles.
+  static _bundleScriptDependencies(props) {
+    return [
+      () => slice.build("Badge", props),
+      () => slice.build("Button", props),
+      () => slice.build("Card", props),
+      () => slice.build("ElementCarrousel", props),
+      () => slice.build("Icon", props),
+      () => slice.build("Modal", props)
+    ];
+  }
 }
 
 customElements.define('slice-elementcarrouseldocumentation', ElementCarrouselDocumentation);

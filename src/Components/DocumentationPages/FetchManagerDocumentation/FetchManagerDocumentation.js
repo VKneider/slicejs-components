@@ -783,7 +783,6 @@ export default class FetchManagerDocumentation extends HTMLElement {
       await executeScenario();
     }
       if (!inPlace) host.appendChild(section);
-  }
-}
+  }}
 
 customElements.define('slice-fetchmanagerdocumentation', FetchManagerDocumentation);
