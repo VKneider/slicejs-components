@@ -104,7 +104,7 @@ slice-toast .slice-toast__close:hover {
   opacity: 1;
 }
 
-/* NOTE: `.toast-provider-container` is created by ToastProvider and lives in
+/* slice:unscoped — `.toast-provider-container` is created by ToastProvider and lives in
    document.body — or in the open modal <dialog> while there is one — outside any
    <slice-toast>, so it intentionally stays a globally-unique class — see §8. */
 .toast-provider-container {

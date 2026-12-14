@@ -21,7 +21,7 @@ slice-tooltip[data-own-focus='true']:focus-visible {
   outline-offset: 2px;
 }
 
-/* NOTE: `.slice-tooltip-bubble` lives at the end of <body> (or after a
+/* slice:unscoped — `.slice-tooltip-bubble` lives at the end of <body> (or after a
    toggletip's trigger), not inside the component, so it keeps a globally
    unique class — see CSS conventions §8. */
 .slice-tooltip-bubble {
