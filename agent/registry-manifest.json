@@ -1,0 +1,3705 @@
+{
+  "schemaVersion": 1,
+  "catalog": "slicejs-components",
+  "version": "2.0.0",
+  "revision": "master",
+  "commit": "0ecf226",
+  "repository": "VKneider/slicejs-components",
+  "rawBaseUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components",
+  "components": {
+    "Service/DataGridEngine": {
+      "name": "DataGridEngine",
+      "category": "Service",
+      "files": [
+        "DataGridEngine.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/DataGridEngine/DataGridEngine.js": "5f81ebad3aebb15a18016b3228527fb6883d52ef8103e12485a27192561efe3c"
+      },
+      "contentHash": "e67b5abef1b3abf0199c79dccb5d0f407b87fc020ed9e930b203cbd1e35cb5a5",
+      "lastChanged": {
+        "commit": "91c4bee",
+        "date": "2026-10-21",
+        "subject": "feat(Table): enhance table functionality with search, filters, selection, and virtual scrolling"
+      },
+      "recentChanges": [
+        {
+          "commit": "91c4bee",
+          "date": "2026-10-21",
+          "subject": "feat(Table): enhance table functionality with search, filters, selection, and virtual scrolling"
+        },
+        {
+          "commit": "a6f8713",
+          "date": "2026-10-19",
+          "subject": "fix(DataGridEngine): retain accessor and comparator during sort toggles; update Table to support custom sorting options"
+        },
+        {
+          "commit": "2822909",
+          "date": "2026-06-10",
+          "subject": "fix: props naming convention fixed from slicejs-cli mangling fix set to _ private props only"
+        },
+        {
+          "commit": "516ff7a",
+          "date": "2026-06-09",
+          "subject": "feat: add pagination, form, table enhancement"
+        }
+      ]
+    },
+    "Service/DomService": {
+      "name": "DomService",
+      "category": "Service",
+      "files": [
+        "DomService.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/DomService/DomService.js": "38c1f4118ebc93074a8c163318cc008b6e4f1c064fbbf6e1b7ab8181f1dbc4d3"
+      },
+      "contentHash": "bfb4ec8d29bc695364332cd0af3ac59c2d97343ecebd25d42e61faa098d97db4",
+      "lastChanged": {
+        "commit": "3a068db",
+        "date": "2026-10-21",
+        "subject": "feat: Enhance Switch component with variant and size props, update accessibility features"
+      },
+      "recentChanges": [
+        {
+          "commit": "3a068db",
+          "date": "2026-10-21",
+          "subject": "feat: Enhance Switch component with variant and size props, update accessibility features"
+        },
+        {
+          "commit": "979c32c",
+          "date": "2026-10-13",
+          "subject": "feat(Service): promote five framework services from Conclave"
+        }
+      ]
+    },
+    "Service/DragDropService": {
+      "name": "DragDropService",
+      "category": "Service",
+      "files": [
+        "dndGeometry.js",
+        "DragDropService.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/DragDropService/dndGeometry.js": "11218c9db0239855556be2806bd3062de83f0d36f13fba78b498ee649ff477f3",
+        "Service/DragDropService/DragDropService.js": "48873194a56eddda1a2ae0883f21fc4f49ad7029c9313f2b25fb90d9771cccbc"
+      },
+      "contentHash": "008edc1c6aa919e424d75c09acd67d9d2d83b4c854f5ef3c39d67d2142ead261",
+      "lastChanged": {
+        "commit": "4885ad0",
+        "date": "2026-10-22",
+        "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+      },
+      "recentChanges": [
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        },
+        {
+          "commit": "f014b67",
+          "date": "2026-07-08",
+          "subject": "feat: standardize  methods to slice pattern"
+        },
+        {
+          "commit": "7824328",
+          "date": "2026-06-15",
+          "subject": "feat: add dragAndDrop service and implementation to Modal Component"
+        },
+        {
+          "commit": "881cfbc",
+          "date": "2026-06-15",
+          "subject": "feat: add dragAndDrop Service"
+        }
+      ]
+    },
+    "Service/FetchManager": {
+      "name": "FetchManager",
+      "category": "Service",
+      "files": [
+        "FetchManager.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/FetchManager/FetchManager.js": "521be695810921f0b9d71c982994c627056584ecb7fd76d6553c1049a7fd1840"
+      },
+      "contentHash": "bfda690efcb05b092512462b137b1823fd97fb390cd036a1dcfaa95c9d89a4e7",
+      "lastChanged": {
+        "commit": "935b50b",
+        "date": "2026-10-28",
+        "subject": "fix(services): let the starter services type-check with checkJs"
+      },
+      "recentChanges": [
+        {
+          "commit": "935b50b",
+          "date": "2026-10-28",
+          "subject": "fix(services): let the starter services type-check with checkJs"
+        },
+        {
+          "commit": "13d2389",
+          "date": "2026-10-26",
+          "subject": "wip: import service and docs work from legacy checkout"
+        },
+        {
+          "commit": "24a5471",
+          "date": "2026-10-26",
+          "subject": "fix(service): harden FetchManager and QueryService after review"
+        },
+        {
+          "commit": "9da792a",
+          "date": "2026-10-26",
+          "subject": "feat(service): FetchManager as the HTTP client, QueryService for server state"
+        },
+        {
+          "commit": "516ff7a",
+          "date": "2026-06-09",
+          "subject": "feat: add pagination, form, table enhancement"
+        }
+      ]
+    },
+    "Service/FileDownloadService": {
+      "name": "FileDownloadService",
+      "category": "Service",
+      "files": [
+        "FileDownloadService.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/FileDownloadService/FileDownloadService.js": "55834d6b2f369f6922c9f7956b494bc97bb922b819f417d5b2b635f10951852d"
+      },
+      "contentHash": "4de3cfb12fe2b35d0f4f1f8bac97238a513064add5c858bce9d9bd5d896ae4f9",
+      "lastChanged": {
+        "commit": "979c32c",
+        "date": "2026-10-13",
+        "subject": "feat(Service): promote five framework services from Conclave"
+      },
+      "recentChanges": [
+        {
+          "commit": "979c32c",
+          "date": "2026-10-13",
+          "subject": "feat(Service): promote five framework services from Conclave"
+        }
+      ]
+    },
+    "Service/HtmlService": {
+      "name": "HtmlService",
+      "category": "Service",
+      "files": [
+        "HtmlService.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/HtmlService/HtmlService.js": "ac352f96a2439a3efdf42d465cb150d12286442d46749f33a079afb16715a7f9"
+      },
+      "contentHash": "924af3af3af2662fda99ccfae333805b4f7bbd833a4f8975c7abfd30ca148944",
+      "lastChanged": {
+        "commit": "979c32c",
+        "date": "2026-10-13",
+        "subject": "feat(Service): promote five framework services from Conclave"
+      },
+      "recentChanges": [
+        {
+          "commit": "979c32c",
+          "date": "2026-10-13",
+          "subject": "feat(Service): promote five framework services from Conclave"
+        }
+      ]
+    },
+    "Service/IndexedDbManager": {
+      "name": "IndexedDbManager",
+      "category": "Service",
+      "files": [
+        "IndexedDbManager.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/IndexedDbManager/IndexedDbManager.js": "e30547d25ce4016f5cd7f4e7e68393c221fb8362671221f47436f0a460892e74"
+      },
+      "contentHash": "31a89e879e617b9f9b0d186be739920f1f375bcb1c04fbcd0bb0a935d2a4ecbe",
+      "lastChanged": {
+        "commit": "935b50b",
+        "date": "2026-10-28",
+        "subject": "fix(services): let the starter services type-check with checkJs"
+      },
+      "recentChanges": [
+        {
+          "commit": "935b50b",
+          "date": "2026-10-28",
+          "subject": "fix(services): let the starter services type-check with checkJs"
+        },
+        {
+          "commit": "13d2389",
+          "date": "2026-10-26",
+          "subject": "wip: import service and docs work from legacy checkout"
+        },
+        {
+          "commit": "597a44f",
+          "date": "2026-05-31",
+          "subject": "feat: refactor components, standardized onClick prop names and new components"
+        },
+        {
+          "commit": "87bdc47",
+          "date": "2025-10-27",
+          "subject": "Add initial route configuration and visual component routes"
+        }
+      ]
+    },
+    "Service/InfiniteScrollService": {
+      "name": "InfiniteScrollService",
+      "category": "Service",
+      "files": [
+        "InfiniteScrollService.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/InfiniteScrollService/InfiniteScrollService.js": "b382e838678a8aee19966761e31790a2acd0177b089e3bd1209faafba070747c"
+      },
+      "contentHash": "d2a6e085b728bbc212ea91c9c73fde9c5f8ba5f1877140b4980a39ac63dc75c4",
+      "lastChanged": {
+        "commit": "9a9581b",
+        "date": "2026-10-25",
+        "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+      },
+      "recentChanges": [
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        }
+      ]
+    },
+    "Service/QueryService": {
+      "name": "QueryService",
+      "category": "Service",
+      "files": [
+        "QueryService.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/QueryService/QueryService.js": "c71e45d42b6056fab5dbed37ab8aaecbe3ba901757f4c1ee4713989c315a1cb9"
+      },
+      "contentHash": "ed02af8d199815ac387a32eb4a8cb5867b7cbc7cec7c4d3a3dd2b0acd62cde81",
+      "lastChanged": {
+        "commit": "13d2389",
+        "date": "2026-10-26",
+        "subject": "wip: import service and docs work from legacy checkout"
+      },
+      "recentChanges": [
+        {
+          "commit": "13d2389",
+          "date": "2026-10-26",
+          "subject": "wip: import service and docs work from legacy checkout"
+        },
+        {
+          "commit": "24a5471",
+          "date": "2026-10-26",
+          "subject": "fix(service): harden FetchManager and QueryService after review"
+        },
+        {
+          "commit": "9da792a",
+          "date": "2026-10-26",
+          "subject": "feat(service): FetchManager as the HTTP client, QueryService for server state"
+        }
+      ]
+    },
+    "Service/RealtimeService": {
+      "name": "RealtimeService",
+      "category": "Service",
+      "files": [
+        "RealtimeService.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/RealtimeService/RealtimeService.js": "f10ac6505d7787b4ff9b4400b7872601af371e42ee6afca9ed0ae27566a138b5"
+      },
+      "contentHash": "cdea5ac0d412e9082197e5f3a10593feebde98572275a8d0b4e9ff7586282c2b",
+      "lastChanged": {
+        "commit": "186981e",
+        "date": "2026-10-26",
+        "subject": "feat(services): add RealtimeService and extend ShortcutService docs and tests"
+      },
+      "recentChanges": [
+        {
+          "commit": "186981e",
+          "date": "2026-10-26",
+          "subject": "feat(services): add RealtimeService and extend ShortcutService docs and tests"
+        }
+      ]
+    },
+    "Service/ShortcutService": {
+      "name": "ShortcutService",
+      "category": "Service",
+      "files": [
+        "ShortcutService.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/ShortcutService/ShortcutService.js": "6270b92ba8b2a3bfed187c3cd9393b0af5f6d806f6cd568873b16b05c54dd1b3"
+      },
+      "contentHash": "2a92e4aa478ca96dc2366ca4e01c605e25358625b5f7a8c60a4587ea06cf4767",
+      "lastChanged": {
+        "commit": "186981e",
+        "date": "2026-10-26",
+        "subject": "feat(services): add RealtimeService and extend ShortcutService docs and tests"
+      },
+      "recentChanges": [
+        {
+          "commit": "186981e",
+          "date": "2026-10-26",
+          "subject": "feat(services): add RealtimeService and extend ShortcutService docs and tests"
+        },
+        {
+          "commit": "13d2389",
+          "date": "2026-10-26",
+          "subject": "wip: import service and docs work from legacy checkout"
+        }
+      ]
+    },
+    "Service/SkeletonService": {
+      "name": "SkeletonService",
+      "category": "Service",
+      "files": [
+        "SkeletonService.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Service/SkeletonService/SkeletonService.js": "a4eb06889edfc76aac5ebd6daad1812bfc63f87a092b4d5edca2ea3282e2ddd1",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "8e441966f35d80359f33d2d36eac30ec5268fc3fa44de0b182db849ff33d8229",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        }
+      ]
+    },
+    "Service/StorageService": {
+      "name": "StorageService",
+      "category": "Service",
+      "files": [
+        "StorageService.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/StorageService/StorageService.js": "501c722a4448391577582a54f7c7b1c4cf1fe777a6b722c019ce438f74ec3528"
+      },
+      "contentHash": "0cc414df1efb96054eabc889c538b5d8689bff7edce9c0b3ad68a018c61a2819",
+      "lastChanged": {
+        "commit": "13d2389",
+        "date": "2026-10-26",
+        "subject": "wip: import service and docs work from legacy checkout"
+      },
+      "recentChanges": [
+        {
+          "commit": "13d2389",
+          "date": "2026-10-26",
+          "subject": "wip: import service and docs work from legacy checkout"
+        }
+      ]
+    },
+    "Service/ToastProvider": {
+      "name": "ToastProvider",
+      "category": "Service",
+      "files": [
+        "ToastProvider.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/ToastProvider/ToastProvider.js": "d8427ab77002dbb8669eb70f9c1ee11580a61630ac7048a3aecb05432e79be55"
+      },
+      "contentHash": "b70172f01002c5d72f278005dd01ac71cfdbf683a138b15bda0ce7fdbde757e7",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "f014b67",
+          "date": "2026-07-08",
+          "subject": "feat: standardize  methods to slice pattern"
+        },
+        {
+          "commit": "eb9acf5",
+          "date": "2026-06-09",
+          "subject": "feat: add toast and toast provider components"
+        }
+      ]
+    },
+    "Service/ToolTipProvider": {
+      "name": "ToolTipProvider",
+      "category": "Service",
+      "files": [
+        "ToolTipProvider.js"
+      ],
+      "sharedFiles": [
+        "shared/tooltip/tooltipCore.js"
+      ],
+      "fileHashes": {
+        "Service/ToolTipProvider/ToolTipProvider.js": "bef9c8cdb2d624a488f1cfeaa4a40c1378b6b4168936be74542ad7b2e4b67f37",
+        "shared/tooltip/tooltipCore.js": "dc6c446ddb3368376a27ae25b6a5c5910777f12e1b3a9f8078e067482916c210"
+      },
+      "contentHash": "f0622078f285a2ef9996895cf4714bb979aa57cd8b8e1143d72bb065a7e5e7ed",
+      "lastChanged": {
+        "commit": "50b1d26",
+        "date": "2026-12-13",
+        "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+      },
+      "recentChanges": [
+        {
+          "commit": "50b1d26",
+          "date": "2026-12-13",
+          "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+        },
+        {
+          "commit": "d551512",
+          "date": "2026-12-13",
+          "subject": "feat(components): atomic MultiRoute swap + Pattern A refresh, ToolTipProvider title suppression, and app-route Loading defaults"
+        },
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        },
+        {
+          "commit": "c9a9f64",
+          "date": "2026-10-22",
+          "subject": "feat: add Slice.js Components agent catalog"
+        },
+        {
+          "commit": "8e98bc4",
+          "date": "2026-10-22",
+          "subject": "refactor: enhance ToolTip and ToolTipProvider documentation"
+        }
+      ]
+    },
+    "Service/TourService": {
+      "name": "TourService",
+      "category": "Service",
+      "files": [
+        "parts/steps.js",
+        "TourService.js"
+      ],
+      "sharedFiles": [
+        "shared/overlay/scrollLock.js"
+      ],
+      "fileHashes": {
+        "Service/TourService/parts/steps.js": "89e1b8e345c74a3e519862418c14f72979b350982e4b6ef007d88bd84f08c2c7",
+        "Service/TourService/TourService.js": "49eb4942b355d3bd3d19b584c0d55825463e9e496e104a96eb48da5149b2dff2",
+        "shared/overlay/scrollLock.js": "dfb0c1de2747897aef56e89a79496b26bd842fdca080cbe93818089ab1c6c0cb"
+      },
+      "contentHash": "392e24a86cfd05396d0d8f02cf6c0d26743ff3afd95abe400066d269c25f79e7",
+      "lastChanged": {
+        "commit": "72bb5d0",
+        "date": "2026-11-13",
+        "subject": "feat(components): add TourService, ProgressBar and the unified Stepper"
+      },
+      "recentChanges": [
+        {
+          "commit": "72bb5d0",
+          "date": "2026-11-13",
+          "subject": "feat(components): add TourService, ProgressBar and the unified Stepper"
+        }
+      ]
+    },
+    "Service/UnsavedChangesGuard": {
+      "name": "UnsavedChangesGuard",
+      "category": "Service",
+      "files": [
+        "UnsavedChangesGuard.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Service/UnsavedChangesGuard/UnsavedChangesGuard.js": "5815bbe3c1811ee9d4b16197ea983f4e16e46f3901921cca92bfb0ec9aaeee5f"
+      },
+      "contentHash": "f8a24ea57021d066088acaf84f581d3729c4fa873860ba5434f3a742c368718d",
+      "lastChanged": {
+        "commit": "6ac4ff7",
+        "date": "2026-10-28",
+        "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+      },
+      "recentChanges": [
+        {
+          "commit": "6ac4ff7",
+          "date": "2026-10-28",
+          "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        },
+        {
+          "commit": "979c32c",
+          "date": "2026-10-13",
+          "subject": "feat(Service): promote five framework services from Conclave"
+        }
+      ]
+    },
+    "Visual/Alert": {
+      "name": "Alert",
+      "category": "Visual",
+      "files": [
+        "Alert.css",
+        "Alert.html",
+        "Alert.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/Alert/Alert.css": "b2f4ad84375217cc580eefd6838c1575a1f4704b5b04a1f2dd1044a1b1c8b441",
+        "Visual/Alert/Alert.html": "c165310a260c48c0dd71b8423b2f2cc185d269e39334677e1c7e8c1ae3c27370",
+        "Visual/Alert/Alert.js": "fc449d9c162c03183ed35681fa38c64532dfb45110e1d56f19ec86cf23910cad"
+      },
+      "contentHash": "0fd560e06e52eaad49692e7dc1fc5ac57020a3c3e6d4eff9c93b047bd8ca4048",
+      "lastChanged": {
+        "commit": "9a9581b",
+        "date": "2026-10-25",
+        "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+      },
+      "recentChanges": [
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        }
+      ]
+    },
+    "Visual/AnimatedBackground": {
+      "name": "AnimatedBackground",
+      "category": "Visual",
+      "files": [
+        "AnimatedBackground.css",
+        "AnimatedBackground.html",
+        "AnimatedBackground.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/content/ownership.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/AnimatedBackground/AnimatedBackground.css": "7b10b385a3dd0c0d3c667f6e88b17c9ac7b3ee436630b58dab366f10db61c1ad",
+        "Visual/AnimatedBackground/AnimatedBackground.html": "cdfca11e27b5ee5bd65000f715039be36cba11e212fc74d485fe51ddcca49bc7",
+        "Visual/AnimatedBackground/AnimatedBackground.js": "70c5d6cd98392442cc35aa72e7334e09becacc2aa9c1381da30fcbe35499e251",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/content/ownership.js": "b15271b91c27cf157ebca6bf6b97addea3781bc575e5a3c18d1f5c43b1620c20",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "cba1e8714fb7955b341eacb06aecacc8c08c3605d6cb0d5320a24a71287c83b5",
+      "lastChanged": {
+        "commit": "09b699d",
+        "date": "2026-12-06",
+        "subject": "feat: add landing and navigation components"
+      },
+      "recentChanges": [
+        {
+          "commit": "09b699d",
+          "date": "2026-12-06",
+          "subject": "feat: add landing and navigation components"
+        }
+      ]
+    },
+    "Visual/Avatar": {
+      "name": "Avatar",
+      "category": "Visual",
+      "files": [
+        "Avatar.css",
+        "Avatar.html",
+        "Avatar.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Avatar/Avatar.css": "b38b5bd22810447ab4994ce814b5e36bccfa4c13bbe51613b27b0a2fdf3ec41f",
+        "Visual/Avatar/Avatar.html": "47f6768fa19619566465cc97a9122dcaac283dcd629fdda830ad6ce445ddfc47",
+        "Visual/Avatar/Avatar.js": "b3e67eeb5b46188465af9e4ff6763b9a2c689e7515884174e9b62dd5b37a03a3",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "6d37a925311e4b871a88a838af75f03dcc36db4f5f631978600b7ac619510b27",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        }
+      ]
+    },
+    "Visual/AvatarGroup": {
+      "name": "AvatarGroup",
+      "category": "Visual",
+      "files": [
+        "AvatarGroup.css",
+        "AvatarGroup.html",
+        "AvatarGroup.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/AvatarGroup/AvatarGroup.css": "9b6f4f4dfb3b418c07a8b54e6499fe3ae874b2d14f86c7632bd5e3978197561e",
+        "Visual/AvatarGroup/AvatarGroup.html": "0954d0d7413680a5f39ca13a120c4fa6cec6a57b55e64f03d12b3a34e05a2c40",
+        "Visual/AvatarGroup/AvatarGroup.js": "e22de75ef0055b93b09e4b8061db1d962e208f711b06c6986537c25aea211474",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "62955b10895b69bbab84328f942e8bea5d492c953513bba11b2c4c1c3cca13f7",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        }
+      ]
+    },
+    "Visual/Badge": {
+      "name": "Badge",
+      "category": "Visual",
+      "files": [
+        "Badge.css",
+        "Badge.html",
+        "Badge.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/Badge/Badge.css": "76d61c5e0099503b8b34b2fc83ca7c35606525d04d29ffa2903a72cea29de97d",
+        "Visual/Badge/Badge.html": "5554ccedc063f0ba047815a8c9b69b21dc50fc2802e906c0e36442d35b7e206e",
+        "Visual/Badge/Badge.js": "c8f5227861095e06a2b5b299dfeec348bbed4283b863758a871058e43b2b1999"
+      },
+      "contentHash": "2ec072878dfbbf0449635ccd65629b0a321dae7755d81b7bd8f7b5ce28837608",
+      "lastChanged": {
+        "commit": "9a9581b",
+        "date": "2026-10-25",
+        "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+      },
+      "recentChanges": [
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        },
+        {
+          "commit": "8fe5f7b",
+          "date": "2026-10-22",
+          "subject": "feat: enhance Details component with accordion functionality and improved accessibility"
+        },
+        {
+          "commit": "fe07465",
+          "date": "2026-10-18",
+          "subject": "feat(Badge): tinted variants, separated by measurement"
+        },
+        {
+          "commit": "e937bd9",
+          "date": "2026-10-13",
+          "subject": "feat(Visual): promote five components from Conclave"
+        }
+      ]
+    },
+    "Visual/BottomNav": {
+      "name": "BottomNav",
+      "category": "Visual",
+      "files": [
+        "BottomNav.css",
+        "BottomNav.html",
+        "BottomNav.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/BottomNav/BottomNav.css": "72956faa91877654d194258cb72134a32d969a2e144f6d564e9d3893cf0a921d",
+        "Visual/BottomNav/BottomNav.html": "e1278c6530f55f4a03a8ddc085274df8bc4de372153183af05041bdbb2eba002",
+        "Visual/BottomNav/BottomNav.js": "d100a43aebc808e75bdc4e54377c3be43022c4619902d6273b70d3ebcafc4366"
+      },
+      "contentHash": "29125b611f9566ef9d753519a76f7fc79e4dca040e41fb0dacd0ba715eba2287",
+      "lastChanged": {
+        "commit": "6ac4ff7",
+        "date": "2026-10-28",
+        "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+      },
+      "recentChanges": [
+        {
+          "commit": "6ac4ff7",
+          "date": "2026-10-28",
+          "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "cdd3c55",
+          "date": "2026-10-18",
+          "subject": "style: one control-spacing token, and the floating label that needed it"
+        },
+        {
+          "commit": "ef5c05e",
+          "date": "2026-10-14",
+          "subject": "fix(BottomNav): the bar resized itself around an action button, and the logo drew nothing"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        }
+      ]
+    },
+    "Visual/Breadcrumbs": {
+      "name": "Breadcrumbs",
+      "category": "Visual",
+      "files": [
+        "Breadcrumbs.css",
+        "Breadcrumbs.html",
+        "Breadcrumbs.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Breadcrumbs/Breadcrumbs.css": "fdf0798280b392db60d912fd03a0ccd3422449aec572c83609e716f80c89e3b6",
+        "Visual/Breadcrumbs/Breadcrumbs.html": "30fd3f3b4db2f86a8205b5c87ce377d99c4ff4d91826bbed49028be45847a448",
+        "Visual/Breadcrumbs/Breadcrumbs.js": "f9ce6254a570283b8d5231e7d3aac03484bc6222bf2e2278879b0536b68c8109",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "fbdf4ef95d458218d3d90b97ec4b806011361dc744e97f242c367aada1cd7809",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "6ac4ff7",
+          "date": "2026-10-28",
+          "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        },
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        },
+        {
+          "commit": "b0c8f63",
+          "date": "2026-06-09",
+          "subject": "feat: add tooltipprovider, enhance components styling and change app pattern to app  shell"
+        }
+      ]
+    },
+    "Visual/Button": {
+      "name": "Button",
+      "category": "Visual",
+      "files": [
+        "Button.css",
+        "Button.html",
+        "Button.js"
+      ],
+      "sharedFiles": [
+        "shared/props.js"
+      ],
+      "fileHashes": {
+        "Visual/Button/Button.css": "673925a504aff3d9ee08fdf369cb494295a0ef1216767dae0e8acdcc535ecaee",
+        "Visual/Button/Button.html": "a3c514720473be1012abcf10b276c6de6ae116f8449d1f80ef1bf6eb8db62c08",
+        "Visual/Button/Button.js": "c77f57000eb9fd5aa7643f85f95dd7c74b6fe3888630d3c8932227bfe505f348",
+        "shared/props.js": "544b14669d8963ed12c4c8d18b1560ee1d032fab4bd2528dba082d3b6d346568"
+      },
+      "contentHash": "431c7a9bbbfde42bcd46ea09761ec634ac10884e44c60fb2c714ceb63779a076",
+      "lastChanged": {
+        "commit": "50b1d26",
+        "date": "2026-12-13",
+        "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+      },
+      "recentChanges": [
+        {
+          "commit": "50b1d26",
+          "date": "2026-12-13",
+          "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+        },
+        {
+          "commit": "8e98bc4",
+          "date": "2026-10-22",
+          "subject": "refactor: enhance ToolTip and ToolTipProvider documentation"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "cdd3c55",
+          "date": "2026-10-18",
+          "subject": "style: one control-spacing token, and the floating label that needed it"
+        },
+        {
+          "commit": "2cb6d64",
+          "date": "2026-10-14",
+          "subject": "spike: a density scale, and the recipe table it would be validated against"
+        }
+      ]
+    },
+    "Visual/Callout": {
+      "name": "Callout",
+      "category": "Visual",
+      "files": [
+        "Callout.css",
+        "Callout.html",
+        "Callout.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js"
+      ],
+      "fileHashes": {
+        "Visual/Callout/Callout.css": "251f2cd8c139c831348a7ed8e1b487b1f9e7c694331f825ca217df5a6a8a1434",
+        "Visual/Callout/Callout.html": "6960fdff3db13a91a316490f2ef8771fb451e1329e53278e7e382706e8a4be84",
+        "Visual/Callout/Callout.js": "5599189e8432d7986675abe66dcfaec31edff4d7c06432e0bdb428f7a69a8f8f",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8"
+      },
+      "contentHash": "97b5052fab6f5ac0efad1abd7f6bcc5aa12b52eb28687e3fc3aa9c65572cb931",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        }
+      ]
+    },
+    "Visual/Card": {
+      "name": "Card",
+      "category": "Visual",
+      "files": [
+        "Card.css",
+        "Card.html",
+        "Card.js"
+      ],
+      "sharedFiles": [
+        "shared/props.js"
+      ],
+      "fileHashes": {
+        "Visual/Card/Card.css": "7d696bff4fd25bc595247eb2bc1b618386ab9b556f99f1acdd4353bd3e46e0e0",
+        "Visual/Card/Card.html": "49e9e0896aceba9b588e9bb8140a9e215b0eb3fb44601f741c78b9e9736c798b",
+        "Visual/Card/Card.js": "5ff7087d9e04200fee7e2d98600e0ef7eca96f1519fe46a2e56f3f3133a1a3cf",
+        "shared/props.js": "544b14669d8963ed12c4c8d18b1560ee1d032fab4bd2528dba082d3b6d346568"
+      },
+      "contentHash": "5fed3336c3a22e38729aa689d89d4790ba050145f2e4786bfaa6f8b7cafb3e67",
+      "lastChanged": {
+        "commit": "6ac4ff7",
+        "date": "2026-10-28",
+        "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+      },
+      "recentChanges": [
+        {
+          "commit": "6ac4ff7",
+          "date": "2026-10-28",
+          "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        },
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        },
+        {
+          "commit": "8fe5f7b",
+          "date": "2026-10-22",
+          "subject": "feat: enhance Details component with accordion functionality and improved accessibility"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "d181c61",
+          "date": "2026-10-13",
+          "subject": "fix(Card): five bugs, plus a content-driven height and a header icon"
+        }
+      ]
+    },
+    "Visual/Checkbox": {
+      "name": "Checkbox",
+      "category": "Visual",
+      "files": [
+        "Checkbox.css",
+        "Checkbox.html",
+        "Checkbox.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/Checkbox/Checkbox.css": "d91ca085d44e49e8aac86dc06ca16fd180ca38e0762ee523411e112dd818b200",
+        "Visual/Checkbox/Checkbox.html": "c33f83b69c256c7f639e7d0d6f7f26060ddbcd5c7347085e1cef143725fd5f5b",
+        "Visual/Checkbox/Checkbox.js": "5b4aae40caa2507827c4f4fada40cbfc8191bbd0966aa7bdd76f5dece27fbe9a"
+      },
+      "contentHash": "b5113d1461d4dfc246b9efed470526a1d69a9d8bc05f87ea44b66d3907477668",
+      "lastChanged": {
+        "commit": "4885ad0",
+        "date": "2026-10-22",
+        "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+      },
+      "recentChanges": [
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "0246eca",
+          "date": "2026-10-18",
+          "subject": "feat(Checkbox): inline allowedValues, so generated unions stay typed"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        },
+        {
+          "commit": "f828f6e",
+          "date": "2026-07-08",
+          "subject": "fix: minor bugs"
+        },
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        }
+      ]
+    },
+    "Visual/Chip": {
+      "name": "Chip",
+      "category": "Visual",
+      "files": [
+        "Chip.css",
+        "Chip.html",
+        "Chip.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/Chip/Chip.css": "adc22b02090461fa335aef537b862bb1586042214d55d81f08a141ba0dcf2628",
+        "Visual/Chip/Chip.html": "3c35273f6bac8d7b9469a72b2594129b007c7171f333ee344e702b05d8d19544",
+        "Visual/Chip/Chip.js": "ed37446efd82694356888d2cd33dd057ff65618cd80e39f53090777093c869e4"
+      },
+      "contentHash": "bd90d4efebe9c27b67e47baa0dffaae259d482f6f08b4539ec8b18e6af95254d",
+      "lastChanged": {
+        "commit": "e937bd9",
+        "date": "2026-10-13",
+        "subject": "feat(Visual): promote five components from Conclave"
+      },
+      "recentChanges": [
+        {
+          "commit": "e937bd9",
+          "date": "2026-10-13",
+          "subject": "feat(Visual): promote five components from Conclave"
+        }
+      ]
+    },
+    "Visual/CodeVisualizer": {
+      "name": "CodeVisualizer",
+      "category": "Visual",
+      "files": [
+        "CodeVisualizer.css",
+        "CodeVisualizer.html",
+        "CodeVisualizer.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/CodeVisualizer/CodeVisualizer.css": "f54f7b0cef0b92f576d8dd67e9b21981af03214b79e19d0049370939bf4dc579",
+        "Visual/CodeVisualizer/CodeVisualizer.html": "dfcaa8cf471cebe372c7734bf04f34f1d964af69abcce9f632b281916db5c267",
+        "Visual/CodeVisualizer/CodeVisualizer.js": "b0d3a50ebfbb86fc31dfc7c40eb507886e139f9b2376e1583d04464f222710c9"
+      },
+      "contentHash": "0d16e5ebdc15a6a598e3ee90af4834f27b9eae4e237bb1721be36df61b1e1b9f",
+      "lastChanged": {
+        "commit": "9597a52",
+        "date": "2026-10-27",
+        "subject": "chore(lint): adopt the shared Slice ESLint config"
+      },
+      "recentChanges": [
+        {
+          "commit": "9597a52",
+          "date": "2026-10-27",
+          "subject": "chore(lint): adopt the shared Slice ESLint config"
+        },
+        {
+          "commit": "8e98bc4",
+          "date": "2026-10-22",
+          "subject": "refactor: enhance ToolTip and ToolTipProvider documentation"
+        },
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        },
+        {
+          "commit": "9ae0e99",
+          "date": "2026-06-01",
+          "subject": "feat: add testing pipeline for project and components for slice.js visual library with pnpm and playwright e2e fixtures"
+        },
+        {
+          "commit": "c4558c2",
+          "date": "2026-05-27",
+          "subject": "Fix PropsTable: always-visible layout and correct props passing"
+        }
+      ]
+    },
+    "Visual/ColorPicker": {
+      "name": "ColorPicker",
+      "category": "Visual",
+      "files": [
+        "ColorPicker.css",
+        "ColorPicker.html",
+        "ColorPicker.js"
+      ],
+      "sharedFiles": [
+        "shared/color/hex.js",
+        "shared/props.js"
+      ],
+      "fileHashes": {
+        "Visual/ColorPicker/ColorPicker.css": "8434c2cb330ef92e078f694d67d127b3c29f86cc45ee8efc23cd478e5bbd0f34",
+        "Visual/ColorPicker/ColorPicker.html": "67f73d040b7de7ab176e059f20bfa5c1ebf2e347854376830626820345ef94be",
+        "Visual/ColorPicker/ColorPicker.js": "259e06378ea91746c63cb651cc6992ebd18532138424ecdb5a7035889113d715",
+        "shared/color/hex.js": "c969ede461ac19b32c17e1be8ad40013577ebf7f0b25da7f77ae95893065c134",
+        "shared/props.js": "544b14669d8963ed12c4c8d18b1560ee1d032fab4bd2528dba082d3b6d346568"
+      },
+      "contentHash": "cd5ad696609d6305c879c7483a5ef84cfac667fb9f43a3c3c3f8c3c51af9dc67",
+      "lastChanged": {
+        "commit": "9a9581b",
+        "date": "2026-10-25",
+        "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+      },
+      "recentChanges": [
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "a7274a7",
+          "date": "2026-10-18",
+          "subject": "feat(ColorPicker): a labelled swatch that cannot render black in silence"
+        }
+      ]
+    },
+    "Visual/ComponentShowcase": {
+      "name": "ComponentShowcase",
+      "category": "Visual",
+      "files": [
+        "ComponentShowcase.css",
+        "ComponentShowcase.html",
+        "ComponentShowcase.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/ComponentShowcase/ComponentShowcase.css": "7f009a6a2a960835f872f089b3ef7990fe3daef34842ae838e4b77b6560c6975",
+        "Visual/ComponentShowcase/ComponentShowcase.html": "3f233406b0102535eca9b4d476d07fa6fb40d4da9b4fd7949c98ef675b10b352",
+        "Visual/ComponentShowcase/ComponentShowcase.js": "b77c209865906da41d95cf391219f2aebc4403227ab9bb32d38c5bd4c122b7ce"
+      },
+      "contentHash": "db37c0c7d9fd64dda9a81fa16b8c6ee1b5eb636c280a4b7a693a018426ff35d6",
+      "lastChanged": {
+        "commit": "4d92149",
+        "date": "2026-06-11",
+        "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+      },
+      "recentChanges": [
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        },
+        {
+          "commit": "c4558c2",
+          "date": "2026-05-27",
+          "subject": "Fix PropsTable: always-visible layout and correct props passing"
+        }
+      ]
+    },
+    "Visual/ConfirmActionModal": {
+      "name": "ConfirmActionModal",
+      "category": "Visual",
+      "files": [
+        "ConfirmActionModal.css",
+        "ConfirmActionModal.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/ConfirmActionModal/ConfirmActionModal.css": "827576526c3a474c0c38b4634ebe952ccdf47d67acb8116be529b24014182101",
+        "Visual/ConfirmActionModal/ConfirmActionModal.js": "41c6ecd1e2efbf55f165bb01c9507ba259d7a8a8b2af3645c42469a66e234178",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "61a1a08819d49a7892bb6846a2b74fdbdfa4d2a1ad8ccd1610b6e640ef59835f",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "39617fa",
+          "date": "2026-10-13",
+          "subject": "fix(docs): unterminated ::: blocks were deleting whole live-preview sections"
+        },
+        {
+          "commit": "3494d92",
+          "date": "2026-10-13",
+          "subject": "refactor(ConfirmActionModal): rename from ConfirmDialog, add the event channel, Icon and styles"
+        }
+      ]
+    },
+    "Visual/DataList": {
+      "name": "DataList",
+      "category": "Visual",
+      "files": [
+        "DataList.css",
+        "DataList.html",
+        "DataList.js",
+        "parts/actions.js",
+        "parts/grouping.js",
+        "parts/Selection.js",
+        "parts/Toolbar.js"
+      ],
+      "sharedFiles": [
+        "shared/data/collection.js",
+        "shared/data/dates.js",
+        "shared/data/paths.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/DataList/DataList.css": "210de4530ccaa9f70ad44ba7cffba8e7d65e1357797b8374cc6cb3bacad5ae71",
+        "Visual/DataList/DataList.html": "aca12f03f808cbf29dc5352d4dc904311bf52075909228d2eddd4dce9e7a6eea",
+        "Visual/DataList/DataList.js": "8dfd9d711568ce62a4e7e85ab93a37e97799ad9aa1997a73aea20383aa626dc0",
+        "Visual/DataList/parts/actions.js": "5719b472e04571bd1685b8eb799b0981c75552e42876d6002271896cc1089d54",
+        "Visual/DataList/parts/grouping.js": "8b69807cd1f24bbe316794aaafe544173d20390fd2ebff35aaaefe5ff1c6a4bc",
+        "Visual/DataList/parts/Selection.js": "524f6aefddf54908dba3afcacd61c85221078824c49402e0d795987b42120c3f",
+        "Visual/DataList/parts/Toolbar.js": "a803869266d9fa916ab6ab5e40f31ca1a754c305b8f383b7c61f0a644f763c0b",
+        "shared/data/collection.js": "65c980619c121d1f0e1e5baf0597434b23bf2ac8cd5cf74009def4a06375df75",
+        "shared/data/dates.js": "68525c7b81178e605c7f164f9ca04f0843f67db688405023140bb1e05adeb561",
+        "shared/data/paths.js": "4e98e6719e7d85e1f4d3ac28bd210062cc49537185ad8238c67695984e23cea2",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "75999ac19e545181a1990f94bfa51646e0e08c4692eb61269d160338fd337016",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "6ac4ff7",
+          "date": "2026-10-28",
+          "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        },
+        {
+          "commit": "9da792a",
+          "date": "2026-10-26",
+          "subject": "feat(service): FetchManager as the HTTP client, QueryService for server state"
+        },
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        }
+      ]
+    },
+    "Visual/DatePicker": {
+      "name": "DatePicker",
+      "category": "Visual",
+      "files": [
+        "DatePicker.css",
+        "DatePicker.html",
+        "DatePicker.js",
+        "dates.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js",
+        "shared/validation/fieldRules.js"
+      ],
+      "fileHashes": {
+        "Visual/DatePicker/DatePicker.css": "e266dc82dcd4f5cbaf6be54afd22214caf88360550d78d7f11e8707869c30937",
+        "Visual/DatePicker/DatePicker.html": "cc2504a68a7e3df608946e1405a0059c78aa854004b79cb318d2545597374e6a",
+        "Visual/DatePicker/DatePicker.js": "531a984326d210d44f8288b9f756f09483a7b29ae664cafe9de24d4fc3d7316f",
+        "Visual/DatePicker/dates.js": "ab1f3e30f162f6d8beeead9b44976b34a2654950d8a8b2b9e3ec43c23aab1dce",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3",
+        "shared/validation/fieldRules.js": "a01fb9378b12eca25f1f2d4d125e7f881792b4addbce92097987e97148625056"
+      },
+      "contentHash": "0fb03abc31893eeb12fc3d827f8b2bc250987d456651f33582d13ed195d161a6",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "9597a52",
+          "date": "2026-10-27",
+          "subject": "chore(lint): adopt the shared Slice ESLint config"
+        },
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        }
+      ]
+    },
+    "Visual/DemoBox": {
+      "name": "DemoBox",
+      "category": "Visual",
+      "files": [
+        "DemoBox.css",
+        "DemoBox.html",
+        "DemoBox.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/DemoBox/DemoBox.css": "33bd19b9a02b56d403d6351e7e4505a3e83ee70c7f3ac1d43c6742b44c93b84e",
+        "Visual/DemoBox/DemoBox.html": "a2ac15121055b36e88aef545674e144e01e28a2ff96f233d70e903a74dd34427",
+        "Visual/DemoBox/DemoBox.js": "7056ea47ae4b37f780a594310d1acc258d4e5b33172ab14def8a070f3e6da1c4"
+      },
+      "contentHash": "b7efe6d7d93d8a3bd9786cbf163a958e3c04420f8a17a46a92e24810d99c3a00",
+      "lastChanged": {
+        "commit": "4d92149",
+        "date": "2026-06-11",
+        "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+      },
+      "recentChanges": [
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        },
+        {
+          "commit": "2325f18",
+          "date": "2026-06-01",
+          "subject": "chore: update versions in lock"
+        },
+        {
+          "commit": "c4558c2",
+          "date": "2026-05-27",
+          "subject": "Fix PropsTable: always-visible layout and correct props passing"
+        }
+      ]
+    },
+    "Visual/DescriptionList": {
+      "name": "DescriptionList",
+      "category": "Visual",
+      "files": [
+        "DescriptionList.css",
+        "DescriptionList.html",
+        "DescriptionList.js"
+      ],
+      "sharedFiles": [
+        "shared/data/dates.js",
+        "shared/data/paths.js",
+        "shared/editing/inlineControl.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/DescriptionList/DescriptionList.css": "147a6189e3df444c99ffd1c0379694a8721b059e980397b91e299bd0548a6bce",
+        "Visual/DescriptionList/DescriptionList.html": "fa6e1e21e91606ea3e78472fb225f873801d2f53bfca1b83d7a69d6f4c6b2daa",
+        "Visual/DescriptionList/DescriptionList.js": "09014aa7241ea4c9f1c30d0d27550928c8befd09670e2bd8246b44c6fb621374",
+        "shared/data/dates.js": "68525c7b81178e605c7f164f9ca04f0843f67db688405023140bb1e05adeb561",
+        "shared/data/paths.js": "4e98e6719e7d85e1f4d3ac28bd210062cc49537185ad8238c67695984e23cea2",
+        "shared/editing/inlineControl.js": "de9ed2d7cc46099c1100a888cf39ca6fc62d3945e8acd87fe8086c4938dd13c9",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "0370fa1370878682836fb4fd7ceaefd0a04ea2f1a3c603f1fb84614369824ec2",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "6ac4ff7",
+          "date": "2026-10-28",
+          "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        },
+        {
+          "commit": "9597a52",
+          "date": "2026-10-27",
+          "subject": "chore(lint): adopt the shared Slice ESLint config"
+        },
+        {
+          "commit": "9da792a",
+          "date": "2026-10-26",
+          "subject": "feat(service): FetchManager as the HTTP client, QueryService for server state"
+        },
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        }
+      ]
+    },
+    "Visual/Details": {
+      "name": "Details",
+      "category": "Visual",
+      "files": [
+        "Details.css",
+        "Details.html",
+        "Details.js"
+      ],
+      "sharedFiles": [
+        "shared/props.js"
+      ],
+      "fileHashes": {
+        "Visual/Details/Details.css": "672ae45ae7f72978df9e9cf6508bcc153f5e8438af60376871d841bd97f7295d",
+        "Visual/Details/Details.html": "efafe04e97785870cee9259eb3cdb21189e076bac67a14b1cd135842b2bd9692",
+        "Visual/Details/Details.js": "1355e7d25d26beee07608e0607197228f74e14ec5d4be06f0dcfe2b6482eb195",
+        "shared/props.js": "544b14669d8963ed12c4c8d18b1560ee1d032fab4bd2528dba082d3b6d346568"
+      },
+      "contentHash": "c42fd4a930ebbceb63e8ce80cb1bfecf1505f38a92368e462493d30ba20bebe9",
+      "lastChanged": {
+        "commit": "9a9581b",
+        "date": "2026-10-25",
+        "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+      },
+      "recentChanges": [
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        },
+        {
+          "commit": "8fe5f7b",
+          "date": "2026-10-22",
+          "subject": "feat: enhance Details component with accordion functionality and improved accessibility"
+        },
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        },
+        {
+          "commit": "597a44f",
+          "date": "2026-05-31",
+          "subject": "feat: refactor components, standardized onClick prop names and new components"
+        },
+        {
+          "commit": "87bdc47",
+          "date": "2025-10-27",
+          "subject": "Add initial route configuration and visual component routes"
+        }
+      ]
+    },
+    "Visual/DockLayout": {
+      "name": "DockLayout",
+      "category": "Visual",
+      "files": [
+        "DockLayout.css",
+        "DockLayout.html",
+        "DockLayout.js",
+        "parts/layout.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/content/ownership.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/DockLayout/DockLayout.css": "28a26ebd5dc673c263146f8ef6ee9959421c55bd1dd53e12e609398fcd022afb",
+        "Visual/DockLayout/DockLayout.html": "aa9153885eed8804c83240be2b2f0773212c32ef2200d44a1298b440e53d5434",
+        "Visual/DockLayout/DockLayout.js": "27b15116117cb74d03f26013d2ea2680ca65d228015e5c111e403dc4c694ace8",
+        "Visual/DockLayout/parts/layout.js": "a4c4cce82c73c81f258e31c9730ed45b4624f3b30c8b4aec1e81ae5b82ee0841",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/content/ownership.js": "b15271b91c27cf157ebca6bf6b97addea3781bc575e5a3c18d1f5c43b1620c20",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "649dcaf7a69d31a15d17f54fc6c9349d52b78f69692bc7baa4bcc0f04dfc9455",
+      "lastChanged": {
+        "commit": "d01a5e2",
+        "date": "2026-11-17",
+        "subject": "feat(components): add DockLayout, SplitPane and Grid masonry"
+      },
+      "recentChanges": [
+        {
+          "commit": "d01a5e2",
+          "date": "2026-11-17",
+          "subject": "feat(components): add DockLayout, SplitPane and Grid masonry"
+        }
+      ]
+    },
+    "Visual/DropDown": {
+      "name": "DropDown",
+      "category": "Visual",
+      "files": [
+        "DropDown.css",
+        "DropDown.html",
+        "DropDown.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/DropDown/DropDown.css": "dfcc43b4d99c5d25b7c4752aadee3580fe685e39992b6d50c4881cfb41b4514e",
+        "Visual/DropDown/DropDown.html": "b44677ae137ba79d2a92e30ca384f272c78107b416de7901516d71469af8c107",
+        "Visual/DropDown/DropDown.js": "01f7ad2a3618178b652fc09a98e3fea43d856a62b35299dcc04f1807497c4e31",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "d68ba608b85c5f202117fec76825766849438fc5ee6faf629e3fbfcb054b5192",
+      "lastChanged": {
+        "commit": "50b1d26",
+        "date": "2026-12-13",
+        "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+      },
+      "recentChanges": [
+        {
+          "commit": "50b1d26",
+          "date": "2026-12-13",
+          "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+        },
+        {
+          "commit": "09b699d",
+          "date": "2026-12-06",
+          "subject": "feat: add landing and navigation components"
+        },
+        {
+          "commit": "f647572",
+          "date": "2026-11-17",
+          "subject": "feat(components): add OverflowList and TransferList"
+        },
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        }
+      ]
+    },
+    "Visual/ElementCarrousel": {
+      "name": "ElementCarrousel",
+      "category": "Visual",
+      "files": [
+        "ElementCarrousel.css",
+        "ElementCarrousel.html",
+        "ElementCarrousel.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/ElementCarrousel/ElementCarrousel.css": "758dc9a1e8e74412d0526040ee479f7a982769ec4874f80bf61bb86992f8902d",
+        "Visual/ElementCarrousel/ElementCarrousel.html": "bf8b0bf9a0edcfa99d2da91b2f1446a895a9080cd1b09343d6ee1900708da1ac",
+        "Visual/ElementCarrousel/ElementCarrousel.js": "cdb26483a15d8605b915df90e39e0ad577e9a6c4795b4caa5cbda5de25b4219a",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "847e5aaf1b23e386314bd12163d468770bbf13f01504eccf062bc741bb3641b2",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "c9a9f64",
+          "date": "2026-10-22",
+          "subject": "feat: add Slice.js Components agent catalog"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        },
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        },
+        {
+          "commit": "597a44f",
+          "date": "2026-05-31",
+          "subject": "feat: refactor components, standardized onClick prop names and new components"
+        }
+      ]
+    },
+    "Visual/EmptyState": {
+      "name": "EmptyState",
+      "category": "Visual",
+      "files": [
+        "EmptyState.css",
+        "EmptyState.html",
+        "EmptyState.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/EmptyState/EmptyState.css": "cfe23fed62fdfc1a183875349cafd751a94bcf9bcda077b5d337871f0e5ae48a",
+        "Visual/EmptyState/EmptyState.html": "8a5b48083c52c60db18bad5765c6f375be52f137720bcef702ba0018bb64267a",
+        "Visual/EmptyState/EmptyState.js": "fb31b76dfbe9b1987474e9416fa7d6f34a5d7bfd8b8bb5e4c8b73f2a1cadba61"
+      },
+      "contentHash": "76615b5eccfd82d066bdecc481336fc8374263cd6179bdcfd31d3099b4b1ec0b",
+      "lastChanged": {
+        "commit": "8fe5f7b",
+        "date": "2026-10-22",
+        "subject": "feat: enhance Details component with accordion functionality and improved accessibility"
+      },
+      "recentChanges": [
+        {
+          "commit": "8fe5f7b",
+          "date": "2026-10-22",
+          "subject": "feat: enhance Details component with accordion functionality and improved accessibility"
+        },
+        {
+          "commit": "e937bd9",
+          "date": "2026-10-13",
+          "subject": "feat(Visual): promote five components from Conclave"
+        }
+      ]
+    },
+    "Visual/ErrorState": {
+      "name": "ErrorState",
+      "category": "Visual",
+      "files": [
+        "ErrorState.css",
+        "ErrorState.html",
+        "ErrorState.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/ErrorState/ErrorState.css": "1f714a5ca4d32bfa5e6712e354d48590d9ead45cdee4bf19f19ccfbf80fe072e",
+        "Visual/ErrorState/ErrorState.html": "bd4460a2bac3fda065a295caf2451ab456d3f970e3aec65cab0a01446aec3f81",
+        "Visual/ErrorState/ErrorState.js": "c8d86282ed754ed157b8dbebddc4e4fac44b66f50d71b3e53a55302d85e9f61e",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "9bfbe15d10ce348b5e8e0d384526debd7a7263470e2d47d49fd70b660986092d",
+      "lastChanged": {
+        "commit": "50b1d26",
+        "date": "2026-12-13",
+        "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+      },
+      "recentChanges": [
+        {
+          "commit": "50b1d26",
+          "date": "2026-12-13",
+          "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+        }
+      ]
+    },
+    "Visual/FeatureList": {
+      "name": "FeatureList",
+      "category": "Visual",
+      "files": [
+        "FeatureList.css",
+        "FeatureList.html",
+        "FeatureList.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/navigation/links.js"
+      ],
+      "fileHashes": {
+        "Visual/FeatureList/FeatureList.css": "d910ca04e655e0b1c976c9cd21a8a2006abe4de78afeef70d6cac6c0ecbc0340",
+        "Visual/FeatureList/FeatureList.html": "818fa25a3904617b76a5f37c81f6ef70402aa34420995f0dc9288a105925d93d",
+        "Visual/FeatureList/FeatureList.js": "3ccc0b3b641a525888dddd7906e2587aaff21a1ae8534dc66d4c8c2b0ff8c0a9",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/navigation/links.js": "7a3a9e11b5a720853722b4ad332eff7db23103088f2e496a39d1cc213debc1e7"
+      },
+      "contentHash": "a8dcce6fd819275b6ac276849dfef4965e91dddc54ca4e9aaf19fe53835cd6f1",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        }
+      ]
+    },
+    "Visual/FileUpload": {
+      "name": "FileUpload",
+      "category": "Visual",
+      "files": [
+        "FileUpload.css",
+        "FileUpload.html",
+        "FileUpload.js"
+      ],
+      "sharedFiles": [
+        "shared/props.js",
+        "shared/text/texts.js",
+        "shared/validation/fieldRules.js"
+      ],
+      "fileHashes": {
+        "Visual/FileUpload/FileUpload.css": "123dd9a9d36d18c296273c1e3121561d80fa2d0af361e273bfed3136c02573b5",
+        "Visual/FileUpload/FileUpload.html": "a467a3c40cd3e520d7ef30c16997a39087213d3238b1a84757812d2bed70a365",
+        "Visual/FileUpload/FileUpload.js": "e3b79db188cc911bd522cb16fc8874677d1226d843ebd0f45d812dfb8ef52da7",
+        "shared/props.js": "544b14669d8963ed12c4c8d18b1560ee1d032fab4bd2528dba082d3b6d346568",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3",
+        "shared/validation/fieldRules.js": "a01fb9378b12eca25f1f2d4d125e7f881792b4addbce92097987e97148625056"
+      },
+      "contentHash": "92fcbe2faca9c61e70ebd4a228d17b19b0e2cb2f70f11fa77fac79c785b8b99c",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        },
+        {
+          "commit": "8e98bc4",
+          "date": "2026-10-22",
+          "subject": "refactor: enhance ToolTip and ToolTipProvider documentation"
+        },
+        {
+          "commit": "e937bd9",
+          "date": "2026-10-13",
+          "subject": "feat(Visual): promote five components from Conclave"
+        }
+      ]
+    },
+    "Visual/Form": {
+      "name": "Form",
+      "category": "Visual",
+      "files": [
+        "Form.css",
+        "Form.html",
+        "Form.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Form/Form.css": "45c9921dd1a901d24c30e824fa063f4fdabb5e9ead1244542be5aab72ff5d0a7",
+        "Visual/Form/Form.html": "19ff5cf18ecb4127bd253e63fc4e4ba67760ab12d0251bcad58eaadefb3e0485",
+        "Visual/Form/Form.js": "6d3b4a6d0dbb04e27b28e301820b381cba0152c8a9c791234e50d455cc9499d7",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "ac6f8ece22b5a26f34a237d5f68470f83fa21153e8ea20b93edd1f82c1d2d5c9",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "ca08c41",
+          "date": "2026-10-26",
+          "subject": "fix: make the Form wizard's Next advance and validate per step"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "d72b89c",
+          "date": "2026-10-14",
+          "subject": "feat(Form): repeatable groups, and the invalid state that was invisible"
+        },
+        {
+          "commit": "9162288",
+          "date": "2026-10-13",
+          "subject": "feat(Form): multi-page forms with { kind: 'step' }"
+        }
+      ]
+    },
+    "Visual/Grid": {
+      "name": "Grid",
+      "category": "Visual",
+      "files": [
+        "Grid.css",
+        "Grid.html",
+        "Grid.js",
+        "parts/masonry.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js"
+      ],
+      "fileHashes": {
+        "Visual/Grid/Grid.css": "6468e24f0f391057699b6716d8824f33ee1c00c818c1f399a45826d192613efc",
+        "Visual/Grid/Grid.html": "79f2fb3ceefae2ee43b64a52ccbd636d4126151ee391d638278ed6e7c4745adb",
+        "Visual/Grid/Grid.js": "c746f3670824ce8adf213023c091d04d0dca06f271b2c0ff855969574cbbcdf2",
+        "Visual/Grid/parts/masonry.js": "e888b9a49b7540741a864ab7612d7e5fc76eee434da665495daa0dd37472b966",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8"
+      },
+      "contentHash": "07488593d48e5a2acb5d19191d6b53592dfe6df9e327ae7bf73bceacb671c928",
+      "lastChanged": {
+        "commit": "d01a5e2",
+        "date": "2026-11-17",
+        "subject": "feat(components): add DockLayout, SplitPane and Grid masonry"
+      },
+      "recentChanges": [
+        {
+          "commit": "d01a5e2",
+          "date": "2026-11-17",
+          "subject": "feat(components): add DockLayout, SplitPane and Grid masonry"
+        },
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        },
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        },
+        {
+          "commit": "597a44f",
+          "date": "2026-05-31",
+          "subject": "feat: refactor components, standardized onClick prop names and new components"
+        }
+      ]
+    },
+    "Visual/Heatmap": {
+      "name": "Heatmap",
+      "category": "Visual",
+      "files": [
+        "Heatmap.css",
+        "Heatmap.html",
+        "Heatmap.js"
+      ],
+      "sharedFiles": [
+        "shared/data/dates.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Heatmap/Heatmap.css": "8da36e2217da39a5a215cc9af8de32bafae0a51ffbb94a9ae69e8b2f45a41e05",
+        "Visual/Heatmap/Heatmap.html": "d87ad2f6b23493ca04ffbe195d207ead7b55bc3ad9baacdf13703cb3baa06f40",
+        "Visual/Heatmap/Heatmap.js": "44fdc39c3324ae79464bb410c9aa631c53a954c2cb2c787d0b993935ec36bde9",
+        "shared/data/dates.js": "68525c7b81178e605c7f164f9ca04f0843f67db688405023140bb1e05adeb561",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "619bf2629c70bfe089f093fa8ffc262b680c789c6d40a6a6cd56cd2c37d7eeff",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        }
+      ]
+    },
+    "Visual/Icon": {
+      "name": "Icon",
+      "category": "Visual",
+      "files": [
+        "Icon.css",
+        "Icon.html",
+        "Icon.js",
+        "icons.generated.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/Icon/Icon.css": "659a096969e68c34131d56c63bbe09ffe40a43f28e6d44f69a83a572c1f01e69",
+        "Visual/Icon/Icon.html": "e19dce6f508b0ea6ebaddac6ea7491362276056ca838ee7953d8ddc1b70aa737",
+        "Visual/Icon/Icon.js": "13e43ba3aa1a18f89183cd892188b82f19f16a17f147e782964805f00adf9efe",
+        "Visual/Icon/icons.generated.js": "cede40513fd577d2e7ad17be385326f467b93244aa8d5e1ce1f87ebdff99de94"
+      },
+      "contentHash": "27fc1ac099549e08da4dbad41d87cb3e45ec5e3828513024afa8dc0d993692c3",
+      "lastChanged": {
+        "commit": "4885ad0",
+        "date": "2026-10-22",
+        "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+      },
+      "recentChanges": [
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "f1fe10b",
+          "date": "2026-10-14",
+          "subject": "feat(Icon): name unknown icons instead of just rejecting them"
+        },
+        {
+          "commit": "abada71",
+          "date": "2026-10-13",
+          "subject": "feat(Icon): replace the icon font with inline SVG and fix per-mark viewBoxes"
+        },
+        {
+          "commit": "597a44f",
+          "date": "2026-05-31",
+          "subject": "feat: refactor components, standardized onClick prop names and new components"
+        },
+        {
+          "commit": "c4558c2",
+          "date": "2026-05-27",
+          "subject": "Fix PropsTable: always-visible layout and correct props passing"
+        }
+      ]
+    },
+    "Visual/Input": {
+      "name": "Input",
+      "category": "Visual",
+      "files": [
+        "Input.css",
+        "Input.html",
+        "Input.js"
+      ],
+      "sharedFiles": [
+        "shared/props.js",
+        "shared/text/texts.js",
+        "shared/validation/fieldRules.js"
+      ],
+      "fileHashes": {
+        "Visual/Input/Input.css": "1ef169ccb813586654424900a7f867fcbd94e36c3a613c3d3858fbfdbca34de3",
+        "Visual/Input/Input.html": "beef0e42679f8af4d57c9b903d898cda95aeddeb5b7cbb18988bc4cb7bb0a74f",
+        "Visual/Input/Input.js": "736dd08411a768542c0eb1e70d398cca44069c5e29a83fa35abeb5b11b7f0d12",
+        "shared/props.js": "544b14669d8963ed12c4c8d18b1560ee1d032fab4bd2528dba082d3b6d346568",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3",
+        "shared/validation/fieldRules.js": "a01fb9378b12eca25f1f2d4d125e7f881792b4addbce92097987e97148625056"
+      },
+      "contentHash": "64985b8fe37a981d204303eefba9857983275252fdce4b401dd135d4dfec92bc",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "cdd3c55",
+          "date": "2026-10-18",
+          "subject": "style: one control-spacing token, and the floating label that needed it"
+        },
+        {
+          "commit": "2cb6d64",
+          "date": "2026-10-14",
+          "subject": "spike: a density scale, and the recipe table it would be validated against"
+        }
+      ]
+    },
+    "Visual/JsonViewer": {
+      "name": "JsonViewer",
+      "category": "Visual",
+      "files": [
+        "JsonViewer.css",
+        "JsonViewer.html",
+        "JsonViewer.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/JsonViewer/JsonViewer.css": "f9d75285c397b71c721889328819c2af980be8d8a0adf623a0ee5b8882428790",
+        "Visual/JsonViewer/JsonViewer.html": "e9cd0420ce69a841706dbf47679e20f51e9171ab6713eb629e220223cf64f7e6",
+        "Visual/JsonViewer/JsonViewer.js": "43d77ae1e70d69761c22e494d08555136be1925975100f45a0e2a7a95fcc035b",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "9278de21925b39606fb058fa74d32f3ccec17ac5bfb7257d64073d49ab21568b",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        }
+      ]
+    },
+    "Visual/Layout": {
+      "name": "Layout",
+      "category": "Visual",
+      "files": [
+        "Layout.css",
+        "Layout.html",
+        "Layout.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Layout/Layout.css": "f1ba6ddd378a8dca100e1a4bd80527a6be5e035f24a99f4bb0a90e5304ed8e69",
+        "Visual/Layout/Layout.html": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "Visual/Layout/Layout.js": "93c0b639dbfd1375a450c5bf744c8b62fe88c1796d730d474a7c9732c536c412",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "9e5c7a290e0ef488a51e0fb25179b1940011c01f82212bd4d4aa39252e1eb604",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        },
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        },
+        {
+          "commit": "87bdc47",
+          "date": "2025-10-27",
+          "subject": "Add initial route configuration and visual component routes"
+        }
+      ]
+    },
+    "Visual/Lightbox": {
+      "name": "Lightbox",
+      "category": "Visual",
+      "files": [
+        "Lightbox.css",
+        "Lightbox.html",
+        "Lightbox.js"
+      ],
+      "sharedFiles": [
+        "shared/overlay/scrollLock.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Lightbox/Lightbox.css": "fc3bacd3c89215ea45410e723f3f6c8b80956b20e2fd3319fa868a6bdcef2853",
+        "Visual/Lightbox/Lightbox.html": "c14c0c0d12e8e64c5a5f1465ff4d4c57a3edb9660cd4ef327b91990884b7c987",
+        "Visual/Lightbox/Lightbox.js": "e459c5ff89bedf9c6277aef9f44a9d6b84aeb051d921dfa9fe83ed70b52dbef5",
+        "shared/overlay/scrollLock.js": "dfb0c1de2747897aef56e89a79496b26bd842fdca080cbe93818089ab1c6c0cb",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "9903197ae70ac18453fb581fa88c672d3e1521109fe263f9173e3ea67ac25748",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        }
+      ]
+    },
+    "Visual/Link": {
+      "name": "Link",
+      "category": "Visual",
+      "files": [
+        "Link.css",
+        "Link.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/Link/Link.css": "5cdbf8b33cc85ec50e182d446019b36ffc8b616ad840d889d918e436b447d543",
+        "Visual/Link/Link.js": "7ea9b088e4f4e2f2f003608d8430ee069249a36ae1440f0aa86c638b548a8367"
+      },
+      "contentHash": "1f9f54f1427f60d5a7c935f9b204da1190f2971aae8e83694db5f4ba37110427",
+      "lastChanged": {
+        "commit": "6ac4ff7",
+        "date": "2026-10-28",
+        "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+      },
+      "recentChanges": [
+        {
+          "commit": "6ac4ff7",
+          "date": "2026-10-28",
+          "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        },
+        {
+          "commit": "24a5471",
+          "date": "2026-10-26",
+          "subject": "fix(service): harden FetchManager and QueryService after review"
+        },
+        {
+          "commit": "9da792a",
+          "date": "2026-10-26",
+          "subject": "feat(service): FetchManager as the HTTP client, QueryService for server state"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        },
+        {
+          "commit": "e937bd9",
+          "date": "2026-10-13",
+          "subject": "feat(Visual): promote five components from Conclave"
+        }
+      ]
+    },
+    "Visual/Loading": {
+      "name": "Loading",
+      "category": "Visual",
+      "files": [
+        "Loading.css",
+        "Loading.html",
+        "Loading.js"
+      ],
+      "sharedFiles": [
+        "shared/props.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Loading/Loading.css": "50d176686e3a12f5486b569025a40bff248cc8cf8043c3d021a1932aa8cca9ab",
+        "Visual/Loading/Loading.html": "24d09e5735396c3c28139abd708e048f6d53cca31553ce212cd94213a22501ac",
+        "Visual/Loading/Loading.js": "aea3f8dcb7bb65f273d5c8effd645ec215ce9d6d3c4f92779cad51f42dc147d2",
+        "shared/props.js": "544b14669d8963ed12c4c8d18b1560ee1d032fab4bd2528dba082d3b6d346568",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "063cd8dcc6ab89c6048fa5156f18e4336c9c291cc0d45d06e20d83a8cc4c482b",
+      "lastChanged": {
+        "commit": "50b1d26",
+        "date": "2026-12-13",
+        "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+      },
+      "recentChanges": [
+        {
+          "commit": "50b1d26",
+          "date": "2026-12-13",
+          "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+        },
+        {
+          "commit": "d551512",
+          "date": "2026-12-13",
+          "subject": "feat(components): atomic MultiRoute swap + Pattern A refresh, ToolTipProvider title suppression, and app-route Loading defaults"
+        },
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "49e1da8",
+          "date": "2026-10-26",
+          "subject": "feat(loading): fade out instead of cutting to the page"
+        },
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        }
+      ]
+    },
+    "Visual/Marquee": {
+      "name": "Marquee",
+      "category": "Visual",
+      "files": [
+        "Marquee.css",
+        "Marquee.html",
+        "Marquee.js",
+        "parts/visualCopy.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/content/ownership.js",
+        "shared/navigation/links.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Marquee/Marquee.css": "02011c5161a8e776d9d70e50178d0d16f4d0b12b9291d0b0138fea01e1b293c4",
+        "Visual/Marquee/Marquee.html": "0a5dd9f29731ccd1ee9035fd1e38f50292dea0ed6f902419ed24305797b78530",
+        "Visual/Marquee/Marquee.js": "b71f7dc77ce9ea5948a3411a61fb8a19c0a540f685d2547e5d54a4446d734117",
+        "Visual/Marquee/parts/visualCopy.js": "af7e39fefa8b6d8b88ecda9cf95da7c3c5cbddd9a0c80d4f0934819bf8000631",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/content/ownership.js": "b15271b91c27cf157ebca6bf6b97addea3781bc575e5a3c18d1f5c43b1620c20",
+        "shared/navigation/links.js": "7a3a9e11b5a720853722b4ad332eff7db23103088f2e496a39d1cc213debc1e7",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "254cca56a6a001217ea71b52833200961201347a2c53b5aef4846247fa3fc78d",
+      "lastChanged": {
+        "commit": "09b699d",
+        "date": "2026-12-06",
+        "subject": "feat: add landing and navigation components"
+      },
+      "recentChanges": [
+        {
+          "commit": "09b699d",
+          "date": "2026-12-06",
+          "subject": "feat: add landing and navigation components"
+        }
+      ]
+    },
+    "Visual/MegaMenu": {
+      "name": "MegaMenu",
+      "category": "Visual",
+      "files": [
+        "MegaMenu.css",
+        "MegaMenu.html",
+        "MegaMenu.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/content/ownership.js",
+        "shared/navigation/links.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/MegaMenu/MegaMenu.css": "9b9e6ad7f476cb8d2a9f8f6e099efaa99c51cd69b68ec52afbc4b15526c6c256",
+        "Visual/MegaMenu/MegaMenu.html": "124c5b66a1fe2fe59a6ebba1a3cf8e79862b43e612789ad1a3b51740b2b2c159",
+        "Visual/MegaMenu/MegaMenu.js": "2dd1b163df8a5036378e730a11073833ee57d6afe6bd3ff2ff0146bf345ea92f",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/content/ownership.js": "b15271b91c27cf157ebca6bf6b97addea3781bc575e5a3c18d1f5c43b1620c20",
+        "shared/navigation/links.js": "7a3a9e11b5a720853722b4ad332eff7db23103088f2e496a39d1cc213debc1e7",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "9f4f058ce0208081e73d4af106d6f319d4f7828bb173aa2195fe0f8a6b624bb2",
+      "lastChanged": {
+        "commit": "09b699d",
+        "date": "2026-12-06",
+        "subject": "feat: add landing and navigation components"
+      },
+      "recentChanges": [
+        {
+          "commit": "09b699d",
+          "date": "2026-12-06",
+          "subject": "feat: add landing and navigation components"
+        }
+      ]
+    },
+    "Visual/MiniInspector": {
+      "name": "MiniInspector",
+      "category": "Visual",
+      "files": [
+        "MiniInspector.css",
+        "MiniInspector.html",
+        "MiniInspector.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/MiniInspector/MiniInspector.css": "0919dab802ec2b8eaa522a3868f4c68d5b5c7a0921ae11a23e1bf1d82c088ce1",
+        "Visual/MiniInspector/MiniInspector.html": "3a37ad6a62242e59beddfa9449b559f0f3046530313bb302fb58bd9ad748c2c9",
+        "Visual/MiniInspector/MiniInspector.js": "bdbbe9133ef157d4a61ccabec44510ea16bd5f9c9f2aadab4b96e8f3c2a9a33e"
+      },
+      "contentHash": "908ee0bce21736d5c2e63ec7949658ca6c705b62045cd0243d94fcb60f8f88ae",
+      "lastChanged": {
+        "commit": "4d92149",
+        "date": "2026-06-11",
+        "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+      },
+      "recentChanges": [
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        },
+        {
+          "commit": "5b1e91b",
+          "date": "2026-05-29",
+          "subject": "feat: add improvements demo components"
+        }
+      ]
+    },
+    "Visual/Modal": {
+      "name": "Modal",
+      "category": "Visual",
+      "files": [
+        "Modal.css",
+        "Modal.html",
+        "Modal.js"
+      ],
+      "sharedFiles": [
+        "shared/overlay/scrollLock.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Modal/Modal.css": "7b9f9a584e2775ab977900932e996b1a3de15ce1df6036050a5aaa266b6702c7",
+        "Visual/Modal/Modal.html": "21d6e2a7fb333c9dbe80e2607b4893897cfa9f43fe2493133a7ea4a559591676",
+        "Visual/Modal/Modal.js": "cea7abb5da67842049c5f81350514a8a5efc6d71a3cabd3e5d61adcf3d853092",
+        "shared/overlay/scrollLock.js": "dfb0c1de2747897aef56e89a79496b26bd842fdca080cbe93818089ab1c6c0cb",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "e626db2f87f9235d6b7dc1994bb1fb320b48a89cf721896414c8fd5e592ad111",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        },
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "9597a52",
+          "date": "2026-10-27",
+          "subject": "chore(lint): adopt the shared Slice ESLint config"
+        },
+        {
+          "commit": "8e98bc4",
+          "date": "2026-10-22",
+          "subject": "refactor: enhance ToolTip and ToolTipProvider documentation"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        }
+      ]
+    },
+    "Visual/MultiRoute": {
+      "name": "MultiRoute",
+      "category": "Visual",
+      "files": [
+        "MultiRoute.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/MultiRoute/MultiRoute.js": "aed83fdacc0630982fd1fa2a0fa1f216bc4cabc7c9a8eabbb29bfc52cd10c0f4"
+      },
+      "contentHash": "4dc03811bbf07820a2a793f8e31752293f71ca12264d70d5a4841d4a6c00f823",
+      "lastChanged": {
+        "commit": "d551512",
+        "date": "2026-12-13",
+        "subject": "feat(components): atomic MultiRoute swap + Pattern A refresh, ToolTipProvider title suppression, and app-route Loading defaults"
+      },
+      "recentChanges": [
+        {
+          "commit": "d551512",
+          "date": "2026-12-13",
+          "subject": "feat(components): atomic MultiRoute swap + Pattern A refresh, ToolTipProvider title suppression, and app-route Loading defaults"
+        },
+        {
+          "commit": "6ac4ff7",
+          "date": "2026-10-28",
+          "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        },
+        {
+          "commit": "b909fd9",
+          "date": "2026-10-26",
+          "subject": "fix(routing): answer 404 with the shell and let the router render NotFound"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        },
+        {
+          "commit": "a422dca",
+          "date": "2026-06-23",
+          "subject": "fix(leaks): close MainMenu leaks + mark cached routes; e2e for new features"
+        }
+      ]
+    },
+    "Visual/Navbar": {
+      "name": "Navbar",
+      "category": "Visual",
+      "files": [
+        "Navbar.css",
+        "Navbar.html",
+        "Navbar.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Navbar/Navbar.css": "a0766adcf556a611ce2666d5a823e6e190edb4fd2d6c241c4a27509143cfb9d1",
+        "Visual/Navbar/Navbar.html": "2d1f0a55d70509c249e58434f8cf430e143de15c299a54ca63808f00cce970a4",
+        "Visual/Navbar/Navbar.js": "b555fecd13589c1a02d852ed3b0bea08a19002657dd1e1899f1d3246da2f8a96",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "9418b8bab811f8f8c5327fcbefcb7ff02b35753d8598d302571eadd5c2562bc6",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        },
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "6ac4ff7",
+          "date": "2026-10-28",
+          "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        }
+      ]
+    },
+    "Visual/NotFound": {
+      "name": "NotFound",
+      "category": "Visual",
+      "files": [
+        "NotFound.css",
+        "NotFound.html",
+        "NotFound.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/NotFound/NotFound.css": "c0e62f33fbfcd5b706284fbc5a3e9192d8a3492cf7325cf965c225636ecbd0cf",
+        "Visual/NotFound/NotFound.html": "69d948ce74b0865971245323793974e817b760794cfbc4849218d1c4875a3568",
+        "Visual/NotFound/NotFound.js": "e369d64704db509d41a595cc6bb1960ad5099a5868effc138dacd450fb872105",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "b4e866b49ea02e5c52c8254a3edea2b567b3c03ac0af8bfca0fb53574dde73ae",
+      "lastChanged": {
+        "commit": "e91e23b",
+        "date": "2026-10-29",
+        "subject": "feat(not-found): receive the home label through t.ref"
+      },
+      "recentChanges": [
+        {
+          "commit": "e91e23b",
+          "date": "2026-10-29",
+          "subject": "feat(not-found): receive the home label through t.ref"
+        },
+        {
+          "commit": "c205476",
+          "date": "2026-10-28",
+          "subject": "feat(texts): ship en/es defaults and translate NotFound as the reference migration"
+        },
+        {
+          "commit": "cdd3c55",
+          "date": "2026-10-18",
+          "subject": "style: one control-spacing token, and the floating label that needed it"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        },
+        {
+          "commit": "d408b47",
+          "date": "2026-06-08",
+          "subject": "feat: implement NotFound component with styling and functionality for 404 error page"
+        }
+      ]
+    },
+    "Visual/OverflowList": {
+      "name": "OverflowList",
+      "category": "Visual",
+      "files": [
+        "OverflowList.css",
+        "OverflowList.html",
+        "OverflowList.js",
+        "parts/fit.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/content/ownership.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/OverflowList/OverflowList.css": "776036fb4adcf29efb9b0dcb7447767ff41e2659f4204b2a9b6d9a962239ab4c",
+        "Visual/OverflowList/OverflowList.html": "954e948cf73e70ab6a5e3bc8d4732ae7a566d35b2bd539f54595896bd45bf0b6",
+        "Visual/OverflowList/OverflowList.js": "2418fe79daca0f9134e68e50d209fa3fd6d8f964c95e1c46c736f8482b9b488f",
+        "Visual/OverflowList/parts/fit.js": "3e868caf0773d4a37f8d9ab03c1c6af59560f7aab08b06bab781ba7fdccbe73c",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/content/ownership.js": "b15271b91c27cf157ebca6bf6b97addea3781bc575e5a3c18d1f5c43b1620c20",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "8426c6242b8123ac68417d67d064bb989e872161de820fa560fa8041fa76544c",
+      "lastChanged": {
+        "commit": "f647572",
+        "date": "2026-11-17",
+        "subject": "feat(components): add OverflowList and TransferList"
+      },
+      "recentChanges": [
+        {
+          "commit": "f647572",
+          "date": "2026-11-17",
+          "subject": "feat(components): add OverflowList and TransferList"
+        }
+      ]
+    },
+    "Visual/Pagination": {
+      "name": "Pagination",
+      "category": "Visual",
+      "files": [
+        "Pagination.css",
+        "Pagination.html",
+        "Pagination.js"
+      ],
+      "sharedFiles": [
+        "shared/props.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Pagination/Pagination.css": "a9f9f775ef8efc12a306d1917abb1dbe3ff1501981a1744bb9b44a103faa578e",
+        "Visual/Pagination/Pagination.html": "49a0b6709877468fa1dbc8939c07cff2ca4b261c13553f4d2f8ee4278ca1ab42",
+        "Visual/Pagination/Pagination.js": "62a613a2415d41c4936206c46fa3b90da91608aa2569ace1c5ff4041ee32cca7",
+        "shared/props.js": "544b14669d8963ed12c4c8d18b1560ee1d032fab4bd2528dba082d3b6d346568",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "7d45d823d7500d74916ae5a9866bf8eb6a37585e024995753588eba15e68fe56",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "6ac4ff7",
+          "date": "2026-10-28",
+          "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        },
+        {
+          "commit": "c9a9f64",
+          "date": "2026-10-22",
+          "subject": "feat: add Slice.js Components agent catalog"
+        },
+        {
+          "commit": "8e98bc4",
+          "date": "2026-10-22",
+          "subject": "refactor: enhance ToolTip and ToolTipProvider documentation"
+        },
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        }
+      ]
+    },
+    "Visual/ProgressBar": {
+      "name": "ProgressBar",
+      "category": "Visual",
+      "files": [
+        "parts/value.js",
+        "ProgressBar.css",
+        "ProgressBar.html",
+        "ProgressBar.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/ProgressBar/parts/value.js": "6c38777b009a66cfabba7dbb97d4602aea7af758bb8300defb2a2559a04656f4",
+        "Visual/ProgressBar/ProgressBar.css": "cf9efa1c02ff879e5b02467055cf736b5d5754dbfa3e9226511b7315a57ede7e",
+        "Visual/ProgressBar/ProgressBar.html": "cb98e54230632910989d5504121d9a62f5976c21690a002a012b18da4407fd48",
+        "Visual/ProgressBar/ProgressBar.js": "d5359fcbd174261f496c5641c07aba5a1b2891d71bd02c84627be55e29bae7ca",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "0108699babcb5eae78b712dc3250fb969c43c68b1a36a6f39a5ecf481a1f76d6",
+      "lastChanged": {
+        "commit": "72bb5d0",
+        "date": "2026-11-13",
+        "subject": "feat(components): add TourService, ProgressBar and the unified Stepper"
+      },
+      "recentChanges": [
+        {
+          "commit": "72bb5d0",
+          "date": "2026-11-13",
+          "subject": "feat(components): add TourService, ProgressBar and the unified Stepper"
+        }
+      ]
+    },
+    "Visual/PropsTable": {
+      "name": "PropsTable",
+      "category": "Visual",
+      "files": [
+        "PropsTable.css",
+        "PropsTable.html",
+        "PropsTable.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/PropsTable/PropsTable.css": "736293ada1efd843815887e896191a0a67b29073721bc9199b58c2b1b5752583",
+        "Visual/PropsTable/PropsTable.html": "ffdb635b4db80ba61d99e0a837d0a8e3427235ccfd6e8cd17df03e088e7bce70",
+        "Visual/PropsTable/PropsTable.js": "8d8222f46803c0b4881d7f485864c1a2b1ac8b9d778fae76aec1197a9d21a10a"
+      },
+      "contentHash": "412cee4e7f5d4b3d69eb3558191e32f23420fe307cd4de7583f99698ca1e9f62",
+      "lastChanged": {
+        "commit": "4d92149",
+        "date": "2026-06-11",
+        "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+      },
+      "recentChanges": [
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        },
+        {
+          "commit": "c4558c2",
+          "date": "2026-05-27",
+          "subject": "Fix PropsTable: always-visible layout and correct props passing"
+        }
+      ]
+    },
+    "Visual/Quote": {
+      "name": "Quote",
+      "category": "Visual",
+      "files": [
+        "Quote.css",
+        "Quote.html",
+        "Quote.js"
+      ],
+      "sharedFiles": [
+        "shared/navigation/links.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Quote/Quote.css": "e4000610d508df40e4aa26de75dd59d1bced0536918989685c91588a3e8f5d3c",
+        "Visual/Quote/Quote.html": "dd16f72df5193fade090894fb4f6eb9c3f88ab308fad638d6e024b8a32c959cd",
+        "Visual/Quote/Quote.js": "692fc627cfa3d9f119588788cb0dfe61863abaafd94ec780edffb980b44e964f",
+        "shared/navigation/links.js": "7a3a9e11b5a720853722b4ad332eff7db23103088f2e496a39d1cc213debc1e7",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "dd65422cc190047a720b8e38c80433d8cd077bfd3a18c145e93dbabe314f6e77",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        }
+      ]
+    },
+    "Visual/RadioGroup": {
+      "name": "RadioGroup",
+      "category": "Visual",
+      "files": [
+        "RadioGroup.css",
+        "RadioGroup.html",
+        "RadioGroup.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/RadioGroup/RadioGroup.css": "5e02a6737c52382c3d1d295b58965d28c415c4318bb6414654e57367e1185b16",
+        "Visual/RadioGroup/RadioGroup.html": "48c467d6206dcdbc5b0f76ca6b0b170492324b4c21e2523edeeb368c87724a53",
+        "Visual/RadioGroup/RadioGroup.js": "69fcff215b2d9c4ae8dc9592c8952f5b6e8d58a46963e99b8e3685326a587fd9"
+      },
+      "contentHash": "6221481f81cf5e8f83228724c76c6c9c1e6bd274b7a2aa453e5e33ae7877883c",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        },
+        {
+          "commit": "3a068db",
+          "date": "2026-10-21",
+          "subject": "feat: Enhance Switch component with variant and size props, update accessibility features"
+        }
+      ]
+    },
+    "Visual/Rating": {
+      "name": "Rating",
+      "category": "Visual",
+      "files": [
+        "Rating.css",
+        "Rating.html",
+        "Rating.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Rating/Rating.css": "1dd2d74a774e93fe8b363a782171ebf96ca50c6d1630e6ee2503bed3c8e36859",
+        "Visual/Rating/Rating.html": "bd371a9e1278ac37623e05d147f252b830677919ca4a45ea5e7ee020d3f92b39",
+        "Visual/Rating/Rating.js": "eb07ff17e3162212917cfa5a4e871ade82ea6cba65a4efc7f909c866f151a762",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "f0e8fa2f2ae7889b933925534eca30339875b3063829ad9b87543e3bbb467ae5",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        }
+      ]
+    },
+    "Visual/Route": {
+      "name": "Route",
+      "category": "Visual",
+      "files": [
+        "Route.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/Route/Route.js": "2fc5d048bb0c885a36482ba1e27b279a09559a9b4f3c471b255779469f14ce2a"
+      },
+      "contentHash": "c082b860b2c35b4932487869753e713bcbf3c7f34e23893db39d220b0e24357a",
+      "lastChanged": {
+        "commit": "6ac4ff7",
+        "date": "2026-10-28",
+        "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+      },
+      "recentChanges": [
+        {
+          "commit": "6ac4ff7",
+          "date": "2026-10-28",
+          "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        },
+        {
+          "commit": "a422dca",
+          "date": "2026-06-23",
+          "subject": "fix(leaks): close MainMenu leaks + mark cached routes; e2e for new features"
+        },
+        {
+          "commit": "5b1e91b",
+          "date": "2026-05-29",
+          "subject": "feat: add improvements demo components"
+        },
+        {
+          "commit": "87bdc47",
+          "date": "2025-10-27",
+          "subject": "Add initial route configuration and visual component routes"
+        }
+      ]
+    },
+    "Visual/ScrollStory": {
+      "name": "ScrollStory",
+      "category": "Visual",
+      "files": [
+        "ScrollStory.css",
+        "ScrollStory.html",
+        "ScrollStory.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/content/ownership.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/ScrollStory/ScrollStory.css": "edb96f29cc016f55b3e11772dbeb697ace3c708fc2428c67f32d11064bc42c53",
+        "Visual/ScrollStory/ScrollStory.html": "1ac22ba98352f477271ebd9dcf3495ce8d3fdbeaaaefcffe03c1bdac1727980e",
+        "Visual/ScrollStory/ScrollStory.js": "8a1b9f47ba250faa5586d7e4447b90f0f1b9f4ed72bcf77a512173915c253986",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/content/ownership.js": "b15271b91c27cf157ebca6bf6b97addea3781bc575e5a3c18d1f5c43b1620c20",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "59096a638ffda22f1e7def7c9c40a05e3f169c35201a5289191d0351a278e489",
+      "lastChanged": {
+        "commit": "09b699d",
+        "date": "2026-12-06",
+        "subject": "feat: add landing and navigation components"
+      },
+      "recentChanges": [
+        {
+          "commit": "09b699d",
+          "date": "2026-12-06",
+          "subject": "feat: add landing and navigation components"
+        }
+      ]
+    },
+    "Visual/SectionHeader": {
+      "name": "SectionHeader",
+      "category": "Visual",
+      "files": [
+        "SectionHeader.css",
+        "SectionHeader.html",
+        "SectionHeader.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/navigation/links.js"
+      ],
+      "fileHashes": {
+        "Visual/SectionHeader/SectionHeader.css": "a93de82061d0a7fccfe2f28adaac52f88aef795b2c8dd488c1fee56d58b79a3c",
+        "Visual/SectionHeader/SectionHeader.html": "f169332ffc92481c5681ec842b378130c501a9486a816e606ee5fa4ce7510ca6",
+        "Visual/SectionHeader/SectionHeader.js": "1c252a8a27354ee590bacd653f367dbbe58d2797480a55209007d6fea8054d0b",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/navigation/links.js": "7a3a9e11b5a720853722b4ad332eff7db23103088f2e496a39d1cc213debc1e7"
+      },
+      "contentHash": "f3ae139133d214b4bae44259ad53f39060bd64b9a1be184fbe5569d8849e3307",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        }
+      ]
+    },
+    "Visual/Select": {
+      "name": "Select",
+      "category": "Visual",
+      "files": [
+        "Select.css",
+        "Select.html",
+        "Select.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Select/Select.css": "994f1cd5a09313c3ca4ff20d3c406fcb28e1ef85612a5c565bb7e36f2721e8ac",
+        "Visual/Select/Select.html": "5f06ce15db217c62a91a6581371814cb7bdde325795e4a879beb9c7d2f1efc6d",
+        "Visual/Select/Select.js": "ed737cd0c41f2a09f78ac8f235d803e587c619d441253acfd312167937193d64",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "63ea2262c7582625097467f19e16d7f459603eb6d145478a0821be981b8c87af",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "8ee70b4",
+          "date": "2026-10-18",
+          "subject": "fix(Select): a rejected value assignment left the control permanently broken"
+        },
+        {
+          "commit": "491e030",
+          "date": "2026-10-13",
+          "subject": "feat(Form): a layout system, and the hardcoded control margins that broke it"
+        },
+        {
+          "commit": "e416f56",
+          "date": "2026-10-13",
+          "subject": "fix(Select): the label crossfaded through the placeholder while searching"
+        }
+      ]
+    },
+    "Visual/SideMenu": {
+      "name": "SideMenu",
+      "category": "Visual",
+      "files": [
+        "SideMenu.css",
+        "SideMenu.html",
+        "SideMenu.js"
+      ],
+      "sharedFiles": [
+        "shared/props.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/SideMenu/SideMenu.css": "e0c08e73e6874ebb85927fa38ed25f1d67272ee6e0cde50fd2bdfb33f324a4ad",
+        "Visual/SideMenu/SideMenu.html": "852cd11ad39bc4a29b8e551c54bbc6ef440325926db6a5515f8161231787848e",
+        "Visual/SideMenu/SideMenu.js": "4ca6eda3a7b3eaea11853099d0f91bcf692a558177b3de0800ac6ecfbabf04e3",
+        "shared/props.js": "544b14669d8963ed12c4c8d18b1560ee1d032fab4bd2528dba082d3b6d346568",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "6701bc80dd3cf108a93cf13e984b1b4664e4a13437d9af407784a918d6597c2f",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "6ac4ff7",
+          "date": "2026-10-28",
+          "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        },
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        }
+      ]
+    },
+    "Visual/Slider": {
+      "name": "Slider",
+      "category": "Visual",
+      "files": [
+        "Slider.css",
+        "Slider.html",
+        "Slider.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/Slider/Slider.css": "8119670954f1404a2af4c1288c449b5cfb960347a0d6ca2e2d24a2b81b8a9285",
+        "Visual/Slider/Slider.html": "0eb0c424d52240fdb0b8a94802487798ff58ff3ef816ab7977ff3593c8681b28",
+        "Visual/Slider/Slider.js": "1aba37d838cd521d232d3fecddf084c9022a9dbe476a480d9e43889ae4dbf2b2"
+      },
+      "contentHash": "f5dbbf4b44c477456496b38246d1a2f8292b923af5d7fa83eb2c34527db3963d",
+      "lastChanged": {
+        "commit": "3a068db",
+        "date": "2026-10-21",
+        "subject": "feat: Enhance Switch component with variant and size props, update accessibility features"
+      },
+      "recentChanges": [
+        {
+          "commit": "3a068db",
+          "date": "2026-10-21",
+          "subject": "feat: Enhance Switch component with variant and size props, update accessibility features"
+        }
+      ]
+    },
+    "Visual/SplitPane": {
+      "name": "SplitPane",
+      "category": "Visual",
+      "files": [
+        "parts/sizes.js",
+        "SplitPane.css",
+        "SplitPane.html",
+        "SplitPane.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/content/ownership.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/SplitPane/parts/sizes.js": "23b513e8664e9eb35ec33e12b54069ff13b1f0477cf4acd9e1980941d03ae07d",
+        "Visual/SplitPane/SplitPane.css": "556d22e684a4c9d969eecc72c232ddca0f3d665e15c15b1213f0908bc2d30de8",
+        "Visual/SplitPane/SplitPane.html": "273c611036ff088cea65ea1572a26b7781d65d44d63d387ea0882ae2c34b1bcd",
+        "Visual/SplitPane/SplitPane.js": "77a85729002a85dceb02839d2baf022c0cbd92a3e2f2139290e9326d267131b8",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/content/ownership.js": "b15271b91c27cf157ebca6bf6b97addea3781bc575e5a3c18d1f5c43b1620c20",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "be8329c473353981cd4ed2b7cde7a1f0781c8dd0a922e33932211ea82c376e09",
+      "lastChanged": {
+        "commit": "d01a5e2",
+        "date": "2026-11-17",
+        "subject": "feat(components): add DockLayout, SplitPane and Grid masonry"
+      },
+      "recentChanges": [
+        {
+          "commit": "d01a5e2",
+          "date": "2026-11-17",
+          "subject": "feat(components): add DockLayout, SplitPane and Grid masonry"
+        }
+      ]
+    },
+    "Visual/Stepper": {
+      "name": "Stepper",
+      "category": "Visual",
+      "files": [
+        "parts/model.js",
+        "Stepper.css",
+        "Stepper.html",
+        "Stepper.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Stepper/parts/model.js": "f6084636eb707c882675a16e4566c6c6bcc6ad4ffc568c38e3e47a463c05b7f4",
+        "Visual/Stepper/Stepper.css": "0b098d7e3d1994b0237c1a3baac8c6ec1e60f6062a8c54512412a4195179f0c8",
+        "Visual/Stepper/Stepper.html": "47f1746e8d8cf10aa6b2a0fa182bbbd90de3b91735de8629dc19544330080bfb",
+        "Visual/Stepper/Stepper.js": "c3beb121d7e69cc922a61cddd170744a2d1072fa2d8b204b5a098a7956ebf133",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "cba5bb4181626f33f7d1cdceb47f8ba4bc0f54b5beba84c1186d88eee7c829e8",
+      "lastChanged": {
+        "commit": "72bb5d0",
+        "date": "2026-11-13",
+        "subject": "feat(components): add TourService, ProgressBar and the unified Stepper"
+      },
+      "recentChanges": [
+        {
+          "commit": "72bb5d0",
+          "date": "2026-11-13",
+          "subject": "feat(components): add TourService, ProgressBar and the unified Stepper"
+        }
+      ]
+    },
+    "Visual/Switch": {
+      "name": "Switch",
+      "category": "Visual",
+      "files": [
+        "Switch.css",
+        "Switch.html",
+        "Switch.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/Switch/Switch.css": "e98bce5872c4cd708c8b5fe7de0d44874a0ef778ff736fb005b0c2ef0d093a90",
+        "Visual/Switch/Switch.html": "2dff1c4f5f8d0c12285ec232ed029a0ce2444b364727bb13215ffc7d02963bc8",
+        "Visual/Switch/Switch.js": "5065183ba48008480f79885efef75f4f0a3a602a605f3d39bed9b56a12d2ce66"
+      },
+      "contentHash": "39fe80a89109e5e9144e8a61dde3f1dd7409f3a98b4dc2653672704ab1bb4425",
+      "lastChanged": {
+        "commit": "3a068db",
+        "date": "2026-10-21",
+        "subject": "feat: Enhance Switch component with variant and size props, update accessibility features"
+      },
+      "recentChanges": [
+        {
+          "commit": "3a068db",
+          "date": "2026-10-21",
+          "subject": "feat: Enhance Switch component with variant and size props, update accessibility features"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        },
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        },
+        {
+          "commit": "597a44f",
+          "date": "2026-05-31",
+          "subject": "feat: refactor components, standardized onClick prop names and new components"
+        },
+        {
+          "commit": "c4558c2",
+          "date": "2026-05-27",
+          "subject": "Fix PropsTable: always-visible layout and correct props passing"
+        }
+      ]
+    },
+    "Visual/Table": {
+      "name": "Table",
+      "category": "Visual",
+      "files": [
+        "Table.css",
+        "Table.html",
+        "Table.js"
+      ],
+      "sharedFiles": [
+        "shared/data/collection.js",
+        "shared/data/dates.js",
+        "shared/data/paths.js",
+        "shared/editing/inlineControl.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Table/Table.css": "e94a5b17417e31b0f79df3d9d0498b563cbd234e739b690a644770d1a12ffcba",
+        "Visual/Table/Table.html": "8b2c77c0a6b98057ef9df753a1cfecf2da36c31a5cb513c0dab79fbc9181836f",
+        "Visual/Table/Table.js": "92301a57844c39888fb661e7dd39b027b74ada37c9a924dd0d5cf494b19a2497",
+        "shared/data/collection.js": "65c980619c121d1f0e1e5baf0597434b23bf2ac8cd5cf74009def4a06375df75",
+        "shared/data/dates.js": "68525c7b81178e605c7f164f9ca04f0843f67db688405023140bb1e05adeb561",
+        "shared/data/paths.js": "4e98e6719e7d85e1f4d3ac28bd210062cc49537185ad8238c67695984e23cea2",
+        "shared/editing/inlineControl.js": "de9ed2d7cc46099c1100a888cf39ca6fc62d3945e8acd87fe8086c4938dd13c9",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "43a14636aff3a8dc2a45b07ad4b927e6d0c0ffffaa568b223e6012c42cb32575",
+      "lastChanged": {
+        "commit": "35fbb0f",
+        "date": "2026-10-29",
+        "subject": "test(texts): freeze EN/ES parity and harden the Table operator layer"
+      },
+      "recentChanges": [
+        {
+          "commit": "35fbb0f",
+          "date": "2026-10-29",
+          "subject": "test(texts): freeze EN/ES parity and harden the Table operator layer"
+        },
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "5d34006",
+          "date": "2026-10-28",
+          "subject": "fix(table): build Icon components for named row menu icons"
+        },
+        {
+          "commit": "9597a52",
+          "date": "2026-10-27",
+          "subject": "chore(lint): adopt the shared Slice ESLint config"
+        },
+        {
+          "commit": "9da792a",
+          "date": "2026-10-26",
+          "subject": "feat(service): FetchManager as the HTTP client, QueryService for server state"
+        }
+      ]
+    },
+    "Visual/Tabs": {
+      "name": "Tabs",
+      "category": "Visual",
+      "files": [
+        "Tabs.css",
+        "Tabs.html",
+        "Tabs.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/content/ownership.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Tabs/Tabs.css": "b3a3b7643388e5c366e08a578bbd02c45b555977484bec277daffc867ac385cc",
+        "Visual/Tabs/Tabs.html": "a362eac55808f51b2da0d7c8c43945d933dd94f1395a748cf327027b75c436a9",
+        "Visual/Tabs/Tabs.js": "9dc5570005bffb5dd05d103713e1ef80c738c5c7d72a6df2f872336de20fbe0d",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/content/ownership.js": "b15271b91c27cf157ebca6bf6b97addea3781bc575e5a3c18d1f5c43b1620c20",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "64dcf1dcc7cc322b402492e765f2bc8e4989b4c38d8515e397beec2106e4000b",
+      "lastChanged": {
+        "commit": "d01a5e2",
+        "date": "2026-11-17",
+        "subject": "feat(components): add DockLayout, SplitPane and Grid masonry"
+      },
+      "recentChanges": [
+        {
+          "commit": "d01a5e2",
+          "date": "2026-11-17",
+          "subject": "feat(components): add DockLayout, SplitPane and Grid masonry"
+        },
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "9597a52",
+          "date": "2026-10-27",
+          "subject": "chore(lint): adopt the shared Slice ESLint config"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        }
+      ]
+    },
+    "Visual/Textarea": {
+      "name": "Textarea",
+      "category": "Visual",
+      "files": [
+        "Textarea.css",
+        "Textarea.html",
+        "Textarea.js"
+      ],
+      "sharedFiles": [
+        "shared/props.js",
+        "shared/text/texts.js",
+        "shared/validation/fieldRules.js"
+      ],
+      "fileHashes": {
+        "Visual/Textarea/Textarea.css": "161fbd3006b90c695dda0e773674c74eb04eb318e6636cb878303bd3d42f3a2e",
+        "Visual/Textarea/Textarea.html": "0a08a74a503d52c07934d8ad4a89fefed4743ffcd539da1316921e4858d82a43",
+        "Visual/Textarea/Textarea.js": "a665a6a46e42cd06a43d5dc4f3792bcc606864f10648916b04293d5d2dc17502",
+        "shared/props.js": "544b14669d8963ed12c4c8d18b1560ee1d032fab4bd2528dba082d3b6d346568",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3",
+        "shared/validation/fieldRules.js": "a01fb9378b12eca25f1f2d4d125e7f881792b4addbce92097987e97148625056"
+      },
+      "contentHash": "e98e7b46bdb72a41107fcf4dde9a860f4315912642228188b66c607043b6313a",
+      "lastChanged": {
+        "commit": "9a9581b",
+        "date": "2026-10-25",
+        "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+      },
+      "recentChanges": [
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "64dfc8d",
+          "date": "2026-10-18",
+          "subject": "feat(Textarea): a readonly prop, because disabled is not read-only"
+        },
+        {
+          "commit": "cdd3c55",
+          "date": "2026-10-18",
+          "subject": "style: one control-spacing token, and the floating label that needed it"
+        },
+        {
+          "commit": "491e030",
+          "date": "2026-10-13",
+          "subject": "feat(Form): a layout system, and the hardcoded control margins that broke it"
+        }
+      ]
+    },
+    "Visual/ThemeSelector": {
+      "name": "ThemeSelector",
+      "category": "Visual",
+      "files": [
+        "ThemeSelector.css",
+        "ThemeSelector.html",
+        "ThemeSelector.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/ThemeSelector/ThemeSelector.css": "dee20f43fb78b75330d529a189b6374733051ed7a7f2495256d15f0d092a3c5c",
+        "Visual/ThemeSelector/ThemeSelector.html": "b0efec098c1e94ec299d95de3b1c0259389381073b222bf1e548c9a2b6c370f6",
+        "Visual/ThemeSelector/ThemeSelector.js": "5c20edec98b2eb777c23fae62d34052debe3c94f0d03b744a24e8b7d2d888371",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "0196279f7b62320c68551076990fe2464c1508addc28efe0906ed307c580cc61",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        },
+        {
+          "commit": "2060228",
+          "date": "2026-05-28",
+          "subject": "Unify themes to LIGHT/DARK, add sun/moon ThemeSelector, fix landing routes, add dynamic title route guard"
+        }
+      ]
+    },
+    "Visual/ThemeSwitcher": {
+      "name": "ThemeSwitcher",
+      "category": "Visual",
+      "files": [
+        "ThemeSwitcher.css",
+        "ThemeSwitcher.html",
+        "ThemeSwitcher.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/ThemeSwitcher/ThemeSwitcher.css": "ef7f3bef23039aef9af888d33758d8f05cdfed2298d69a0e2af736daaf3f7b38",
+        "Visual/ThemeSwitcher/ThemeSwitcher.html": "eda557bab8e0185c3419dcb99f9bfe4715bafa089d2762cb8cff0727d22d762f",
+        "Visual/ThemeSwitcher/ThemeSwitcher.js": "366b0dba759fe23c1c594b1b6c70ac4c3541848c28f8302a466eee876b0c4f11",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "54be7b75891a9a0b90762a8e1fa2d443eac83a0f280e070c127974ec9eb4b6ee",
+      "lastChanged": {
+        "commit": "f8e0eec",
+        "date": "2026-10-29",
+        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+      },
+      "recentChanges": [
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        },
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        }
+      ]
+    },
+    "Visual/Timeline": {
+      "name": "Timeline",
+      "category": "Visual",
+      "files": [
+        "Timeline.css",
+        "Timeline.html",
+        "Timeline.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/data/dates.js",
+        "shared/navigation/links.js"
+      ],
+      "fileHashes": {
+        "Visual/Timeline/Timeline.css": "b60ed2a032cf17e00e736a31fa3c8ee0c28acca7fae98862e1b90d2ce125792d",
+        "Visual/Timeline/Timeline.html": "34019d03c00d85cde445128d78a28f4a1aae1e7a73612e8ec69630cfbd2eaccf",
+        "Visual/Timeline/Timeline.js": "d8a7637c0f720e811d8bbe1e7b25f63a93327b8be5a9949545988b7a42950e20",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/data/dates.js": "68525c7b81178e605c7f164f9ca04f0843f67db688405023140bb1e05adeb561",
+        "shared/navigation/links.js": "7a3a9e11b5a720853722b4ad332eff7db23103088f2e496a39d1cc213debc1e7"
+      },
+      "contentHash": "0dd6ca42fff3e5ff4d7af5e6183f18bf6573f066cb36070614454b48d8d2e5f7",
+      "lastChanged": {
+        "commit": "388a5a0",
+        "date": "2026-11-10",
+        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+      },
+      "recentChanges": [
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        }
+      ]
+    },
+    "Visual/Toast": {
+      "name": "Toast",
+      "category": "Visual",
+      "files": [
+        "Toast.css",
+        "Toast.html",
+        "Toast.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/Toast/Toast.css": "1e100c1f51c2825938445fceea23cbb3e82a14d44a04a98b58eee5d7f2c2ca9c",
+        "Visual/Toast/Toast.html": "61528f4c847c82885693524a39363eca89d65df2a70ad61edcf62c285b2cc4fe",
+        "Visual/Toast/Toast.js": "c2bb2d37e64c39361049d60aaf683d8bbcf3eb71cb28714f3dea3362b04c56ef",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "e2c53957e14dd802837a2f6cc3719feade27e7cbdbc2382c29863deac3cb4116",
+      "lastChanged": {
+        "commit": "7eccec2",
+        "date": "2026-12-13",
+        "subject": "chore: mark body-portaled Toast and ToolTip CSS selectors with slice:unscoped"
+      },
+      "recentChanges": [
+        {
+          "commit": "7eccec2",
+          "date": "2026-12-13",
+          "subject": "chore: mark body-portaled Toast and ToolTip CSS selectors with slice:unscoped"
+        },
+        {
+          "commit": "388a5a0",
+          "date": "2026-11-10",
+          "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        },
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        }
+      ]
+    },
+    "Visual/ToolTip": {
+      "name": "ToolTip",
+      "category": "Visual",
+      "files": [
+        "ToolTip.css",
+        "ToolTip.html",
+        "ToolTip.js"
+      ],
+      "sharedFiles": [
+        "shared/tooltip/tooltipCore.js"
+      ],
+      "fileHashes": {
+        "Visual/ToolTip/ToolTip.css": "6aabaa07420dca5b64731d5dc8f1946497cc631cdafb2cee641c057a1f856585",
+        "Visual/ToolTip/ToolTip.html": "5f095e30c8d51ec4a455eb4737caf156de79e629032e1547fc79a86483b12284",
+        "Visual/ToolTip/ToolTip.js": "1e13614b8866478b86dc9a9fcd5c05db32812bb8eea7d716cbd2d3452511997a",
+        "shared/tooltip/tooltipCore.js": "dc6c446ddb3368376a27ae25b6a5c5910777f12e1b3a9f8078e067482916c210"
+      },
+      "contentHash": "802cdd89a1632185e8844869ee7f2bab1d47741f3cbda3b307bdaff7dc43bf64",
+      "lastChanged": {
+        "commit": "7eccec2",
+        "date": "2026-12-13",
+        "subject": "chore: mark body-portaled Toast and ToolTip CSS selectors with slice:unscoped"
+      },
+      "recentChanges": [
+        {
+          "commit": "7eccec2",
+          "date": "2026-12-13",
+          "subject": "chore: mark body-portaled Toast and ToolTip CSS selectors with slice:unscoped"
+        },
+        {
+          "commit": "9a9581b",
+          "date": "2026-10-25",
+          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        },
+        {
+          "commit": "8e98bc4",
+          "date": "2026-10-22",
+          "subject": "refactor: enhance ToolTip and ToolTipProvider documentation"
+        },
+        {
+          "commit": "e3724d9",
+          "date": "2026-10-13",
+          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
+        },
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        }
+      ]
+    },
+    "Visual/TourOverlay": {
+      "name": "TourOverlay",
+      "category": "Visual",
+      "files": [
+        "parts/placement.js",
+        "TourOverlay.css",
+        "TourOverlay.html",
+        "TourOverlay.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/TourOverlay/parts/placement.js": "792fe64108d58521bb571af6553d60381aa5c3dd1112bc04034a16ca0f701c12",
+        "Visual/TourOverlay/TourOverlay.css": "c2fbd8b1fcb0a6e808195d820a816d3e01100b0a5623d9d23fd169eaa7a606c9",
+        "Visual/TourOverlay/TourOverlay.html": "b3553de065d0e5fb5d8c178e1fdb8401af82148dae8d25099436415d5f38d572",
+        "Visual/TourOverlay/TourOverlay.js": "fe4c58f157759fa11f68bce6a02f14029030526eb8b38fddbbc125508bddf2c2",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "74c8d9f444a4effe293c9d89132604b2490591e18a07a77409198b370826149e",
+      "lastChanged": {
+        "commit": "72bb5d0",
+        "date": "2026-11-13",
+        "subject": "feat(components): add TourService, ProgressBar and the unified Stepper"
+      },
+      "recentChanges": [
+        {
+          "commit": "72bb5d0",
+          "date": "2026-11-13",
+          "subject": "feat(components): add TourService, ProgressBar and the unified Stepper"
+        }
+      ]
+    },
+    "Visual/TransferList": {
+      "name": "TransferList",
+      "category": "Visual",
+      "files": [
+        "parts/model.js",
+        "TransferList.css",
+        "TransferList.html",
+        "TransferList.js"
+      ],
+      "sharedFiles": [
+        "shared/content/nodes.js",
+        "shared/content/ownership.js",
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/TransferList/parts/model.js": "034560b068d76f4a0c5ece3baef9e1a15f112dbe16cd5f28552e81e54042cdc5",
+        "Visual/TransferList/TransferList.css": "fd65d518904a33b9683fe43d3520231c36caf3ca67a874f75df6aa9e5479c31e",
+        "Visual/TransferList/TransferList.html": "fac24a2e389042c8d9c28fb3a535f0c8efab2edbb801ccd628b1b66df6d1b649",
+        "Visual/TransferList/TransferList.js": "53615b6a2170948e66819ab3e7507d6d7b0f27d77bb15044e09210479ccb81c0",
+        "shared/content/nodes.js": "a3f4853aa63bd429f382a7925f7b9afcfa6fa8a786ae8d11b70a20bb69bedbb8",
+        "shared/content/ownership.js": "b15271b91c27cf157ebca6bf6b97addea3781bc575e5a3c18d1f5c43b1620c20",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "639bed295d75b941781fa46032e8e744ae1d1588b733862d727774833cf05925",
+      "lastChanged": {
+        "commit": "c43ca58",
+        "date": "2026-11-18",
+        "subject": "feat(transfer-list): add compact density variant"
+      },
+      "recentChanges": [
+        {
+          "commit": "c43ca58",
+          "date": "2026-11-18",
+          "subject": "feat(transfer-list): add compact density variant"
+        },
+        {
+          "commit": "f647572",
+          "date": "2026-11-17",
+          "subject": "feat(components): add OverflowList and TransferList"
+        }
+      ]
+    },
+    "Visual/TreeItem": {
+      "name": "TreeItem",
+      "category": "Visual",
+      "files": [
+        "TreeItem.css",
+        "TreeItem.html",
+        "TreeItem.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/TreeItem/TreeItem.css": "8118226009f704865fed9187df242b076f5c0f12801d8598e1f2412b4999ca37",
+        "Visual/TreeItem/TreeItem.html": "f75ed8bc60009297a5b8d23bf0b4becc20e0664854a2db1a83e85a492f0cc900",
+        "Visual/TreeItem/TreeItem.js": "1defe7353b7991113552b9b084737956d2e61c964ca9eb39351ff9cec0c6d4d3"
+      },
+      "contentHash": "6d51620a8522d41b573752db8db0077f9a87ce2a030fdafb08b9181ee2646add",
+      "lastChanged": {
+        "commit": "a0f715e",
+        "date": "2026-10-14",
+        "subject": "feat(TreeView): a way to be SHOWN expanded, not only navigated to"
+      },
+      "recentChanges": [
+        {
+          "commit": "a0f715e",
+          "date": "2026-10-14",
+          "subject": "feat(TreeView): a way to be SHOWN expanded, not only navigated to"
+        },
+        {
+          "commit": "7f40e46",
+          "date": "2026-10-14",
+          "subject": "fix(TreeItem): the caret drew nothing when the app stylesheet is absent"
+        },
+        {
+          "commit": "c2cfb33",
+          "date": "2026-10-14",
+          "subject": "fix(TreeView): a branch named `children` silently deleted itself"
+        },
+        {
+          "commit": "4d92149",
+          "date": "2026-06-11",
+          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        },
+        {
+          "commit": "b0c8f63",
+          "date": "2026-06-09",
+          "subject": "feat: add tooltipprovider, enhance components styling and change app pattern to app  shell"
+        }
+      ]
+    },
+    "Visual/TreeView": {
+      "name": "TreeView",
+      "category": "Visual",
+      "files": [
+        "TreeView.css",
+        "TreeView.html",
+        "TreeView.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/TreeView/TreeView.css": "51ad16227a335a172212ee19fbef14ffc10c26bab83fe94ba8f87826a4fa4d83",
+        "Visual/TreeView/TreeView.html": "e5e8af1f244c5078f27a2c6f8a1bde58cbb2ee6c42791ad1a2bcbf925619a981",
+        "Visual/TreeView/TreeView.js": "f0df086df43287e4f16e66a9411e729f28cccf27e1e38d9b41c24f2d0cd0825b",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "8792123f3e54865b279cd84725ccc95c8228fe5f016df5c2dda2c67cb1763863",
+      "lastChanged": {
+        "commit": "e8b6a15",
+        "date": "2026-11-18",
+        "subject": "fix(TreeView): keep the list scroll position when the router re-mounts the page"
+      },
+      "recentChanges": [
+        {
+          "commit": "e8b6a15",
+          "date": "2026-11-18",
+          "subject": "fix(TreeView): keep the list scroll position when the router re-mounts the page"
+        },
+        {
+          "commit": "f8e0eec",
+          "date": "2026-10-29",
+          "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        },
+        {
+          "commit": "6ac4ff7",
+          "date": "2026-10-28",
+          "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        },
+        {
+          "commit": "4885ad0",
+          "date": "2026-10-22",
+          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        },
+        {
+          "commit": "a0f715e",
+          "date": "2026-10-14",
+          "subject": "feat(TreeView): a way to be SHOWN expanded, not only navigated to"
+        }
+      ]
+    },
+    "Visual/UpdateProbe": {
+      "name": "UpdateProbe",
+      "category": "Visual",
+      "files": [
+        "UpdateProbe.css",
+        "UpdateProbe.html",
+        "UpdateProbe.js"
+      ],
+      "sharedFiles": [],
+      "fileHashes": {
+        "Visual/UpdateProbe/UpdateProbe.css": "b5e68804aa4ca79237e666f4d47c26f69316befe45cb28ea6707c84bc2bee618",
+        "Visual/UpdateProbe/UpdateProbe.html": "71c885486538ef4620f9819fa40b4bdc6f936a70b9a6fd80883e257cff2f9d8d",
+        "Visual/UpdateProbe/UpdateProbe.js": "657a0b6b6b9e7f55804a5961271fcd8190402fad3a581703817e88be1bbc8c74"
+      },
+      "contentHash": "d38b0d34f49f609cc5c5ffaaed7f276e4a9de99ed2528c7e18fe1a275ab54fc4",
+      "lastChanged": {
+        "commit": "2b93598",
+        "date": "2026-06-22",
+        "subject": "feat: add support for update method calling in components instead of setters for async changes"
+      },
+      "recentChanges": [
+        {
+          "commit": "2b93598",
+          "date": "2026-06-22",
+          "subject": "feat: add support for update method calling in components instead of setters for async changes"
+        }
+      ]
+    }
+  }
+}
