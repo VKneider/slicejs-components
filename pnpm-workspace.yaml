@@ -5,3 +5,5 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - slicejs-cli
   - slicejs-web-framework
+  - slicejs-cli@4.8.0
+  - slicejs-web-framework@4.5.0
