@@ -30,6 +30,8 @@
  * second call would capture the first override as "the original" and `clear()`
  * would restore a custom theme instead of the real one.
  */
+import { hexToHsv } from '../../shared/color/hex.js';
+
 export default class ThemeOverride {
 
    static EVENT = 'themeoverridechanged';
@@ -188,8 +190,28 @@ export default class ThemeOverride {
          // Appended last so it wins over the theme's own <style> by order.
          document.head.appendChild(this._styleEl);
       }
-      const body = Array.from(this._applied, ([prop, value]) => `  ${prop}: ${value};`).join('\n');
-      this._styleEl.textContent = `:root {\n${body}\n}\n`;
+      const rootLines = Array.from(this._applied, ([prop, value]) => `  ${prop}: ${value};`);
+      if (this._applied.has('--slice-density')) {
+         rootLines.push(
+            '  --slice-control-height-sm: calc(2rem * var(--slice-density));',
+            '  --slice-control-height-md: calc(2.5rem * var(--slice-density));',
+            '  --slice-control-height-lg: calc(3rem * var(--slice-density));'
+         );
+      }
+
+      const blur = this._applied.get('--slice-surface-blur');
+      const hasGlass = Boolean(blur && blur !== 'none');
+      let extraCss = '';
+      if (hasGlass) {
+         const bg = this._applied.get('--primary-background-color') || '';
+         const hsv = hexToHsv(bg);
+         const isDark = Boolean(hsv && hsv.v <= 0.5);
+         extraCss = isDark
+            ? `\nbody {\n  background:\n    radial-gradient(at 14% 12%, rgb(124 58 237 / 0.34) 0px, transparent 50%),\n    radial-gradient(at 86% 18%, rgb(6 182 212 / 0.28) 0px, transparent 48%),\n    radial-gradient(at 72% 86%, rgb(236 72 153 / 0.22) 0px, transparent 50%),\n    radial-gradient(at 18% 82%, rgb(16 185 129 / 0.20) 0px, transparent 48%),\n    var(--primary-background-color);\n  background-attachment: fixed;\n}\n`
+            : `\nbody {\n  background:\n    radial-gradient(at 15% 15%, rgb(167 139 250 / 0.32) 0px, transparent 52%),\n    radial-gradient(at 85% 20%, rgb(56 189 248 / 0.30) 0px, transparent 50%),\n    radial-gradient(at 70% 85%, rgb(244 114 182 / 0.24) 0px, transparent 52%),\n    radial-gradient(at 18% 82%, rgb(45 212 191 / 0.24) 0px, transparent 50%),\n    var(--primary-background-color);\n  background-attachment: fixed;\n}\n`;
+      }
+
+      this._styleEl.textContent = `:root {\n${rootLines.join('\n')}\n}\n${extraCss}`;
    }
 
    _persist() {
@@ -227,5 +249,9 @@ export default class ThemeOverride {
          })
       );
    }
+}
+
+if (typeof window !== 'undefined') {
+   window.ThemeOverride = ThemeOverride;
 }
 

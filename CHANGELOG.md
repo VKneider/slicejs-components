@@ -2,6 +2,26 @@
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-23
+
+### Added
+
+- **New Visual & Service components:** added `Image`, `ImageCompare`, `ImageCropper`, `PinInput`,
+  `SignaturePad`, `SwipeActionItem`, `BroadcastService`, `GestureService`, `IdleService`,
+  `MediaCaptureService`, `NetworkStatusService`, `PullToRefreshService`, `TaskQueueService`,
+  `UndoRedoService`, `ViewportService`, and `WebCapabilitiesService` with full documentation pages
+  and OG cards.
+- **Three-tier responsive Token Design System:** rolled out Tier 1 system (`--slice-*`), Tier 2
+  family (`--slice-field/action/overlay-*`), and Tier 3 component hook tokens across Visual
+  components, starter themes, `ThemeCreator` / `ThemeOverride`, and `DESIGN_SYSTEM.md` with
+  `@media (pointer: coarse)` touch/iOS ergonomics and `--slice-density` scaling.
+- **`MultiRoute` `parentPath` & `routes.js` `children` integration:** `MultiRoute` can now
+  resolve child routes directly from `slice.router.getChildRoutes(parentPath)` (including index
+  child routes `path: ''`) for single-source-of-truth App Shell routing, with updated
+  `MultiRoute` and `Route` documentation.
+- Refreshed `agent/docs-manifest.json`, `agent/registry-manifest.json`, and
+  `agent/CHANGELOG.components.md` across all 107 registry components.
+
 ## [2.1.0] - 2026-12-14
 
 ### Added

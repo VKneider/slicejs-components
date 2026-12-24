@@ -1,58 +1,106 @@
 :root {
-  /* Tipografia con mayor contraste */
+  /* =========================================================================
+     TIER 1 — REQUIRED THEME COLOR TOKENS (15) & SEMANTIC COMPANIONS
+     ========================================================================= */
+
+  /* Typography colors */
   --font-primary-color: #1a0b2e;
   --font-secondary-color: #6b46c1;
 
-  /** Primary - Purpura electrico mas vibrante **/
+  /** Primary - Vibrant electric purple **/
   --primary-color: #9333ea;
   --primary-color-rgb: 147, 51, 234;
   --primary-background-color: #fefbff;
   --primary-color-contrast: #ffffff;
   --primary-color-shade: #7c3aed;
 
-  /** Secondary - Azul cielo vibrante **/
+  /** Secondary - Vibrant sky cyan **/
   --secondary-color: #0891b2;
   --secondary-color-rgb: 8, 145, 178;
   --secondary-background-color: #f0f9ff;
   --secondary-color-contrast: #ffffff;
 
-  /** Tertiary - Azul cian vibrante **/
+  /** Tertiary surface **/
   --tertiary-background-color: #f0f4ff;
 
-  /** Success - Verde mas intenso **/
+  /** Status colors **/
   --success-color: #059669;
-
-  /** Info - Azul. Distinct hue band: success sits at ~160deg, this at ~215deg. */
-  --info-color: #60a5fa;
   --success-contrast: #ffffff;
 
-  /** Warning - Naranja ambar **/
+  /** Info - Blue. Distinct hue band: success sits at ~160deg, this at ~215deg. */
+  --info-color: #60a5fa;
+  --info-contrast: #0b1f3a;
+
   --warning-color: #d97706;
   --warning-contrast: #ffffff;
 
-  /** Danger - Rojo mas intenso **/
   --danger-color: #dc2626;
   --danger-contrast: #ffffff;
 
-  /** Medium - Gris con toque purpura mas contrastante **/
+  /** Neutral & disabled **/
   --medium-color: #6b7280;
   --medium-contrast: #ffffff;
-
-  /** Disabled **/
   --disabled-color: #d1d5db;
 
+  /**
+   * Readable tones: the version of each status colour that clears 4.5:1 as TEXT
+   * against that colour's own low-alpha tint, on THIS theme's surface.
+   *
+   *   --<token>-shade     a BORDER / surface tone (--primary-color-shade).
+   *   --<token>-readable  the TEXT tone on tinted surfaces (Badge, Alert, Chip).
+   *
+   * Percentages are measured minimums with margin, toward black on light surfaces:
+   *   --primary-color-readable   88%  <- --primary-color
+   *   --success-color-readable   72%  <- --success-color
+   *   --warning-color-readable   66%  <- --warning-color
+   *   --danger-color-readable    84%  <- --danger-color
+   *   --info-color-readable      64%  <- --info-color
+   */
+  --primary-color-readable: color-mix(in srgb, var(--primary-color) 88%, #000);
+  --success-color-readable: color-mix(in srgb, var(--success-color) 72%, #000);
+  --warning-color-readable: color-mix(in srgb, var(--warning-color) 66%, #000);
+  --danger-color-readable: color-mix(in srgb, var(--danger-color) 84%, #000);
+  --info-color-readable: color-mix(in srgb, var(--info-color) 64%, #000);
 
-  /** Shadow tokens **/
+  /* =========================================================================
+     TIER 1 — SYSTEM STRUCTURAL TOKENS (--slice-*)
+     See docs/TOKEN-DESIGN-SYSTEM.md and COMPONENT_API_STANDARDS.md §11.
+     ========================================================================= */
+
+  /** Surfaces **/
+  --slice-surface: var(--primary-background-color);
+  --slice-surface-raised: var(--primary-background-color);
+  --slice-surface-subtle: var(--secondary-background-color);
+  --slice-scrim: rgb(10 6 20 / 0.5);
+  --slice-surface-blur: none;
+
+  /** Borders **/
+  --slice-border-width: var(--slice-border, 1px);
+  --slice-border-raised: rgba(var(--primary-color-rgb), 0.16);
+  --slice-border-color: var(--slice-border-raised);
+  --slice-border-color-strong: rgba(var(--primary-color-rgb), 0.32);
+  --slice-border-color-subtle: color-mix(in srgb, var(--font-primary-color) 10%, transparent);
+
+  /** Radii (5-step semantic scale + full) **/
+  --slice-radius-xs: 4px;
+  --slice-radius-sm: 6px;
+  --slice-radius-md: var(--border-radius-slice, 8px);
+  --slice-radius-lg: 12px;
+  --slice-radius-xl: 16px;
+  --slice-radius-full: 9999px;
 
   /**
    * Elevation scale.
+   * Tinted with the palette rather than neutral black, so a shadow reads as
+   * part of the theme instead of sitting on top of it.
    *
-   * Tinted with the palette rather than neutral black, so a shadow reads as part of the theme instead of sitting on top of it.
-   *
-   *   --slice-shadow-sm  resting surfaces that do not float (cards, inputs)
+   *   --slice-shadow-xs  micro-elevation (thumbs, segmented active, subtle buttons)
+   *   --slice-shadow-sm  resting surfaces that do not float (cards, forms)
    *   --slice-shadow-md  floating surfaces (menus, popovers, tooltips, toasts)
-   *   --slice-shadow-lg  top-level overlays (modal, bottom nav)
+   *   --slice-shadow-lg  top-level overlays (modal, datepicker, bottom nav)
    */
+  --slice-shadow-xs:
+    0 1px 2px rgba(var(--primary-color-rgb), 0.08);
   --slice-shadow-sm:
     0 1px 2px rgba(var(--primary-color-rgb), 0.06),
     0 2px 8px rgba(var(--primary-color-rgb), 0.10);
@@ -63,68 +111,135 @@
     0 8px 24px rgba(var(--primary-color-rgb), 0.16),
     0 24px 60px -16px rgba(var(--primary-color-rgb), 0.24);
 
-  /**
-   * Floating surfaces. A menu, a dropdown and a popover are the SAME concept,
-   * and they used to pick different backgrounds and different black shadows —
-   * which is how DropDown ended up light-blue in a purple theme.
-   */
-  --slice-surface-raised: var(--primary-background-color);
-  --slice-border-raised: rgba(var(--primary-color-rgb), 0.16);
-
   /** Back-compat alias: Card predates the scale. */
   --card-shadow: var(--slice-shadow-sm);
 
-  /**
-   * Readable shade of each status colour — the one that clears 4.5:1 against
-   * that colour's own tint, on THIS theme's surface.
-   *
-   * The direction differs per theme and that is the whole point: Badge darkens
-   * toward black in light mode and lightens toward white in dark, because
-   * DARK.css ships status colours that are already light. Deriving the shade
-   * from the token (rather than hardcoding hexes in the component) means a
-   * palette change carries the badge with it, and the contrast spec runs
-   * against both themes so a regression has nowhere to hide.
-   *
-   /**
-    * Readable tones: the version of each status colour that clears 4.5:1 as TEXT
-    * against that colour's own low-alpha tint, on THIS theme's surface.
-    *
-    * Two roles hang off a status colour, and the suffix is what keeps them apart:
-    *
-    *   --<token>-shade     a BORDER / surface tone. Only --primary-color-shade
-    *                       exists; it is Required by COMPONENT_API_STANDARDS §11 and
-    *                       is used in ~40 declarations across 15 components. It is
-    *                       NOT a text colour, and the two are not interchangeable:
-    *                       --primary-color-shade is #2e2040 in dark, unusable as
-    *                       text on a dark tint.
-    *   --<token>-readable  the TEXT tone. Read by Badge and anything else that tints
-    *                       a background rather than filling it.
-    *
-    * The direction differs per theme, and that is the whole point. A light theme
-    * darkens toward black; a dark theme LIGHTENS toward white, because its status
-    * colours are already light and darkening them produced a mid-tone with no
-    * contrast on a dark surface.
-    *
-    * Percentages are measured minimums with margin, toward black:
-    *   --primary-color-readable   88%  <- --primary-color
-    *   --success-color-readable   72%  <- --success-color
-    *   --warning-color-readable   66%  <- --warning-color
-    *   --danger-color-readable    84%  <- --danger-color
-    *   --info-color-readable      64%  <- --info-color
-    *
-    * info is the one that needed re-sweeping per theme: DARK wants a DARKER blue
-    * than LIGHT, because that palette's statuses are already bright, so the hue has
-    * to separate by lightness as well. Both were swept against the real page
-    * background rather than derived from the raw token.
-    *
-    * There is no --accent-color. It measured at 3deg of hue and 1.52:1 from
-    * --secondary-color — a duplicate rather than a third colour — and in the wild
-    * "accent" already means the brand, which --primary-color is here. Do not
-    * reintroduce it as a second brand tier.
-    */
-  --primary-color-readable: color-mix(in srgb, var(--primary-color) 88%, #000);
-  --success-color-readable: color-mix(in srgb, var(--success-color) 72%, #000);
-  --warning-color-readable: color-mix(in srgb, var(--warning-color) 66%, #000);
-  --danger-color-readable: color-mix(in srgb, var(--danger-color) 84%, #000);
-  --info-color-readable: color-mix(in srgb, var(--info-color) 64%, #000);
+  /** Responsive control rhythm (desktop / fine pointer baseline: 32 / 40 / 48px) **/
+  --slice-density: 1;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.625rem;
+  --slice-control-px-md: 0.75rem;
+  --slice-control-px-lg: 1rem;
+  --slice-control-gap-sm: 0.375rem;
+  --slice-control-gap-md: 0.5rem;
+  --slice-control-gap-lg: 0.625rem;
+  --slice-control-font-sm: 0.8125rem;
+  --slice-control-font-md: 0.875rem;
+  --slice-control-font-lg: 1rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2rem;
+
+  /** Container rhythm **/
+  --slice-gutter: clamp(0.75rem, 2vw, 1.5rem);
+  --slice-surface-pad-sm: 0.75rem;
+  --slice-surface-pad-md: 1rem;
+  --slice-surface-pad-lg: 1.5rem;
+
+  /** Typography **/
+  --slice-font-sans: var(--font-family, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --slice-font-display: var(--slice-font-sans);
+  --slice-font-mono: var(--font-family-code, ui-monospace, "Cascadia Code", Consolas, monospace);
+  --slice-text-xs: 0.75rem;
+  --slice-text-sm: 0.8125rem;
+  --slice-text-md: 0.875rem;
+  --slice-text-lg: 1rem;
+  --slice-text-heading: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --slice-font-weight-medium: 500;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+
+  /** Focus & states **/
+  --slice-focus-ring-color: var(--primary-color);
+  --slice-focus-ring-width: 2px;
+  --slice-focus-ring-offset: 2px;
+  --slice-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--slice-focus-ring-color) 22%, transparent);
+  --slice-disabled-opacity: 0.55;
+
+  /** Motion **/
+  --slice-duration-fast: 120ms;
+  --slice-duration-base: 200ms;
+  --slice-duration-slow: 300ms;
+  --slice-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /** Z-index layers **/
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+
+  /* =========================================================================
+     TIER 2 — FAMILY TOKENS (Fields, Actions, Overlays)
+     Only non-passthrough defaults live on :root. Pass-through family hooks
+     (--slice-field-bg, --slice-field-border-width, --slice-field-border-color,
+     --slice-field-border-hover, --slice-field-border-focus, --slice-field-radius,
+     --slice-field-focus-shadow, --slice-action-border-width, --slice-action-radius,
+     --slice-overlay-bg, --slice-overlay-border-width, --slice-overlay-border-color,
+     --slice-overlay-radius, --slice-overlay-shadow) stay intentionally unset on
+     :root so Tier 1 overrides cascade cleanly into subtrees (e.g. ThemeCreator
+     previews), while themes can still set any Tier 2 hook directly to diverge.
+     ========================================================================= */
+
+  /** Fields **/
+  --slice-field-shadow: none;
+
+  /** Actions (Button, DropDown trigger, Pagination buttons) **/
+  --slice-action-border-color: transparent;
+  --slice-action-shadow: none;
+  --slice-action-shadow-hover: none;
+  --slice-action-shadow-active: none;
+  --slice-action-hover-transform: none;
+  --slice-action-active-transform: translateY(2px);
+  --slice-action-ripple-display: block;
+}
+
+/* Subtree density scopes (`data-slice-density="compact"|"comfortable"` or custom `--slice-density`) */
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+
+[data-slice-density="compact"] {
+  --slice-density: 0.875;
+}
+
+[data-slice-density="comfortable"] {
+  --slice-density: 1.1;
+}
+
+/* Touch / coarse pointer ergonomics (Apple HIG 44pt, WCAG 2.2 AAA, iOS 16px floor) */
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.75rem;
+    --slice-control-px-md: 0.875rem;
+    --slice-control-px-lg: 1.125rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+/* Compact viewport surface spacing */
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 0.875rem;
+    --slice-surface-pad-lg: 1.125rem;
+  }
+}
+
+/* Motion accessibility at the token layer */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
 }

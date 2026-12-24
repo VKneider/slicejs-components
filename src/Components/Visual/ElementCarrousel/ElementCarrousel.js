@@ -19,9 +19,6 @@ import { texts } from '../../shared/text/texts.js';
 // Tab never lands on something you cannot see.
 
 const DEFAULT_INTERVAL = 5000;
-const ARROWS = ['overlay', 'outside', 'none'];
-const INDICATORS = ['dots', 'count', 'thumbnails', 'none'];
-const ALIGNS = ['start', 'center'];
 const NARROW = 480;
 
 const TEXTS = {
@@ -59,11 +56,11 @@ export default class ElementCarrousel extends HTMLElement {
       perView: { type: 'any', default: 1 },
       gap: { type: 'number', default: 16 },
       peek: { type: 'number', default: 0 },
-      align: { type: 'string', default: 'start', allowedValues: ALIGNS },
+      align: { type: 'string', default: 'start', allowedValues: ['start', 'center'] },
       loop: { type: 'boolean', default: false },
       autoplay: { type: 'any', default: false },
-      arrows: { type: 'string', default: 'overlay', allowedValues: ARROWS },
-      indicators: { type: 'string', default: 'dots', allowedValues: INDICATORS },
+      arrows: { type: 'string', default: 'overlay', allowedValues: ['overlay', 'outside', 'none'] },
+      indicators: { type: 'string', default: 'dots', allowedValues: ['dots', 'count', 'thumbnails', 'none'] },
       // (slide, index) => Node, for indicators: 'thumbnails'
       thumbnail: { type: 'function', default: null },
       startIndex: { type: 'number', default: 0 },
@@ -222,7 +219,11 @@ export default class ElementCarrousel extends HTMLElement {
    set peek(value) { this._peek = Math.max(0, Number(value) || 0); this._ready && this._layout(); }
 
    get align() { return this._align; }
-   set align(value) { this._align = ALIGNS.includes(value) ? value : 'start'; this._ready && this._layout(); }
+   set align(value) {
+      const { allowedValues, default: fallback } = ElementCarrousel.props.align;
+      this._align = allowedValues.includes(value) ? value : fallback;
+      this._ready && this._layout();
+   }
 
    get loop() { return this._loop; }
    set loop(value) { this._loop = value === true; this._ready && this._syncControls(); }
@@ -238,11 +239,16 @@ export default class ElementCarrousel extends HTMLElement {
    }
 
    get arrows() { return this._arrows; }
-   set arrows(value) { this._arrows = ARROWS.includes(value) ? value : 'overlay'; this._ready && this._applyLooks(); }
+   set arrows(value) {
+      const { allowedValues, default: fallback } = ElementCarrousel.props.arrows;
+      this._arrows = allowedValues.includes(value) ? value : fallback;
+      this._ready && this._applyLooks();
+   }
 
    get indicators() { return this._indicators; }
    set indicators(value) {
-      this._indicators = INDICATORS.includes(value) ? value : 'dots';
+      const { allowedValues, default: fallback } = ElementCarrousel.props.indicators;
+      this._indicators = allowedValues.includes(value) ? value : fallback;
       if (this._ready) {
          this._applyLooks();
          this._renderIndicators();

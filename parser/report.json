@@ -29,6 +29,10 @@
       "component": "BreadcrumbsDocumentation"
     },
     {
+      "filePath": "src/markdown/broadcast-service.md",
+      "component": "BroadcastServiceDocumentation"
+    },
+    {
       "filePath": "src/markdown/button.md",
       "component": "ButtonDocumentation"
     },
@@ -129,6 +133,10 @@
       "component": "FormDocumentation"
     },
     {
+      "filePath": "src/markdown/gesture-service.md",
+      "component": "GestureServiceDocumentation"
+    },
+    {
       "filePath": "src/markdown/grid.md",
       "component": "GridDocumentation"
     },
@@ -141,6 +149,10 @@
       "component": "DataAndLoadingDocumentation"
     },
     {
+      "filePath": "src/markdown/guides/design-tokens.md",
+      "component": "DesignTokensDocumentation"
+    },
+    {
       "filePath": "src/markdown/heatmap.md",
       "component": "HeatmapDocumentation"
     },
@@ -151,6 +163,22 @@
     {
       "filePath": "src/markdown/icon.md",
       "component": "IconDocumentation"
+    },
+    {
+      "filePath": "src/markdown/idle-service.md",
+      "component": "IdleServiceDocumentation"
+    },
+    {
+      "filePath": "src/markdown/image-compare.md",
+      "component": "ImageCompareDocumentation"
+    },
+    {
+      "filePath": "src/markdown/image-cropper.md",
+      "component": "ImageCropperDocumentation"
+    },
+    {
+      "filePath": "src/markdown/image.md",
+      "component": "ImageDocumentation"
     },
     {
       "filePath": "src/markdown/indexed-db-manager.md",
@@ -189,6 +217,10 @@
       "component": "MarqueeDocumentation"
     },
     {
+      "filePath": "src/markdown/media-capture-service.md",
+      "component": "MediaCaptureServiceDocumentation"
+    },
+    {
       "filePath": "src/markdown/mega-menu.md",
       "component": "MegaMenuDocumentation"
     },
@@ -209,6 +241,10 @@
       "component": "NavbarDocumentation"
     },
     {
+      "filePath": "src/markdown/network-status-service.md",
+      "component": "NetworkStatusServiceDocumentation"
+    },
+    {
       "filePath": "src/markdown/not-found.md",
       "component": "NotFoundDocumentation"
     },
@@ -225,8 +261,16 @@
       "component": "MarkdownParserRulesDocumentation"
     },
     {
+      "filePath": "src/markdown/pin-input.md",
+      "component": "PinInputDocumentation"
+    },
+    {
       "filePath": "src/markdown/progress-bar.md",
       "component": "ProgressBarDocumentation"
+    },
+    {
+      "filePath": "src/markdown/pull-to-refresh-service.md",
+      "component": "PullToRefreshServiceDocumentation"
     },
     {
       "filePath": "src/markdown/query-service.md",
@@ -273,6 +317,10 @@
       "component": "SideMenuDocumentation"
     },
     {
+      "filePath": "src/markdown/signature-pad.md",
+      "component": "SignaturePadDocumentation"
+    },
+    {
       "filePath": "src/markdown/skeleton-service.md",
       "component": "SkeletonServiceDocumentation"
     },
@@ -293,6 +341,10 @@
       "component": "StorageServiceDocumentation"
     },
     {
+      "filePath": "src/markdown/swipe-action-item.md",
+      "component": "SwipeActionItemDocumentation"
+    },
+    {
       "filePath": "src/markdown/switch.md",
       "component": "SwitchDocumentation"
     },
@@ -303,6 +355,10 @@
     {
       "filePath": "src/markdown/tabs.md",
       "component": "TabsDocumentation"
+    },
+    {
+      "filePath": "src/markdown/task-queue-service.md",
+      "component": "TaskQueueServiceDocumentation"
     },
     {
       "filePath": "src/markdown/textarea.md",
@@ -349,8 +405,20 @@
       "component": "TreeViewDocumentation"
     },
     {
+      "filePath": "src/markdown/undo-redo-service.md",
+      "component": "UndoRedoServiceDocumentation"
+    },
+    {
       "filePath": "src/markdown/unsaved-changes-guard.md",
       "component": "UnsavedChangesGuardDocumentation"
+    },
+    {
+      "filePath": "src/markdown/viewport-service.md",
+      "component": "ViewportServiceDocumentation"
+    },
+    {
+      "filePath": "src/markdown/web-capabilities-service.md",
+      "component": "WebCapabilitiesServiceDocumentation"
     }
   ],
   "validationErrors": [],

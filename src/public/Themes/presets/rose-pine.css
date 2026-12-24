@@ -1,0 +1,149 @@
+/* ============================================================================
+   Slice.js Reskin Preset: Rosé Pine (dark mode)
+   Category: developer | Structural style: warm-craft
+   Low-fatigue nocturnal plum with warm rose, iris & foam accents
+   100% pure CSS tokens — drop into Themes/ and reference in sliceConfig.json.
+   ============================================================================ */
+:root {
+  --font-primary-color: #e0def4;
+  --font-secondary-color: #908caa;
+  --primary-color: #ebbcba;
+  --primary-color-rgb: 235, 188, 186;
+  --primary-background-color: #191724;
+  --primary-color-contrast: #191724;
+  --primary-color-shade: #d9a4a2;
+  --secondary-color: #c4a7e7;
+  --secondary-color-rgb: 196, 167, 231;
+  --secondary-background-color: #1f1d2e;
+  --secondary-color-contrast: #191724;
+  --tertiary-background-color: #26233a;
+  --success-color: #9ccfd8;
+  --success-contrast: #000000;
+  --info-color: #38bdf8;
+  --info-contrast: #041c2c;
+  --warning-color: #f6c177;
+  --warning-contrast: #000000;
+  --danger-color: #eb6f92;
+  --danger-contrast: #000000;
+  --medium-color: #6e6a86;
+  --medium-contrast: #ffffff;
+  --disabled-color: #403d52;
+  --primary-color-readable: #f2cecc;
+  --success-color-readable: #b5dee6;
+  --warning-color-readable: #f8d29c;
+  --danger-color-readable: #f294af;
+  --info-color-readable: color-mix(in srgb, var(--info-color) 88%, #fff);
+  --slice-surface: var(--primary-background-color);
+  --slice-surface-raised: #1f1d2e;
+  --slice-surface-subtle: #26233a;
+  --slice-scrim: rgb(0 0 0 / 0.68);
+  --slice-surface-blur: none;
+  --slice-border-width: var(--slice-border, 1px);
+  --slice-border-raised: rgba(var(--primary-color-rgb), 0.28);
+  --slice-border-color: #312e45;
+  --slice-border-color-strong: #ebbcba;
+  --slice-border-color-subtle: color-mix(in srgb, var(--font-primary-color) 12%, transparent);
+  --slice-radius-xs: 4px;
+  --slice-radius-sm: 8px;
+  --slice-radius-md: 10px;
+  --slice-radius-lg: 14px;
+  --slice-radius-xl: 20px;
+  --slice-radius-full: 9999px;
+  --slice-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.40);
+  --slice-shadow-sm: 0 2px 10px rgb(44 24 16 / 0.07);
+  --slice-shadow-md: 0 8px 24px rgb(10 9 18 / 0.65);
+  --slice-shadow-lg: 0 8px 24px rgb(0 0 0 / 0.56), 0 24px 60px -16px rgb(0 0 0 / 0.68);
+  --card-shadow: var(--slice-shadow-sm);
+  --slice-density: 1.02;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.625rem;
+  --slice-control-px-md: 0.75rem;
+  --slice-control-px-lg: 1rem;
+  --slice-control-gap-sm: 0.375rem;
+  --slice-control-gap-md: 0.5rem;
+  --slice-control-gap-lg: 0.625rem;
+  --slice-control-font-sm: 0.8125rem;
+  --slice-control-font-md: 0.875rem;
+  --slice-control-font-lg: 1rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2rem;
+  --slice-gutter: clamp(0.75rem, 2vw, 1.5rem);
+  --slice-surface-pad-sm: 0.75rem;
+  --slice-surface-pad-md: 1rem;
+  --slice-surface-pad-lg: 1.5rem;
+  --slice-font-sans: var(--font-family, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --slice-font-display: Georgia, "Times New Roman", serif;
+  --slice-font-mono: var(--font-family-code, ui-monospace, "Cascadia Code", Consolas, monospace);
+  --slice-text-xs: 0.75rem;
+  --slice-text-sm: 0.8125rem;
+  --slice-text-md: 0.875rem;
+  --slice-text-lg: 1rem;
+  --slice-text-heading: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --slice-font-weight-medium: 500;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+  --slice-focus-ring-color: var(--primary-color);
+  --slice-focus-ring-width: 2px;
+  --slice-focus-ring-offset: 2px;
+  --slice-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--slice-focus-ring-color) 22%, transparent);
+  --slice-disabled-opacity: 0.55;
+  --slice-duration-fast: 120ms;
+  --slice-duration-base: 200ms;
+  --slice-duration-slow: 300ms;
+  --slice-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+  --slice-field-shadow: none;
+  --slice-action-border-color: transparent;
+  --slice-action-shadow: none;
+  --slice-action-shadow-hover: none;
+  --slice-action-shadow-active: none;
+  --slice-action-hover-transform: none;
+  --slice-action-active-transform: translateY(2px);
+  --slice-action-ripple-display: none;
+  --slice-field-bg: #151320;
+}
+
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+[data-slice-density="compact"] { --slice-density: 0.875; }
+[data-slice-density="comfortable"] { --slice-density: 1.1; }
+
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.75rem;
+    --slice-control-px-md: 0.875rem;
+    --slice-control-px-lg: 1.125rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 0.875rem;
+    --slice-surface-pad-lg: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
+}

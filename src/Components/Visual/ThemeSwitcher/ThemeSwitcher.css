@@ -1,8 +1,33 @@
 slice-theme-switcher {
+  --slice-theme-switcher-height: var(--slice-control-height-sm, 2rem);
+  --slice-theme-switcher-menu-height: var(--slice-control-height-md, 2.5rem);
+  --slice-theme-switcher-bg: var(--slice-surface-subtle, var(--secondary-background-color, #f4f4f6));
+  --slice-theme-switcher-menu-bg: var(--slice-overlay-bg, transparent);
+  --slice-theme-switcher-menu-hover-bg: var(--slice-surface-subtle, var(--tertiary-background-color, rgba(0, 0, 0, 0.05)));
+  --slice-theme-switcher-border-width: var(--slice-action-border-width, var(--slice-border-width, var(--slice-border, 1px)));
+  --slice-theme-switcher-border-color: var(--slice-border-color, var(--disabled-color, rgba(0, 0, 0, 0.16)));
+  --slice-theme-switcher-radius: var(--slice-action-radius, var(--slice-radius-md, var(--border-radius-slice, 8px)));
+  --slice-theme-switcher-shadow: var(--slice-action-shadow, none);
+  --slice-theme-switcher-shadow-hover: var(--slice-action-shadow-hover, var(--slice-theme-switcher-shadow));
+  --slice-theme-switcher-hover-transform: var(--slice-action-hover-transform, none);
+  --slice-theme-switcher-active-transform: var(--slice-action-active-transform, none);
+  --slice-theme-switcher-font-family: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-theme-switcher-focus-color: var(--slice-focus-ring-color, var(--primary-color, #7c3aed));
+  --slice-theme-switcher-focus-width: var(--slice-focus-ring-width, 2px);
+  --slice-theme-switcher-focus-offset: var(--slice-focus-ring-offset, 2px);
+  --slice-theme-switcher-duration: var(--slice-duration-fast, 120ms);
+  --slice-theme-switcher-ease: var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
+
   display: block;
+  font-family: var(--slice-theme-switcher-font-family);
+}
+
+slice-theme-switcher[hidden] {
+  display: none;
 }
 
 slice-theme-switcher .theme-switcher {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   border: none;
@@ -12,8 +37,8 @@ slice-theme-switcher .theme-switcher {
 }
 
 slice-theme-switcher .theme-switcher:focus-visible {
-  outline: 2px solid var(--primary-color);
-  outline-offset: 2px;
+  outline: var(--slice-theme-switcher-focus-width) solid var(--slice-theme-switcher-focus-color);
+  outline-offset: var(--slice-theme-switcher-focus-offset);
 }
 
 /* Icon slot: a small chip so the glyph reads as a control, not as stray art. */
@@ -24,27 +49,41 @@ slice-theme-switcher .theme-switcher__icon {
   width: 20px;
   height: 20px;
   flex: none;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--primary-color) 12%, transparent);
-  transition: background 0.2s ease, transform 0.2s ease;
+  border-radius: var(--slice-radius-full, 9999px);
+  background: color-mix(in srgb, var(--primary-color, #7c3aed) 12%, transparent);
+  transition:
+    background-color var(--slice-theme-switcher-duration) var(--slice-theme-switcher-ease),
+    transform var(--slice-theme-switcher-duration) var(--slice-theme-switcher-ease);
 }
 
 /* Button variant — compact pill for topbars and toolbars. */
 slice-theme-switcher.theme-switcher--button .theme-switcher {
-  gap: 6px;
-  padding: 7px 12px;
-  border: 1px solid var(--disabled-color);
-  border-radius: 8px;
-  background: var(--secondary-background-color);
-  color: var(--font-secondary-color);
-  font-size: 0.82rem;
-  font-weight: 600;
-  transition: border-color 0.2s, color 0.2s;
+  gap: var(--slice-control-gap-sm, 6px);
+  min-height: var(--slice-theme-switcher-height);
+  padding: 7px var(--slice-control-px-md, 12px);
+  border: var(--slice-theme-switcher-border-width) solid var(--slice-theme-switcher-border-color);
+  border-radius: var(--slice-theme-switcher-radius);
+  background: var(--slice-theme-switcher-bg);
+  box-shadow: var(--slice-theme-switcher-shadow);
+  color: var(--font-secondary-color, #6b6880);
+  font-size: var(--slice-control-font-sm, 0.8125rem);
+  font-weight: var(--slice-font-weight-semibold, 600);
+  transition:
+    border-color var(--slice-theme-switcher-duration) var(--slice-theme-switcher-ease),
+    color var(--slice-theme-switcher-duration) var(--slice-theme-switcher-ease),
+    box-shadow var(--slice-theme-switcher-duration) var(--slice-theme-switcher-ease),
+    transform var(--slice-theme-switcher-duration) var(--slice-theme-switcher-ease);
 }
 
 slice-theme-switcher.theme-switcher--button .theme-switcher:hover {
-  border-color: var(--primary-color);
-  color: var(--font-primary-color);
+  border-color: var(--primary-color, #7c3aed);
+  color: var(--font-primary-color, #1d1b29);
+  box-shadow: var(--slice-theme-switcher-shadow-hover);
+  transform: var(--slice-theme-switcher-hover-transform);
+}
+
+slice-theme-switcher.theme-switcher--button .theme-switcher:active {
+  transform: var(--slice-theme-switcher-active-transform);
 }
 
 slice-theme-switcher.theme-switcher--button .theme-switcher__label {
@@ -58,27 +97,35 @@ slice-theme-switcher.theme-switcher--menu {
 
 slice-theme-switcher.theme-switcher--menu .theme-switcher {
   width: 100%;
+  min-height: var(--slice-theme-switcher-menu-height);
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--slice-surface-pad-sm, 12px);
   padding: 9px 10px;
-  border-radius: 8px;
-  color: var(--font-primary-color);
-  font-size: 0.85rem;
-  transition: background 0.2s;
+  border-radius: var(--slice-theme-switcher-radius);
+  background: var(--slice-theme-switcher-menu-bg);
+  color: var(--font-primary-color, #1d1b29);
+  font-size: var(--slice-text-md, 0.875rem);
+  transition: background-color var(--slice-theme-switcher-duration) var(--slice-theme-switcher-ease);
 }
 
 slice-theme-switcher.theme-switcher--menu .theme-switcher:hover {
-  background: var(--tertiary-background-color);
+  background: var(--slice-theme-switcher-menu-hover-bg);
 }
 
 slice-theme-switcher .theme-switcher__value {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--primary-color);
+  font-size: var(--slice-text-xs, 0.75rem);
+  font-weight: var(--slice-font-weight-semibold, 600);
+  color: var(--primary-color, #7c3aed);
 }
 
 slice-theme-switcher.theme-switcher--menu .theme-switcher:hover .theme-switcher__icon {
   transform: rotate(-14deg) scale(1.08);
+}
+
+@media (pointer: coarse) {
+  slice-theme-switcher .theme-switcher {
+    min-height: var(--slice-touch-target, 44px);
+  }
 }
 
 /* The icon spin is decorative: never animate it when the user asked the system
@@ -90,6 +137,8 @@ slice-theme-switcher.theme-switcher--menu .theme-switcher:hover .theme-switcher_
     transition: none;
   }
 
+  slice-theme-switcher.theme-switcher--button .theme-switcher:hover,
+  slice-theme-switcher.theme-switcher--button .theme-switcher:active,
   slice-theme-switcher.theme-switcher--menu .theme-switcher:hover .theme-switcher__icon {
     transform: none;
   }

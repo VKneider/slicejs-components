@@ -1,4 +1,4 @@
-import { applySize, SIZE_VALUES } from '../../shared/props.js';
+import { applySize } from '../../shared/props.js';
 
 // Content that folds open: one section, or a group of them (an accordion).
 //
@@ -15,8 +15,6 @@ import { applySize, SIZE_VALUES } from '../../shared/props.js';
 // Standalone sections with the same `name` close each other, like the native
 // `name` attribute, so separate Details on a page can still act as one group.
 
-const VARIANTS = ['outlined', 'separated', 'filled', 'ghost'];
-const MARKERS = ['chevron', 'plus'];
 const BADGE_VARIANTS = ['neutral', 'accent', 'success', 'warning', 'danger', 'info'];
 const SINGLE_ID = 'details';
 const CHEVRON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
@@ -44,9 +42,9 @@ export default class Details extends HTMLElement {
       collapsible: { type: 'boolean', default: true },
       stateKey: { type: 'string', default: '' },
       // Both
-      variant: { type: 'string', default: 'outlined', allowedValues: VARIANTS },
-      size: { type: 'string', default: 'md', allowedValues: SIZE_VALUES },
-      marker: { type: 'string', default: 'chevron', allowedValues: MARKERS },
+      variant: { type: 'string', default: 'outlined', allowedValues: ['outlined', 'separated', 'filled', 'ghost'] },
+      size: { type: 'string', default: 'md', allowedValues: ['sm', 'md', 'lg'] },
+      marker: { type: 'string', default: 'chevron', allowedValues: ['chevron', 'plus'] },
       onToggle: { type: 'function', default: null },
    };
 
@@ -155,8 +153,9 @@ export default class Details extends HTMLElement {
 
    get variant() { return this._variant; }
    set variant(value) {
-      this._variant = VARIANTS.includes(value) ? value : 'outlined';
-      for (const v of VARIANTS) this.classList.remove(`slice-details--${v}`);
+      const { allowedValues, default: fallback } = Details.props.variant;
+      this._variant = allowedValues.includes(value) ? value : fallback;
+      for (const v of allowedValues) this.classList.remove(`slice-details--${v}`);
       this.classList.add(`slice-details--${this._variant}`);
    }
 
@@ -165,7 +164,8 @@ export default class Details extends HTMLElement {
 
    get marker() { return this._marker; }
    set marker(value) {
-      this._marker = MARKERS.includes(value) ? value : 'chevron';
+      const { allowedValues, default: fallback } = Details.props.marker;
+      this._marker = allowedValues.includes(value) ? value : fallback;
       this.dataset.marker = this._marker;
    }
 

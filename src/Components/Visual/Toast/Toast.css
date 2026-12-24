@@ -1,20 +1,40 @@
 slice-toast {
+  --slice-toast-bg: var(--slice-overlay-bg, var(--slice-surface-raised, var(--primary-background-color, #1e293b)));
+  --slice-toast-text: var(--font-primary-color, #f1f5f9);
+  --slice-toast-accent: var(--medium-color, #64748b);
+  --slice-toast-border-width: var(--slice-overlay-border-width, var(--slice-border-width, var(--slice-border, 1px)));
+  --slice-toast-border-color: var(--slice-overlay-border-color, transparent);
+  --slice-toast-radius: var(--slice-overlay-radius, var(--slice-radius-lg, var(--border-radius-slice, 12px)));
+  --slice-toast-shadow: var(--slice-overlay-shadow, var(--slice-shadow-md, 0 8px 24px rgba(0, 0, 0, 0.16)));
+  --slice-toast-font-family: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-toast-font-size: var(--slice-text-md, 0.875rem);
+  --slice-toast-pad-y: var(--slice-surface-pad-sm, 0.75rem);
+  --slice-toast-pad-x: var(--slice-surface-pad-md, 1rem);
+  --slice-toast-gap: var(--slice-surface-pad-sm, 0.75rem);
+
   display: block;
 }
 
 slice-toast .slice-toast {
+  box-sizing: border-box;
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border-radius: var(--border-radius-slice, 0.5rem);
-  box-shadow: var(--slice-shadow-md);
-  font-size: 0.875rem;
+  gap: var(--slice-toast-gap);
+  padding: var(--slice-toast-pad-y) var(--slice-toast-pad-x);
+  border: var(--slice-toast-border-width) solid var(--slice-toast-border-color);
+  border-radius: var(--slice-toast-radius);
+  box-shadow: var(--slice-toast-shadow);
+  backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
+  -webkit-backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
+  font-family: var(--slice-toast-font-family);
+  font-size: var(--slice-toast-font-size);
   line-height: 1.5;
   pointer-events: auto;
   opacity: 0;
   transform: translateY(-8px) scale(0.96);
-  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    transform var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
   max-width: 380px;
   min-width: 260px;
   word-wrap: break-word;
@@ -28,37 +48,39 @@ slice-toast .slice-toast--visible {
 slice-toast .slice-toast--exiting {
   opacity: 0;
   transform: translateY(-4px) scale(0.96);
-  transition: opacity 0.16s ease, transform 0.2s ease;
+  transition:
+    opacity var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    transform var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-toast .slice-toast--success {
   background: var(--toast-bg, color-mix(in srgb, var(--success-color, #059669) 90%, white));
-  color: var(--toast-text, #ffffff);
-  border-left: 3px solid color-mix(in srgb, var(--success-color, #059669) 70%, black);
+  color: var(--toast-text, var(--success-contrast, #ffffff));
+  border-left: 3px solid var(--toast-accent, color-mix(in srgb, var(--success-color, #059669) 70%, black));
 }
 
 slice-toast .slice-toast--error {
   background: var(--toast-bg, color-mix(in srgb, var(--danger-color, #dc2626) 90%, white));
-  color: var(--toast-text, #ffffff);
-  border-left: 3px solid color-mix(in srgb, var(--danger-color, #dc2626) 70%, black);
+  color: var(--toast-text, var(--danger-contrast, #ffffff));
+  border-left: 3px solid var(--toast-accent, color-mix(in srgb, var(--danger-color, #dc2626) 70%, black));
 }
 
 slice-toast .slice-toast--warning {
   background: var(--toast-bg, color-mix(in srgb, var(--warning-color, #d97706) 90%, white));
-  color: var(--toast-text, #ffffff);
-  border-left: 3px solid color-mix(in srgb, var(--warning-color, #d97706) 70%, black);
+  color: var(--toast-text, var(--warning-contrast, #ffffff));
+  border-left: 3px solid var(--toast-accent, color-mix(in srgb, var(--warning-color, #d97706) 70%, black));
 }
 
 slice-toast .slice-toast--info {
   background: var(--toast-bg, color-mix(in srgb, var(--primary-color, #9333ea) 90%, white));
-  color: var(--toast-text, #ffffff);
-  border-left: 3px solid color-mix(in srgb, var(--primary-color, #9333ea) 70%, black);
+  color: var(--toast-text, var(--primary-color-contrast, #ffffff));
+  border-left: 3px solid var(--toast-accent, color-mix(in srgb, var(--primary-color, #9333ea) 70%, black));
 }
 
 slice-toast .slice-toast--default {
-  background: var(--toast-bg, var(--primary-background-color, #1e293b));
-  color: var(--toast-text, var(--font-primary-color, #f1f5f9));
-  border-left: 3px solid var(--toast-accent, var(--medium-color, #64748b));
+  background: var(--toast-bg, var(--slice-toast-bg));
+  color: var(--toast-text, var(--slice-toast-text));
+  border-left: 3px solid var(--toast-accent, var(--slice-toast-accent));
 }
 
 slice-toast .slice-toast__icon {
@@ -69,7 +91,7 @@ slice-toast .slice-toast__icon {
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: var(--slice-font-weight-bold, 700);
   line-height: 1;
 }
 
@@ -88,20 +110,32 @@ slice-toast .slice-toast__message {
 }
 
 slice-toast .slice-toast__close {
+  position: relative;
   flex-shrink: 0;
   background: none;
   border: none;
+  border-radius: var(--slice-radius-xs, 4px);
   color: inherit;
   opacity: 0.6;
   font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
   padding: 0 0 0 0.25rem;
-  transition: opacity 0.15s ease;
+  transition: opacity var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-toast .slice-toast__close:hover {
   opacity: 1;
+}
+
+slice-toast .slice-toast__close:focus-visible {
+  opacity: 1;
+  outline: var(--slice-focus-ring-width, 2px) solid currentColor;
+  outline-offset: var(--slice-focus-ring-offset, 2px);
+}
+
+slice-toast .slice-toast--default .slice-toast__close:focus-visible {
+  outline-color: var(--slice-focus-ring-color, var(--primary-color, #9333ea));
 }
 
 /* slice:unscoped — `.toast-provider-container` is created by ToastProvider and lives in
@@ -109,7 +143,7 @@ slice-toast .slice-toast__close:hover {
    <slice-toast>, so it intentionally stays a globally-unique class — see §8. */
 .toast-provider-container {
   position: fixed;
-  z-index: 11000;
+  z-index: var(--slice-z-toast, 4000);
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -132,50 +166,62 @@ slice-toast .slice-toast__close:hover {
 }
 
 .toast-provider-container[data-position="top-right"] {
-  top: 1rem;
-  right: 1rem;
+  top: var(--slice-gutter, 1rem);
+  right: var(--slice-gutter, 1rem);
   align-items: flex-end;
 }
 
 .toast-provider-container[data-position="top-left"] {
-  top: 1rem;
-  left: 1rem;
+  top: var(--slice-gutter, 1rem);
+  left: var(--slice-gutter, 1rem);
   align-items: flex-start;
 }
 
 .toast-provider-container[data-position="bottom-right"] {
-  bottom: 1rem;
-  right: 1rem;
+  bottom: var(--slice-gutter, 1rem);
+  right: var(--slice-gutter, 1rem);
   align-items: flex-end;
   flex-direction: column-reverse;
 }
 
 .toast-provider-container[data-position="bottom-left"] {
-  bottom: 1rem;
-  left: 1rem;
+  bottom: var(--slice-gutter, 1rem);
+  left: var(--slice-gutter, 1rem);
   align-items: flex-start;
   flex-direction: column-reverse;
 }
 
 .toast-provider-container[data-position="top-center"] {
-  top: 1rem;
+  top: var(--slice-gutter, 1rem);
   left: 50%;
   transform: translateX(-50%);
   align-items: center;
 }
 
 .toast-provider-container[data-position="bottom-center"] {
-  bottom: 1rem;
+  bottom: var(--slice-gutter, 1rem);
   left: 50%;
   transform: translateX(-50%);
   align-items: center;
   flex-direction: column-reverse;
 }
 
+@media (pointer: coarse) {
+  slice-toast .slice-toast__close::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--slice-touch-target, 44px);
+    height: var(--slice-touch-target, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   slice-toast .slice-toast,
   slice-toast .slice-toast--exiting {
-    transition: opacity 0.1s ease;
+    transition: opacity var(--slice-duration-fast, 0.01ms) ease;
     transform: none;
   }
 

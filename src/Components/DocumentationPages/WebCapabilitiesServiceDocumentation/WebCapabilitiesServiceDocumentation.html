@@ -1,0 +1,20 @@
+<div class="documentation-content webcapabilitiesservicedocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="webcapabilitiesservice">
+    <span class="doc-title-text">WebCapabilitiesService</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>WebCapabilitiesService</code> wraps progressive mobile web APIs behind one consistent, safe interface with graceful fallbacks: PWA install prompt capture (<code>beforeinstallprompt</code>), native Web Share with automatic clipboard fallback, Screen Wake Lock with automatic re-acquisition on tab visibility, and tactile vibration presets.</p>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<h2 id="api">API</h2>
+<ul><li><code>getCapabilities()</code> — returns <code>{ share, clipboard, wakeLock, vibrate, installPrompt, standalone, notifications }</code>.</li><li><code>canInstall</code> / <code>installed</code> / <code>wakeLockActive</code> — reactive state getters.</li><li><code>promptInstall() -&gt; Promise&lt;{ supported, outcome }&gt;</code> — triggers the deferred PWA install prompt.</li><li><code>share({ title?, text?, url?, files? }) -&gt; Promise&lt;{ ok, method, cancelled? }&gt;</code> — invokes <code>navigator.share</code> and falls back to copying to clipboard when unavailable.</li><li><code>copyText(text) -&gt; Promise&lt;boolean&gt;</code> — copies text via Clipboard API with a legacy fallback.</li><li><code>keepAwake(enable?) -&gt; Promise&lt;boolean&gt;</code> / <code>releaseWakeLock()</code> — manages <code>navigator.wakeLock</code> and re-acquires automatically when returning to the tab (<code>reacquireWakeLock: true</code>).</li><li><code>haptic(pattern?) -&gt; boolean</code> — triggers vibration presets (<code>'light'</code>, <code>'medium'</code>, <code>'heavy'</code>, <code>'success'</code>, <code>'warning'</code>, <code>'error'</code>) or custom vibration arrays.</li><li><code>beforeDestroy()</code> — removes listeners and releases any active Screen Wake Lock.</li></ul>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<h2 id="best-practices">Best Practices</h2>
+<ul><li>Build <code>WebCapabilitiesService</code> early during app startup so it catches <code>beforeinstallprompt</code> before the browser discards it.</li><li>Always release <code>keepAwake(false)</code> when leaving screens like QR tickets, timers, or checkout flows.</li></ul>
+<div class="doc-directive doc-directive-related"><p>NetworkStatusService, GestureService, FileDownloadService, ToastProvider</p></div>
+<div class="component-block" data-block-id="doc-block-3"></div>
+</div>

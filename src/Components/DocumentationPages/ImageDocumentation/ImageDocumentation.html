@@ -1,0 +1,29 @@
+<div class="documentation-content imagedocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="image">
+    <span class="doc-title-text">Image</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>Image</code> wraps native <code>&lt;picture&gt;</code> and <code>&lt;img&gt;</code> with the optimizations real apps repeat everywhere: zero-CLS aspect-ratio presets (<code>card</code>, <code>hero</code>, <code>banner</code>, <code>avatar</code>, <code>thumbnail</code>, <code>square</code>, <code>portrait</code>), responsive resolution switching via <code>responsiveSrc</code>, art-direction <code>sources</code>, or a CDN <code>loader</code> + <code>widths</code> generator, shimmer/blur-up/color placeholders, automatic <code>fallbackSrc</code> + retryable error UI, and one-prop <code>zoomable</code> + <code>galleryGroup</code> integration with Slice's <span data-inline-link="0"></span>.</p>
+<h3 id="when-to-use-it">When to use it</h3>
+<ul><li><strong>Cards, heroes, banners, product grids and article media</strong> where layout stability (zero CLS), hover polish, captions or badges matter.</li><li><strong>Responsive or CDN-backed media</strong> using <code>responsiveSrc</code>, <code>&lt;source&gt;</code> art direction (<code>sources</code>), or <code>loader</code> + <code>widths</code> to generate <code>srcset</code> automatically.</li><li><strong>Click-to-zoom galleries</strong>: set <code>zoomable: true</code> and share a <code>galleryGroup</code> name across sibling images to open a full-screen <code>Lightbox</code> gallery automatically.</li></ul>
+<h3 id="when-not-to-use-it">When not to use it</h3>
+<ul><li><strong>User initials or presence rings</strong>: use <span data-inline-link="1"></span>.</li><li><strong>Before / after comparison slider</strong>: use <span data-inline-link="2"></span>.</li><li><strong>Interactive cropping before upload</strong>: use <span data-inline-link="3"></span>.</li></ul>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<h2 id="api">API</h2>
+<ul><li><code>retry()</code> — clears the error state and reloads the primary image source with a cache-busting query parameter.</li><li><code>openLightbox()</code> — opens the current image inside Slice's <code>Lightbox</code> (automatically collecting all connected sibling <code>Image</code> instances sharing the same <code>galleryGroup</code> in DOM order).</li><li><code>loader</code> + <code>widths</code> + <code>quality</code> — pass a CDN URL builder <code>({ src, width, quality }) =&gt; url</code> with <code>widths: [400, 800, 1200]</code> to auto-generate a responsive <code>srcset</code> from a single <code>src</code>.</li><li><code>getNaturalSize()</code> — returns <code>{ width, height }</code> of the loaded image.</li><li><code>status</code> — current load state (<code>'idle'</code>, <code>'loading'</code>, <code>'loaded'</code>, or <code>'error'</code>).</li><li><code>currentSrc</code> — resolved URL currently rendered by the browser's <code>&lt;picture&gt;</code> selection.</li><li><code>beforeDestroy()</code> — unregisters from <code>galleryGroup</code>, removes listeners, and destroys any lazily created <code>Lightbox</code>.</li></ul>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<div class="script-block" data-block-id="doc-block-3"></div>
+<div class="script-block" data-block-id="doc-block-4"></div>
+<div class="script-block" data-block-id="doc-block-5"></div>
+<div class="script-block" data-block-id="doc-block-6"></div>
+<h2 id="best-practices">Best Practices</h2>
+<ul><li>Set <code>loading: 'eager'</code> and <code>fetchPriority: 'high'</code> for above-the-fold hero images, and keep the default <code>loading: 'lazy'</code> for everything below the fold.</li><li>Always pass a <code>preset</code> or explicit <code>aspectRatio</code> so the frame reserves its exact height before the image decodes, eliminating Cumulative Layout Shift (CLS).</li><li>Group related zoomable cards with <code>galleryGroup</code> so users get keyboard navigation, thumbnails, and swipe gestures in <code>Lightbox</code> for free.</li></ul>
+<div class="callout-block" data-block-id="doc-block-7"></div>
+<div class="related-block" data-block-id="doc-block-8"></div>
+<div class="component-block" data-block-id="doc-block-9"></div>
+</div>

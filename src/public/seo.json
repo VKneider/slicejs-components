@@ -1111,6 +1111,180 @@
         }
       ]
     },
+    "/docs/display/image": {
+      "title": "Image | Slice.js",
+      "description": "Responsive, performance-optimized image component with layout presets, art-direction sources, CDN srcset loaders, blur-up/skeleton placeholders, fallback recovery, and Lightbox gallery zoom.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "Image | Slice.js",
+          "description": "Responsive, performance-optimized image component with layout presets, art-direction sources, CDN srcset loaders, blur-up/skeleton placeholders, fallback recovery, and Lightbox gallery zoom.",
+          "url": "https://components.slicejs.com/docs/display/image",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "display",
+              "item": "https://components.slicejs.com/docs/display"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "image",
+              "item": "https://components.slicejs.com/docs/display/image"
+            }
+          ]
+        }
+      ]
+    },
+    "/docs/display/image-compare": {
+      "title": "ImageCompare | Slice.js",
+      "description": "Interactive touch, mouse, and keyboard before/after image comparator with pixel-aligned clip-path reveal, horizontal or vertical orientation, custom step, and programmatic control.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "ImageCompare | Slice.js",
+          "description": "Interactive touch, mouse, and keyboard before/after image comparator with pixel-aligned clip-path reveal, horizontal or vertical orientation, custom step, and programmatic control.",
+          "url": "https://components.slicejs.com/docs/display/image-compare",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "display",
+              "item": "https://components.slicejs.com/docs/display"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "image-compare",
+              "item": "https://components.slicejs.com/docs/display/image-compare"
+            }
+          ]
+        }
+      ]
+    },
+    "/docs/display/image-cropper": {
+      "title": "ImageCropper | Slice.js",
+      "description": "Studio-grade canvas image cropper with independent movable crop frame, anchored corner and edge handles, pointer-centered zoom, 90-degree rotate, fine straighten, flip H/V, circular masks, drag-and-drop upload, and Blob/File export.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "ImageCropper | Slice.js",
+          "description": "Studio-grade canvas image cropper with independent movable crop frame, anchored corner and edge handles, pointer-centered zoom, 90-degree rotate, fine straighten, flip H/V, circular masks, drag-and-drop upload, and Blob/File export.",
+          "url": "https://components.slicejs.com/docs/display/image-cropper",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "display",
+              "item": "https://components.slicejs.com/docs/display"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "image-cropper",
+              "item": "https://components.slicejs.com/docs/display/image-cropper"
+            }
+          ]
+        }
+      ]
+    },
     "/docs/display/json-viewer": {
       "title": "JsonViewer | Slice.js",
       "description": "A JSON value as a tree you can read — objects and arrays fold open, values coloured by type, search that opens the way to every match, and the path or value of any node one key away.",
@@ -2039,6 +2213,64 @@
         }
       ]
     },
+    "/docs/guides/design-tokens": {
+      "title": "Design Tokens and Skinning | Slice.js",
+      "description": "How Slice.js Components share geometry, borders, radii, elevation, density, focus rings, motion, and responsive touch ergonomics across all 75 visual components through a three-tier CSS token system — enabling full brand skins with zero component forks.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "Design Tokens and Skinning | Slice.js",
+          "description": "How Slice.js Components share geometry, borders, radii, elevation, density, focus rings, motion, and responsive touch ergonomics across all 75 visual components through a three-tier CSS token system — enabling full brand skins with zero component forks.",
+          "url": "https://components.slicejs.com/docs/guides/design-tokens",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "guides",
+              "item": "https://components.slicejs.com/docs/guides"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "design-tokens",
+              "item": "https://components.slicejs.com/docs/guides/design-tokens"
+            }
+          ]
+        }
+      ]
+    },
     "/docs/input/button": {
       "title": "Button | Slice.js",
       "description": "Button documentation with executable prop scenarios.",
@@ -2047,7 +2279,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-12-13",
+        "lastmod": "2026-12-14",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -2445,6 +2677,64 @@
         }
       ]
     },
+    "/docs/input/pin-input": {
+      "title": "PinInput | Slice.js",
+      "description": "Segmented character input for OTPs, 2FA tokens, PINs, invite codes and license keys — with variable length, alphanumeric/custom filtering, visual grouping, smart paste, full-code copy and Form integration.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "PinInput | Slice.js",
+          "description": "Segmented character input for OTPs, 2FA tokens, PINs, invite codes and license keys — with variable length, alphanumeric/custom filtering, visual grouping, smart paste, full-code copy and Form integration.",
+          "url": "https://components.slicejs.com/docs/input/pin-input",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "input",
+              "item": "https://components.slicejs.com/docs/input"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "pin-input",
+              "item": "https://components.slicejs.com/docs/input/pin-input"
+            }
+          ]
+        }
+      ]
+    },
     "/docs/input/radio-group": {
       "title": "RadioGroup | Slice.js",
       "description": "Single-choice control that owns its value — keyboard, forms, card pickers and a segmented-buttons look included.",
@@ -2614,6 +2904,64 @@
               "position": 4,
               "name": "select",
               "item": "https://components.slicejs.com/docs/input/select"
+            }
+          ]
+        }
+      ]
+    },
+    "/docs/input/signature-pad": {
+      "title": "SignaturePad | Slice.js",
+      "description": "Touch-friendly signature canvas with smooth Bezier strokes, velocity-sensitive stroke width, HiDPI rendering, undo/clear, and PNG/SVG export.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "SignaturePad | Slice.js",
+          "description": "Touch-friendly signature canvas with smooth Bezier strokes, velocity-sensitive stroke width, HiDPI rendering, undo/clear, and PNG/SVG export.",
+          "url": "https://components.slicejs.com/docs/input/signature-pad",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "input",
+              "item": "https://components.slicejs.com/docs/input"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "signature-pad",
+              "item": "https://components.slicejs.com/docs/input/signature-pad"
             }
           ]
         }
@@ -3547,6 +3895,64 @@
         }
       ]
     },
+    "/docs/layout/swipe-action-item": {
+      "title": "SwipeActionItem | Slice.js",
+      "description": "Mobile swipeable list row with left/right action trays, rubber-band drag, full-swipe primary action, and list-group coordination.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "SwipeActionItem | Slice.js",
+          "description": "Mobile swipeable list row with left/right action trays, rubber-band drag, full-swipe primary action, and list-group coordination.",
+          "url": "https://components.slicejs.com/docs/layout/swipe-action-item",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "layout",
+              "item": "https://components.slicejs.com/docs/layout"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "swipe-action-item",
+              "item": "https://components.slicejs.com/docs/layout/swipe-action-item"
+            }
+          ]
+        }
+      ]
+    },
     "/docs/navigation/bottom-nav": {
       "title": "BottomNav | Slice.js",
       "description": "App-style bottom tab bar with variants, badges, a raised centre action, label modes, docking on phones and hide-on-scroll.",
@@ -4243,6 +4649,64 @@
         }
       ]
     },
+    "/docs/services/broadcast-service": {
+      "title": "BroadcastService | Slice.js",
+      "description": "Cross-tab messaging and Slice context synchronization using BroadcastChannel with automatic localStorage storage-event fallback.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "BroadcastService | Slice.js",
+          "description": "Cross-tab messaging and Slice context synchronization using BroadcastChannel with automatic localStorage storage-event fallback.",
+          "url": "https://components.slicejs.com/docs/services/broadcast-service",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "services",
+              "item": "https://components.slicejs.com/docs/services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "broadcast-service",
+              "item": "https://components.slicejs.com/docs/services/broadcast-service"
+            }
+          ]
+        }
+      ]
+    },
     "/docs/services/dom-service": {
       "title": "DomService | Slice.js",
       "description": "Reconciles a list of data against the child components that render it, without leaking.",
@@ -4475,6 +4939,64 @@
         }
       ]
     },
+    "/docs/services/gesture-service": {
+      "title": "GestureService | Slice.js",
+      "description": "Headless Pointer Events gesture engine for tap, double-tap, long-press, continuous pan, 4-way swipe, edge-swipe, pinch zoom, and two-finger rotate.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "GestureService | Slice.js",
+          "description": "Headless Pointer Events gesture engine for tap, double-tap, long-press, continuous pan, 4-way swipe, edge-swipe, pinch zoom, and two-finger rotate.",
+          "url": "https://components.slicejs.com/docs/services/gesture-service",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "services",
+              "item": "https://components.slicejs.com/docs/services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "gesture-service",
+              "item": "https://components.slicejs.com/docs/services/gesture-service"
+            }
+          ]
+        }
+      ]
+    },
     "/docs/services/html-service": {
       "title": "HtmlService | Slice.js",
       "description": "Escape, sanitize and strip HTML at the boundary where untrusted markup becomes real DOM.",
@@ -4528,6 +5050,64 @@
               "position": 4,
               "name": "html-service",
               "item": "https://components.slicejs.com/docs/services/html-service"
+            }
+          ]
+        }
+      ]
+    },
+    "/docs/services/idle-service": {
+      "title": "IdleService | Slice.js",
+      "description": "User inactivity detector with configurable timeout, pre-idle warning window, throttled activity listeners, visibility reconciliation, and Slice event hooks.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "IdleService | Slice.js",
+          "description": "User inactivity detector with configurable timeout, pre-idle warning window, throttled activity listeners, visibility reconciliation, and Slice event hooks.",
+          "url": "https://components.slicejs.com/docs/services/idle-service",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "services",
+              "item": "https://components.slicejs.com/docs/services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "idle-service",
+              "item": "https://components.slicejs.com/docs/services/idle-service"
             }
           ]
         }
@@ -4644,6 +5224,180 @@
               "position": 4,
               "name": "infinite-scroll",
               "item": "https://components.slicejs.com/docs/services/infinite-scroll"
+            }
+          ]
+        }
+      ]
+    },
+    "/docs/services/media-capture-service": {
+      "title": "MediaCaptureService | Slice.js",
+      "description": "Headless camera, microphone, screen capture, photo snapshot, MediaRecorder, audio volume meter, and mobile HEIC/HEIF photo normalization service.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "MediaCaptureService | Slice.js",
+          "description": "Headless camera, microphone, screen capture, photo snapshot, MediaRecorder, audio volume meter, and mobile HEIC/HEIF photo normalization service.",
+          "url": "https://components.slicejs.com/docs/services/media-capture-service",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "services",
+              "item": "https://components.slicejs.com/docs/services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "media-capture-service",
+              "item": "https://components.slicejs.com/docs/services/media-capture-service"
+            }
+          ]
+        }
+      ]
+    },
+    "/docs/services/network-status-service": {
+      "title": "NetworkStatusService | Slice.js",
+      "description": "Reactive connectivity monitor, real HTTP reachability probes, and an offline task queue with automatic reconnect flushing.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "NetworkStatusService | Slice.js",
+          "description": "Reactive connectivity monitor, real HTTP reachability probes, and an offline task queue with automatic reconnect flushing.",
+          "url": "https://components.slicejs.com/docs/services/network-status-service",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "services",
+              "item": "https://components.slicejs.com/docs/services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "network-status-service",
+              "item": "https://components.slicejs.com/docs/services/network-status-service"
+            }
+          ]
+        }
+      ]
+    },
+    "/docs/services/pull-to-refresh-service": {
+      "title": "PullToRefreshService | Slice.js",
+      "description": "Headless pull-to-refresh service that attaches to any scrollable container with rubber-band physics, async refresh locking, and an optional lightweight indicator.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "PullToRefreshService | Slice.js",
+          "description": "Headless pull-to-refresh service that attaches to any scrollable container with rubber-band physics, async refresh locking, and an optional lightweight indicator.",
+          "url": "https://components.slicejs.com/docs/services/pull-to-refresh-service",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "services",
+              "item": "https://components.slicejs.com/docs/services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "pull-to-refresh-service",
+              "item": "https://components.slicejs.com/docs/services/pull-to-refresh-service"
             }
           ]
         }
@@ -4939,6 +5693,64 @@
         }
       ]
     },
+    "/docs/services/task-queue-service": {
+      "title": "TaskQueueService | Slice.js",
+      "description": "Generic asynchronous operation queue with concurrency limits, priority ordering, exponential backoff retries, optional offline pause, and pluggable persistence.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "TaskQueueService | Slice.js",
+          "description": "Generic asynchronous operation queue with concurrency limits, priority ordering, exponential backoff retries, optional offline pause, and pluggable persistence.",
+          "url": "https://components.slicejs.com/docs/services/task-queue-service",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "services",
+              "item": "https://components.slicejs.com/docs/services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "task-queue-service",
+              "item": "https://components.slicejs.com/docs/services/task-queue-service"
+            }
+          ]
+        }
+      ]
+    },
     "/docs/services/toast-provider": {
       "title": "ToastProvider | Slice.js",
       "description": "Singleton service for programmatic toast management — show, dismiss, clear, and position notifications.",
@@ -5113,6 +5925,64 @@
         }
       ]
     },
+    "/docs/services/undo-redo-service": {
+      "title": "UndoRedoService | Slice.js",
+      "description": "Bounded undo/redo history supporting immutable state snapshots, rapid-edit grouping, and imperative do/undo commands.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "UndoRedoService | Slice.js",
+          "description": "Bounded undo/redo history supporting immutable state snapshots, rapid-edit grouping, and imperative do/undo commands.",
+          "url": "https://components.slicejs.com/docs/services/undo-redo-service",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "services",
+              "item": "https://components.slicejs.com/docs/services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "undo-redo-service",
+              "item": "https://components.slicejs.com/docs/services/undo-redo-service"
+            }
+          ]
+        }
+      ]
+    },
     "/docs/services/unsaved-changes-guard": {
       "title": "UnsavedChangesGuard | Slice.js",
       "description": "Warns before the user throws away work in progress — tab close, in-app navigation, or the back button.",
@@ -5166,6 +6036,122 @@
               "position": 4,
               "name": "unsaved-changes-guard",
               "item": "https://components.slicejs.com/docs/services/unsaved-changes-guard"
+            }
+          ]
+        }
+      ]
+    },
+    "/docs/services/viewport-service": {
+      "title": "ViewportService | Slice.js",
+      "description": "Headless responsive viewport service with reactive breakpoints, matchMedia subscriptions, visualViewport keyboard detection, ResizeObserver, IntersectionObserver, and scroll-spy helpers.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "ViewportService | Slice.js",
+          "description": "Headless responsive viewport service with reactive breakpoints, matchMedia subscriptions, visualViewport keyboard detection, ResizeObserver, IntersectionObserver, and scroll-spy helpers.",
+          "url": "https://components.slicejs.com/docs/services/viewport-service",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "services",
+              "item": "https://components.slicejs.com/docs/services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "viewport-service",
+              "item": "https://components.slicejs.com/docs/services/viewport-service"
+            }
+          ]
+        }
+      ]
+    },
+    "/docs/services/web-capabilities-service": {
+      "title": "WebCapabilitiesService | Slice.js",
+      "description": "Unified wrapper for modern mobile & PWA browser APIs — install prompt, Web Share with clipboard fallback, Screen Wake Lock, and haptics.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "WebCapabilitiesService | Slice.js",
+          "description": "Unified wrapper for modern mobile & PWA browser APIs — install prompt, Web Share with clipboard fallback, Screen Wake Lock, and haptics.",
+          "url": "https://components.slicejs.com/docs/services/web-capabilities-service",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "services",
+              "item": "https://components.slicejs.com/docs/services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "web-capabilities-service",
+              "item": "https://components.slicejs.com/docs/services/web-capabilities-service"
             }
           ]
         }

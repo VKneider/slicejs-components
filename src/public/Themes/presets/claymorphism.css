@@ -1,0 +1,208 @@
+/* ============================================================================
+   Slice.js Reskin Preset: Claymorphism (Puffy 3D Sculpted Toy / Ed-Tech)
+   Generated with ui-ux-pro-max + 2025/2026 Claymorphism CSS patterns.
+   100% pure CSS tokens — inflated 3D inner highlights, rounded pill geometry.
+   ============================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700&display=swap");
+
+:root {
+  /* Tier 1 — Pastel cloud sky canvas + vivid berry indigo + coral mint */
+  --font-primary-color: #1f1b38;
+  --font-secondary-color: #5d5680;
+
+  --primary-color: #6366f1;
+  --primary-color-rgb: 99, 102, 241;
+  --primary-background-color: #f3f0ff;
+  --primary-color-contrast: #ffffff;
+  --primary-color-shade: #4f46e5;
+
+  --secondary-color: #f472b6;
+  --secondary-color-rgb: 244, 114, 182;
+  --secondary-background-color: #ffeaf5;
+  --secondary-color-contrast: #4a0d2e;
+
+  --tertiary-background-color: #e9e4ff;
+
+  --success-color: #10b981;
+  --success-contrast: #ffffff;
+  --info-color: #38bdf8;
+  --info-contrast: #082f49;
+  --warning-color: #f59e0b;
+  --warning-contrast: #1f1b38;
+  --danger-color: #f43f5e;
+  --danger-contrast: #ffffff;
+
+  --medium-color: #7c769b;
+  --medium-contrast: #ffffff;
+  --disabled-color: #d4cee8;
+
+  --primary-color-readable: #4338ca;
+  --success-color-readable: #047857;
+  --warning-color-readable: #b45309;
+  --danger-color-readable: #be123c;
+  --info-color-readable: #0369a1;
+
+  /* Puffy clay white cards */
+  --slice-surface: var(--primary-background-color);
+  --slice-surface-raised: #ffffff;
+  --slice-surface-subtle: #ebe6ff;
+  --slice-scrim: rgb(31 27 56 / 0.45);
+  --slice-surface-blur: none;
+
+  --slice-border: 2px;
+  --slice-border-width: 2px;
+  --slice-border-raised: rgb(255 255 255 / 0.9);
+  --slice-border-color: rgb(99 102 241 / 0.16);
+  --slice-border-color-strong: rgb(99 102 241 / 0.34);
+  --slice-border-color-subtle: rgb(99 102 241 / 0.10);
+
+  /* Extra-plump clay radii */
+  --border-radius-slice: 16px;
+  --slice-radius-xs: 10px;
+  --slice-radius-sm: 14px;
+  --slice-radius-md: 18px;
+  --slice-radius-lg: 24px;
+  --slice-radius-xl: 28px;
+  --slice-radius-full: 9999px;
+
+  /* Signature 3D Clay shadows: outer soft drop + bottom inner shade + top inner gloss */
+  --slice-shadow-xs:
+    0 3px 8px rgb(99 102 241 / 0.12),
+    inset 0 -2px 4px rgb(99 102 241 / 0.10),
+    inset 0 2px 3px rgb(255 255 255 / 0.85);
+  --slice-shadow-sm:
+    0 8px 18px -4px rgb(99 102 241 / 0.16),
+    inset 0 -4px 8px rgb(99 102 241 / 0.12),
+    inset 0 4px 6px rgb(255 255 255 / 0.90);
+  --slice-shadow-md:
+    0 12px 28px -6px rgb(99 102 241 / 0.22),
+    inset 0 -6px 10px rgb(99 102 241 / 0.14),
+    inset 0 5px 8px rgb(255 255 255 / 0.92);
+  --slice-shadow-lg:
+    0 20px 44px -8px rgb(99 102 241 / 0.28),
+    inset 0 -8px 14px rgb(99 102 241 / 0.16),
+    inset 0 6px 10px rgb(255 255 255 / 0.95);
+  --card-shadow: var(--slice-shadow-md);
+
+  /* Friendly plump rhythm */
+  --slice-density: 1.06;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.9rem;
+  --slice-control-px-md: 1.15rem;
+  --slice-control-px-lg: 1.45rem;
+  --slice-control-gap-sm: 0.4375rem;
+  --slice-control-gap-md: 0.5625rem;
+  --slice-control-gap-lg: 0.75rem;
+  --slice-control-font-sm: 0.8125rem;
+  --slice-control-font-md: 0.875rem;
+  --slice-control-font-lg: 1rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2.25rem;
+
+  --slice-gutter: clamp(0.875rem, 2.2vw, 1.75rem);
+  --slice-surface-pad-sm: 0.9rem;
+  --slice-surface-pad-md: 1.3rem;
+  --slice-surface-pad-lg: 1.75rem;
+
+  /* Playful rounded typography */
+  --font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --slice-font-sans: var(--font-family);
+  --slice-font-display: "Fredoka", "Nunito", sans-serif;
+  --slice-font-mono: ui-monospace, Consolas, monospace;
+  --slice-text-xs: 0.75rem;
+  --slice-text-sm: 0.8125rem;
+  --slice-text-md: 0.875rem;
+  --slice-text-lg: 1rem;
+  --slice-text-heading: clamp(1.15rem, 1rem + 0.45vw, 1.4rem);
+  --slice-font-weight-medium: 600;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+
+  --slice-focus-ring-color: #6366f1;
+  --slice-focus-ring-width: 3px;
+  --slice-focus-ring-offset: 2px;
+  --slice-focus-shadow: 0 0 0 4px rgb(99 102 241 / 0.24);
+  --slice-disabled-opacity: 0.52;
+
+  /* Bouncy playful spring */
+  --slice-duration-fast: 140ms;
+  --slice-duration-base: 240ms;
+  --slice-duration-slow: 340ms;
+  --slice-ease-standard: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+
+  /* Tier 2 — Inflated 3D clay buttons & soft cupped fields */
+  --slice-field-bg: #ffffff;
+  --slice-field-border-color: rgb(99 102 241 / 0.18);
+  --slice-field-shadow:
+    0 4px 10px -2px rgb(99 102 241 / 0.10),
+    inset 0 -3px 5px rgb(99 102 241 / 0.08),
+    inset 0 2px 4px rgb(255 255 255 / 0.9);
+
+  --slice-action-radius: 9999px;
+  --slice-action-border-color: rgb(255 255 255 / 0.45);
+  --slice-action-shadow:
+    0 8px 18px -4px rgb(99 102 241 / 0.42),
+    inset 0 -4px 6px rgb(49 46 129 / 0.28),
+    inset 0 3px 5px rgb(255 255 255 / 0.45);
+  --slice-action-shadow-hover:
+    0 12px 24px -4px rgb(99 102 241 / 0.50),
+    inset 0 -4px 6px rgb(49 46 129 / 0.24),
+    inset 0 4px 6px rgb(255 255 255 / 0.55);
+  --slice-action-shadow-active:
+    0 3px 8px -2px rgb(99 102 241 / 0.35),
+    inset 0 3px 6px rgb(49 46 129 / 0.32);
+  --slice-action-hover-transform: translateY(-2px);
+  --slice-action-active-transform: translateY(2px);
+  --slice-action-ripple-display: none;
+
+  --slice-overlay-bg: #ffffff;
+  --slice-overlay-border-color: rgb(255 255 255 / 0.9);
+}
+
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+[data-slice-density="compact"] { --slice-density: 0.875; }
+[data-slice-density="comfortable"] { --slice-density: 1.1; }
+
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.9rem;
+    --slice-control-px-md: 1.15rem;
+    --slice-control-px-lg: 1.45rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 1rem;
+    --slice-surface-pad-lg: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
+}

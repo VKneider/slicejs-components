@@ -1,8 +1,21 @@
 slice-overflow-list {
+   --slice-overflow-list-gap: var(--slice-control-gap-sm, 0.375rem);
+   --slice-overflow-list-radius: var(--slice-radius-md, var(--border-radius-slice, 8px));
+   --slice-overflow-list-menu-bg: var(--slice-overlay-bg, var(--slice-surface-raised, var(--primary-background-color, #ffffff)));
+   --slice-overflow-list-menu-border-width: var(--slice-overlay-border-width, var(--slice-border-width, var(--slice-border, 1px)));
+   --slice-overflow-list-menu-border-color: var(--slice-overlay-border-color, var(--slice-border-color, var(--slice-border-raised, rgba(0, 0, 0, 0.12))));
+   --slice-overflow-list-menu-radius: var(--slice-overlay-radius, var(--slice-radius-lg, 12px));
+   --slice-overflow-list-menu-shadow: var(--slice-overlay-shadow, var(--slice-shadow-md, 0 10px 28px rgba(0, 0, 0, 0.18)));
+   --slice-overflow-list-menu-z: var(--slice-z-dropdown, 1000);
+   --slice-overflow-list-duration: var(--slice-duration-fast, 120ms);
+   --slice-overflow-list-ease: var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
+   --slice-overflow-list-font-family: var(--slice-font-sans, var(--font-family, inherit));
+
    display: block;
    position: relative;
    width: 100%;
    min-width: 0;
+   font-family: var(--slice-overflow-list-font-family);
 }
 slice-overflow-list[hidden] {
    display: none;
@@ -10,9 +23,14 @@ slice-overflow-list[hidden] {
 slice-overflow-list > .slice-overflow-list__rail {
    display: flex;
    align-items: center;
-   gap: var(--slice-overflow-list-gap, 8px);
+   gap: var(--slice-overflow-list-gap);
    overflow-x: auto;
    min-width: 0;
+}
+slice-overflow-list > .slice-overflow-list__rail:focus-visible {
+   outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color, #9333ea));
+   outline-offset: var(--slice-focus-ring-offset, 2px);
+   border-radius: var(--slice-overflow-list-radius);
 }
 slice-overflow-list .slice-overflow-list__item {
    display: inline-flex;
@@ -20,6 +38,8 @@ slice-overflow-list .slice-overflow-list__item {
    flex: 0 0 auto;
    width: max-content;
    max-width: none;
+   border-radius: var(--slice-overflow-list-radius);
+   transition: opacity var(--slice-overflow-list-duration) var(--slice-overflow-list-ease);
 }
 slice-overflow-list .slice-overflow-list__more {
    display: inline-flex;
@@ -31,9 +51,22 @@ slice-overflow-list .slice-overflow-list__more[hidden] {
 }
 slice-overflow-list .slice-overflow-list__more > slice-dropdown {
    width: 100%;
+   --slice-dropdown-radius: var(--slice-overflow-list-radius);
+   --slice-dropdown-menu-bg: var(--slice-overflow-list-menu-bg);
+   --slice-dropdown-menu-border-width: var(--slice-overflow-list-menu-border-width);
+   --slice-dropdown-menu-border-color: var(--slice-overflow-list-menu-border-color);
+   --slice-dropdown-menu-radius: var(--slice-overflow-list-menu-radius);
+   --slice-dropdown-menu-shadow: var(--slice-overflow-list-menu-shadow);
 }
 slice-overflow-list .slice-overflow-list__more > slice-dropdown > button {
    width: 100%;
+}
+slice-overflow-list .slice-overflow-list__more > slice-dropdown > button:focus-visible {
+   outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color, #9333ea));
+   outline-offset: var(--slice-focus-ring-offset, 2px);
+}
+slice-overflow-list .slice-overflow-list__more > slice-dropdown .slice_dropbox {
+   z-index: var(--slice-overflow-list-menu-z);
 }
 slice-overflow-list > .slice-overflow-list__measure {
    position: absolute;
@@ -47,7 +80,13 @@ slice-overflow-list .slice-overflow-list__overflow {
    display: flex;
    flex-direction: column;
    align-items: flex-start;
-   gap: var(--slice-overflow-list-gap, 8px);
+   gap: var(--slice-overflow-list-gap);
    width: max-content;
    padding: 4px;
+   border-radius: var(--slice-overflow-list-menu-radius);
+}
+@media (prefers-reduced-motion: reduce) {
+   slice-overflow-list .slice-overflow-list__item {
+      transition: none;
+   }
 }

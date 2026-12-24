@@ -3,11 +3,29 @@
 
 slice-heatmap {
   --slice-heatmap-color: var(--success-color, #16a34a);
-  --slice-heatmap-empty: color-mix(in srgb, var(--font-primary-color, #1d1b29) 7%, var(--primary-background-color, #fff));
+  --slice-heatmap-bg: var(--slice-surface-raised, var(--primary-background-color, #ffffff));
+  --slice-heatmap-empty: color-mix(
+    in srgb,
+    var(--font-primary-color, #1d1b29) 7%,
+    var(--slice-surface-subtle, var(--primary-background-color, #ffffff))
+  );
+  --slice-heatmap-border-width: var(--slice-border-width, var(--slice-border, 1px));
+  --slice-heatmap-border-color: var(
+    --slice-border-color,
+    color-mix(in srgb, var(--font-primary-color, #1d1b29) 6%, transparent)
+  );
   --slice-heatmap-cell: 12px;
   --slice-heatmap-gap: 3px;
-  --slice-heatmap-radius: 3px;
+  --slice-heatmap-radius: var(--slice-radius-xs, 4px);
   --slice-heatmap-columns: 53;
+  --slice-heatmap-font-family: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-heatmap-tip-bg: var(--font-primary-color, #1d1b29);
+  --slice-heatmap-tip-color: var(--primary-background-color, #ffffff);
+  --slice-heatmap-tip-border-width: var(--slice-overlay-border-width, var(--slice-border-width, var(--slice-border, 1px)));
+  --slice-heatmap-tip-border-color: var(--slice-overlay-border-color, transparent);
+  --slice-heatmap-tip-radius: var(--slice-overlay-radius, var(--slice-radius-sm, 6px));
+  --slice-heatmap-tip-shadow: var(--slice-overlay-shadow, var(--slice-shadow-md, 0 4px 14px rgb(0 0 0 / 0.18)));
+  --slice-heatmap-tip-z: var(--slice-z-tooltip, 3000);
 
   position: relative;
   display: block;
@@ -15,7 +33,7 @@ slice-heatmap {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  font-family: var(--font-family, inherit);
+  font-family: var(--slice-heatmap-font-family);
   color: var(--font-primary-color, #1d1b29);
 }
 
@@ -67,7 +85,7 @@ slice-heatmap .slice-heatmap__columns {
   display: grid;
   grid-template-columns: repeat(var(--slice-heatmap-columns), var(--slice-heatmap-cell));
   column-gap: var(--slice-heatmap-gap);
-  font-size: 0.72rem;
+  font-size: var(--slice-text-xs, 0.75rem);
   line-height: 1.2;
   color: var(--font-secondary-color, #5d5a6d);
 }
@@ -91,11 +109,13 @@ slice-heatmap .slice-heatmap__rows {
   z-index: 1;
   padding-inline-end: 6px;
   margin-inline-end: -6px;
-  background: var(--primary-background-color, #fff);
+  background: var(--slice-heatmap-bg);
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
   display: grid;
   grid-auto-rows: var(--slice-heatmap-cell);
   row-gap: var(--slice-heatmap-gap);
-  font-size: 0.72rem;
+  font-size: var(--slice-text-xs, 0.75rem);
   color: var(--font-secondary-color, #5d5a6d);
   text-align: end;
 }
@@ -134,7 +154,7 @@ slice-heatmap .slice-heatmap__swatch {
 
 slice-heatmap .slice-heatmap__cell:not([data-level='0']):not(.is-out),
 slice-heatmap .slice-heatmap__swatch:not([data-level='0']) {
-  background: color-mix(in srgb, var(--slice-heatmap-color) calc(18% + var(--heat, 0) * 0.82%), var(--primary-background-color, #fff));
+  background: color-mix(in srgb, var(--slice-heatmap-color) calc(18% + var(--heat, 0) * 0.82%), var(--slice-heatmap-bg));
 }
 
 slice-heatmap .slice-heatmap__cell.is-out {
@@ -143,13 +163,18 @@ slice-heatmap .slice-heatmap__cell.is-out {
 
 slice-heatmap .slice-heatmap__cell[role='gridcell'] {
   cursor: default;
-  outline: 1px solid color-mix(in srgb, var(--font-primary-color, #1d1b29) 6%, transparent);
+  outline: var(--slice-heatmap-border-width) solid color-mix(in srgb, var(--slice-heatmap-border-color) 40%, transparent);
   outline-offset: -1px;
+  transition: outline-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
-slice-heatmap .slice-heatmap__cell[role='gridcell']:hover,
+slice-heatmap .slice-heatmap__cell[role='gridcell']:hover {
+  outline: var(--slice-focus-ring-width, 2px) solid var(--font-primary-color, #1d1b29);
+  outline-offset: 0;
+}
+
 slice-heatmap .slice-heatmap__cell[role='gridcell']:focus-visible {
-  outline: 2px solid var(--font-primary-color, #1d1b29);
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--font-primary-color, #1d1b29));
   outline-offset: 0;
 }
 
@@ -162,7 +187,7 @@ slice-heatmap .slice-heatmap__footer {
   justify-content: space-between;
   gap: 8px 16px;
   margin-top: 8px;
-  font-size: 0.78rem;
+  font-size: var(--slice-text-sm, 0.8125rem);
   color: var(--font-secondary-color, #5d5a6d);
 }
 
@@ -193,15 +218,24 @@ slice-heatmap .slice-heatmap__tip[hidden] {
 
 slice-heatmap .slice-heatmap__tip {
   position: absolute;
-  z-index: 5;
+  z-index: var(--slice-heatmap-tip-z);
   max-width: 260px;
   padding: 5px 9px;
-  border-radius: 6px;
-  background: var(--font-primary-color, #1d1b29);
-  color: var(--primary-background-color, #fff);
-  font-size: 0.75rem;
+  border: var(--slice-heatmap-tip-border-width) solid var(--slice-heatmap-tip-border-color);
+  border-radius: var(--slice-heatmap-tip-radius);
+  background: var(--slice-heatmap-tip-bg);
+  color: var(--slice-heatmap-tip-color);
+  font-size: var(--slice-text-xs, 0.75rem);
   line-height: 1.35;
   white-space: nowrap;
   pointer-events: none;
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+  box-shadow: var(--slice-heatmap-tip-shadow);
+  backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
+  -webkit-backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  slice-heatmap .slice-heatmap__cell[role='gridcell'] {
+    transition: none;
+  }
 }

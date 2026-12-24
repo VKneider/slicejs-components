@@ -5,21 +5,32 @@
    calendar is a manual popover in the top layer, like Select's list. */
 
 slice-datepicker {
-  --field-height: 42px;
-  --field-pad-x: 12px;
-  --field-font-size: 14px;
-  --field-radius: var(--border-radius-slice, 10px);
-  --field-border: var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color) 18%, transparent));
-  --field-bg: var(--slice-surface-raised, var(--primary-background-color));
-  --field-accent: var(--primary-color);
-  --field-danger: var(--danger-color, #dc2626);
-  --field-muted: var(--font-secondary-color, color-mix(in srgb, var(--font-primary-color) 65%, transparent));
+  --slice-date-picker-height: var(--field-height, var(--slice-control-height-md, 2.5rem));
+  --slice-date-picker-pad-x: var(--field-pad-x, var(--slice-control-px-md, 0.75rem));
+  --slice-date-picker-gap: var(--slice-control-gap-sm, 0.375rem);
+  --slice-date-picker-font-size: var(--field-font-size, var(--slice-control-font-md, 0.875rem));
+  --slice-date-picker-font-family: var(--slice-font-sans, var(--font-family, system-ui, sans-serif));
+  --slice-date-picker-radius: var(--field-radius, var(--slice-field-radius, var(--slice-radius-md, var(--border-radius-slice, 8px))));
+  --slice-date-picker-bg: var(--field-bg, var(--slice-field-bg, var(--slice-surface-raised, var(--primary-background-color))));
+  --slice-date-picker-border-width: var(--slice-field-border-width, var(--slice-border-width, var(--slice-border, 1px)));
+  --slice-date-picker-border-color: var(--field-border, var(--slice-field-border-color, var(--slice-border-color, var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color) 18%, transparent)))));
+  --slice-date-picker-border-hover: var(--slice-field-border-hover, color-mix(in srgb, var(--slice-date-picker-accent) 45%, var(--slice-date-picker-border-color)));
+  --slice-date-picker-border-focus: var(--slice-field-border-focus, var(--slice-focus-ring-color, var(--slice-date-picker-accent)));
+  --slice-date-picker-shadow: var(--slice-field-shadow, none);
+  --slice-date-picker-focus-shadow: var(--slice-field-focus-shadow, var(--slice-focus-shadow, 0 0 0 3px color-mix(in srgb, var(--slice-date-picker-accent) 22%, transparent)));
+  --slice-date-picker-accent: var(--field-accent, var(--primary-color));
+  --slice-date-picker-danger: var(--field-danger, var(--danger-color, #dc2626));
+  --slice-date-picker-muted: var(--field-muted, var(--font-secondary-color, color-mix(in srgb, var(--font-primary-color) 65%, transparent)));
+  --slice-date-picker-popup-bg: var(--dp-surface, var(--slice-overlay-bg, var(--slice-surface-raised, var(--primary-background-color))));
+  --slice-date-picker-popup-border-width: var(--slice-overlay-border-width, var(--slice-border-width, var(--slice-border, 1px)));
+  --slice-date-picker-popup-border-color: var(--slice-overlay-border-color, var(--slice-border-color, var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color) 18%, transparent))));
+  --slice-date-picker-popup-radius: var(--slice-overlay-radius, var(--slice-radius-lg, 12px));
+  --slice-date-picker-popup-shadow: var(--slice-overlay-shadow, var(--slice-shadow-lg, 0 18px 50px rgba(0, 0, 0, 0.2)));
   --dp-cell: 38px;
-  --dp-surface: var(--slice-surface-raised, var(--primary-background-color));
 
   display: block;
-  font-family: var(--font-family);
-  font-size: var(--field-font-size);
+  font-family: var(--slice-date-picker-font-family);
+  font-size: max(var(--slice-date-picker-font-size), var(--slice-field-font-min, 0px));
 }
 
 slice-datepicker[hidden] {
@@ -27,26 +38,29 @@ slice-datepicker[hidden] {
 }
 
 slice-datepicker[data-size='sm'] {
-  --field-height: 32px;
-  --field-pad-x: 10px;
-  --field-font-size: 13px;
-  --field-radius: calc(var(--border-radius-slice, 10px) * 0.8);
+  --slice-date-picker-height: var(--field-height, var(--slice-control-height-sm, 2rem));
+  --slice-date-picker-pad-x: var(--field-pad-x, var(--slice-control-px-sm, 0.625rem));
+  --slice-date-picker-font-size: var(--field-font-size, var(--slice-control-font-sm, 0.8125rem));
+  --slice-date-picker-radius: var(--field-radius, calc(var(--slice-field-radius, var(--slice-radius-md, var(--border-radius-slice, 8px))) * 0.75));
 }
 
 slice-datepicker[data-size='lg'] {
-  --field-height: 50px;
-  --field-pad-x: 14px;
-  --field-font-size: 16px;
+  --slice-date-picker-height: var(--field-height, var(--slice-control-height-lg, 3rem));
+  --slice-date-picker-pad-x: var(--field-pad-x, var(--slice-control-px-lg, 1rem));
+  --slice-date-picker-gap: var(--slice-control-gap-md, 0.5rem);
+  --slice-date-picker-font-size: var(--field-font-size, var(--slice-control-font-lg, 1rem));
 }
 
 slice-datepicker[data-variant='filled'] {
-  --field-bg: color-mix(in srgb, var(--primary-color) 7%, var(--primary-background-color));
-  --field-border: transparent;
+  --slice-date-picker-bg: color-mix(in srgb, var(--primary-color) 7%, var(--primary-background-color));
+  --slice-date-picker-border-color: transparent;
+  --slice-date-picker-shadow: none;
 }
 
 slice-datepicker[data-variant='ghost'] {
-  --field-bg: transparent;
-  --field-border: transparent;
+  --slice-date-picker-bg: transparent;
+  --slice-date-picker-border-color: transparent;
+  --slice-date-picker-shadow: none;
 }
 
 /* ---------------------------------------------------------------- field */
@@ -58,7 +72,7 @@ slice-datepicker .slice_datepicker_wrap {
 }
 
 slice-datepicker.slice_datepicker--labelled[data-label-placement='floating'] .slice_datepicker_wrap {
-  padding-top: calc(var(--field-font-size) * 1.15);
+  padding-top: calc(var(--slice-date-picker-font-size) * 1.15);
 }
 
 slice-datepicker .slice_datepicker_field {
@@ -66,53 +80,59 @@ slice-datepicker .slice_datepicker_field {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: var(--field-height);
-  padding: 0 4px 0 var(--field-pad-x);
-  border: var(--slice-border, 1px) solid var(--field-border);
-  border-radius: var(--field-radius);
-  background-color: var(--field-bg);
+  gap: var(--slice-date-picker-gap);
+  height: var(--slice-date-picker-height);
+  padding: 0 4px 0 var(--slice-date-picker-pad-x);
+  border: var(--slice-date-picker-border-width) solid var(--slice-date-picker-border-color);
+  border-radius: var(--slice-date-picker-radius);
+  background-color: var(--slice-date-picker-bg);
+  box-shadow: var(--slice-date-picker-shadow);
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
   color: var(--font-primary-color);
   cursor: text;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    box-shadow var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-datepicker .slice_datepicker_field:hover {
-  border-color: color-mix(in srgb, var(--field-accent) 45%, var(--field-border));
+  border-color: var(--slice-date-picker-border-hover);
 }
 
 slice-datepicker[data-variant='ghost'] .slice_datepicker_field:hover {
-  background-color: color-mix(in srgb, var(--field-accent) 7%, transparent);
+  background-color: color-mix(in srgb, var(--slice-date-picker-accent) 7%, transparent);
 }
 
 slice-datepicker .slice_datepicker_field:focus-within,
 slice-datepicker.slice_datepicker--open .slice_datepicker_field {
-  border-color: var(--field-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--field-accent) 22%, transparent);
+  border-color: var(--slice-date-picker-border-focus);
+  box-shadow: var(--slice-date-picker-focus-shadow);
 }
 
 slice-datepicker .slice_datepicker_field.is-invalid {
-  border-color: var(--field-danger);
+  border-color: var(--slice-date-picker-danger);
 }
 
 slice-datepicker .slice_datepicker_field.is-invalid:focus-within {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--field-danger) 22%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--slice-date-picker-danger) 22%, transparent);
 }
 
 slice-datepicker .slice_datepicker_field.is-disabled {
-  opacity: 0.55;
+  opacity: var(--slice-disabled-opacity, 0.55);
   cursor: not-allowed;
 }
 
 slice-datepicker .slice_datepicker_field.is-readonly {
-  background-color: var(--tertiary-background-color, var(--field-bg));
+  background-color: var(--tertiary-background-color, var(--slice-date-picker-bg));
   cursor: default;
 }
 
 slice-datepicker .slice_datepicker_input {
   flex: 1 1 auto;
   min-width: 0;
-  height: calc(var(--field-height) - 2px);
+  height: 100%;
   margin: 0;
   padding: 0;
   border: none;
@@ -125,7 +145,7 @@ slice-datepicker .slice_datepicker_input {
 }
 
 slice-datepicker .slice_datepicker_input::placeholder {
-  color: var(--field-muted);
+  color: var(--slice-date-picker-muted);
   opacity: 0.8;
 }
 
@@ -135,16 +155,19 @@ slice-datepicker.slice_datepicker--labelled[data-label-placement='floating']:not
 
 slice-datepicker .slice_datepicker_clear,
 slice-datepicker .slice_datepicker_toggle {
+  position: relative;
   flex: none;
   display: inline-grid;
   place-items: center;
   padding: 0;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--slice-radius-full, 9999px);
   background: transparent;
-  color: var(--field-muted);
+  color: var(--slice-date-picker-muted);
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-datepicker .slice_datepicker_clear {
@@ -153,8 +176,8 @@ slice-datepicker .slice_datepicker_clear {
 }
 
 slice-datepicker .slice_datepicker_toggle {
-  width: calc(var(--field-height) - 10px);
-  height: calc(var(--field-height) - 10px);
+  width: calc(var(--slice-date-picker-height) - 10px);
+  height: calc(var(--slice-date-picker-height) - 10px);
 }
 
 slice-datepicker .slice_datepicker_clear:hover,
@@ -165,13 +188,13 @@ slice-datepicker .slice_datepicker_toggle:hover:not(:disabled) {
 
 slice-datepicker .slice_datepicker_toggle:focus-visible,
 slice-datepicker .slice_datepicker_clear:focus-visible {
-  outline: 2px solid var(--field-accent);
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--slice-date-picker-accent));
   outline-offset: 1px;
 }
 
 slice-datepicker.slice_datepicker--open .slice_datepicker_toggle,
 slice-datepicker .slice_datepicker_field:focus-within .slice_datepicker_toggle {
-  color: var(--field-accent);
+  color: var(--slice-date-picker-accent);
 }
 
 slice-datepicker .slice_datepicker_toggle:disabled {
@@ -188,11 +211,11 @@ slice-datepicker .slice_datepicker_label[hidden] {
 slice-datepicker .slice_datepicker_label {
   position: absolute;
   top: 50%;
-  left: var(--field-pad-x);
-  right: calc(var(--field-height) + 4px);
+  left: var(--slice-date-picker-pad-x);
+  right: calc(var(--slice-date-picker-height) + 4px);
   padding: 0;
   overflow: hidden;
-  color: var(--field-muted);
+  color: var(--slice-date-picker-muted);
   font-size: 1em;
   line-height: 1.3;
   text-overflow: ellipsis;
@@ -201,10 +224,11 @@ slice-datepicker .slice_datepicker_label {
   pointer-events: none;
   transform: translateY(-50%);
   transform-origin: left bottom;
-  transition: top 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
-    left 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 0.15s ease;
+  transition:
+    top var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    left var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    transform var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-datepicker .slice_datepicker_label.is-floated {
@@ -213,16 +237,16 @@ slice-datepicker .slice_datepicker_label.is-floated {
 }
 
 slice-datepicker .slice_datepicker_label.is-focused {
-  color: var(--field-accent);
+  color: var(--slice-date-picker-accent);
 }
 
 slice-datepicker .slice_datepicker_field.is-invalid .slice_datepicker_label {
-  color: var(--field-danger);
+  color: var(--slice-date-picker-danger);
 }
 
 slice-datepicker.slice_datepicker--required .slice_datepicker_label::after {
   content: ' *';
-  color: var(--field-danger);
+  color: var(--slice-date-picker-danger);
 }
 
 slice-datepicker[data-label-placement='above'] .slice_datepicker_label:not([hidden]) {
@@ -231,9 +255,9 @@ slice-datepicker[data-label-placement='above'] .slice_datepicker_label:not([hidd
   margin-bottom: 6px;
   color: var(--font-primary-color);
   font-size: 0.93em;
-  font-weight: 600;
+  font-weight: var(--slice-font-weight-semibold, 600);
   transform: none;
-  transition: color 0.15s ease;
+  transition: color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 @keyframes slice_datepicker_shake {
@@ -250,14 +274,14 @@ slice-datepicker .slice_datepicker_field.is-shaking {
 
 slice-datepicker .slice_datepicker_footer {
   margin-top: 5px;
-  padding: 0 var(--field-pad-x);
-  color: var(--field-muted);
-  font-size: 12px;
+  padding: 0 var(--slice-date-picker-pad-x);
+  color: var(--slice-date-picker-muted);
+  font-size: var(--slice-text-xs, 0.75rem);
   line-height: 1.35;
 }
 
 slice-datepicker .slice_datepicker_message--error {
-  color: var(--field-danger);
+  color: var(--slice-date-picker-danger);
 }
 
 /* ------------------------------------------------------------ calendar */
@@ -266,18 +290,22 @@ slice-datepicker .slice_datepicker_popup {
   box-sizing: border-box;
   position: fixed;
   inset: auto;
-  z-index: 1000;
+  z-index: var(--slice-z-dropdown, 1000);
   margin: 0;
   padding: 0;
-  border: 1px solid var(--field-border);
-  border-radius: calc(var(--border-radius-slice, 10px) + 4px);
-  background: var(--dp-surface);
+  border: var(--slice-date-picker-popup-border-width) solid var(--slice-date-picker-popup-border-color);
+  border-radius: var(--slice-date-picker-popup-radius);
+  background: var(--slice-date-picker-popup-bg);
   color: var(--font-primary-color);
-  box-shadow: var(--slice-shadow-lg, 0 18px 50px rgba(0, 0, 0, 0.2));
+  box-shadow: var(--slice-date-picker-popup-shadow);
+  backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
+  -webkit-backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
   opacity: 0;
   transform: translateY(-4px) scale(0.98);
   transform-origin: top left;
-  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    opacity var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    transform var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-datepicker .slice_datepicker_popup[data-side='top'] {
@@ -322,13 +350,13 @@ slice-datepicker .dp_presets {
   gap: 2px;
   min-width: 132px;
   padding: 10px;
-  border-right: 1px solid var(--field-border);
+  border-right: 1px solid var(--slice-border-color-subtle, var(--slice-date-picker-border-color));
 }
 
 slice-datepicker .dp_preset {
   padding: 7px 10px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--slice-radius-sm, 6px);
   background: none;
   color: var(--font-primary-color);
   font: inherit;
@@ -339,17 +367,17 @@ slice-datepicker .dp_preset {
 }
 
 slice-datepicker .dp_preset:hover {
-  background: color-mix(in srgb, var(--field-accent) 9%, transparent);
+  background: color-mix(in srgb, var(--slice-date-picker-accent) 9%, transparent);
 }
 
 slice-datepicker .dp_preset.is-selected {
-  background: color-mix(in srgb, var(--field-accent) 14%, transparent);
-  color: var(--field-accent);
-  font-weight: 600;
+  background: color-mix(in srgb, var(--slice-date-picker-accent) 14%, transparent);
+  color: var(--slice-date-picker-accent);
+  font-weight: var(--slice-font-weight-semibold, 600);
 }
 
 slice-datepicker .dp_main {
-  padding: 12px;
+  padding: var(--slice-surface-pad-sm, 0.75rem);
 }
 
 slice-datepicker .dp_head {
@@ -363,11 +391,11 @@ slice-datepicker .dp_title {
   flex: 1;
   padding: 6px 8px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--slice-radius-sm, 6px);
   background: none;
   color: var(--font-primary-color);
   font: inherit;
-  font-weight: 650;
+  font-weight: var(--slice-font-weight-semibold, 600);
   cursor: pointer;
 }
 
@@ -379,7 +407,7 @@ slice-datepicker .dp_month_name::first-letter {
 
 slice-datepicker .dp_title:hover,
 slice-datepicker .dp_nav:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--field-accent) 9%, transparent);
+  background: color-mix(in srgb, var(--slice-date-picker-accent) 9%, transparent);
 }
 
 slice-datepicker .dp_nav {
@@ -389,7 +417,7 @@ slice-datepicker .dp_nav {
   height: 32px;
   padding: 0;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--slice-radius-sm, 6px);
   background: none;
   color: var(--font-primary-color);
   cursor: pointer;
@@ -408,7 +436,7 @@ slice-datepicker .dp_months {
 slice-datepicker .dp_month_name {
   margin: 0 0 6px;
   font-size: 0.85em;
-  font-weight: 650;
+  font-weight: var(--slice-font-weight-semibold, 600);
   text-align: center;
 }
 
@@ -420,9 +448,9 @@ slice-datepicker .dp_grid {
 slice-datepicker .dp_grid th {
   height: 28px;
   padding: 0;
-  color: var(--field-muted);
+  color: var(--slice-date-picker-muted);
   font-size: 0.75em;
-  font-weight: 600;
+  font-weight: var(--slice-font-weight-semibold, 600);
   text-transform: capitalize;
 }
 
@@ -439,7 +467,7 @@ slice-datepicker .dp_day {
   height: var(--dp-cell);
   padding: 0;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--slice-radius-full, 9999px);
   background: none;
   color: var(--font-primary-color);
   font: inherit;
@@ -449,16 +477,16 @@ slice-datepicker .dp_day {
 }
 
 slice-datepicker .dp_day:hover:not(.is-disabled):not(.is-selected) {
-  background: color-mix(in srgb, var(--field-accent) 10%, transparent);
+  background: color-mix(in srgb, var(--slice-date-picker-accent) 10%, transparent);
 }
 
 slice-datepicker .dp_day:focus-visible {
-  outline: 2px solid var(--field-accent);
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--slice-date-picker-accent));
   outline-offset: 1px;
 }
 
 slice-datepicker .dp_day.is-outside {
-  color: var(--field-muted);
+  color: var(--slice-date-picker-muted);
   opacity: 0.6;
 }
 
@@ -469,13 +497,13 @@ slice-datepicker .dp_day.is-today::after {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--field-accent);
+  background: var(--slice-date-picker-accent);
 }
 
 slice-datepicker .dp_day.is-selected {
-  background: var(--field-accent);
+  background: var(--slice-date-picker-accent);
   color: var(--primary-color-contrast, #fff);
-  font-weight: 650;
+  font-weight: var(--slice-font-weight-semibold, 600);
 }
 
 slice-datepicker .dp_day.is-selected.is-today::after {
@@ -483,7 +511,7 @@ slice-datepicker .dp_day.is-selected.is-today::after {
 }
 
 slice-datepicker .dp_day.is-disabled {
-  color: var(--field-muted);
+  color: var(--slice-date-picker-muted);
   opacity: 0.35;
   text-decoration: line-through;
   cursor: not-allowed;
@@ -491,33 +519,33 @@ slice-datepicker .dp_day.is-disabled {
 
 /* A range: a band behind the days, rounded at its ends. */
 slice-datepicker .dp_grid td.in-range {
-  background: color-mix(in srgb, var(--field-accent) 13%, transparent);
+  background: color-mix(in srgb, var(--slice-date-picker-accent) 13%, transparent);
 }
 
 slice-datepicker .dp_grid td.in-range.is-preview {
-  background: color-mix(in srgb, var(--field-accent) 8%, transparent);
+  background: color-mix(in srgb, var(--slice-date-picker-accent) 8%, transparent);
 }
 
 slice-datepicker .dp_grid td.range-start {
-  border-radius: 999px 0 0 999px;
+  border-radius: var(--slice-radius-full, 9999px) 0 0 var(--slice-radius-full, 9999px);
 }
 
 slice-datepicker .dp_grid td.range-end {
-  border-radius: 0 999px 999px 0;
+  border-radius: 0 var(--slice-radius-full, 9999px) var(--slice-radius-full, 9999px) 0;
 }
 
 slice-datepicker .dp_grid td.range-start.range-end {
-  border-radius: 999px;
+  border-radius: var(--slice-radius-full, 9999px);
 }
 
 slice-datepicker .dp_grid td.in-range:first-child {
-  border-top-left-radius: 999px;
-  border-bottom-left-radius: 999px;
+  border-top-left-radius: var(--slice-radius-full, 9999px);
+  border-bottom-left-radius: var(--slice-radius-full, 9999px);
 }
 
 slice-datepicker .dp_grid td.in-range:last-child {
-  border-top-right-radius: 999px;
-  border-bottom-right-radius: 999px;
+  border-top-right-radius: var(--slice-radius-full, 9999px);
+  border-bottom-right-radius: var(--slice-radius-full, 9999px);
 }
 
 slice-datepicker .dp_picker {
@@ -530,7 +558,7 @@ slice-datepicker .dp_picker {
 slice-datepicker .dp_pick {
   height: 44px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--slice-radius-md, var(--border-radius-slice, 8px));
   background: none;
   color: var(--font-primary-color);
   font: inherit;
@@ -540,17 +568,17 @@ slice-datepicker .dp_pick {
 }
 
 slice-datepicker .dp_pick:hover:not(:disabled):not(.is-selected) {
-  background: color-mix(in srgb, var(--field-accent) 10%, transparent);
+  background: color-mix(in srgb, var(--slice-date-picker-accent) 10%, transparent);
 }
 
 slice-datepicker .dp_pick.is-today {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--field-accent) 50%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--slice-date-picker-accent) 50%, transparent);
 }
 
 slice-datepicker .dp_pick.is-selected {
-  background: var(--field-accent);
+  background: var(--slice-date-picker-accent);
   color: var(--primary-color-contrast, #fff);
-  font-weight: 650;
+  font-weight: var(--slice-font-weight-semibold, 600);
 }
 
 slice-datepicker .dp_pick:disabled {
@@ -565,11 +593,11 @@ slice-datepicker .dp_foot {
   gap: 8px;
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px solid var(--field-border);
+  border-top: 1px solid var(--slice-border-color-subtle, var(--slice-date-picker-border-color));
 }
 
 slice-datepicker .dp_status {
-  color: var(--field-muted);
+  color: var(--slice-date-picker-muted);
   font-size: 0.8em;
 }
 
@@ -582,17 +610,35 @@ slice-datepicker .dp_foot_actions {
 slice-datepicker .dp_foot_button {
   padding: 6px 10px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--slice-radius-sm, 6px);
   background: none;
-  color: var(--field-accent);
+  color: var(--slice-date-picker-accent);
   font: inherit;
   font-size: 0.85em;
-  font-weight: 600;
+  font-weight: var(--slice-font-weight-semibold, 600);
   cursor: pointer;
 }
 
 slice-datepicker .dp_foot_button:hover {
-  background: color-mix(in srgb, var(--field-accent) 10%, transparent);
+  background: color-mix(in srgb, var(--slice-date-picker-accent) 10%, transparent);
+}
+
+/* Touch / coarse pointer: iOS 16px floor + 44px inner hit targets. */
+@media (pointer: coarse) {
+  slice-datepicker {
+    --slice-field-font-min: 1rem;
+  }
+
+  slice-datepicker .slice_datepicker_clear::after,
+  slice-datepicker .slice_datepicker_toggle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--slice-touch-target, 44px);
+    height: var(--slice-touch-target, 44px);
+    transform: translate(-50%, -50%);
+  }
 }
 
 /* On a phone the presets go above the calendar and the cells shrink a bit. */
@@ -609,7 +655,7 @@ slice-datepicker .dp_foot_button:hover {
     flex-direction: row;
     flex-wrap: wrap;
     border-right: none;
-    border-bottom: 1px solid var(--field-border);
+    border-bottom: 1px solid var(--slice-border-color-subtle, var(--slice-date-picker-border-color));
   }
 
   slice-datepicker .dp_months {

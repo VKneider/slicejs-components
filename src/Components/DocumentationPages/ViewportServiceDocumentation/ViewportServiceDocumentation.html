@@ -1,0 +1,26 @@
+<div class="documentation-content viewportservicedocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="viewportservice">
+    <span class="doc-title-text">ViewportService</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>ViewportService</code> centralizes browser viewport state and DOM observation behind a single headless API with automatic cleanup in <code>beforeDestroy()</code>. Instead of scattering <code>window.resize</code>, <code>matchMedia</code>, <code>ResizeObserver</code>, and <code>IntersectionObserver</code> listeners across components, you read reactive breakpoints (<code>xs</code>–<code>2xl</code>), orientation, <code>prefers-reduced-motion</code>, <code>prefers-color-scheme</code>, mobile soft-keyboard state via <code>visualViewport</code>, and element visibility from one service.</p>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<h2 id="live-demo">Live Demo</h2>
+<p>Resize your browser window or drag the box width below to inspect live viewport state, breakpoint helpers, and <code>ResizeObserver</code> tracking.</p>
+<div class="code-block" data-block-id="doc-block-2"></div>
+<h2 id="breakpoint-helpers">Breakpoint Helpers</h2>
+<p>The default scale matches standard responsive tiers (<code>xs: 0</code>, <code>sm: 640</code>, <code>md: 768</code>, <code>lg: 1024</code>, <code>xl: 1280</code>, <code>2xl: 1536</code>) and can be overridden via the <code>breakpoints</code> prop.</p>
+<ul><li><code>viewport.is(name)</code> — returns <code>true</code> when <code>name</code> is the exact active breakpoint.</li><li><code>viewport.isAtLeast(name)</code> / <code>viewport.up(name)</code> — returns <code>true</code> when <code>width &gt;= breakpoints[name]</code>.</li><li><code>viewport.isBelow(name)</code> / <code>viewport.down(name)</code> — returns <code>true</code> when <code>width &lt; breakpoints[name]</code>.</li><li><code>viewport.between(minName, maxName)</code> — returns <code>true</code> when <code>width</code> falls inside <code>[minName, maxName)</code>.</li></ul>
+<h2 id="media-queries-observers-scroll-spy">Media Queries, Observers &amp; Scroll-Spy</h2>
+<p>All subscriptions created through <code>ViewportService</code> return a cleanup function and are also automatically disconnected if the service is destroyed.</p>
+<div class="code-block" data-block-id="doc-block-3"></div>
+<h2 id="slice-events">Slice Events</h2>
+<p>When <code>emitEvents</code> is enabled (the default), <code>ViewportService</code> publishes three events on <code>slice.events</code>:</p>
+<ul><li><code>viewport:change</code> — emitted with the full viewport snapshot on any dimension, orientation, or user-preference change.</li><li><code>viewport:breakpoint</code> — emitted with <code>{ breakpoint, previous, snapshot }</code> when crossing a breakpoint threshold.</li><li><code>viewport:orientation</code> — emitted with <code>{ orientation, previous, snapshot }</code> when switching between <code>'portrait'</code> and <code>'landscape'</code>.</li></ul>
+<div class="callout-block" data-block-id="doc-block-4"></div>
+<div class="component-block" data-block-id="doc-block-5"></div>
+</div>

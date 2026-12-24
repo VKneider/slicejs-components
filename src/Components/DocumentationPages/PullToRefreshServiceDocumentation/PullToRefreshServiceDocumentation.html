@@ -1,0 +1,20 @@
+<div class="documentation-content pulltorefreshservicedocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="pulltorefreshservice">
+    <span class="doc-title-text">PullToRefreshService</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>PullToRefreshService</code> is a headless interaction service (following the same pattern as <code>DragDropService</code> and <code>InfiniteScrollService</code>) that adds mobile pull-to-refresh behavior to any scrollable container without duplicating gesture math. Use it with its lightweight built-in indicator for a quick drop-in, or pass <code>indicator: false</code> and drive your own custom UI from <code>onPull({ distance, progress, state })</code>.</p>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<h2 id="api">API</h2>
+<ul><li><code>attach(container, options?) -&gt; { detach(), refresh() }</code> — binds pointer-based pull-to-refresh to <code>container</code> (only engages when <code>scrollTop &lt;= 0</code>).<ul><li><code>onRefresh({ container })</code> — async callback executed when released past <code>threshold</code>; concurrent refreshes are blocked until it resolves.</li><li><code>onPull({ distance, progress, state, container })</code> — live telemetry on every move (<code>progress</code> in <code>0..1</code>, <code>state</code> in <code>'idle' | 'pulling' | 'ready' | 'refreshing' | 'done'</code>).</li><li><code>indicator</code> — <code>true</code> (default) mounts a lightweight localized indicator; <code>false</code> keeps the service 100% headless.</li><li><code>owner</code> — Slice component instance for automatic pruning when destroyed.</li></ul></li><li><code>detach(container)</code> — removes listeners and any injected indicator from <code>container</code>.</li><li><code>activeCount</code> — count of currently attached containers.</li><li><code>beforeDestroy()</code> — detaches all containers synchronously.</li></ul>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<h2 id="best-practices">Best Practices</h2>
+<ul><li>Set <code>indicator: false</code> when you want to animate a custom brand logo, skeleton, or progress ring using the <code>progress</code> (<code>0..1</code>) value from <code>onPull</code>.</li><li>Pass <code>owner: this</code> when attaching inside a Slice component so bindings clean up automatically if the component is destroyed.</li></ul>
+<div class="doc-directive doc-directive-related"><p>InfiniteScrollService, GestureService, DragDropService, DataList</p></div>
+<div class="component-block" data-block-id="doc-block-3"></div>
+</div>

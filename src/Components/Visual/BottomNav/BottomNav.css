@@ -1,15 +1,16 @@
-/* BottomNav. Scoped under the element; every colour from the theme tokens.
+/* BottomNav. Scoped under the element; every colour and surface comes from the
+   three-tier theme tokens (with legacy --bn-* aliases preserved).
 
-   Each variant only sets the --bn-* properties below and the rest of the file
-   reads them, so a variant is one block, not a fork of the stylesheet:
+   Each variant only sets the --slice-bottom-nav-* properties below and the rest
+   of the file reads them, so a variant is one block, not a fork of the stylesheet:
 
-     --bn-bg / --bn-border / --bn-shadow   the capsule (or docked bar)
-     --bn-fg                               the current tab and hovered tabs
-     --bn-muted                            the other tabs
-     --bn-indicator / --bn-indicator-ring  the sliding pill
-     --bn-accent                           the 'line' indicator
-     --bn-hover                            the wash behind a hovered tab
-     --bn-fab-bg / --bn-fab-fg             the raised centre action
+     --slice-bottom-nav-bg / -border / -shadow       the capsule (or docked bar)
+     --slice-bottom-nav-fg                           the current tab and hovered tabs
+     --slice-bottom-nav-muted                        the other tabs
+     --slice-bottom-nav-indicator / -indicator-ring  the sliding pill
+     --slice-bottom-nav-accent                       the 'line' indicator
+     --slice-bottom-nav-hover                        the wash behind a hovered tab
+     --slice-bottom-nav-fab-bg / -fab-fg             the raised centre action
 
    'docked' (set by BottomNav.js from `layout` and `breakpoint`) turns the
    floating capsule into a full-width bar on the bottom edge. */
@@ -17,37 +18,44 @@
 slice-bottom-nav {
   /* Floating (desktop) sizes. The docked bar on a phone keeps its own,
      tighter values further down: there the screen sets the width. */
-  --bn-label-size: 0.78rem;
-  --bn-tab-pad-y: 9px;
-  --bn-tab-pad-x: 18px;
-  --bn-tab-min: 72px;
-  --bn-gap: 8px;
-  --bn-bar-pad: 6px;
-  --bn-icon-size: 22px;
-  --bn-action-height: 42px;
-  --bn-fab-size: 48px;
+  --slice-bottom-nav-label-size: var(--bn-label-size, 0.78rem);
+  --slice-bottom-nav-tab-pad-y: var(--bn-tab-pad-y, 9px);
+  --slice-bottom-nav-tab-pad-x: var(--bn-tab-pad-x, 18px);
+  --slice-bottom-nav-tab-min: var(--bn-tab-min, 72px);
+  --slice-bottom-nav-gap: var(--bn-gap, var(--slice-control-gap-md, 0.5rem));
+  --slice-bottom-nav-bar-pad: var(--bn-bar-pad, 6px);
+  --slice-bottom-nav-icon-size: var(--bn-icon-size, 22px);
+  --slice-bottom-nav-action-height: var(--bn-action-height, 42px);
+  --slice-bottom-nav-fab-size: var(--bn-fab-size, 48px);
+  --slice-bottom-nav-border-width: var(--slice-border-width, var(--slice-border, 1px));
+  --slice-bottom-nav-radius: var(--slice-radius-full, 9999px);
+  --slice-bottom-nav-docked-radius: var(--slice-radius-lg, 12px);
+  --slice-bottom-nav-z: var(--slice-z-fixed, 200);
+  --slice-bottom-nav-sticky-z: var(--slice-z-sticky, 100);
+  --slice-bottom-nav-font-family: var(--slice-font-sans, var(--font-family, system-ui, sans-serif));
 
   /* 94%, not 86%: the labels are white on a TRANSLUCENT purple, so how much
      page shows through sets the contrast. At 86% even pure white measured
      4.35:1 over a light page; nearly opaque keeps the glass and gets ~5:1. */
-  --bn-bg: color-mix(in srgb, var(--primary-color) 94%, transparent);
-  --bn-border: color-mix(in srgb, var(--primary-color-contrast) 16%, transparent);
-  --bn-shadow: var(--slice-shadow-lg), inset 0 1px 0 color-mix(in srgb, var(--primary-color-contrast) 14%, transparent);
-  --bn-fg: var(--primary-color-contrast);
+  --slice-bottom-nav-bg: var(--bn-bg, color-mix(in srgb, var(--primary-color) 94%, transparent));
+  --slice-bottom-nav-border: var(--bn-border, color-mix(in srgb, var(--primary-color-contrast) 16%, transparent));
+  --slice-bottom-nav-shadow: var(--bn-shadow, var(--slice-shadow-lg, 0 8px 24px rgba(0, 0, 0, 0.18)), inset 0 1px 0 color-mix(in srgb, var(--primary-color-contrast) 14%, transparent));
+  --slice-bottom-nav-fab-shadow: var(--slice-shadow-md, 0 6px 18px rgba(0, 0, 0, 0.2));
+  --slice-bottom-nav-fg: var(--bn-fg, var(--primary-color-contrast));
   /* 90%: the current tab is marked by the pill, not by dimming the others
      (at 50% the inactive labels measured 2.18:1). */
-  --bn-muted: color-mix(in srgb, var(--primary-color-contrast) 90%, transparent);
-  --bn-indicator: color-mix(in srgb, var(--primary-color-contrast) 16%, transparent);
-  --bn-indicator-ring: color-mix(in srgb, var(--primary-color-contrast) 20%, transparent);
-  --bn-accent: var(--primary-color-contrast);
-  --bn-hover: color-mix(in srgb, var(--primary-color-contrast) 8%, transparent);
-  --bn-fab-bg: var(--primary-color-contrast);
-  --bn-fab-fg: var(--primary-color);
-  --bn-action-bg: var(--primary-color-contrast);
-  --bn-action-fg: var(--primary-color);
+  --slice-bottom-nav-muted: var(--bn-muted, color-mix(in srgb, var(--primary-color-contrast) 90%, transparent));
+  --slice-bottom-nav-indicator: var(--bn-indicator, color-mix(in srgb, var(--primary-color-contrast) 16%, transparent));
+  --slice-bottom-nav-indicator-ring: var(--bn-indicator-ring, color-mix(in srgb, var(--primary-color-contrast) 20%, transparent));
+  --slice-bottom-nav-accent: var(--bn-accent, var(--primary-color-contrast));
+  --slice-bottom-nav-hover: var(--bn-hover, color-mix(in srgb, var(--primary-color-contrast) 8%, transparent));
+  --slice-bottom-nav-fab-bg: var(--bn-fab-bg, var(--primary-color-contrast));
+  --slice-bottom-nav-fab-fg: var(--bn-fab-fg, var(--primary-color));
+  --slice-bottom-nav-action-bg: var(--bn-action-bg, var(--primary-color-contrast));
+  --slice-bottom-nav-action-fg: var(--bn-action-fg, var(--primary-color));
 
   display: block;
-  font-family: var(--font-family);
+  font-family: var(--slice-bottom-nav-font-family);
 }
 
 slice-bottom-nav[hidden] {
@@ -55,59 +63,59 @@ slice-bottom-nav[hidden] {
 }
 
 slice-bottom-nav[data-variant='surface'] {
-  --bn-bg: var(--primary-background-color);
-  --bn-border: var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color) 12%, transparent));
-  --bn-shadow: var(--slice-shadow-lg);
-  --bn-fg: var(--primary-color);
-  --bn-muted: var(--font-secondary-color, color-mix(in srgb, var(--font-primary-color) 75%, transparent));
-  --bn-indicator: color-mix(in srgb, var(--primary-color) 13%, transparent);
-  --bn-indicator-ring: transparent;
-  --bn-accent: var(--primary-color);
-  --bn-hover: color-mix(in srgb, var(--primary-color) 7%, transparent);
-  --bn-fab-bg: var(--primary-color);
-  --bn-fab-fg: var(--primary-color-contrast);
-  --bn-action-bg: var(--primary-color);
-  --bn-action-fg: var(--primary-color-contrast);
+  --slice-bottom-nav-bg: var(--bn-bg, var(--slice-surface-raised, var(--primary-background-color, #ffffff)));
+  --slice-bottom-nav-border: var(--bn-border, var(--slice-border-color, var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color) 12%, transparent))));
+  --slice-bottom-nav-shadow: var(--bn-shadow, var(--slice-shadow-lg, 0 8px 24px rgba(0, 0, 0, 0.16)));
+  --slice-bottom-nav-fg: var(--bn-fg, var(--primary-color));
+  --slice-bottom-nav-muted: var(--bn-muted, var(--font-secondary-color, color-mix(in srgb, var(--font-primary-color) 75%, transparent)));
+  --slice-bottom-nav-indicator: var(--bn-indicator, color-mix(in srgb, var(--primary-color) 13%, transparent));
+  --slice-bottom-nav-indicator-ring: var(--bn-indicator-ring, transparent);
+  --slice-bottom-nav-accent: var(--bn-accent, var(--primary-color));
+  --slice-bottom-nav-hover: var(--bn-hover, color-mix(in srgb, var(--primary-color) 7%, transparent));
+  --slice-bottom-nav-fab-bg: var(--bn-fab-bg, var(--primary-color));
+  --slice-bottom-nav-fab-fg: var(--bn-fab-fg, var(--primary-color-contrast));
+  --slice-bottom-nav-action-bg: var(--bn-action-bg, var(--primary-color));
+  --slice-bottom-nav-action-fg: var(--bn-action-fg, var(--primary-color-contrast));
 }
 
 slice-bottom-nav[data-variant='glass'] {
-  --bn-bg: color-mix(in srgb, var(--primary-background-color) 72%, transparent);
-  --bn-border: color-mix(in srgb, var(--font-primary-color) 12%, transparent);
-  --bn-shadow: var(--slice-shadow-lg);
-  --bn-fg: var(--primary-color);
-  --bn-muted: var(--font-primary-color);
-  --bn-indicator: color-mix(in srgb, var(--primary-color) 14%, transparent);
-  --bn-indicator-ring: transparent;
-  --bn-accent: var(--primary-color);
-  --bn-hover: color-mix(in srgb, var(--primary-color) 8%, transparent);
-  --bn-fab-bg: var(--primary-color);
-  --bn-fab-fg: var(--primary-color-contrast);
-  --bn-action-bg: var(--primary-color);
-  --bn-action-fg: var(--primary-color-contrast);
+  --slice-bottom-nav-bg: var(--bn-bg, color-mix(in srgb, var(--slice-surface-raised, var(--primary-background-color, #ffffff)) 72%, transparent));
+  --slice-bottom-nav-border: var(--bn-border, var(--slice-border-color, color-mix(in srgb, var(--font-primary-color) 12%, transparent)));
+  --slice-bottom-nav-shadow: var(--bn-shadow, var(--slice-shadow-lg, 0 8px 24px rgba(0, 0, 0, 0.16)));
+  --slice-bottom-nav-fg: var(--bn-fg, var(--primary-color));
+  --slice-bottom-nav-muted: var(--bn-muted, var(--font-primary-color));
+  --slice-bottom-nav-indicator: var(--bn-indicator, color-mix(in srgb, var(--primary-color) 14%, transparent));
+  --slice-bottom-nav-indicator-ring: var(--bn-indicator-ring, transparent);
+  --slice-bottom-nav-accent: var(--bn-accent, var(--primary-color));
+  --slice-bottom-nav-hover: var(--bn-hover, color-mix(in srgb, var(--primary-color) 8%, transparent));
+  --slice-bottom-nav-fab-bg: var(--bn-fab-bg, var(--primary-color));
+  --slice-bottom-nav-fab-fg: var(--bn-fab-fg, var(--primary-color-contrast));
+  --slice-bottom-nav-action-bg: var(--bn-action-bg, var(--primary-color));
+  --slice-bottom-nav-action-fg: var(--bn-action-fg, var(--primary-color-contrast));
 }
 
 slice-bottom-nav[data-size='sm'] {
-  --bn-label-size: 0.7rem;
-  --bn-tab-pad-y: 6px;
-  --bn-tab-pad-x: 12px;
-  --bn-tab-min: 56px;
-  --bn-gap: 4px;
-  --bn-bar-pad: 4px;
-  --bn-icon-size: 20px;
-  --bn-action-height: 36px;
-  --bn-fab-size: 40px;
+  --slice-bottom-nav-label-size: var(--bn-label-size, 0.7rem);
+  --slice-bottom-nav-tab-pad-y: var(--bn-tab-pad-y, 6px);
+  --slice-bottom-nav-tab-pad-x: var(--bn-tab-pad-x, 12px);
+  --slice-bottom-nav-tab-min: var(--bn-tab-min, 56px);
+  --slice-bottom-nav-gap: var(--bn-gap, 4px);
+  --slice-bottom-nav-bar-pad: var(--bn-bar-pad, 4px);
+  --slice-bottom-nav-icon-size: var(--bn-icon-size, 20px);
+  --slice-bottom-nav-action-height: var(--bn-action-height, 36px);
+  --slice-bottom-nav-fab-size: var(--bn-fab-size, 40px);
 }
 
 slice-bottom-nav[data-size='lg'] {
-  --bn-label-size: 0.86rem;
-  --bn-tab-pad-y: 11px;
-  --bn-tab-pad-x: 22px;
-  --bn-tab-min: 84px;
-  --bn-gap: 10px;
-  --bn-bar-pad: 7px;
-  --bn-icon-size: 24px;
-  --bn-action-height: 48px;
-  --bn-fab-size: 54px;
+  --slice-bottom-nav-label-size: var(--bn-label-size, 0.86rem);
+  --slice-bottom-nav-tab-pad-y: var(--bn-tab-pad-y, 11px);
+  --slice-bottom-nav-tab-pad-x: var(--bn-tab-pad-x, 22px);
+  --slice-bottom-nav-tab-min: var(--bn-tab-min, 84px);
+  --slice-bottom-nav-gap: var(--bn-gap, 10px);
+  --slice-bottom-nav-bar-pad: var(--bn-bar-pad, 7px);
+  --slice-bottom-nav-icon-size: var(--bn-icon-size, 24px);
+  --slice-bottom-nav-action-height: var(--bn-action-height, 48px);
+  --slice-bottom-nav-fab-size: var(--bn-fab-size, 54px);
 }
 
 /* ----------------------------------------------------------- positioning */
@@ -116,11 +124,11 @@ slice-bottom-nav .slice_bottomnav[data-position='fixed'] {
   position: fixed;
   left: 50%;
   bottom: max(18px, env(safe-area-inset-bottom));
-  z-index: 200;
+  z-index: var(--slice-bottom-nav-z);
   width: max-content;
   max-width: calc(100% - 24px);
   transform: translateX(-50%);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--slice-duration-slow, 300ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-bottom-nav .slice_bottomnav[data-position='static'],
@@ -134,7 +142,7 @@ slice-bottom-nav .slice_bottomnav[data-position='sticky'] {
 slice-bottom-nav .slice_bottomnav[data-position='sticky'] {
   position: sticky;
   bottom: max(12px, env(safe-area-inset-bottom));
-  z-index: 50;
+  z-index: var(--slice-bottom-nav-sticky-z);
 }
 
 slice-bottom-nav.slice_bottomnav--spacer {
@@ -156,14 +164,14 @@ slice-bottom-nav .slice_bottomnav_bar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--bn-gap);
-  padding: var(--bn-bar-pad);
-  background: var(--bn-bg);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  backdrop-filter: blur(16px) saturate(150%);
-  border: 1px solid var(--bn-border);
-  border-radius: 999px;
-  box-shadow: var(--bn-shadow);
+  gap: var(--slice-bottom-nav-gap);
+  padding: var(--slice-bottom-nav-bar-pad);
+  background: var(--slice-bottom-nav-bg);
+  -webkit-backdrop-filter: var(--slice-overlay-blur, blur(16px) saturate(150%));
+  backdrop-filter: var(--slice-overlay-blur, blur(16px) saturate(150%));
+  border: var(--slice-bottom-nav-border-width) solid var(--slice-bottom-nav-border);
+  border-radius: var(--slice-bottom-nav-radius);
+  box-shadow: var(--slice-bottom-nav-shadow);
   animation: slice_bottomnav_rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -176,11 +184,11 @@ slice-bottom-nav .slice_bottomnav_reverse {
 slice-bottom-nav .slice_bottomnav_logo {
   display: none;
   align-items: center;
-  gap: 8px;
+  gap: var(--slice-control-gap-md, 0.5rem);
   padding: 0 10px 0 4px;
   margin-right: 2px;
-  border-right: 1px solid var(--bn-border);
-  color: var(--bn-fg);
+  border-right: var(--slice-bottom-nav-border-width) solid var(--slice-bottom-nav-border);
+  color: var(--slice-bottom-nav-fg);
   text-decoration: none;
 }
 
@@ -200,7 +208,7 @@ slice-bottom-nav .slice_bottomnav_logo img {
 
 slice-bottom-nav .slice_bottomnav_brand_text {
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: var(--slice-font-weight-bold, 700);
   white-space: nowrap;
 }
 
@@ -210,7 +218,7 @@ slice-bottom-nav .slice_bottomnav_tabs {
   position: relative;
   display: flex;
   align-items: stretch;
-  gap: var(--bn-gap);
+  gap: var(--slice-bottom-nav-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -223,15 +231,15 @@ slice-bottom-nav .slice_bottomnav_indicator {
   z-index: 0;
   width: 0;
   height: 100%;
-  border-radius: 999px;
-  background: var(--bn-indicator);
-  box-shadow: inset 0 0 0 1px var(--bn-indicator-ring);
+  border-radius: var(--slice-bottom-nav-radius);
+  background: var(--slice-bottom-nav-indicator);
+  box-shadow: inset 0 0 0 1px var(--slice-bottom-nav-indicator-ring);
   opacity: 0;
   pointer-events: none;
   transition:
     transform 0.42s cubic-bezier(0.34, 1.28, 0.5, 1),
     width 0.42s cubic-bezier(0.34, 1.28, 0.5, 1),
-    opacity 0.25s ease;
+    opacity var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-bottom-nav .slice_bottomnav_indicator.is-visible {
@@ -251,8 +259,8 @@ slice-bottom-nav[data-indicator='line'] .slice_bottomnav_indicator::after {
   content: '';
   position: absolute;
   inset: 0 30%;
-  border-radius: 3px;
-  background: var(--bn-accent);
+  border-radius: var(--slice-radius-full, 9999px);
+  background: var(--slice-bottom-nav-accent);
 }
 
 slice-bottom-nav[data-indicator='line'].slice_bottomnav--docked .slice_bottomnav_indicator {
@@ -261,23 +269,26 @@ slice-bottom-nav[data-indicator='line'].slice_bottomnav--docked .slice_bottomnav
 }
 
 slice-bottom-nav[data-indicator='line'] .slice_bottomnav_tab.is-active {
-  color: var(--bn-accent);
+  color: var(--slice-bottom-nav-accent);
 }
 
 slice-bottom-nav .slice_bottomnav_tab {
   position: relative;
   z-index: 1;
   display: flex;
-  min-width: var(--bn-tab-min);
-  border-radius: 999px;
+  min-width: var(--slice-bottom-nav-tab-min);
+  border-radius: var(--slice-bottom-nav-radius);
   /* The pill marks the current tab; the label colour stays legible. */
-  color: var(--bn-muted);
-  font-size: var(--bn-label-size);
-  font-weight: 500;
+  color: var(--slice-bottom-nav-muted);
+  font-size: var(--slice-bottom-nav-label-size);
+  font-weight: var(--slice-font-weight-medium, 500);
   line-height: 1;
   white-space: nowrap;
   user-select: none;
-  transition: color 0.25s ease, transform 0.18s ease, background 0.25s ease;
+  transition:
+    color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    transform var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
   animation: slice_bottomnav_rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -290,14 +301,14 @@ slice-bottom-nav .slice_bottomnav_tab:nth-of-type(6) { animation-delay: 0.29s; }
 slice-bottom-nav .slice_bottomnav_tab:nth-of-type(7) { animation-delay: 0.34s; }
 
 slice-bottom-nav .slice_bottomnav_tab:hover {
-  color: var(--bn-fg);
-  background: var(--bn-hover);
+  color: var(--slice-bottom-nav-fg);
+  background: var(--slice-bottom-nav-hover);
 }
 
 /* The sliding indicator paints the pill; the tab paints NO background of its
    own, or two translucent layers stack and, mid-slide, read as two pills. */
 slice-bottom-nav .slice_bottomnav_tab.is-active {
-  color: var(--bn-fg);
+  color: var(--slice-bottom-nav-fg);
 }
 
 slice-bottom-nav .slice_bottomnav_tab.is-active:hover {
@@ -315,7 +326,7 @@ slice-bottom-nav .slice_bottomnav_link {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: var(--bn-tab-pad-y) var(--bn-tab-pad-x);
+  padding: var(--slice-bottom-nav-tab-pad-y) var(--slice-bottom-nav-tab-pad-x);
   border-radius: inherit;
   color: inherit;
   font: inherit;
@@ -325,7 +336,7 @@ slice-bottom-nav .slice_bottomnav_link {
 }
 
 slice-bottom-nav .slice_bottomnav_link:focus-visible {
-  box-shadow: inset 0 0 0 2px currentColor;
+  box-shadow: inset 0 0 0 var(--slice-focus-ring-width, 2px) currentColor;
 }
 
 slice-bottom-nav .slice_bottomnav_icon_wrap {
@@ -351,14 +362,17 @@ slice-bottom-nav .slice_bottomnav_icon {
   align-items: center;
   justify-content: center;
   /* Icon sets its size inline; the bar's size scale wins here. */
-  font-size: var(--bn-icon-size) !important;
+  font-size: var(--slice-bottom-nav-icon-size) !important;
 }
 
 slice-bottom-nav .slice_bottomnav_label {
   display: block;
   max-height: 2em;
   text-align: center;
-  transition: max-height 0.25s ease, opacity 0.2s ease, margin 0.25s ease;
+  transition:
+    max-height var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    opacity var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    margin var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 /* labels: 'active' — only the current tab says its name. */
@@ -389,12 +403,12 @@ slice-bottom-nav .slice_bottomnav_badge {
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
-  border: 2px solid var(--bn-bg);
-  border-radius: 999px;
+  border: 2px solid var(--slice-bottom-nav-bg);
+  border-radius: var(--slice-radius-full, 9999px);
   background: var(--danger-color, #dc2626);
   color: var(--danger-contrast, #fff);
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: var(--slice-font-weight-bold, 700);
   line-height: 12px;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -427,18 +441,23 @@ slice-bottom-nav .slice_bottomnav_fab_button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--bn-fab-size);
-  height: var(--bn-fab-size);
+  width: var(--slice-bottom-nav-fab-size);
+  height: var(--slice-bottom-nav-fab-size);
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: var(--bn-fab-bg);
-  color: var(--bn-fab-fg);
-  font: 600 1.4rem/1 var(--font-family);
+  border-radius: var(--slice-radius-full, 9999px);
+  background: var(--slice-bottom-nav-fab-bg);
+  color: var(--slice-bottom-nav-fab-fg);
+  font-family: var(--slice-bottom-nav-font-family);
+  font-size: 1.4rem;
+  font-weight: var(--slice-font-weight-semibold, 600);
+  line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: var(--slice-shadow-md, 0 6px 18px rgba(0, 0, 0, 0.2));
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: var(--slice-bottom-nav-fab-shadow);
+  transition:
+    transform var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    box-shadow var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-bottom-nav .slice_bottomnav_fab_button:hover {
@@ -450,8 +469,8 @@ slice-bottom-nav .slice_bottomnav_fab_button:active {
 }
 
 slice-bottom-nav .slice_bottomnav_fab_button:focus-visible {
-  outline: 2px solid var(--bn-fg);
-  outline-offset: 3px;
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--slice-bottom-nav-fg));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
 }
 
 /* --------------------------------------------------------------- actions */
@@ -459,7 +478,7 @@ slice-bottom-nav .slice_bottomnav_fab_button:focus-visible {
 slice-bottom-nav .slice_bottomnav_actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--slice-control-gap-sm, 0.375rem);
 }
 
 slice-bottom-nav .slice_bottomnav_actions:empty {
@@ -469,7 +488,7 @@ slice-bottom-nav .slice_bottomnav_actions:empty {
 slice-bottom-nav .slice_bottomnav_actions:not(:empty) {
   margin-left: 4px;
   padding-left: 8px;
-  border-left: 1px solid var(--bn-border);
+  border-left: var(--slice-bottom-nav-border-width) solid var(--slice-bottom-nav-border);
 }
 
 slice-bottom-nav .slice_bottomnav_reverse .slice_bottomnav_actions:not(:empty) {
@@ -478,7 +497,7 @@ slice-bottom-nav .slice_bottomnav_reverse .slice_bottomnav_actions:not(:empty) {
   padding-left: 0;
   padding-right: 8px;
   border-left: none;
-  border-right: 1px solid var(--bn-border);
+  border-right: var(--slice-bottom-nav-border-width) solid var(--slice-bottom-nav-border);
 }
 
 /* `buttons` are the bar's own pills: same height, type and roundness as the
@@ -489,19 +508,25 @@ slice-bottom-nav .slice_bottomnav_action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: var(--bn-action-height);
+  gap: var(--slice-control-gap-sm, 0.375rem);
+  min-height: var(--slice-bottom-nav-action-height);
   padding: 0 18px;
   border: 0;
-  border-radius: 999px;
-  background: var(--bn-action-bg);
-  color: var(--bn-action-fg);
-  font: 600 var(--bn-label-size)/1 var(--font-family);
+  border-radius: var(--slice-bottom-nav-radius);
+  background: var(--slice-bottom-nav-action-bg);
+  color: var(--slice-bottom-nav-action-fg);
+  font-family: var(--slice-bottom-nav-font-family);
+  font-size: var(--slice-bottom-nav-label-size);
+  font-weight: var(--slice-font-weight-semibold, 600);
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.2s ease, transform 0.15s ease, filter 0.2s ease;
+  transition:
+    background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    transform var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    filter var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-bottom-nav .slice_bottomnav_action:hover {
@@ -513,22 +538,22 @@ slice-bottom-nav .slice_bottomnav_action:active {
 }
 
 slice-bottom-nav .slice_bottomnav_action:focus-visible {
-  outline: 2px solid var(--bn-fg);
-  outline-offset: 2px;
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--slice-bottom-nav-fg));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
 }
 
 slice-bottom-nav .slice_bottomnav_action--quiet {
-  background: var(--bn-hover);
-  color: var(--bn-fg);
+  background: var(--slice-bottom-nav-hover);
+  color: var(--slice-bottom-nav-fg);
 }
 
 slice-bottom-nav .slice_bottomnav_action--quiet:hover {
-  background: var(--bn-indicator);
+  background: var(--slice-bottom-nav-indicator);
   filter: none;
 }
 
 slice-bottom-nav .slice_bottomnav_action--icon {
-  width: var(--bn-action-height);
+  width: var(--slice-bottom-nav-action-height);
   padding: 0;
 }
 
@@ -554,19 +579,19 @@ slice-bottom-nav .slice_bottomnav_tab.is-dropdown {
 
 slice-bottom-nav .slice_bottomnav_dropdown .slice_dropdown {
   color: inherit;
-  font-size: var(--bn-label-size);
-  font-weight: 500;
+  font-size: var(--slice-bottom-nav-label-size);
+  font-weight: var(--slice-font-weight-medium, 500);
 }
 
 /* ------------------------------------------------------------ docked */
 
 /* Docked on a phone: compact again, the tabs share the screen width. */
 slice-bottom-nav.slice_bottomnav--docked {
-  --bn-label-size: 0.7rem;
-  --bn-tab-min: 0px;
-  --bn-gap: 0px;
-  --bn-icon-size: 22px;
-  --bn-fab-size: 48px;
+  --slice-bottom-nav-label-size: var(--bn-label-size, 0.7rem);
+  --slice-bottom-nav-tab-min: var(--bn-tab-min, 0px);
+  --slice-bottom-nav-gap: var(--bn-gap, 0px);
+  --slice-bottom-nav-icon-size: var(--bn-icon-size, 22px);
+  --slice-bottom-nav-fab-size: var(--bn-fab-size, 48px);
 }
 
 slice-bottom-nav.slice_bottomnav--docked .slice_bottomnav[data-position='fixed'] {
@@ -590,8 +615,8 @@ slice-bottom-nav.slice_bottomnav--docked .slice_bottomnav_bar {
   width: 100%;
   gap: 0;
   padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
-  border-width: 1px 0 0;
-  border-radius: 22px 22px 0 0;
+  border-width: var(--slice-bottom-nav-border-width) 0 0;
+  border-radius: var(--slice-bottom-nav-docked-radius) var(--slice-bottom-nav-docked-radius) 0 0;
   justify-content: space-around;
 }
 
@@ -607,7 +632,7 @@ slice-bottom-nav.slice_bottomnav--docked .slice_bottomnav_tabs {
 slice-bottom-nav.slice_bottomnav--docked .slice_bottomnav_tab {
   flex: 1;
   min-width: 0;
-  font-size: var(--bn-label-size);
+  font-size: var(--slice-bottom-nav-label-size);
 }
 
 slice-bottom-nav.slice_bottomnav--docked .slice_bottomnav_link {
@@ -618,11 +643,11 @@ slice-bottom-nav.slice_bottomnav--docked .slice_bottomnav_link {
 /* Docked, the centre action rises out of the bar. */
 slice-bottom-nav.slice_bottomnav--docked .slice_bottomnav_fab {
   align-self: flex-start;
-  margin-top: calc(var(--bn-fab-size) / -2.4);
+  margin-top: calc(var(--slice-bottom-nav-fab-size) / -2.4);
 }
 
 slice-bottom-nav.slice_bottomnav--docked .slice_bottomnav_fab_button {
-  box-shadow: 0 0 0 4px var(--primary-background-color), var(--slice-shadow-md, 0 6px 18px rgba(0, 0, 0, 0.2));
+  box-shadow: 0 0 0 4px var(--slice-surface, var(--primary-background-color, #ffffff)), var(--slice-bottom-nav-fab-shadow);
 }
 
 slice-bottom-nav.slice_bottomnav--docked .slice_bottomnav_actions:not(:empty) {
@@ -661,7 +686,7 @@ slice-bottom-nav.slice_bottomnav--docked .slice_bottomnav_actions:not(:empty) {
   }
 
   slice-bottom-nav .slice_bottomnav_indicator {
-    transition: opacity 0.2s ease;
+    transition: opacity var(--slice-duration-base, 200ms) ease;
   }
 
   slice-bottom-nav .slice_bottomnav[data-position],

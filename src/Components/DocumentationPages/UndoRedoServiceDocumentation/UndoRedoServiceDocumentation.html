@@ -1,0 +1,20 @@
+<div class="documentation-content undoredoservicedocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="undoredoservice">
+    <span class="doc-title-text">UndoRedoService</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>UndoRedoService</code> manages undo and redo stacks for editors, forms, drawing tools, and interactive workflows. It works in both <strong>state snapshot mode</strong> (<code>initState</code> / <code>push</code>) and <strong>command mode</strong> (<code>execute({ do, undo })</code>), with optional rapid-edit coalescing via <code>groupKey</code> and <code>groupDelay</code>.</p>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<h2 id="api">API</h2>
+<ul><li><code>initState(state, { label? })</code> — sets the initial baseline state and resets both stacks.</li><li><code>push(state, { label?, groupKey?, groupDelay? })</code> — records a new state snapshot (or coalesces into the current step when <code>groupKey</code> repeats within <code>groupDelay</code> ms).</li><li><code>execute({ do, undo, label? })</code> — runs an imperative command and records it on the undo stack.</li><li><code>undo()</code> / <code>redo()</code> — steps backward or forward and returns the restored state or command result.</li><li><code>canUndo</code> / <code>canRedo</code> / <code>undoCount</code> / <code>redoCount</code> / <code>current</code> / <code>getSnapshot()</code>.</li><li><code>watch(component, fn)</code> or <code>watch(fn)</code> — subscribes to history changes with automatic cleanup when a Slice component is destroyed.</li><li><code>clear()</code> / <code>beforeDestroy()</code>.</li></ul>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<h2 id="best-practices">Best Practices</h2>
+<ul><li>Combine <code>UndoRedoService</code> with <code>ShortcutService</code> to bind <code>mod+z</code> and <code>mod+shift+z</code> globally.</li><li>Use <code>groupKey</code> + <code>groupDelay</code> (e.g. <code>400</code> ms) for text inputs or sliders so every keystroke does not create a separate undo step.</li></ul>
+<div class="doc-directive doc-directive-related"><p>ShortcutService, StorageService, SignaturePad, UnsavedChangesGuard</p></div>
+<div class="component-block" data-block-id="doc-block-3"></div>
+</div>

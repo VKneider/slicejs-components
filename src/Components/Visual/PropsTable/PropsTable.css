@@ -1,61 +1,102 @@
+/* PropsTable — structured component API props table for documentation pages. */
+
 slice-props-table {
+  --slice-props-table-bg: var(--slice-surface-raised, var(--primary-background-color, #ffffff));
+  --slice-props-table-header-bg: var(--slice-surface-subtle, var(--secondary-background-color, #f0f9ff));
+  --slice-props-table-code-bg: var(
+    --doc-code-bg,
+    var(--slice-surface-subtle, var(--secondary-background-color, #f0f9ff))
+  );
+  --slice-props-table-border-width: var(--slice-border-width, var(--slice-border, 1px));
+  --slice-props-table-border-color: var(
+    --slice-border-color,
+    var(--slice-border-raised, var(--primary-color-shade, #cbd5e1))
+  );
+  --slice-props-table-divider: var(
+    --slice-border-color-subtle,
+    var(--primary-color-shade, #cbd5e1)
+  );
+  --slice-props-table-radius: var(--slice-radius-md, var(--border-radius-slice, 8px));
+  --slice-props-table-shadow: var(--slice-shadow-sm, none);
+  --slice-props-table-pad-sm: var(--slice-surface-pad-sm, 12px);
+  --slice-props-table-pad-md: var(--slice-surface-pad-md, 16px);
+  --slice-props-table-font-sans: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-props-table-font-mono: var(
+    --slice-font-mono,
+    var(--font-family-code, 'Cascadia Code', 'Fira Code', 'JetBrains Mono', ui-monospace, monospace)
+  );
+
   display: block;
-  font-family: var(--font-family);
+  font-family: var(--slice-props-table-font-sans);
   margin: 1.25em 0;
-  border: 1px solid var(--primary-color-shade);
-  border-radius: var(--border-radius-slice);
+  background: var(--slice-props-table-bg);
+  border: var(--slice-props-table-border-width) solid var(--slice-props-table-border-color);
+  border-radius: var(--slice-props-table-radius);
+  box-shadow: var(--slice-props-table-shadow);
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
   overflow: hidden;
+}
+
+slice-props-table[hidden] {
+  display: none;
 }
 
 slice-props-table .props-header {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 14px;
-  background: var(--secondary-background-color);
+  padding: 10px var(--slice-props-table-pad-md);
+  background: var(--slice-props-table-header-bg);
 }
 
 slice-props-table .props-title {
-  font-weight: 600;
-  font-size: 0.95em;
-  color: var(--font-primary-color);
+  font-weight: var(--slice-font-weight-semibold, 600);
+  font-size: var(--slice-text-md, 0.875rem);
+  color: var(--font-primary-color, #1d1b29);
   flex: 1;
 }
 
 slice-props-table .props-count {
-  font-size: 0.8em;
-  color: var(--font-secondary-color);
-  background: var(--primary-background-color);
+  font-size: var(--slice-text-xs, 0.75rem);
+  color: var(--font-secondary-color, #5d5a6d);
+  background: var(--slice-props-table-bg);
   padding: 2px 8px;
-  border-radius: 10px;
+  border-radius: var(--slice-radius-full, 9999px);
 }
 
 slice-props-table .props-body {
   overflow-x: auto;
 }
 
+slice-props-table .props-body:focus-visible {
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color, #7c3aed));
+  outline-offset: calc(-1 * var(--slice-focus-ring-width, 2px));
+}
+
 slice-props-table .props-grid {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.88em;
+  font-size: var(--slice-text-md, 0.875rem);
 }
 
 slice-props-table .props-grid th {
-  background: var(--primary-background-color);
-  color: var(--font-primary-color);
-  font-weight: 600;
+  background: var(--slice-props-table-bg);
+  color: var(--font-primary-color, #1d1b29);
+  font-weight: var(--slice-font-weight-semibold, 600);
   text-align: left;
-  padding: 8px 12px;
-  border-bottom: 2px solid var(--primary-color-shade);
-  font-size: 0.85em;
+  padding: 8px var(--slice-props-table-pad-sm);
+  border-bottom: calc(var(--slice-props-table-border-width) * 2) solid var(--slice-props-table-border-color);
+  font-size: var(--slice-text-xs, 0.75rem);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
 
 slice-props-table .props-grid td {
-  padding: 7px 12px;
-  border-bottom: 1px solid var(--primary-color-shade);
+  padding: 7px var(--slice-props-table-pad-sm);
+  border-bottom: var(--slice-props-table-border-width) solid var(--slice-props-table-divider);
   vertical-align: top;
+  transition: background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-props-table .props-grid tr:last-child td {
@@ -63,31 +104,31 @@ slice-props-table .props-grid tr:last-child td {
 }
 
 slice-props-table .props-grid tr:hover td {
-  background: color-mix(in srgb, var(--primary-background-color) 97%, var(--secondary-color));
+  background: color-mix(in srgb, var(--slice-props-table-bg) 97%, var(--secondary-color, #0891b2));
 }
 
 slice-props-table .props-grid code {
-  font-family: "Cascadia Code", "Fira Code", "JetBrains Mono", monospace;
-  background: var(--doc-code-bg);
+  font-family: var(--slice-props-table-font-mono);
+  background: var(--slice-props-table-code-bg);
   padding: 1px 5px;
-  border-radius: 3px;
+  border-radius: var(--slice-radius-xs, 4px);
   font-size: 0.92em;
   word-break: break-word;
 }
 
 slice-props-table .prop-required-true {
   display: inline-block;
-  background: var(--danger-color);
-  color: var(--danger-contrast);
-  font-size: 0.75em;
+  background: var(--danger-color, #dc2626);
+  color: var(--danger-contrast, #ffffff);
+  font-size: var(--slice-text-xs, 0.75rem);
   padding: 1px 7px;
-  border-radius: 3px;
-  font-weight: 600;
+  border-radius: var(--slice-radius-xs, 4px);
+  font-weight: var(--slice-font-weight-semibold, 600);
 }
 
 slice-props-table .prop-required-false {
-  color: var(--medium-color);
-  font-size: 0.85em;
+  color: var(--medium-color, #6b7280);
+  font-size: var(--slice-text-sm, 0.8125rem);
 }
 
 slice-props-table .prop-allowed {
@@ -97,10 +138,16 @@ slice-props-table .prop-allowed {
 }
 
 slice-props-table .prop-allowed code {
-  font-size: 0.85em;
+  font-size: var(--slice-text-xs, 0.75rem);
 }
 
 slice-props-table .prop-name-nested {
   padding-left: 20px;
   opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  slice-props-table .props-grid td {
+    transition: none;
+  }
 }

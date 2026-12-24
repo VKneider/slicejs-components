@@ -1,0 +1,20 @@
+<div class="documentation-content idleservicedocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="idleservice">
+    <span class="doc-title-text">IdleService</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>IdleService</code> monitors user activity (<code>pointerdown</code>, <code>pointermove</code>, <code>keydown</code>, <code>scroll</code>, <code>touchstart</code>) and detects when a session goes idle. It supports a pre-idle warning window (ideal for "Your session is about to expire" modals), throttles high-frequency pointer events, and reconciles elapsed time automatically when a background tab returns to focus via <code>visibilitychange</code>.</p>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<h2 id="api">API</h2>
+<ul><li><code>start()</code> — starts activity listeners and countdown timers (called automatically when <code>autoStart: true</code>).</li><li><code>stop()</code> — removes listeners and cancels pending timers.</li><li><code>reset()</code> — marks the user active now and restarts the countdown.</li><li><code>watch(componentOrFn, fn?) -&gt; unsubscribe</code> — subscribes to <code>'active'</code>, <code>'warning'</code>, and <code>'idle'</code> state transitions.</li><li><code>getStatus()</code> — returns <code>{ state, idle, warning, running, remainingMs, lastActiveAt }</code>.</li><li><code>idle</code> / <code>warning</code> / <code>running</code> / <code>remainingMs</code> / <code>lastActiveAt</code> — read-only state getters.</li><li>Slice events: emits <code>idle:warning</code>, <code>idle:idle</code>, and <code>idle:active</code> on <code>slice.events</code>.</li><li><code>beforeDestroy()</code> — stops timers, removes listeners, and clears watchers synchronously.</li></ul>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<h2 id="best-practices">Best Practices</h2>
+<ul><li>Combine <code>IdleService</code> with <code>BroadcastService</code> so activity in one tab resets the idle timer in other open tabs.</li><li>Always pair <code>onWarning</code> with a clear "Stay signed in" action that calls <code>idle.reset()</code>.</li></ul>
+<div class="doc-directive doc-directive-related"><p>BroadcastService, Modal, NetworkStatusService</p></div>
+<div class="component-block" data-block-id="doc-block-3"></div>
+</div>

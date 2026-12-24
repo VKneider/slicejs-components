@@ -1,0 +1,20 @@
+<div class="documentation-content gestureservicedocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="gestureservice">
+    <span class="doc-title-text">GestureService</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>GestureService</code> is a zero-dependency Pointer Events gesture engine for touch, pen, and mouse interactions. Attach it to any DOM element or Slice component to recognize <code>tap</code>, <code>doubleTap</code>, <code>longPress</code> (with start/cancel hooks), continuous <code>pan</code>, 4-direction <code>swipe</code>, <code>edgeSwipe</code>, two-finger <code>pinch</code>, and two-finger <code>rotate</code>.</p>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<h2 id="api">API</h2>
+<ul><li><code>attach(target, handlers, options?) -&gt; { detach() }</code> — attaches Pointer Event recognizers to <code>target</code>:<ul><li><strong>Tap</strong>: <code>onTap</code>, <code>onDoubleTap</code></li><li><strong>Hold</strong>: <code>onLongPressStart</code>, <code>onLongPress</code>, <code>onLongPressCancel</code></li><li><strong>Drag</strong>: <code>onPanStart</code>, <code>onPan</code>, <code>onPanEnd</code> (<code>{ dx, dy, deltaX, deltaY, vx, vy, phase }</code>)</li><li><strong>Swipe</strong>: <code>onSwipe</code>, <code>onSwipeLeft</code>, <code>onSwipeRight</code>, <code>onSwipeUp</code>, <code>onSwipeDown</code>, <code>onEdgeSwipe</code></li><li><strong>Multi-touch</strong>: <code>onPinchStart</code>, <code>onPinch</code>, <code>onPinchEnd</code> (<code>scale</code>), <code>onRotateStart</code>, <code>onRotate</code>, <code>onRotateEnd</code> (<code>angle</code> in degrees)</li></ul></li><li><code>detach(target)</code> — removes all gesture bindings on <code>target</code>.</li><li><code>activeCount</code> — count of currently active gesture bindings.</li><li><code>beforeDestroy()</code> — detaches all bindings and clears pending timers.</li></ul>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<h2 id="best-practices">Best Practices</h2>
+<ul><li>Set <code>touch-action: none</code> on the target element when using <code>pan</code>, <code>pinch</code>, or <code>rotate</code> so the browser does not hijack the touch stream for scrolling or page zoom.</li><li>Pass <code>{ owner: this }</code> when calling <code>attach()</code> inside a Slice component so bindings prune automatically when the component is destroyed.</li></ul>
+<div class="doc-directive doc-directive-related"><p>DragDropService, SwipeActionItem, Modal, ShortcutService</p></div>
+<div class="component-block" data-block-id="doc-block-3"></div>
+</div>

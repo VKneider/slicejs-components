@@ -118,9 +118,24 @@ const documentationRoutes = {
         component: 'HeatmapDocumentation'
       },
       {
+        title: 'Image',
+        path: '/docs/display/image',
+        component: 'ImageDocumentation'
+      },
+      {
         title: 'Lightbox',
         path: '/docs/display/lightbox',
         component: 'LightboxDocumentation'
+      },
+      {
+        title: 'ImageCompare',
+        path: '/docs/display/image-compare',
+        component: 'ImageCompareDocumentation'
+      },
+      {
+        title: 'ImageCropper',
+        path: '/docs/display/image-cropper',
+        component: 'ImageCropperDocumentation'
       },
       {
         title: 'Icon',
@@ -219,6 +234,11 @@ const documentationRoutes = {
         path: '/docs/guides/data-and-loading',
         component: 'DataAndLoadingDocumentation'
       },
+      {
+        title: 'Design tokens',
+        path: '/docs/guides/design-tokens',
+        component: 'DesignTokensDocumentation'
+      },
     ]
   },
   InputComponents: {
@@ -291,6 +311,11 @@ const documentationRoutes = {
         component: 'DatePickerDocumentation'
       },
       {
+        title: 'PinInput',
+        path: '/docs/input/pin-input',
+        component: 'PinInputDocumentation'
+      },
+      {
         title: 'ThemeSwitcher',
         path: '/docs/input/theme-switcher',
         component: 'ThemeSwitcherDocumentation'
@@ -299,6 +324,11 @@ const documentationRoutes = {
         title: 'ColorPicker',
         path: '/docs/input/color-picker',
         component: 'ColorPickerDocumentation'
+      },
+      {
+        title: 'SignaturePad',
+        path: '/docs/input/signature-pad',
+        component: 'SignaturePadDocumentation'
       },
       {
         title: 'TransferList',
@@ -350,6 +380,11 @@ const documentationRoutes = {
         title: 'OverflowList',
         path: '/docs/layout/overflow-list',
         component: 'OverflowListDocumentation'
+      },
+      {
+        title: 'SwipeActionItem',
+        path: '/docs/layout/swipe-action-item',
+        component: 'SwipeActionItemDocumentation'
       },
     ]
   },
@@ -430,6 +465,36 @@ const documentationRoutes = {
     path: '/docs/services',
     items: [
       {
+        title: 'FetchManager',
+        path: '/docs/services/fetch-manager',
+        component: 'FetchManagerDocumentation'
+      },
+      {
+        title: 'QueryService',
+        path: '/docs/services/query-service',
+        component: 'QueryServiceDocumentation'
+      },
+      {
+        title: 'RealtimeService',
+        path: '/docs/services/realtime-service',
+        component: 'RealtimeServiceDocumentation'
+      },
+      {
+        title: 'NetworkStatusService',
+        path: '/docs/services/network-status-service',
+        component: 'NetworkStatusServiceDocumentation'
+      },
+      {
+        title: 'BroadcastService',
+        path: '/docs/services/broadcast-service',
+        component: 'BroadcastServiceDocumentation'
+      },
+      {
+        title: 'TaskQueueService',
+        path: '/docs/services/task-queue-service',
+        component: 'TaskQueueServiceDocumentation'
+      },
+      {
         title: 'DomService',
         path: '/docs/services/dom-service',
         component: 'DomServiceDocumentation'
@@ -460,19 +525,34 @@ const documentationRoutes = {
         component: 'SkeletonServiceDocumentation'
       },
       {
-        title: 'FetchManager',
-        path: '/docs/services/fetch-manager',
-        component: 'FetchManagerDocumentation'
+        title: 'GestureService',
+        path: '/docs/services/gesture-service',
+        component: 'GestureServiceDocumentation'
       },
       {
-        title: 'QueryService',
-        path: '/docs/services/query-service',
-        component: 'QueryServiceDocumentation'
+        title: 'WebCapabilitiesService',
+        path: '/docs/services/web-capabilities-service',
+        component: 'WebCapabilitiesServiceDocumentation'
       },
       {
-        title: 'RealtimeService',
-        path: '/docs/services/realtime-service',
-        component: 'RealtimeServiceDocumentation'
+        title: 'PullToRefreshService',
+        path: '/docs/services/pull-to-refresh-service',
+        component: 'PullToRefreshServiceDocumentation'
+      },
+      {
+        title: 'IdleService',
+        path: '/docs/services/idle-service',
+        component: 'IdleServiceDocumentation'
+      },
+      {
+        title: 'MediaCaptureService',
+        path: '/docs/services/media-capture-service',
+        component: 'MediaCaptureServiceDocumentation'
+      },
+      {
+        title: 'ViewportService',
+        path: '/docs/services/viewport-service',
+        component: 'ViewportServiceDocumentation'
       },
       {
         title: 'StorageService',
@@ -488,6 +568,11 @@ const documentationRoutes = {
         title: 'IndexedDbManager',
         path: '/docs/services/indexed-db-manager',
         component: 'IndexedDbManagerDocumentation'
+      },
+      {
+        title: 'UndoRedoService',
+        path: '/docs/services/undo-redo-service',
+        component: 'UndoRedoServiceDocumentation'
       },
       {
         title: 'HtmlService',

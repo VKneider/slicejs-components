@@ -20,9 +20,6 @@
 // hide(reason) takes it away. onDismiss({ reason }) tells why it went:
 // 'close' (the ✕), 'timeout', 'action' (an action was used) or 'api'.
 
-const TONES = ['neutral', 'info', 'success', 'warning', 'danger'];
-const VARIANTS = ['soft', 'filled', 'outlined'];
-const SIZES = ['sm', 'md'];
 const TONE_ICONS = {
    neutral: '',
    info: 'info-circle',
@@ -33,9 +30,9 @@ const TONE_ICONS = {
 
 export default class Alert extends HTMLElement {
    static props = {
-      tone: { type: 'string', default: 'info', allowedValues: TONES },
-      variant: { type: 'string', default: 'soft', allowedValues: VARIANTS },
-      size: { type: 'string', default: 'md', allowedValues: SIZES },
+      tone: { type: 'string', default: 'info', allowedValues: ['neutral', 'info', 'success', 'warning', 'danger'] },
+      variant: { type: 'string', default: 'soft', allowedValues: ['soft', 'filled', 'outlined'] },
+      size: { type: 'string', default: 'md', allowedValues: ['sm', 'md'] },
       title: { type: 'string', default: '' },
       message: { type: 'string', default: '' },
       // An Icon name; '' for the tone's own, false for none.
@@ -130,16 +127,25 @@ export default class Alert extends HTMLElement {
 
    get tone() { return this._tone; }
    set tone(value) {
-      this._tone = TONES.includes(value) ? value : 'info';
+      const { allowedValues, default: fallback } = Alert.props.tone;
+      this._tone = allowedValues.includes(value) ? value : fallback;
       this._paint();
       if (this._ready) this._paintIcon();
    }
 
    get variant() { return this._variant; }
-   set variant(value) { this._variant = VARIANTS.includes(value) ? value : 'soft'; this._paint(); }
+   set variant(value) {
+      const { allowedValues, default: fallback } = Alert.props.variant;
+      this._variant = allowedValues.includes(value) ? value : fallback;
+      this._paint();
+   }
 
    get size() { return this._size; }
-   set size(value) { this._size = SIZES.includes(value) ? value : 'md'; this._paint(); }
+   set size(value) {
+      const { allowedValues, default: fallback } = Alert.props.size;
+      this._size = allowedValues.includes(value) ? value : fallback;
+      this._paint();
+   }
 
    get title() { return this._title; }
    set title(value) { this._title = value == null ? '' : String(value); this._paint(); }

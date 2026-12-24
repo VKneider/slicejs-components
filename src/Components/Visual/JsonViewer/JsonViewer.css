@@ -1,6 +1,29 @@
 /* JsonViewer — a JSON value as a tree. Code font, colours by type, rows that fold. */
 
 slice-json-viewer {
+  --slice-json-viewer-bg: var(--slice-surface-raised, var(--primary-background-color, #ffffff));
+  --slice-json-viewer-toolbar-bg: var(
+    --slice-surface-subtle,
+    color-mix(in srgb, var(--font-primary-color, #1d1b29) 3%, var(--primary-background-color, #ffffff))
+  );
+  --slice-json-viewer-border-width: var(--slice-border-width, var(--slice-border, 1px));
+  --slice-json-viewer-border-color: var(
+    --slice-border-color,
+    var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color, #1d1b29) 14%, transparent))
+  );
+  --slice-json-viewer-divider: var(
+    --slice-border-color-subtle,
+    var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color, #1d1b29) 12%, transparent))
+  );
+  --slice-json-viewer-radius: var(--slice-radius-lg, var(--border-radius-slice, 10px));
+  --slice-json-viewer-control-radius: var(--slice-radius-md, var(--border-radius-slice, 8px));
+  --slice-json-viewer-button-radius: var(--slice-radius-sm, 6px);
+  --slice-json-viewer-font-sans: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-json-viewer-font-mono: var(
+    --slice-font-mono,
+    var(--font-family-code, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace)
+  );
+  --slice-json-viewer-font-size: var(--slice-text-sm, 0.8125rem);
   --slice-json-viewer-indent: 18px;
   --slice-json-viewer-row: 26px;
   --slice-json-viewer-key: var(--font-primary-color, #1d1b29);
@@ -17,11 +40,13 @@ slice-json-viewer {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  border: 1px solid var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color, #1d1b29) 14%, transparent));
-  border-radius: 10px;
-  background: var(--primary-background-color, #fff);
+  border: var(--slice-json-viewer-border-width) solid var(--slice-json-viewer-border-color);
+  border-radius: var(--slice-json-viewer-radius);
+  background: var(--slice-json-viewer-bg);
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
   color: var(--font-primary-color, #1d1b29);
-  font-family: var(--font-family, inherit);
+  font-family: var(--slice-json-viewer-font-sans);
   overflow: hidden;
 }
 
@@ -42,8 +67,8 @@ slice-json-viewer .slice-json-viewer__toolbar {
   align-items: center;
   gap: 8px 12px;
   padding: 8px 10px;
-  border-bottom: 1px solid var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color, #1d1b29) 12%, transparent));
-  background: color-mix(in srgb, var(--font-primary-color, #1d1b29) 3%, var(--primary-background-color, #fff));
+  border-bottom: var(--slice-json-viewer-border-width) solid var(--slice-json-viewer-divider);
+  background: var(--slice-json-viewer-toolbar-bg);
 }
 
 slice-json-viewer .slice-json-viewer__toolbar[hidden],
@@ -59,21 +84,22 @@ slice-json-viewer .slice-json-viewer__search {
   height: 32px;
   box-sizing: border-box;
   padding: 0 10px;
-  border: 1px solid var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color, #1d1b29) 18%, transparent));
-  border-radius: 8px;
-  background: var(--primary-background-color, #fff);
+  border: var(--slice-json-viewer-border-width) solid var(--slice-json-viewer-border-color);
+  border-radius: var(--slice-json-viewer-control-radius);
+  background: var(--slice-json-viewer-bg);
   color: inherit;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: var(--slice-text-md, 0.875rem);
+  transition: border-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-json-viewer .slice-json-viewer__search:focus-visible {
-  outline: 2px solid var(--primary-color, #7c3aed);
-  outline-offset: 1px;
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color, #7c3aed));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
 }
 
 slice-json-viewer .slice-json-viewer__count {
-  font-size: 0.8rem;
+  font-size: var(--slice-text-xs, 0.75rem);
   color: var(--slice-json-viewer-muted);
   white-space: nowrap;
 }
@@ -87,13 +113,14 @@ slice-json-viewer .slice-json-viewer__tools {
 slice-json-viewer .slice-json-viewer__tool {
   padding: 4px 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--slice-json-viewer-button-radius);
   background: transparent;
   color: var(--primary-color-readable, color-mix(in srgb, var(--primary-color, #7c3aed) 88%, #000));
   font: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: var(--slice-text-sm, 0.8125rem);
+  font-weight: var(--slice-font-weight-semibold, 600);
   cursor: pointer;
+  transition: background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-json-viewer .slice-json-viewer__tool:hover {
@@ -101,8 +128,8 @@ slice-json-viewer .slice-json-viewer__tool:hover {
 }
 
 slice-json-viewer .slice-json-viewer__tool:focus-visible {
-  outline: 2px solid var(--primary-color, #7c3aed);
-  outline-offset: 1px;
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color, #7c3aed));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
 }
 
 /* ── Tree ───────────────────────────────────────────────────────── */
@@ -116,8 +143,8 @@ slice-json-viewer .slice-json-viewer__tree ul {
 
 slice-json-viewer .slice-json-viewer__tree {
   padding: 6px 0;
-  font-family: var(--font-family-code, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace);
-  font-size: 0.84rem;
+  font-family: var(--slice-json-viewer-font-mono);
+  font-size: var(--slice-json-viewer-font-size);
   line-height: var(--slice-json-viewer-row);
 }
 
@@ -130,7 +157,7 @@ slice-json-viewer .slice-json-viewer__tree.is-scrolling {
 slice-json-viewer .slice-json-viewer__node {
   margin: 0;
   outline: none;
-  font-family: var(--font-family-code, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace);
+  font-family: var(--slice-json-viewer-font-mono);
 }
 
 slice-json-viewer .slice-json-viewer__line {
@@ -142,6 +169,7 @@ slice-json-viewer .slice-json-viewer__line {
   padding-inline: calc(10px + var(--level, 0) * var(--slice-json-viewer-indent)) 10px;
   white-space: pre;
   cursor: default;
+  transition: background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-json-viewer .slice-json-viewer__node[aria-expanded] > .slice-json-viewer__line {
@@ -154,7 +182,7 @@ slice-json-viewer .slice-json-viewer__line:hover {
 
 slice-json-viewer .slice-json-viewer__node:focus-visible > .slice-json-viewer__line {
   background: var(--slice-json-viewer-hover);
-  box-shadow: inset 2px 0 0 var(--primary-color, #7c3aed);
+  box-shadow: inset var(--slice-focus-ring-width, 2px) 0 0 var(--slice-focus-ring-color, var(--primary-color, #7c3aed));
 }
 
 slice-json-viewer .slice-json-viewer__caret {
@@ -176,18 +204,18 @@ slice-json-viewer .slice-json-viewer__node[aria-expanded='true'] > .slice-json-v
 
 @media (prefers-reduced-motion: no-preference) {
   slice-json-viewer .slice-json-viewer__caret::before {
-    transition: transform 0.12s ease;
+    transition: transform var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
   }
 }
 
 slice-json-viewer .slice-json-viewer__key {
   color: var(--slice-json-viewer-key);
-  font-weight: 600;
+  font-weight: var(--slice-font-weight-semibold, 600);
 }
 
 slice-json-viewer .slice-json-viewer__key[data-kind='index'] {
   color: var(--slice-json-viewer-muted);
-  font-weight: 500;
+  font-weight: var(--slice-font-weight-medium, 500);
 }
 
 slice-json-viewer .slice-json-viewer__colon {
@@ -205,7 +233,7 @@ slice-json-viewer .slice-json-viewer__value {
 
 slice-json-viewer .slice-json-viewer__value[data-type='string'] { color: var(--slice-json-viewer-string); }
 slice-json-viewer .slice-json-viewer__value[data-type='number'] { color: var(--slice-json-viewer-number); }
-slice-json-viewer .slice-json-viewer__value[data-type='boolean'] { color: var(--slice-json-viewer-boolean); font-weight: 600; }
+slice-json-viewer .slice-json-viewer__value[data-type='boolean'] { color: var(--slice-json-viewer-boolean); font-weight: var(--slice-font-weight-semibold, 600); }
 slice-json-viewer .slice-json-viewer__value[data-type='null'],
 slice-json-viewer .slice-json-viewer__value[data-type='other'] { color: var(--slice-json-viewer-null); font-style: italic; }
 
@@ -216,8 +244,8 @@ slice-json-viewer .slice-json-viewer__brace {
 slice-json-viewer .slice-json-viewer__preview,
 slice-json-viewer .slice-json-viewer__range {
   color: var(--slice-json-viewer-muted);
-  font-family: var(--font-family, inherit);
-  font-size: 0.78rem;
+  font-family: var(--slice-json-viewer-font-sans);
+  font-size: var(--slice-text-xs, 0.75rem);
 }
 
 slice-json-viewer .slice-json-viewer__node[aria-expanded='true'] > .slice-json-viewer__line .slice-json-viewer__preview {
@@ -228,13 +256,18 @@ slice-json-viewer .slice-json-viewer__more {
   flex: none;
   padding: 0 6px;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--slice-radius-xs, 4px);
   background: var(--slice-json-viewer-hover);
   color: var(--slice-json-viewer-muted);
   font: inherit;
-  font-family: var(--font-family, inherit);
-  font-size: 0.72rem;
+  font-family: var(--slice-json-viewer-font-sans);
+  font-size: var(--slice-text-xs, 0.75rem);
   cursor: pointer;
+}
+
+slice-json-viewer .slice-json-viewer__more:focus-visible {
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color, #7c3aed));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
 }
 
 /* Copy buttons: on the row under the pointer or with the focus. */
@@ -244,6 +277,7 @@ slice-json-viewer .slice-json-viewer__actions {
   margin-inline-start: auto;
   padding-inline-start: 8px;
   opacity: 0;
+  transition: opacity var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-json-viewer .slice-json-viewer__line:hover > .slice-json-viewer__actions,
@@ -262,12 +296,15 @@ slice-json-viewer .slice-json-viewer__copy {
   height: 22px;
   padding: 0;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--slice-radius-xs, 4px);
   background: transparent;
   color: var(--slice-json-viewer-muted);
-  font-size: 0.85rem;
+  font-size: var(--slice-text-sm, 0.8125rem);
   line-height: 1;
   cursor: pointer;
+  transition:
+    background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-json-viewer .slice-json-viewer__copy:hover {
@@ -275,9 +312,14 @@ slice-json-viewer .slice-json-viewer__copy:hover {
   color: var(--font-primary-color, #1d1b29);
 }
 
+slice-json-viewer .slice-json-viewer__copy:focus-visible {
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color, #7c3aed));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
+}
+
 /* Search */
 slice-json-viewer mark {
-  border-radius: 3px;
+  border-radius: var(--slice-radius-xs, 4px);
   background: var(--slice-json-viewer-match);
   color: inherit;
 }
@@ -296,4 +338,14 @@ slice-json-viewer .slice-json-viewer__status {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  slice-json-viewer .slice-json-viewer__search,
+  slice-json-viewer .slice-json-viewer__tool,
+  slice-json-viewer .slice-json-viewer__line,
+  slice-json-viewer .slice-json-viewer__actions,
+  slice-json-viewer .slice-json-viewer__copy {
+    transition: none;
+  }
 }

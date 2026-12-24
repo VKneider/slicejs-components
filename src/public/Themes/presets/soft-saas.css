@@ -1,0 +1,184 @@
+/* ============================================================================
+   Slice.js Reskin Preset: Soft SaaS (Soft UI Evolution — Friendly Consumer)
+   Generated with ui-ux-pro-max (Soft UI Evolution + Nunito Sans / Varela Round).
+   100% pure CSS tokens — pill actions, generous radii, airy diffused shadows.
+   ============================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&family=Varela+Round&display=swap");
+
+:root {
+  /* Tier 1 — Airy sky-tinted canvas + cobalt primary + fresh teal */
+  --font-primary-color: #0f172a;
+  --font-secondary-color: #475569;
+
+  --primary-color: #2563eb;
+  --primary-color-rgb: 37, 99, 235;
+  --primary-background-color: #f4f7fb;
+  --primary-color-contrast: #ffffff;
+  --primary-color-shade: #1d4ed8;
+
+  --secondary-color: #0d9488;
+  --secondary-color-rgb: 13, 148, 136;
+  --secondary-background-color: #e9f1fb;
+  --secondary-color-contrast: #ffffff;
+
+  --tertiary-background-color: #eef4fc;
+
+  --success-color: #10b981;
+  --success-contrast: #ffffff;
+  --info-color: #0284c7;
+  --info-contrast: #ffffff;
+  --warning-color: #f59e0b;
+  --warning-contrast: #1e293b;
+  --danger-color: #f43f5e;
+  --danger-contrast: #ffffff;
+
+  --medium-color: #64748b;
+  --medium-contrast: #ffffff;
+  --disabled-color: #cbd5e1;
+
+  --primary-color-readable: #1d4ed8;
+  --success-color-readable: #047857;
+  --warning-color-readable: #b45309;
+  --danger-color-readable: #be123c;
+  --info-color-readable: #0369a1;
+
+  /* Elevated pure white cards on soft cloud canvas */
+  --slice-surface: var(--primary-background-color);
+  --slice-surface-raised: #ffffff;
+  --slice-surface-subtle: #edf2f8;
+  --slice-scrim: rgb(15 23 42 / 0.42);
+  --slice-surface-blur: none;
+
+  --slice-border: 1px;
+  --slice-border-width: 1px;
+  --slice-border-raised: rgb(15 23 42 / 0.08);
+  --slice-border-color: rgb(15 23 42 / 0.10);
+  --slice-border-color-strong: rgb(37 99 235 / 0.30);
+  --slice-border-color-subtle: rgb(15 23 42 / 0.06);
+
+  /* Generous tactile rounded geometry */
+  --border-radius-slice: 14px;
+  --slice-radius-xs: 8px;
+  --slice-radius-sm: 10px;
+  --slice-radius-md: 14px;
+  --slice-radius-lg: 18px;
+  --slice-radius-xl: 24px;
+  --slice-radius-full: 9999px;
+
+  /* Multi-layer airy diffused shadows */
+  --slice-shadow-xs: 0 1px 3px rgb(15 23 42 / 0.06);
+  --slice-shadow-sm: 0 2px 8px rgb(15 23 42 / 0.06), 0 6px 20px -6px rgb(37 99 235 / 0.10);
+  --slice-shadow-md: 0 8px 24px rgb(15 23 42 / 0.09), 0 16px 36px -12px rgb(37 99 235 / 0.16);
+  --slice-shadow-lg: 0 16px 40px rgb(15 23 42 / 0.12), 0 28px 64px -16px rgb(37 99 235 / 0.22);
+  --card-shadow: var(--slice-shadow-sm);
+
+  /* Comfortable airy density (33.6 / 42 / 50.4px) */
+  --slice-density: 1.05;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.875rem;
+  --slice-control-px-md: 1.125rem;
+  --slice-control-px-lg: 1.375rem;
+  --slice-control-gap-sm: 0.4375rem;
+  --slice-control-gap-md: 0.5625rem;
+  --slice-control-gap-lg: 0.75rem;
+  --slice-control-font-sm: 0.8125rem;
+  --slice-control-font-md: 0.875rem;
+  --slice-control-font-lg: 1rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2.25rem;
+
+  --slice-gutter: clamp(0.875rem, 2.2vw, 1.75rem);
+  --slice-surface-pad-sm: 0.875rem;
+  --slice-surface-pad-md: 1.25rem;
+  --slice-surface-pad-lg: 1.75rem;
+
+  /* Typography — Varela Round display + Nunito Sans body */
+  --font-family: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --slice-font-sans: var(--font-family);
+  --slice-font-display: "Varela Round", "Nunito Sans", sans-serif;
+  --slice-font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --slice-text-xs: 0.75rem;
+  --slice-text-sm: 0.8125rem;
+  --slice-text-md: 0.875rem;
+  --slice-text-lg: 1rem;
+  --slice-text-heading: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  --slice-font-weight-medium: 500;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+
+  /* Focus & states */
+  --slice-focus-ring-color: #2563eb;
+  --slice-focus-ring-width: 2px;
+  --slice-focus-ring-offset: 2px;
+  --slice-focus-shadow: 0 0 0 4px rgb(37 99 235 / 0.18);
+  --slice-disabled-opacity: 0.52;
+
+  /* Smooth welcoming motion */
+  --slice-duration-fast: 140ms;
+  --slice-duration-base: 220ms;
+  --slice-duration-slow: 320ms;
+  --slice-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+
+  /* Tier 2 — Pill actions + soft raised fields */
+  --slice-field-bg: #ffffff;
+  --slice-field-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+
+  --slice-action-radius: 9999px;
+  --slice-action-border-color: transparent;
+  --slice-action-shadow: 0 3px 10px -2px rgb(37 99 235 / 0.35);
+  --slice-action-shadow-hover: 0 6px 16px -3px rgb(37 99 235 / 0.45);
+  --slice-action-shadow-active: 0 2px 6px -1px rgb(37 99 235 / 0.30);
+  --slice-action-hover-transform: translateY(-1px);
+  --slice-action-active-transform: translateY(1px);
+  --slice-action-ripple-display: block;
+
+  --slice-overlay-bg: #ffffff;
+}
+
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+[data-slice-density="compact"] { --slice-density: 0.875; }
+[data-slice-density="comfortable"] { --slice-density: 1.1; }
+
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.875rem;
+    --slice-control-px-md: 1.125rem;
+    --slice-control-px-lg: 1.375rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 1rem;
+    --slice-surface-pad-lg: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
+}

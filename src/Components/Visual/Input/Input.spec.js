@@ -336,14 +336,14 @@ test.describe('Input — field', () => {
       expect(await c.locator('.slice_input_placeholder').evaluate((el) => getComputedStyle(el).position)).toBe('static');
    });
 
-   test('sizes match Select: 32, 42 and 50px', async ({ mount, page }) => {
+   test('sizes match Select: 32, 40 and 48px', async ({ mount, page }) => {
       const c = await mount('Input', { label: 'Size' });
       const height = () => c.locator('.slice_input').evaluate((el) => Math.round(el.getBoundingClientRect().height));
-      expect(await height()).toBe(42);
+      expect(await height()).toBe(40);
       await page.evaluate(() => { window.__sliceMounted.size = 'sm'; });
       expect(await height()).toBe(32);
       await page.evaluate(() => { window.__sliceMounted.size = 'lg'; });
-      expect(await height()).toBe(50);
+      expect(await height()).toBe(48);
    });
 
    test('variants are reflected on the host', async ({ mount, page }) => {

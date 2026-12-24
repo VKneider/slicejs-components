@@ -49,7 +49,7 @@ tags: [modal, dialog, drawer, sheet, overlay, feedback]
   - `'center'` (default): a box in the middle of the screen.
   - `'top'`: a box near the top, for search and command palettes.
   - `'drawer'`: a panel the height (or width) of the screen, from the edge set by `side` (`'right'` by default, or `'left'`, `'top'` or `'bottom'`).
-  - `'sheet'`: rises from the bottom edge, with a grab handle. Drag the handle or the header down to close it. On a sheet the action buttons stretch across the full width, which suits thumbs.
+  - `'sheet'`: rises from the bottom edge, with a grab handle. Drag the handle or the header down to close it. On a sheet the action buttons stretch across the full width, which suits thumbs. Pass `snapPoints` (for example `[0.4, 0.85]` or `['40%', '85%']`) and `initialSnap` for multi-detent bottom sheets; drag between detents or call `snapTo(index)` (`onSnapChange` reports `{ index, value, height }`). On mobile browsers, the sheet automatically offsets its bottom padding via `visualViewport` when the virtual keyboard opens.
   - `'fullscreen'`: the whole viewport, for editors and long flows.
 - `mobileLayout: 'sheet'` or `'fullscreen'` switches to that layout at `breakpoint` (600px) and below, and back when the window grows. `effectiveLayout` tells you which one is showing.
 - Each layout enters and leaves from its own direction: a drawer slides in from its side, a sheet from below. With reduced motion turned on, the modal simply appears and disappears.

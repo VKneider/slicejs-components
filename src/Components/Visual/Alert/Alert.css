@@ -7,14 +7,21 @@ slice-alert {
   --slice-alert-color: var(--primary-color, #7c3aed);
   --slice-alert-ink: var(--primary-color-readable, color-mix(in srgb, var(--primary-color, #7c3aed) 88%, #000));
   --slice-alert-tint: 9%;
-  --slice-alert-radius: 12px;
-  --slice-alert-pad-y: 12px;
-  --slice-alert-pad-x: 14px;
-  --slice-alert-gap: 12px;
+  --slice-alert-bg: var(--slice-surface, var(--primary-background-color, #fff));
+  --slice-alert-border-width: var(--slice-border-width, var(--slice-border, 1px));
+  --slice-alert-border-color: var(--slice-border-color, var(--slice-border-raised, transparent));
+  --slice-alert-radius: var(--slice-radius-lg, 12px);
+  --slice-alert-shadow: var(--slice-shadow-xs, none);
+  --slice-alert-pad-y: var(--slice-surface-pad-sm, 12px);
+  --slice-alert-pad-x: var(--slice-surface-pad-md, 16px);
+  --slice-alert-gap: var(--slice-surface-pad-sm, 12px);
+  --slice-alert-font-family: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-alert-title-font: var(--slice-font-display, var(--slice-font-sans, inherit));
+  --slice-alert-font-size: var(--slice-text-md, 0.875rem);
 
   display: block;
   min-width: 0;
-  font-family: var(--font-family, inherit);
+  font-family: var(--slice-alert-font-family);
 }
 
 slice-alert[hidden] {
@@ -23,9 +30,10 @@ slice-alert[hidden] {
 
 slice-alert[data-size='sm'] {
   --slice-alert-pad-y: 8px;
-  --slice-alert-pad-x: 12px;
-  --slice-alert-gap: 10px;
-  --slice-alert-radius: 10px;
+  --slice-alert-pad-x: var(--slice-surface-pad-sm, 12px);
+  --slice-alert-gap: var(--slice-control-gap-lg, 10px);
+  --slice-alert-radius: var(--slice-radius-md, var(--border-radius-slice, 8px));
+  --slice-alert-font-size: var(--slice-text-sm, 0.8125rem);
 }
 
 slice-alert[data-tone='neutral'] {
@@ -64,34 +72,47 @@ slice-alert .slice-alert__box {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 8px var(--slice-alert-gap);
+  gap: var(--slice-control-gap-md, 8px) var(--slice-alert-gap);
   box-sizing: border-box;
   padding: var(--slice-alert-pad-y) var(--slice-alert-pad-x);
-  border: 1px solid transparent;
+  border: var(--slice-alert-border-width) solid var(--slice-alert-border-color);
   border-radius: var(--slice-alert-radius);
-  font-size: 0.9rem;
+  box-shadow: var(--slice-alert-shadow);
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
+  font-size: var(--slice-alert-font-size);
   line-height: 1.45;
-  animation: slice-alert-in 0.18s ease-out;
+  animation: slice-alert-in var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 /* soft (default): a tint of the tone, a hairline of it; the body text stays
    the page's text, the title takes the tone's readable shade. */
+slice-alert[data-variant='soft'] {
+  --slice-alert-border-color: color-mix(in srgb, var(--slice-alert-color) 32%, transparent);
+}
+
 slice-alert[data-variant='soft'] .slice-alert__box {
-  background: color-mix(in srgb, var(--slice-alert-color) var(--slice-alert-tint), var(--primary-background-color, #fff));
-  border-color: color-mix(in srgb, var(--slice-alert-color) 32%, transparent);
+  background: color-mix(in srgb, var(--slice-alert-color) var(--slice-alert-tint), var(--slice-alert-bg));
   color: var(--font-primary-color, #1d1b29);
 }
 
 /* filled: the readable shade as the fill, the page colour as the text. The
    shade is tuned against the page, so the pair stays above AA in both themes. */
+slice-alert[data-variant='filled'] {
+  --slice-alert-border-color: transparent;
+}
+
 slice-alert[data-variant='filled'] .slice-alert__box {
   background: var(--slice-alert-ink);
-  color: var(--primary-background-color, #fff);
+  color: var(--slice-alert-bg);
+}
+
+slice-alert[data-variant='outlined'] {
+  --slice-alert-border-color: color-mix(in srgb, var(--slice-alert-color) 55%, transparent);
 }
 
 slice-alert[data-variant='outlined'] .slice-alert__box {
-  background: var(--primary-background-color, #fff);
-  border-color: color-mix(in srgb, var(--slice-alert-color) 55%, transparent);
+  background: var(--slice-alert-bg);
   color: var(--font-primary-color, #1d1b29);
 }
 
@@ -128,7 +149,8 @@ slice-alert .slice-alert__message {
 }
 
 slice-alert .slice-alert__title {
-  font-weight: 650;
+  font-family: var(--slice-alert-title-font);
+  font-weight: var(--slice-font-weight-semibold, 600);
   color: var(--slice-alert-ink);
 }
 
@@ -139,7 +161,7 @@ slice-alert[data-variant='filled'] .slice-alert__title {
 slice-alert .slice-alert__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--slice-control-gap-sm, 6px);
   align-items: center;
   margin-inline-start: auto;
 }
@@ -169,11 +191,14 @@ slice-alert .slice-alert__close {
   height: 30px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--slice-radius-md, var(--border-radius-slice, 8px));
   background: none;
   color: inherit;
   opacity: 0.75;
   cursor: pointer;
+  transition:
+    opacity var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-alert .slice-alert__close:hover {
@@ -182,9 +207,13 @@ slice-alert .slice-alert__close:hover {
 }
 
 slice-alert .slice-alert__close:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 1px;
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, currentColor);
+  outline-offset: var(--slice-focus-ring-offset, 2px);
   opacity: 1;
+}
+
+slice-alert[data-variant='filled'] .slice-alert__close:focus-visible {
+  outline-color: currentColor;
 }
 
 slice-alert .slice-alert__close[hidden],
@@ -200,8 +229,24 @@ slice-alert .slice-alert__message[hidden] {
   to { opacity: 1; transform: none; }
 }
 
+@media (pointer: coarse) {
+  slice-alert .slice-alert__close::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--slice-touch-target, 44px);
+    height: var(--slice-touch-target, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   slice-alert .slice-alert__box {
     animation: none;
+  }
+
+  slice-alert .slice-alert__close {
+    transition: none;
   }
 }

@@ -1,0 +1,188 @@
+/* ============================================================================
+   Slice.js Reskin Preset: Sticker Book (Conclave / Playful Neo-Brutalist)
+   Generated with ui-ux-pro-max (Neo Brutalism + Conclave Sticker Book).
+   100% pure CSS tokens — drop into src/public/Themes/ with zero CSS forks.
+   ============================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Tier 1 — Colors (Warm cream canvas, ink outlines, tomato coral & turquoise) */
+  --font-primary-color: #1a1a2e;
+  --font-secondary-color: #5b6078;
+
+  --primary-color: #ff6b4a;
+  --primary-color-rgb: 255, 107, 74;
+  --primary-background-color: #fff8ef;
+  --primary-color-contrast: #1a1a2e;
+  --primary-color-shade: #ffe0d6;
+
+  --secondary-color: #17b8ab;
+  --secondary-color-rgb: 23, 184, 171;
+  --secondary-background-color: #e0f7f4;
+  --secondary-color-contrast: #ffffff;
+
+  --tertiary-background-color: #fdeeda;
+
+  --success-color: #1f9d52;
+  --success-contrast: #ffffff;
+  --info-color: #2563eb;
+  --info-contrast: #ffffff;
+  --warning-color: #e88b12;
+  --warning-contrast: #1a1a2e;
+  --danger-color: #e63950;
+  --danger-contrast: #ffffff;
+
+  --medium-color: #7c8198;
+  --medium-contrast: #ffffff;
+  --disabled-color: #d8dae6;
+
+  --primary-color-readable: color-mix(in srgb, var(--primary-color) 70%, #000);
+  --success-color-readable: color-mix(in srgb, var(--success-color) 74%, #000);
+  --warning-color-readable: color-mix(in srgb, var(--warning-color) 62%, #000);
+  --danger-color-readable: color-mix(in srgb, var(--danger-color) 80%, #000);
+  --info-color-readable: color-mix(in srgb, var(--info-color) 80%, #000);
+
+  /* Tier 1 — Surfaces & bold ink borders */
+  --slice-surface: var(--primary-background-color);
+  --slice-surface-raised: #ffffff;
+  --slice-surface-subtle: #fff3e9;
+  --slice-scrim: rgb(26 26 46 / 0.62);
+  --slice-surface-blur: none;
+
+  --slice-border: 2px;
+  --slice-border-width: 2px;
+  --slice-border-raised: #1a1a2e;
+  --slice-border-color: #1a1a2e;
+  --slice-border-color-strong: #1a1a2e;
+  --slice-border-color-subtle: #e7e1d2;
+
+  /* Chunky sticker radii */
+  --border-radius-slice: 10px;
+  --slice-radius-xs: 4px;
+  --slice-radius-sm: 8px;
+  --slice-radius-md: 10px;
+  --slice-radius-lg: 14px;
+  --slice-radius-xl: 18px;
+  --slice-radius-full: 9999px;
+
+  /* Hard zero-blur offset shadows */
+  --slice-shadow-xs: 2px 2px 0 #1a1a2e;
+  --slice-shadow-sm: 3px 3px 0 #1a1a2e;
+  --slice-shadow-md: 4px 4px 0 #1a1a2e;
+  --slice-shadow-lg: 6px 6px 0 #1a1a2e;
+  --card-shadow: var(--slice-shadow-md);
+
+  /* Control rhythm */
+  --slice-density: 1;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.75rem;
+  --slice-control-px-md: 0.9rem;
+  --slice-control-px-lg: 1.15rem;
+  --slice-control-gap-sm: 0.375rem;
+  --slice-control-gap-md: 0.5rem;
+  --slice-control-gap-lg: 0.625rem;
+  --slice-control-font-sm: 0.8125rem;
+  --slice-control-font-md: 0.875rem;
+  --slice-control-font-lg: 1rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2rem;
+
+  /* Container rhythm */
+  --slice-gutter: clamp(0.75rem, 2vw, 1.5rem);
+  --slice-surface-pad-sm: 0.75rem;
+  --slice-surface-pad-md: 1.125rem;
+  --slice-surface-pad-lg: 1.5rem;
+
+  /* Typography — Fredoka display + Plus Jakarta Sans UI */
+  --font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --slice-font-sans: var(--font-family);
+  --slice-font-display: "Fredoka", "Plus Jakarta Sans", sans-serif;
+  --slice-font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --slice-text-xs: 0.75rem;
+  --slice-text-sm: 0.8125rem;
+  --slice-text-md: 0.875rem;
+  --slice-text-lg: 1rem;
+  --slice-text-heading: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  --slice-font-weight-medium: 500;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+
+  /* Focus & states (crisp outline, zero glow) */
+  --slice-focus-ring-color: var(--secondary-color);
+  --slice-focus-ring-width: 2px;
+  --slice-focus-ring-offset: 3px;
+  --slice-focus-shadow: none;
+  --slice-disabled-opacity: 0.55;
+
+  /* Motion — snappy mechanical press */
+  --slice-duration-fast: 80ms;
+  --slice-duration-base: 140ms;
+  --slice-duration-slow: 220ms;
+  --slice-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Z-index layers */
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+
+  /* Tier 2 — Family skinning */
+  --slice-field-bg: #ffffff;
+  --slice-field-border-color: #1a1a2e;
+  --slice-field-shadow: none;
+
+  --slice-action-border-color: #1a1a2e;
+  --slice-action-shadow: 3px 3px 0 #1a1a2e;
+  --slice-action-shadow-hover: 4px 4px 0 #1a1a2e;
+  --slice-action-shadow-active: 1px 1px 0 #1a1a2e;
+  --slice-action-hover-transform: translate(-1px, -1px);
+  --slice-action-active-transform: translate(2px, 2px);
+  --slice-action-ripple-display: none;
+
+  --slice-overlay-bg: #ffffff;
+  --slice-overlay-border-color: #1a1a2e;
+  --slice-overlay-shadow: 6px 6px 0 #1a1a2e;
+}
+
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+[data-slice-density="compact"] { --slice-density: 0.875; }
+[data-slice-density="comfortable"] { --slice-density: 1.1; }
+
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.75rem;
+    --slice-control-px-md: 0.875rem;
+    --slice-control-px-lg: 1.125rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 0.875rem;
+    --slice-surface-pad-lg: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
+}

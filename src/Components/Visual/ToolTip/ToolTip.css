@@ -1,6 +1,8 @@
 /* ToolTip — the wrapper, and the bubble that ToolTip and ToolTipProvider share. */
 
 slice-tooltip {
+  --slice-tooltip-focus-radius: var(--slice-radius-xs, 4px);
+
   display: inline-flex;
   align-items: center;
   vertical-align: middle;
@@ -12,25 +14,29 @@ slice-tooltip[hidden] {
 
 /* A ToolTip that is its own trigger (text, or a disabled control inside). */
 slice-tooltip[data-own-focus='true'] {
-  border-radius: 4px;
+  border-radius: var(--slice-tooltip-focus-radius);
   cursor: help;
 }
 
 slice-tooltip[data-own-focus='true']:focus-visible {
-  outline: 2px solid var(--primary-color);
-  outline-offset: 2px;
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color, #9333ea));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
 }
 
 /* slice:unscoped — `.slice-tooltip-bubble` lives at the end of <body> (or after a
    toggletip's trigger), not inside the component, so it keeps a globally
    unique class — see CSS conventions §8. */
 .slice-tooltip-bubble {
-  --tt-bg: color-mix(in srgb, var(--font-primary-color, #1e1b2e) 94%, var(--primary-color, #9333ea));
-  --tt-text: var(--primary-background-color, #fff);
-  --tt-muted: color-mix(in srgb, var(--tt-text) 72%, transparent);
-  --tt-border: transparent;
-  --tt-radius: 8px;
-  --tt-arrow: 6px;
+  --slice-tooltip-bg: color-mix(in srgb, var(--font-primary-color, #1e1b2e) 94%, var(--primary-color, #9333ea));
+  --slice-tooltip-text: var(--primary-background-color, #fff);
+  --slice-tooltip-muted: color-mix(in srgb, var(--tt-text, var(--slice-tooltip-text)) 72%, transparent);
+  --slice-tooltip-border-width: var(--slice-overlay-border-width, var(--slice-border-width, var(--slice-border, 1px)));
+  --slice-tooltip-border-color: var(--slice-overlay-border-color, transparent);
+  --slice-tooltip-radius: var(--slice-radius-sm, 6px);
+  --slice-tooltip-shadow: var(--slice-overlay-shadow, var(--slice-shadow-md, 0 8px 24px rgba(0, 0, 0, 0.18)));
+  --slice-tooltip-font-family: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-tooltip-z: var(--slice-z-tooltip, 3000);
+  --slice-tooltip-arrow: 6px;
 
   /* Undo the popover defaults: the bubble is placed by code, not centred. */
   position: fixed;
@@ -41,22 +47,26 @@ slice-tooltip[data-own-focus='true']:focus-visible {
   width: max-content;
   max-width: 280px;
   padding: 7px 10px;
-  border: 1px solid var(--tt-border);
-  border-radius: var(--tt-radius);
-  color: var(--tt-text);
-  background: var(--tt-bg);
-  box-shadow: var(--slice-shadow-md);
-  font-family: var(--font-family, inherit);
-  font-size: 0.8rem;
-  font-weight: 500;
+  border: var(--slice-tooltip-border-width) solid var(--tt-border, var(--slice-tooltip-border-color));
+  border-radius: var(--tt-radius, var(--slice-tooltip-radius));
+  color: var(--tt-text, var(--slice-tooltip-text));
+  background: var(--tt-bg, var(--slice-tooltip-bg));
+  box-shadow: var(--slice-tooltip-shadow);
+  backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
+  -webkit-backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
+  font-family: var(--slice-tooltip-font-family);
+  font-size: var(--slice-text-sm, 0.8125rem);
+  font-weight: var(--slice-font-weight-medium, 500);
   line-height: 1.4;
   text-align: start;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
-  z-index: 10000;
+  z-index: var(--slice-tooltip-z);
   opacity: 0;
   translate: var(--tt-from, 0 4px);
-  transition: opacity 0.12s ease, translate 0.16s ease;
+  transition:
+    opacity var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    translate var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 .slice-tooltip-bubble[data-placement='bottom'] { --tt-from: 0 -4px; }
@@ -76,29 +86,29 @@ slice-tooltip[data-own-focus='true']:focus-visible {
 .slice-tooltip-bubble[data-size='sm'] {
   padding: 4px 8px;
   font-size: 0.74rem;
-  --tt-radius: 6px;
-  --tt-arrow: 5px;
+  --slice-tooltip-radius: var(--slice-radius-xs, 4px);
+  --slice-tooltip-arrow: 5px;
 }
 
 /* ── Variants ───────────────────────────────────────────────────── */
 
 .slice-tooltip-bubble[data-variant='light'] {
-  --tt-bg: var(--slice-surface-raised, var(--primary-background-color, #fff));
-  --tt-text: var(--font-primary-color, #1e1b2e);
-  --tt-muted: var(--font-secondary-color, #6b5b8a);
-  --tt-border: var(--slice-border-raised, rgba(0, 0, 0, 0.12));
+  --slice-tooltip-bg: var(--slice-overlay-bg, var(--slice-surface-raised, var(--primary-background-color, #fff)));
+  --slice-tooltip-text: var(--font-primary-color, #1e1b2e);
+  --slice-tooltip-muted: var(--font-secondary-color, #6b5b8a);
+  --slice-tooltip-border-color: var(--slice-overlay-border-color, var(--slice-border-color, var(--slice-border-raised, rgba(0, 0, 0, 0.12))));
 }
 
 .slice-tooltip-bubble[data-variant='accent'] {
-  --tt-bg: var(--primary-color, #9333ea);
-  --tt-text: var(--primary-color-contrast, #fff);
-  --tt-muted: color-mix(in srgb, var(--primary-color-contrast, #fff) 78%, transparent);
+  --slice-tooltip-bg: var(--primary-color, #9333ea);
+  --slice-tooltip-text: var(--primary-color-contrast, #fff);
+  --slice-tooltip-muted: color-mix(in srgb, var(--primary-color-contrast, #fff) 78%, transparent);
 }
 
 /* ── Content ────────────────────────────────────────────────────── */
 
 .slice-tooltip-bubble__title {
-  font-weight: 650;
+  font-weight: var(--slice-font-weight-semibold, 600);
 }
 
 .slice-tooltip-bubble.is-rich {
@@ -107,7 +117,7 @@ slice-tooltip[data-own-focus='true']:focus-visible {
 
 .slice-tooltip-bubble.is-rich .slice-tooltip-bubble__body {
   margin-top: 2px;
-  color: var(--tt-muted);
+  color: var(--tt-muted, var(--slice-tooltip-muted));
 }
 
 .slice-tooltip-bubble__title[hidden],
@@ -126,13 +136,13 @@ slice-tooltip[data-own-focus='true']:focus-visible {
 .slice-tooltip-bubble__shortcut {
   display: inline-block;
   padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: var(--slice-radius-xs, 4px);
   font: inherit;
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
-  color: var(--tt-muted);
-  background: color-mix(in srgb, var(--tt-text) 14%, transparent);
+  color: var(--tt-muted, var(--slice-tooltip-muted));
+  background: color-mix(in srgb, var(--tt-text, var(--slice-tooltip-text)) 14%, transparent);
   white-space: nowrap;
 }
 
@@ -154,47 +164,48 @@ slice-tooltip[data-own-focus='true']:focus-visible {
 
 .slice-tooltip-bubble[data-mode='toggletip'] a:focus-visible,
 .slice-tooltip-bubble[data-mode='toggletip'] button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline: var(--slice-focus-ring-width, 2px) solid currentColor;
+  outline-offset: var(--slice-focus-ring-offset, 2px);
 }
 
 /* ── Arrow: points at the trigger's centre, even after a shift ──── */
 
 .slice-tooltip-bubble.has-arrow::before {
   content: '';
+  box-sizing: border-box;
   position: absolute;
-  width: calc(var(--tt-arrow) * 2);
-  height: calc(var(--tt-arrow) * 2);
-  background: var(--tt-bg);
-  border: 1px solid var(--tt-border);
+  width: calc(var(--tt-arrow, var(--slice-tooltip-arrow)) * 2);
+  height: calc(var(--tt-arrow, var(--slice-tooltip-arrow)) * 2);
+  background: var(--tt-bg, var(--slice-tooltip-bg));
+  border: var(--slice-tooltip-border-width) solid var(--tt-border, var(--slice-tooltip-border-color));
   rotate: 45deg;
   pointer-events: none;
 }
 
 .slice-tooltip-bubble.has-arrow[data-placement='top']::before {
-  top: calc(100% - var(--tt-arrow));
-  left: calc(var(--tt-arrow-x, 50%) - var(--tt-arrow));
+  top: calc(100% - var(--tt-arrow, var(--slice-tooltip-arrow)));
+  left: calc(var(--tt-arrow-x, 50%) - var(--tt-arrow, var(--slice-tooltip-arrow)));
   border-top-color: transparent;
   border-left-color: transparent;
 }
 
 .slice-tooltip-bubble.has-arrow[data-placement='bottom']::before {
-  bottom: calc(100% - var(--tt-arrow));
-  left: calc(var(--tt-arrow-x, 50%) - var(--tt-arrow));
+  bottom: calc(100% - var(--tt-arrow, var(--slice-tooltip-arrow)));
+  left: calc(var(--tt-arrow-x, 50%) - var(--tt-arrow, var(--slice-tooltip-arrow)));
   border-bottom-color: transparent;
   border-right-color: transparent;
 }
 
 .slice-tooltip-bubble.has-arrow[data-placement='left']::before {
-  left: calc(100% - var(--tt-arrow));
-  top: calc(var(--tt-arrow-y, 50%) - var(--tt-arrow));
+  left: calc(100% - var(--tt-arrow, var(--slice-tooltip-arrow)));
+  top: calc(var(--tt-arrow-y, 50%) - var(--tt-arrow, var(--slice-tooltip-arrow)));
   border-bottom-color: transparent;
   border-left-color: transparent;
 }
 
 .slice-tooltip-bubble.has-arrow[data-placement='right']::before {
-  right: calc(100% - var(--tt-arrow));
-  top: calc(var(--tt-arrow-y, 50%) - var(--tt-arrow));
+  right: calc(100% - var(--tt-arrow, var(--slice-tooltip-arrow)));
+  top: calc(var(--tt-arrow-y, 50%) - var(--tt-arrow, var(--slice-tooltip-arrow)));
   border-top-color: transparent;
   border-right-color: transparent;
 }
@@ -207,12 +218,12 @@ slice-tooltip[data-own-focus='true']:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .slice-tooltip-bubble {
     translate: 0 0;
-    transition: opacity 0.1s ease;
+    transition: opacity var(--slice-duration-fast, 0.01ms) ease;
   }
 }
 
 @media (prefers-contrast: more) {
   .slice-tooltip-bubble {
-    --tt-border: currentColor;
+    --slice-tooltip-border-color: currentColor;
   }
 }

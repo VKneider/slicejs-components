@@ -7,7 +7,7 @@ function deprecate(oldName, newName) {
    console.warn(`[Slice] "${oldName}" is deprecated; use "${newName}" instead.`);
 }
 
-import { applySize, applyClassName, SIZE_VALUES } from '../../shared/props.js';
+import { applySize, applyClassName } from '../../shared/props.js';
 
 export default class Button extends HTMLElement {
 
@@ -30,9 +30,7 @@ export default class Button extends HTMLElement {
          type: 'string',
          default: 'md',
          required: false,
-         // Generated from SIZE_VALUES so the runtime validation the framework
-         // already performs checks against the shared list (shared/props.js).
-         allowedValues: SIZE_VALUES
+         allowedValues: ['sm', 'md', 'lg']
       },
       className: {
          type: 'string',

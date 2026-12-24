@@ -60,8 +60,8 @@ export default class Avatar extends HTMLElement {
       icon: { type: 'string', default: 'user' },
       // 'xs' | 'sm' | 'md' | 'lg' | 'xl', or pixels.
       size: { type: 'any', default: 'md' },
-      shape: { type: 'string', default: 'circle', allowedValues: SHAPES },
-      status: { type: 'string', default: '', allowedValues: ['', ...STATUSES] },
+      shape: { type: 'string', default: 'circle', allowedValues: ['circle', 'rounded'] },
+      status: { type: 'string', default: '', allowedValues: ['', 'online', 'away', 'busy', 'offline'] },
       // A count (3) or a short word on the corner, as Badge props or a value.
       badge: { type: 'any', default: null },
       // A colour of your own for the initials' background.

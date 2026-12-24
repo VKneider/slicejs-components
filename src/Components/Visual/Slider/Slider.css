@@ -7,29 +7,46 @@
 slice-slider {
   display: block;
 
+  --slice-slider-font: var(--slice-font-sans, var(--font-family, system-ui, sans-serif));
+  --slice-slider-font-size: var(--slice-control-font-md, 0.875rem);
   --slice-slider-accent: var(--primary-color);
+  --slice-slider-custom-accent: initial;
   /* Neutral, derived from the text colour: a primary-tinted track is too close
      to the (primary) fill in light themes to tell filled from empty. */
-  --slice-slider-track: color-mix(in srgb, var(--font-primary-color) 14%, transparent);
+  --slice-slider-track: color-mix(in srgb, var(--font-primary-color, currentColor) 14%, transparent);
   --slice-slider-track-height: 0.375em;
-  --slice-slider-thumb: #ffffff;
+  --slice-slider-track-radius: var(--slice-radius-full, 9999px);
+  --slice-slider-thumb: var(--slice-surface-raised, #ffffff);
   --slice-slider-thumb-size: 1.15em;
-  --slice-slider-thumb-border-width: 2px;
-  --slice-slider-surface: color-mix(in srgb, var(--secondary-background-color) 72%, transparent);
-  --slice-slider-surface-border: color-mix(in srgb, var(--primary-color-shade) 60%, transparent);
-  --slice-slider-surface-border-hover: color-mix(in srgb, var(--primary-color) 55%, transparent);
-  --slice-slider-surface-border-width: 1px;
+  --slice-slider-thumb-border-width: max(2px, var(--slice-border-width, 1px));
+  --slice-slider-thumb-radius: var(--slice-radius-full, 9999px);
+  --slice-slider-thumb-shadow: var(--slice-shadow-xs, 0 1px 3px rgb(0 0 0 / 0.25));
+  --slice-slider-surface: color-mix(in srgb, var(--slice-surface-subtle, var(--secondary-background-color, #f0f9ff)) 72%, transparent);
+  --slice-slider-surface-border: var(--slice-border-color, color-mix(in srgb, var(--primary-color-shade) 60%, transparent));
+  --slice-slider-surface-border-hover: var(--slice-border-color-strong, color-mix(in srgb, var(--primary-color) 55%, transparent));
+  --slice-slider-surface-border-width: var(--slice-border-width, var(--slice-border, 1px));
+  --slice-slider-surface-radius: var(--slice-radius-md, var(--border-radius-slice, 8px));
+  --slice-slider-duration: var(--slice-duration-fast, 120ms);
+  --slice-slider-ease: var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+slice-slider[hidden] {
+  display: none;
 }
 
 slice-slider .slice_slider_container {
   box-sizing: border-box;
   margin: 10px 0;
   padding: 10px 14px 12px;
-  border-radius: 10px;
+  border-radius: var(--slice-slider-surface-radius);
   background: var(--slice-slider-surface);
   border: var(--slice-slider-surface-border-width) solid var(--slice-slider-surface-border);
-  font-family: var(--font-family);
+  box-shadow: var(--slice-field-shadow, none);
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
+  font-family: var(--slice-slider-font);
   color: var(--font-primary-color);
+  transition: border-color var(--slice-slider-duration) var(--slice-slider-ease);
 }
 
 slice-slider .slice_slider_container:hover {
@@ -47,14 +64,14 @@ slice-slider .slice_slider_header {
 
 slice-slider .slice_slider_label {
   padding-bottom: 6px;
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: var(--slice-slider-font-size);
+  font-weight: var(--slice-font-weight-semibold, 600);
 }
 
 slice-slider .slice_slider_value {
   margin-left: auto;
   padding-bottom: 6px;
-  font-size: 0.9rem;
+  font-size: var(--slice-text-sm, 0.8125rem);
   color: var(--font-secondary-color);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -90,7 +107,7 @@ slice-slider .slice_slider_track {
   top: 50%;
   height: var(--slice-slider-track-height);
   transform: translateY(-50%);
-  border-radius: 999px;
+  border-radius: var(--slice-slider-track-radius);
   background: var(--slice-slider-track);
   overflow: hidden;
 }
@@ -172,10 +189,10 @@ slice-slider .slice_slider_input::-webkit-slider-thumb {
   box-sizing: border-box;
   width: var(--slice-slider-thumb-size);
   height: var(--slice-slider-thumb-size);
-  border-radius: 50%;
+  border-radius: var(--slice-slider-thumb-radius);
   border: var(--slice-slider-thumb-border-width) solid var(--slice-slider-accent-effective);
   background: var(--slice-slider-thumb);
-  box-shadow: var(--slice-shadow-sm, 0 1px 3px rgb(0 0 0 / 0.25));
+  box-shadow: var(--slice-slider-thumb-shadow);
   cursor: grab;
 }
 
@@ -184,10 +201,10 @@ slice-slider .slice_slider_input::-moz-range-thumb {
   box-sizing: border-box;
   width: var(--slice-slider-thumb-size);
   height: var(--slice-slider-thumb-size);
-  border-radius: 50%;
+  border-radius: var(--slice-slider-thumb-radius);
   border: var(--slice-slider-thumb-border-width) solid var(--slice-slider-accent-effective);
   background: var(--slice-slider-thumb);
-  box-shadow: var(--slice-shadow-sm, 0 1px 3px rgb(0 0 0 / 0.25));
+  box-shadow: var(--slice-slider-thumb-shadow);
   cursor: grab;
 }
 
@@ -201,17 +218,21 @@ slice-slider .slice_slider_input:active::-moz-range-thumb {
 
 /* The input itself has no visible box, so the keyboard ring goes on the thumb. */
 slice-slider .slice_slider_input:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 2px var(--secondary-background-color), 0 0 0 4px var(--primary-color);
+  box-shadow:
+    0 0 0 var(--slice-focus-ring-offset, 2px) var(--slice-surface-raised, var(--secondary-background-color, #ffffff)),
+    0 0 0 calc(var(--slice-focus-ring-offset, 2px) + var(--slice-focus-ring-width, 2px)) var(--slice-focus-ring-color, var(--primary-color));
 }
 
 slice-slider .slice_slider_input:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 2px var(--secondary-background-color), 0 0 0 4px var(--primary-color);
+  box-shadow:
+    0 0 0 var(--slice-focus-ring-offset, 2px) var(--slice-surface-raised, var(--secondary-background-color, #ffffff)),
+    0 0 0 calc(var(--slice-focus-ring-offset, 2px) + var(--slice-focus-ring-width, 2px)) var(--slice-focus-ring-color, var(--primary-color));
 }
 
 /* ----------------------------------------------------------------- disabled */
 
 slice-slider .slice_slider--disabled {
-  opacity: 0.6;
+  opacity: var(--slice-disabled-opacity, 0.55);
 }
 
 slice-slider .slice_slider--disabled:hover {
@@ -241,20 +262,22 @@ slice-slider .slice_slider_marks {
 }
 
 slice-slider .slice_slider_mark {
+  --slice-slider-mark-at: 0;
   position: absolute;
   top: 0;
   left: calc(var(--slice-slider-thumb-size) / 2 + (100% - var(--slice-slider-thumb-size)) * var(--slice-slider-mark-at));
   transform: translateX(-50%);
   padding: 2px 4px;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--slice-radius-xs, 4px);
   background: none;
   font-family: inherit;
-  font-size: 0.75rem;
+  font-size: var(--slice-text-xs, 0.75rem);
   line-height: 1.2;
   color: var(--font-secondary-color);
   white-space: nowrap;
   cursor: pointer;
+  transition: color var(--slice-slider-duration) var(--slice-slider-ease);
 }
 
 slice-slider .slice_slider_mark:hover {
@@ -281,17 +304,19 @@ slice-slider .slice_slider_container.slice_slider--soft {
   --slice-slider-surface: color-mix(in srgb, var(--primary-color) 10%, transparent);
   --slice-slider-surface-border: transparent;
   --slice-slider-surface-border-hover: transparent;
-  --slice-slider-track: color-mix(in srgb, var(--primary-color) 18%, var(--secondary-background-color));
+  --slice-slider-track: color-mix(in srgb, var(--primary-color) 18%, var(--slice-surface-subtle, var(--secondary-background-color, #f0f9ff)));
 }
 
 /* ----------------------------------------------------------------------- sizes
-   Implemented locally, like Checkbox: the shared scale.css is a shelved
-   prototype (DESIGN_SYSTEM.md). Scaling the control's font-size scales every
-   em-based part of it. */
+   Scaling the control's font-size scales every em-based part of it. */
+
+slice-slider[data-size='sm'] {
+  --slice-slider-font-size: var(--slice-control-font-sm, 0.8125rem);
+  --slice-slider-surface-radius: var(--slice-radius-sm, 6px);
+}
 
 slice-slider[data-size='sm'] .slice_slider_container {
   padding: 6px 10px 8px;
-  border-radius: 8px;
   margin: 6px 0;
 }
 
@@ -300,22 +325,18 @@ slice-slider[data-size='sm'] .slice_slider_marks {
   font-size: 0.85em;
 }
 
-slice-slider[data-size='sm'] .slice_slider_label {
-  font-size: 0.85rem;
+slice-slider[data-size='lg'] {
+  --slice-slider-font-size: var(--slice-control-font-lg, 1rem);
+  --slice-slider-surface-radius: var(--slice-radius-lg, 12px);
 }
 
 slice-slider[data-size='lg'] .slice_slider_container {
   padding: 12px 16px 14px;
-  border-radius: 12px;
 }
 
 slice-slider[data-size='lg'] .slice_slider_control,
 slice-slider[data-size='lg'] .slice_slider_marks {
   font-size: 1.2em;
-}
-
-slice-slider[data-size='lg'] .slice_slider_label {
-  font-size: 1.05rem;
 }
 
 /* ------------------------------------------------------------------- plain
@@ -330,4 +351,29 @@ slice-slider .slice_slider_container.slice_slider--plain {
   padding: 0;
   margin: 0;
   border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* -------------------------------------------------------- coarse touch target */
+
+@media (pointer: coarse) {
+  slice-slider .slice_slider_control {
+    min-height: var(--slice-touch-target, 2.75rem);
+  }
+
+  slice-slider .slice_slider_input::-webkit-slider-runnable-track {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* ---------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  slice-slider .slice_slider_container,
+  slice-slider .slice_slider_mark {
+    transition: none;
+  }
 }

@@ -8,8 +8,8 @@
       <div class="theme-creator__headings">
          <h1 class="theme-creator__title">Theme Creator</h1>
          <p class="theme-creator__subtitle">
-            Tune every Slice.js theme token and watch the components react. Nothing here touches the
-            global theme &mdash; the preview is scoped, and what you export is yours to ship.
+            Tune every Slice.js theme token or load a full design system preset and watch 30+ components react live.
+            Nothing here touches the global theme &mdash; the preview is scoped, and what you export is yours to ship.
          </p>
       </div>
    </header>
@@ -18,8 +18,23 @@
 
    <div class="theme-creator__palette-bar">
       <div class="theme-creator__palette-mode" data-el="palette-mode"></div>
+      <div class="theme-creator__style-preset" data-el="style-preset"></div>
       <p class="theme-creator__palette-hint" data-el="palette-hint"></p>
    </div>
+
+   <section class="theme-creator__presets" aria-labelledby="theme-creator-presets-title">
+      <div class="theme-creator__presets-header">
+         <div class="theme-creator__presets-headings">
+            <h2 class="theme-creator__presets-title" id="theme-creator-presets-title">Design system presets</h2>
+            <p class="theme-creator__presets-desc">
+               Full token-only reskins (palette + geometry + elevation + blur + density). Every preset also ships as a standalone CSS file under <code>Themes/presets/</code>.
+            </p>
+         </div>
+         <div class="theme-creator__presets-pair" data-el="preset-pair-toggle" hidden></div>
+      </div>
+      <div class="theme-creator__preset-tabs" data-el="preset-categories" role="tablist" aria-label="Preset categories"></div>
+      <div class="theme-creator__presets-list" data-el="design-systems"></div>
+   </section>
 
    <div class="theme-creator__body">
       <section class="theme-creator__panel" aria-labelledby="theme-creator-tokens-title">
@@ -35,28 +50,20 @@
               ThemeCreator.js, so the controls, the preview and the exported CSS
               can never drift apart. -->
          <div data-el="groups"></div>
+
+         <!-- Interactive Tier 1 / Tier 2 structural controls (density, radius,
+              border width, elevation style, and optional glass blur). Kept as a
+              sibling of [data-el="groups"] so color-group selectors stay exact. -->
+         <section class="theme-creator__group theme-creator__structure" aria-labelledby="theme-creator-structure-title">
+            <h3 class="theme-creator__group-title" id="theme-creator-structure-title">Structure &amp; style</h3>
+            <div class="theme-creator__structure-controls" data-el="structure-controls"></div>
+         </section>
       </section>
 
-      <section class="theme-creator__panel" aria-labelledby="theme-creator-preview-title" data-el="preview-panel" hidden>
-         <h2 class="theme-creator__panel-title" id="theme-creator-preview-title">Live preview</h2>
-         <div class="theme-creator__preview" data-el="preview">
-            <div class="theme-creator__preview-group">
-               <h3 class="theme-creator__preview-title">Buttons</h3>
-               <div data-el="preview-buttons"></div>
-            </div>
-            <div class="theme-creator__preview-group">
-               <h3 class="theme-creator__preview-title">Text fields</h3>
-               <div data-el="preview-inputs"></div>
-            </div>
-            <div class="theme-creator__preview-group">
-               <h3 class="theme-creator__preview-title">Toggles</h3>
-               <div data-el="preview-switches"></div>
-            </div>
-            <div class="theme-creator__preview-group">
-               <h3 class="theme-creator__preview-title">Status surfaces</h3>
-               <div data-el="preview-status"></div>
-            </div>
-         </div>
+      <section class="theme-creator__panel theme-creator__panel--preview" aria-labelledby="theme-creator-preview-title" data-el="preview-panel" hidden>
+         <h2 class="theme-creator__panel-title" id="theme-creator-preview-title">Live preview (30+ components)</h2>
+         <!-- Populated dynamically by previewShowcase.js so new components scale cleanly. -->
+         <div class="theme-creator__preview" data-el="preview"></div>
       </section>
    </div>
 </div>

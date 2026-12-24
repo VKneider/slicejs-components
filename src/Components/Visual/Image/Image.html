@@ -1,0 +1,30 @@
+<figure class="slice-image">
+   <div class="slice-image__frame">
+      <div class="slice-image__placeholder" aria-hidden="true"></div>
+      <img class="slice-image__blur" alt="" aria-hidden="true" hidden>
+      <picture class="slice-image__picture">
+         <img class="slice-image__img" alt="" draggable="false">
+      </picture>
+      <span class="slice-image__badge" hidden></span>
+      <button type="button" class="slice-image__zoom-btn" hidden aria-label="Zoom image">
+         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+         </svg>
+      </button>
+      <div class="slice-image__error" hidden role="status">
+         <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <path d="M21 15l-5-5L5 21"></path>
+            <line x1="3" y1="3" x2="21" y2="21"></line>
+         </svg>
+         <span class="slice-image__error-text"></span>
+         <button type="button" class="slice-image__retry-btn"></button>
+      </div>
+      <figcaption class="slice-image__caption slice-image__caption--overlay" hidden></figcaption>
+   </div>
+   <figcaption class="slice-image__caption slice-image__caption--below" hidden></figcaption>
+</figure>

@@ -1,0 +1,21 @@
+<div class="documentation-content taskqueueservicedocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="taskqueueservice">
+    <span class="doc-title-text">TaskQueueService</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>TaskQueueService</code> is a generic asynchronous operation queue you can reuse across any workflow—API mutations, file uploads, background sync, batch processing, or offline outboxes. It runs in memory by default and accepts any pluggable <code>{ load, save }</code> persistence adapter (such as <code>StorageService</code> or <code>IndexedDbManager</code>) when tasks need to survive page reloads.</p>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<h2 id="api">API</h2>
+<ul><li><code>register(type, handler) -&gt; unsubscribe</code> — registers an async <code>(payload, ctx) =&gt; result</code> handler for named, persistable tasks.</li><li><code>enqueue(fnOrType, payload?, options?) -&gt; Promise&lt;result&gt;</code> — enqueues either an inline async function or a named task (<code>{ priority, maxRetries, id, delay }</code>).</li><li><code>setStorage(adapter)</code> — connects a pluggable <code>{ load(), save(items) }</code> persistence layer and restores pending tasks.</li><li><code>pause()</code> / <code>resume()</code> / <code>cancel(id)</code> / <code>retryFailed()</code> / <code>clear()</code> / <code>drain()</code>.</li><li><code>getStats()</code> — returns <code>{ pending, running, completed, failed, paused, total }</code>.</li><li><code>getFailed()</code> — returns failed task metadata and error messages.</li><li><code>watch(componentOrFn, fn?) -&gt; unsubscribe</code> — observes queue lifecycle events (<code>enqueued</code>, <code>started</code>, <code>completed</code>, <code>retrying</code>, <code>failed</code>, <code>paused</code>, <code>resumed</code>).</li><li>Slice events: emits <code>queue:enqueued</code>, <code>queue:started</code>, <code>queue:completed</code>, <code>queue:failed</code>, and <code>queue:drained</code> on <code>slice.events</code>.</li><li><code>beforeDestroy()</code> — detaches network listeners, clears pending retry timers, and clears watchers synchronously.</li></ul>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<h2 id="best-practices">Best Practices</h2>
+<ul><li>Register named handlers with <code>register(type, fn)</code> instead of inline closures whenever you attach a persistence adapter so tasks remain serializable across reloads.</li><li>Enable <code>pauseWhenOffline: true</code> when queuing network mutations so retries wait for connectivity instead of burning attempts while offline. When paired with <span data-inline-link="0"></span>, <code>TaskQueueService</code> also reacts to <code>network:offline</code> and <code>network:online</code> events from real <code>checkNow()</code> reachability probes.</li></ul>
+<div class="callout-block" data-block-id="doc-block-3"></div>
+<div class="doc-directive doc-directive-related"><p>NetworkStatusService, FetchManager, IndexedDbManager, StorageService</p></div>
+<div class="component-block" data-block-id="doc-block-4"></div>
+</div>

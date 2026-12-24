@@ -1,31 +1,38 @@
 slice-animated-background {
    display: block; position: relative; isolation: isolate; width: 100%;
-   --slice-animated-background-base: var(--primary-background-color);
-   --slice-animated-background-ink: var(--font-primary-color);
-   --slice-animated-background-accent: var(--primary-color);
-   --slice-animated-background-color-1: var(--primary-color);
-   --slice-animated-background-color-2: var(--secondary-color);
-   --slice-animated-background-color-3: var(--accent-color, var(--primary-color));
-   --slice-animated-background-color-4: var(--secondary-color);
+   --slice-animated-background-base: var(--slice-surface, var(--primary-background-color, #ffffff));
+   --slice-animated-background-ink: var(--font-primary-color, #1a0b2e);
+   --slice-animated-background-accent: var(--primary-color, #9333ea);
+   --slice-animated-background-border-width: var(--slice-border-width, var(--slice-border, 1px));
+   --slice-animated-background-border-color: var(--slice-border-color, color-mix(in srgb, var(--slice-animated-background-ink) 24%, transparent));
+   --slice-animated-background-radius: 0px;
+   --slice-animated-background-control-radius: var(--slice-radius-sm, 6px);
+   --slice-animated-background-font-family: var(--slice-font-sans, var(--font-family, inherit));
+   --slice-animated-background-color-1: var(--primary-color, #9333ea);
+   --slice-animated-background-color-2: var(--secondary-color, #0891b2);
+   --slice-animated-background-color-3: var(--accent-color, var(--primary-color, #9333ea));
+   --slice-animated-background-color-4: var(--secondary-color, #0891b2);
    --slice-animated-background-duration: 24s;
    --slice-animated-background-intensity: .7;
    --slice-animated-background-overlay: .45;
    --slice-animated-background-min-height: 360px;
    --slice-animated-background-padding: clamp(24px, 5vw, 72px);
    min-height: var(--slice-animated-background-min-height);
-   border-radius: var(--slice-animated-background-radius, 0px);
+   border-radius: var(--slice-animated-background-radius);
    background: var(--slice-animated-background-base); color: var(--slice-animated-background-ink);
-   font-family: var(--font-family, inherit);
+   font-family: var(--slice-animated-background-font-family);
 }
+slice-animated-background[hidden] { display: none; }
+slice-animated-background[data-framed='true'] { --slice-animated-background-radius: var(--slice-radius-lg, var(--border-radius-slice, 12px)); }
 slice-animated-background .slice-animated-background__effects { position: absolute; inset: 0; z-index: 0; overflow: clip; border-radius: inherit; pointer-events: none; opacity: var(--slice-animated-background-intensity); }
 slice-animated-background .slice-animated-background__veil { position: absolute; inset: 0; z-index: 1; background: var(--slice-animated-background-base); opacity: var(--slice-animated-background-overlay); pointer-events: none; border-radius: inherit; }
 slice-animated-background .slice-animated-background__content { position: relative; z-index: 2; box-sizing: border-box; min-width: 0; padding: var(--slice-animated-background-padding); overflow-wrap: anywhere; }
 slice-animated-background[data-controls='true'] .slice-animated-background__content { padding-block-end: calc(var(--slice-animated-background-padding) + 44px); }
 slice-animated-background .slice-animated-background__text { margin: 0; font-size: 1.1rem; line-height: 1.7; max-width: 70ch; }
-slice-animated-background .slice-animated-background__control { position: absolute; z-index: 3; inset-inline-end: 16px; inset-block-end: 16px; min-height: 44px; padding: 10px 16px; border: 1px solid color-mix(in srgb, var(--slice-animated-background-ink) 24%, transparent); border-radius: 6px; color: inherit; background: var(--slice-animated-background-base); font: inherit; font-size: .85rem; line-height: 1.4; cursor: pointer; }
+slice-animated-background .slice-animated-background__control { position: absolute; z-index: 3; inset-inline-end: 16px; inset-block-end: 16px; min-height: max(44px, var(--slice-touch-target, 44px)); padding: 10px 16px; border: var(--slice-animated-background-border-width) solid var(--slice-animated-background-border-color); border-radius: var(--slice-animated-background-control-radius); color: inherit; background: var(--slice-animated-background-base); font: inherit; font-size: var(--slice-text-sm, 0.85rem); line-height: 1.4; cursor: pointer; }
 slice-animated-background .slice-animated-background__control[hidden] { display: none; }
-slice-animated-background .slice-animated-background__control:focus-visible { outline: 2px solid var(--slice-animated-background-accent); outline-offset: 3px; }
-slice-animated-background .slice-animated-background__control:disabled { cursor: default; opacity: .65; }
+slice-animated-background .slice-animated-background__control:focus-visible { outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--slice-animated-background-accent)); outline-offset: var(--slice-focus-ring-offset, 3px); }
+slice-animated-background .slice-animated-background__control:disabled { cursor: default; opacity: var(--slice-disabled-opacity, 0.55); }
 slice-animated-background .slice-animated-background__shape { position: absolute; display: block; --shape-color: var(--slice-animated-background-color-1); background: radial-gradient(ellipse, var(--shape-color) 0%, color-mix(in srgb, var(--shape-color) 55%, transparent) 24%, transparent 69%); }
 slice-animated-background .slice-animated-background__shape:nth-child(2) { --shape-color: var(--slice-animated-background-color-2); }
 slice-animated-background .slice-animated-background__shape:nth-child(3) { --shape-color: var(--slice-animated-background-color-3); }

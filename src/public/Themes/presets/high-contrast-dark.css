@@ -1,0 +1,149 @@
+/* ============================================================================
+   Slice.js Reskin Preset: High Contrast Dark (dark mode)
+   Category: industry | Structural style: high-contrast-aaa
+   WCAG AAA accessible dark theme — pure black, bright borders & yellow focus
+   100% pure CSS tokens — drop into Themes/ and reference in sliceConfig.json.
+   ============================================================================ */
+:root {
+  --font-primary-color: #ffffff;
+  --font-secondary-color: #e5e7eb;
+  --primary-color: #7cc4ff;
+  --primary-color-rgb: 124, 196, 255;
+  --primary-background-color: #000000;
+  --primary-color-contrast: #000000;
+  --primary-color-shade: #52b0ff;
+  --secondary-color: #7ee787;
+  --secondary-color-rgb: 126, 231, 135;
+  --secondary-background-color: #121212;
+  --secondary-color-contrast: #000000;
+  --tertiary-background-color: #1c1c1c;
+  --success-color: #7ee787;
+  --success-contrast: #000000;
+  --info-color: #38bdf8;
+  --info-contrast: #041c2c;
+  --warning-color: #ffd33d;
+  --warning-contrast: #000000;
+  --danger-color: #ff7b72;
+  --danger-contrast: #000000;
+  --medium-color: #d1d5db;
+  --medium-contrast: #000000;
+  --disabled-color: #9ca3af;
+  --primary-color-readable: #a5d8ff;
+  --success-color-readable: #a6f4ad;
+  --warning-color-readable: #ffe270;
+  --danger-color-readable: #ffa198;
+  --info-color-readable: color-mix(in srgb, var(--info-color) 88%, #fff);
+  --slice-surface: var(--primary-background-color);
+  --slice-surface-raised: #0a0a0a;
+  --slice-surface-subtle: #141414;
+  --slice-scrim: rgb(0 0 0 / 0.68);
+  --slice-surface-blur: none;
+  --slice-border-width: 2px;
+  --slice-border-raised: rgba(var(--primary-color-rgb), 0.28);
+  --slice-border-color: #ffffff;
+  --slice-border-color-strong: #ffffff;
+  --slice-border-color-subtle: color-mix(in srgb, var(--font-primary-color) 12%, transparent);
+  --slice-radius-xs: 2px;
+  --slice-radius-sm: 4px;
+  --slice-radius-md: 6px;
+  --slice-radius-lg: 8px;
+  --slice-radius-xl: 10px;
+  --slice-radius-full: 9999px;
+  --slice-shadow-xs: none;
+  --slice-shadow-sm: none;
+  --slice-shadow-md: 0 0 0 2px var(--font-primary-color);
+  --slice-shadow-lg: 0 0 0 3px var(--font-primary-color);
+  --card-shadow: var(--slice-shadow-sm);
+  --slice-density: 1.02;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.625rem;
+  --slice-control-px-md: 0.75rem;
+  --slice-control-px-lg: 1rem;
+  --slice-control-gap-sm: 0.375rem;
+  --slice-control-gap-md: 0.5rem;
+  --slice-control-gap-lg: 0.625rem;
+  --slice-control-font-sm: 0.8125rem;
+  --slice-control-font-md: 0.875rem;
+  --slice-control-font-lg: 1rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2rem;
+  --slice-gutter: clamp(0.75rem, 2vw, 1.5rem);
+  --slice-surface-pad-sm: 0.75rem;
+  --slice-surface-pad-md: 1rem;
+  --slice-surface-pad-lg: 1.5rem;
+  --slice-font-sans: var(--font-family, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --slice-font-display: var(--slice-font-sans);
+  --slice-font-mono: var(--font-family-code, ui-monospace, "Cascadia Code", Consolas, monospace);
+  --slice-text-xs: 0.75rem;
+  --slice-text-sm: 0.8125rem;
+  --slice-text-md: 0.875rem;
+  --slice-text-lg: 1rem;
+  --slice-text-heading: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --slice-font-weight-medium: 500;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+  --slice-focus-ring-color: #ffd33d;
+  --slice-focus-ring-width: 3px;
+  --slice-focus-ring-offset: 2px;
+  --slice-focus-shadow: 0 0 0 4px var(--slice-focus-ring-color);
+  --slice-disabled-opacity: 0.68;
+  --slice-duration-fast: 120ms;
+  --slice-duration-base: 200ms;
+  --slice-duration-slow: 300ms;
+  --slice-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+  --slice-field-shadow: none;
+  --slice-action-border-color: var(--font-primary-color);
+  --slice-action-shadow: none;
+  --slice-action-shadow-hover: none;
+  --slice-action-shadow-active: none;
+  --slice-action-hover-transform: none;
+  --slice-action-active-transform: none;
+  --slice-action-ripple-display: none;
+  --slice-field-bg: #000000;
+}
+
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+[data-slice-density="compact"] { --slice-density: 0.875; }
+[data-slice-density="comfortable"] { --slice-density: 1.1; }
+
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.75rem;
+    --slice-control-px-md: 0.875rem;
+    --slice-control-px-lg: 1.125rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 0.875rem;
+    --slice-surface-pad-lg: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
+}

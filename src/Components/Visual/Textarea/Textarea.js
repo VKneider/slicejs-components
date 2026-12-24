@@ -1,4 +1,4 @@
-import { applySize, SIZE_VALUES } from '../../shared/props.js';
+import { applySize } from '../../shared/props.js';
 import {
    fieldId, validationMessage, compileConditions, countText,
    VALIDATE_ON, FIELD_VARIANTS, LABEL_PLACEMENTS,
@@ -34,7 +34,7 @@ export default class Textarea extends HTMLElement {
       showCount: { type: 'boolean', default: false },
       autoGrow: { type: 'boolean', default: false },
       resize: { type: 'string', default: 'vertical', allowedValues: ['vertical', 'none', 'both', 'horizontal'] },
-      size: { type: 'string', default: 'md', allowedValues: SIZE_VALUES },
+      size: { type: 'string', default: 'md', allowedValues: ['sm', 'md', 'lg'] },
       variant: { type: 'string', default: 'outlined', allowedValues: ['outlined', 'filled', 'ghost'] },
       help: { type: 'string', default: '' },
       error: { type: 'string', default: '' },

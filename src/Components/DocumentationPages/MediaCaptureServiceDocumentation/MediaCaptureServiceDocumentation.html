@@ -1,0 +1,20 @@
+<div class="documentation-content mediacaptureservicedocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="mediacaptureservice">
+    <span class="doc-title-text">MediaCaptureService</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>MediaCaptureService</code> wraps native <code>MediaDevices</code>, <code>MediaRecorder</code>, and the Web Audio <code>AnalyserNode</code> in a clean Slice.js service, plus a mobile-ready <code>normalizeImage()</code> helper that detects Android/iOS <code>HEIC</code>/<code>HEIF</code> photos, converts and resizes them to web-safe <code>WebP</code>/<code>JPEG</code>/<code>PNG</code>, and guarantees every hardware track shuts down automatically in <code>beforeDestroy()</code>.</p>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<h2 id="api">API</h2>
+<ul><li><code>checkSupport()</code> — returns <code>{ camera, microphone, screen, devices, recorder, audioMeter, webpEncode, avifEncode, heicDecoderConfigured }</code>.</li><li><code>isHeicFile(fileOrBlob) -&gt; boolean</code> — detects <code>HEIC</code>/<code>HEIF</code> files by MIME type or extension (even when mobile browsers omit <code>file.type</code>).</li><li><code>normalizeImage(fileOrBlob, { format?, quality?, maxWidth?, heicDecoder? })</code> — decodes (natively or via <code>heicDecoder</code>), resizes, and returns <code>{ blob, file, dataUrl, width, height, format, originalFormat, wasHeic, converted }</code>. Throws an error with <code>code: 'HEIC_UNSUPPORTED'</code> if HEIC cannot be decoded natively and no <code>heicDecoder</code> was provided.</li><li><code>listDevices(kind?) -&gt; Promise&lt;MediaDeviceInfo[]&gt;</code> — enumerates available cameras, microphones, or speakers.</li><li><code>startCamera(options?)</code> / <code>startAudio(options?)</code> / <code>startScreen(options?)</code> — returns a tracked <code>MediaStream</code>.</li><li><code>capturePhoto(videoOrStream, { format?, quality?, maxWidth? })</code> — returns <code>{ blob, dataUrl, width, height, format }</code>.</li><li><code>startRecording(stream, { mimeType?, timeslice?, onData?, onStop? })</code> — returns <code>{ stop(), pause(), resume(), state }</code>.</li><li><code>monitorVolume(stream, callback)</code> — emits normalized <code>0..1</code> microphone RMS levels on <code>requestAnimationFrame</code> and returns <code>{ stop() }</code>.</li><li><code>stopStream(stream)</code> / <code>stopAll()</code> — stops tracks immediately.</li><li><code>beforeDestroy()</code> — stops all streams, active recorders, and audio meters synchronously.</li></ul>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<h2 id="best-practices">Best Practices</h2>
+<ul><li>Always call <code>stopStream(stream)</code> (or let <code>beforeDestroy()</code> run <code>stopAll()</code>) as soon as capture finishes so the browser's camera/microphone indicator turns off promptly.</li><li>Pass a <code>heicDecoder</code> adapter (or handle <code>err.code === 'HEIC_UNSUPPORTED'</code> server-side) when accepting mobile camera roll uploads from Android/iOS users.</li></ul>
+<div class="doc-directive doc-directive-related"><p>ImageCropper, FileUpload, Image, WebCapabilitiesService</p></div>
+<div class="component-block" data-block-id="doc-block-3"></div>
+</div>

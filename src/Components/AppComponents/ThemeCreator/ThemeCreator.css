@@ -55,7 +55,7 @@ slice-theme-creator .theme-creator__header {
   flex-wrap: wrap;
   align-items: center;
   gap: 16px;
-  max-width: 1180px;
+  max-width: 1380px;
   margin: 0 auto 20px;
   padding: 20px 22px;
   border: 1px solid var(--slice-border-raised, var(--primary-color-shade));
@@ -101,7 +101,7 @@ slice-theme-creator .theme-creator__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  max-width: 1180px;
+  max-width: 1380px;
   margin: 0 auto 20px;
 }
 
@@ -112,12 +112,13 @@ slice-theme-creator .theme-creator__palette-bar {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  max-width: 1180px;
-  margin: -8px auto 20px;
+  max-width: 1380px;
+  margin: -8px auto 18px;
 }
 
-slice-theme-creator .theme-creator__palette-mode slice-select {
-  width: 220px;
+slice-theme-creator .theme-creator__palette-mode slice-select,
+slice-theme-creator .theme-creator__style-preset slice-select {
+  width: 240px;
 }
 
 slice-theme-creator .theme-creator__palette-hint {
@@ -126,13 +127,115 @@ slice-theme-creator .theme-creator__palette-hint {
   font-size: 0.8rem;
 }
 
+/* ── Design system presets bar ────────────────────────────────────────────── */
+
+slice-theme-creator .theme-creator__presets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 1380px;
+  margin: 0 auto 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--slice-border-raised, var(--primary-color-shade));
+  border-radius: 14px;
+  background: var(--secondary-background-color);
+  box-shadow: var(--slice-shadow-sm);
+}
+
+slice-theme-creator .theme-creator__presets-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+slice-theme-creator .theme-creator__presets-headings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+slice-theme-creator .theme-creator__presets-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+slice-theme-creator .theme-creator__presets-pair[hidden] {
+  display: none;
+}
+
+slice-theme-creator .theme-creator__preset-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+slice-theme-creator .theme-creator__preset-tab {
+  padding: 5px 11px;
+  border: var(--slice-border-width, 1px) solid var(--slice-border-color, color-mix(in srgb, var(--font-primary-color) 16%, transparent));
+  border-radius: var(--slice-radius-full, 9999px);
+  background: var(--primary-background-color);
+  color: var(--font-secondary-color);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, ease),
+    color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, ease),
+    border-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, ease);
+}
+
+slice-theme-creator .theme-creator__preset-tab:hover {
+  border-color: var(--primary-color);
+  color: var(--font-primary-color);
+}
+
+slice-theme-creator .theme-creator__preset-tab:focus-visible {
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
+}
+
+slice-theme-creator .theme-creator__preset-tab--active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--primary-color-contrast);
+}
+
+slice-theme-creator .theme-creator__presets-title {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+slice-theme-creator .theme-creator__presets-desc {
+  margin: 0;
+  color: var(--font-secondary-color);
+  font-size: 0.8rem;
+}
+
+slice-theme-creator .theme-creator__presets-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+slice-theme-creator .theme-creator__presets-list slice-button[hidden] {
+  display: none;
+}
+
 /* ── Two-column body ──────────────────────────────────────────────────────── */
 
 slice-theme-creator .theme-creator__body {
   display: grid;
-  grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr);
+  grid-template-columns: minmax(340px, 0.88fr) minmax(420px, 1.32fr);
   gap: 20px;
-  max-width: 1180px;
+  max-width: 1380px;
   margin: 0 auto;
   align-items: start;
 }
@@ -217,12 +320,41 @@ slice-theme-creator .theme-creator__group-title slice-icon {
 slice-theme-creator .theme-creator__preview {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 16px;
-  border: 1px solid var(--slice-border-raised, var(--primary-color-shade));
-  border-radius: 12px;
+  gap: 22px;
+  padding: 20px;
+  border: var(--slice-border-width, 1px) solid var(--slice-border-color, var(--slice-border-raised, var(--primary-color-shade)));
+  border-radius: var(--slice-radius-lg, 12px);
   background: var(--primary-background-color);
   color: var(--font-primary-color);
+  font-family: var(--slice-font-sans, var(--font-family, inherit));
+}
+
+slice-theme-creator .theme-creator__structure-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Luminous soft aurora mesh shown ONLY when a glassmorphism preset or glass
+   blur is active in the preview, so frosted surfaces visibly refract without
+   affecting default LIGHT/DARK or opaque presets. */
+slice-theme-creator .theme-creator__preview.theme-creator__preview--glass {
+  background:
+    radial-gradient(at 12% 8%, rgb(167 139 250 / 0.42) 0px, transparent 42%),
+    radial-gradient(at 88% 12%, rgb(56 189 248 / 0.38) 0px, transparent 44%),
+    radial-gradient(at 78% 52%, rgb(244 114 182 / 0.30) 0px, transparent 42%),
+    radial-gradient(at 18% 68%, rgb(45 212 191 / 0.32) 0px, transparent 44%),
+    radial-gradient(at 64% 92%, rgb(139 92 246 / 0.32) 0px, transparent 46%),
+    var(--primary-background-color);
+}
+
+slice-theme-creator .theme-creator__preview.theme-creator__preview--glass-dark {
+  background:
+    radial-gradient(at 14% 10%, rgb(124 58 237 / 0.40) 0px, transparent 46%),
+    radial-gradient(at 86% 14%, rgb(6 182 212 / 0.34) 0px, transparent 46%),
+    radial-gradient(at 76% 56%, rgb(236 72 153 / 0.26) 0px, transparent 46%),
+    radial-gradient(at 18% 76%, rgb(16 185 129 / 0.24) 0px, transparent 46%),
+    var(--primary-background-color);
 }
 
 slice-theme-creator .theme-creator__preview-group {
@@ -231,13 +363,88 @@ slice-theme-creator .theme-creator__preview-group {
   gap: 10px;
 }
 
+slice-theme-creator .theme-creator__preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+slice-theme-creator .theme-creator__preview-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 slice-theme-creator .theme-creator__preview-title {
   margin: 0;
+  font-family: var(--slice-font-display, var(--slice-font-sans, inherit));
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--font-secondary-color);
+}
+
+slice-theme-creator .theme-creator__preview-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: var(--slice-border-width, 1px) solid var(--slice-border-color-subtle, color-mix(in srgb, var(--font-primary-color) 12%, transparent));
+}
+
+slice-theme-creator .theme-creator__preview-tab {
+  padding: 6px 12px;
+  border: var(--slice-border-width, 1px) solid var(--slice-border-color, color-mix(in srgb, var(--font-primary-color) 16%, transparent));
+  border-radius: var(--slice-radius-full, 9999px);
+  background: var(--slice-surface-raised, var(--primary-background-color));
+  color: var(--font-primary-color);
+  font-family: var(--slice-font-sans, inherit);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
+  transition:
+    background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, ease),
+    color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, ease),
+    border-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, ease);
+}
+
+slice-theme-creator .theme-creator__preview-tab:hover {
+  border-color: var(--primary-color);
+}
+
+slice-theme-creator .theme-creator__preview-tab:focus-visible {
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
+}
+
+slice-theme-creator .theme-creator__preview-tab--active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--primary-color-contrast);
+}
+
+slice-theme-creator .theme-creator__preview-tab--all {
+  margin-inline-start: auto;
+}
+
+slice-theme-creator .theme-creator__preview-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+slice-theme-creator .theme-creator__preview-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+slice-theme-creator .theme-creator__preview-pane[hidden] {
+  display: none;
 }
 
 /* ── Export dialog content ────────────────────────────────────────────────── */

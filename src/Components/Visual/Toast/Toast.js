@@ -20,7 +20,11 @@ function resolveType(value) {
 export default class Toast extends HTMLElement {
   static props = {
     message: { type: 'string', default: '' },
-    type: { type: 'string', default: 'default' },
+    type: {
+      type: 'string',
+      default: 'default',
+      allowedValues: ['default', 'success', 'error', 'warning', 'info']
+    },
     duration: { type: 'number', default: 4000 },
     dismissable: { type: 'boolean', default: true },
     customColor: { type: 'object', default: null },

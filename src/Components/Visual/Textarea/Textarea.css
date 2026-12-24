@@ -1,4 +1,5 @@
-/* Textarea. Encapsulated under the element; colours from the theme tokens.
+/* Textarea. Encapsulated under the element; colours and rhythm from the
+   3-tier Slice token system.
 
    One field system with Input and Select: the same padding, border, focus
    ring, variants and help / error line. The floating label and the error
@@ -8,52 +9,69 @@
    it rests on the first line. Once risen, the two are identical. */
 
 slice-textarea {
-  --field-height: 42px;
-  /* The older --slice-textarea-pad-* tokens still work. */
-  --field-pad-x: var(--slice-textarea-pad-x, 12px);
-  --field-pad-y: var(--slice-textarea-pad-y, 10px);
-  --field-font-size: 14px;
-  --field-radius: var(--border-radius-slice, 10px);
-  --field-border: var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color) 18%, transparent));
-  --field-bg: var(--slice-surface-raised, var(--primary-background-color));
-  --field-accent: var(--primary-color);
-  --field-danger: var(--danger-color, #dc2626);
-  --field-muted: var(--font-secondary-color, color-mix(in srgb, var(--font-primary-color) 65%, transparent));
+  /* Tier 3 component hooks: legacy --field-* -> Tier 2 --slice-field-* -> Tier 1 -> literal fallback. */
+  --slice-textarea-pad-x: var(--field-pad-x, var(--slice-control-px-md, 0.75rem));
+  --slice-textarea-pad-y: var(--field-pad-y, 0.625rem);
+  --slice-textarea-font-size: var(--field-font-size, var(--slice-control-font-md, 0.875rem));
+  --slice-textarea-font: var(--slice-font-sans, var(--font-family, system-ui, sans-serif));
+  --slice-textarea-radius: var(--field-radius, var(--slice-field-radius, var(--slice-radius-md, var(--border-radius-slice, 8px))));
+  --slice-textarea-border-width: var(--slice-field-border-width, var(--slice-border-width, var(--slice-border, 1px)));
+  --slice-textarea-border-color: var(--field-border, var(--slice-field-border-color, var(--slice-border-color, var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color, currentColor) 16%, transparent)))));
+  --slice-textarea-accent: var(--field-accent, var(--primary-color, #9333ea));
+  --slice-textarea-danger: var(--field-danger, var(--danger-color, #dc2626));
+  --slice-textarea-muted: var(--field-muted, var(--font-secondary-color, color-mix(in srgb, var(--font-primary-color, currentColor) 65%, transparent)));
+  --slice-textarea-border-hover: var(--slice-field-border-hover, color-mix(in srgb, var(--slice-textarea-accent) 45%, var(--slice-textarea-border-color)));
+  --slice-textarea-border-focus: var(--slice-field-border-focus, var(--slice-focus-ring-color, var(--slice-textarea-accent)));
+  --slice-textarea-bg: var(--field-bg, var(--slice-field-bg, var(--slice-surface-raised, var(--primary-background-color, #ffffff))));
+  --slice-textarea-shadow: var(--slice-field-shadow, none);
+  --slice-textarea-focus-shadow: var(--slice-field-focus-shadow, var(--slice-focus-shadow, 0 0 0 3px color-mix(in srgb, var(--slice-textarea-accent) 22%, transparent)));
+  --slice-textarea-duration-fast: var(--slice-duration-fast, 120ms);
+  --slice-textarea-duration-base: var(--slice-duration-base, 200ms);
+  --slice-textarea-ease: var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 
   display: block;
-  font-family: var(--font-family);
-  font-size: var(--field-font-size);
+  font-family: var(--slice-textarea-font);
+  font-size: max(var(--slice-textarea-font-size), var(--slice-field-font-min, 0px));
 }
 
 slice-textarea[hidden] {
   display: none;
 }
 
+/* Standalone slice get safety: enforce iOS 16px floor on coarse pointers even without a token theme. */
+@media (pointer: coarse) {
+  slice-textarea {
+    --slice-field-font-min: 1rem;
+  }
+}
+
 /* ---------------------------------------------------------------- sizes */
 
 slice-textarea[data-size='sm'] {
-  --field-pad-x: 10px;
-  --field-pad-y: 7px;
-  --field-font-size: 13px;
-  --field-radius: calc(var(--border-radius-slice, 10px) * 0.8);
+  --slice-textarea-pad-x: var(--field-pad-x, var(--slice-control-px-sm, 0.625rem));
+  --slice-textarea-pad-y: var(--field-pad-y, 0.4375rem);
+  --slice-textarea-font-size: var(--field-font-size, var(--slice-control-font-sm, 0.8125rem));
+  --slice-textarea-radius: var(--field-radius, calc(var(--slice-field-radius, var(--slice-radius-md, var(--border-radius-slice, 8px))) * 0.75));
 }
 
 slice-textarea[data-size='lg'] {
-  --field-pad-x: 14px;
-  --field-pad-y: 12px;
-  --field-font-size: 16px;
+  --slice-textarea-pad-x: var(--field-pad-x, var(--slice-control-px-lg, 1rem));
+  --slice-textarea-pad-y: var(--field-pad-y, 0.75rem);
+  --slice-textarea-font-size: var(--field-font-size, var(--slice-control-font-lg, 1rem));
 }
 
 /* ------------------------------------------------------------- variants */
 
 slice-textarea[data-variant='filled'] {
-  --field-bg: color-mix(in srgb, var(--primary-color) 7%, var(--primary-background-color));
-  --field-border: transparent;
+  --slice-textarea-bg: var(--slice-surface-subtle, color-mix(in srgb, var(--primary-color, #9333ea) 7%, var(--primary-background-color, #ffffff)));
+  --slice-textarea-border-color: transparent;
+  --slice-textarea-shadow: none;
 }
 
 slice-textarea[data-variant='ghost'] {
-  --field-bg: transparent;
-  --field-border: transparent;
+  --slice-textarea-bg: transparent;
+  --slice-textarea-border-color: transparent;
+  --slice-textarea-shadow: none;
 }
 
 /* --------------------------------------------------------------- layout */
@@ -66,52 +84,59 @@ slice-textarea .slice_textarea_wrap {
 }
 
 slice-textarea.slice_textarea--labelled[data-label-placement='floating'] .slice_textarea_wrap {
-  padding-top: calc(var(--field-font-size) * 1.15);
+  padding-top: calc(max(var(--slice-textarea-font-size), var(--slice-field-font-min, 0px)) * 1.15);
 }
 
 slice-textarea .slice_textarea {
   box-sizing: border-box;
   position: relative;
   display: flex;
-  padding: var(--field-pad-y) var(--field-pad-x);
-  border: var(--slice-border, 1px) solid var(--field-border);
-  border-radius: var(--field-radius);
-  background-color: var(--field-bg);
+  padding: var(--slice-textarea-pad-y) var(--slice-textarea-pad-x);
+  border: var(--slice-textarea-border-width) solid var(--slice-textarea-border-color);
+  border-radius: var(--slice-textarea-radius);
+  background-color: var(--slice-textarea-bg);
+  box-shadow: var(--slice-textarea-shadow);
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
   color: var(--font-primary-color);
   cursor: text;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color var(--slice-textarea-duration-fast) var(--slice-textarea-ease),
+    box-shadow var(--slice-textarea-duration-fast) var(--slice-textarea-ease),
+    background-color var(--slice-textarea-duration-fast) var(--slice-textarea-ease);
 }
 
 slice-textarea .slice_textarea:hover {
-  border-color: color-mix(in srgb, var(--field-accent) 45%, var(--field-border));
+  border-color: var(--slice-textarea-border-hover);
 }
 
 slice-textarea[data-variant='ghost'] .slice_textarea:hover {
-  background-color: color-mix(in srgb, var(--field-accent) 7%, transparent);
+  background-color: color-mix(in srgb, var(--slice-textarea-accent) 7%, transparent);
 }
 
 slice-textarea .slice_textarea:focus-within {
-  border-color: var(--field-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--field-accent) 22%, transparent);
+  border-color: var(--slice-textarea-border-focus);
+  box-shadow: var(--slice-textarea-focus-shadow);
 }
 
 slice-textarea .slice_textarea.is-invalid {
-  border-color: var(--field-danger);
+  border-color: var(--slice-textarea-danger);
 }
 
 slice-textarea .slice_textarea.is-invalid:focus-within {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--field-danger) 22%, transparent);
+  border-color: var(--slice-textarea-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--slice-textarea-danger) 22%, transparent);
 }
 
 slice-textarea .slice_textarea.disabled {
-  opacity: 0.55;
+  opacity: var(--slice-disabled-opacity, 0.55);
   cursor: not-allowed;
 }
 
 /* Read-only: selectable and focusable, but visibly not an editing surface.
    Not folded into .disabled: read-only output has to stay copyable. */
 slice-textarea .slice_textarea.readonly {
-  background-color: var(--tertiary-background-color, var(--field-bg));
+  background-color: var(--slice-surface-subtle, var(--tertiary-background-color, var(--slice-textarea-bg)));
   cursor: default;
 }
 
@@ -134,7 +159,7 @@ slice-textarea .textarea_area:disabled {
 }
 
 slice-textarea .textarea_area::placeholder {
-  color: var(--field-muted);
+  color: var(--slice-textarea-muted);
   opacity: 0.8;
 }
 
@@ -153,12 +178,12 @@ slice-textarea .slice_textarea_placeholder[hidden] {
 slice-textarea .slice_textarea_placeholder {
   position: absolute;
   /* At rest: on the first line, the one difference from Input. */
-  top: calc(var(--field-pad-y) + 0.725em);
-  left: var(--field-pad-x);
-  right: var(--field-pad-x);
+  top: calc(var(--slice-textarea-pad-y) + 0.725em);
+  left: var(--slice-textarea-pad-x);
+  right: var(--slice-textarea-pad-x);
   padding: 0;
   overflow: hidden;
-  color: var(--field-muted);
+  color: var(--slice-textarea-muted);
   font-size: 1em;
   line-height: 1.3;
   text-overflow: ellipsis;
@@ -167,31 +192,32 @@ slice-textarea .slice_textarea_placeholder {
   pointer-events: none;
   transform: translateY(-50%);
   transform-origin: left bottom;
-  transition: top 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
-    left 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 0.15s ease;
+  transition:
+    top var(--slice-textarea-duration-base) var(--slice-textarea-ease),
+    left var(--slice-textarea-duration-base) var(--slice-textarea-ease),
+    transform var(--slice-textarea-duration-base) var(--slice-textarea-ease),
+    color var(--slice-textarea-duration-fast) var(--slice-textarea-ease);
 }
 
 slice-textarea .slice_textarea_placeholder.slice_textarea_value,
 slice-textarea .slice_textarea_placeholder.slice_textarea_focus,
 slice-textarea .slice_textarea:has(.textarea_area:autofill) .slice_textarea_placeholder {
   top: 0;
-  left: var(--field-pad-x);
+  left: var(--slice-textarea-pad-x);
   transform: translateY(calc(-100% - 5px)) scale(0.82);
 }
 
 slice-textarea .slice_textarea_placeholder.slice_textarea_focus {
-  color: var(--field-accent);
+  color: var(--slice-textarea-accent);
 }
 
 slice-textarea .slice_textarea.is-invalid .slice_textarea_placeholder {
-  color: var(--field-danger);
+  color: var(--slice-textarea-danger);
 }
 
 slice-textarea.slice_textarea--required .slice_textarea_placeholder::after {
   content: ' *';
-  color: var(--field-danger);
+  color: var(--slice-textarea-danger);
 }
 
 slice-textarea[data-label-placement='above'] .slice_textarea_placeholder:not([hidden]) {
@@ -200,9 +226,9 @@ slice-textarea[data-label-placement='above'] .slice_textarea_placeholder:not([hi
   margin-bottom: 6px;
   color: var(--font-primary-color);
   font-size: 0.93em;
-  font-weight: 600;
+  font-weight: var(--slice-font-weight-semibold, 600);
   transform: none;
-  transition: color 0.15s ease;
+  transition: color var(--slice-textarea-duration-fast) var(--slice-textarea-ease);
 }
 
 /* ------------------------------------------------------- shake (shared) */
@@ -226,10 +252,10 @@ slice-textarea .slice_textarea_footer {
   align-items: flex-start;
   gap: 12px;
   margin-top: 5px;
-  padding: 0 var(--field-pad-x);
-  font-size: 12px;
+  padding: 0 var(--slice-textarea-pad-x);
+  font-size: var(--slice-text-xs, 0.75rem);
   line-height: 1.35;
-  color: var(--field-muted);
+  color: var(--slice-textarea-muted);
 }
 
 slice-textarea .slice_textarea_message {
@@ -238,7 +264,7 @@ slice-textarea .slice_textarea_message {
 }
 
 slice-textarea .slice_textarea_message--error {
-  color: var(--field-danger);
+  color: var(--slice-textarea-danger);
 }
 
 slice-textarea .slice_textarea_count {
@@ -253,6 +279,6 @@ slice-textarea .slice_textarea_count {
   }
 
   slice-textarea .slice_textarea_placeholder {
-    transition: color 0.15s ease;
+    transition: color var(--slice-textarea-duration-fast) var(--slice-textarea-ease);
   }
 }

@@ -1,0 +1,185 @@
+/* ============================================================================
+   Slice.js Reskin Preset: Warm Craft (Artisan / Boutique Editorial)
+   Generated with ui-ux-pro-max (Warm Craft + Cormorant / Cabin pairing).
+   100% pure CSS tokens — parchment canvas, deep terracotta, editorial serif.
+   ============================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap");
+
+:root {
+  /* Tier 1 — Warm parchment + espresso ink + deep terracotta + ochre gold */
+  --font-primary-color: #2c1810;
+  --font-secondary-color: #6b4e3d;
+
+  --primary-color: #9a3412;
+  --primary-color-rgb: 154, 52, 18;
+  --primary-background-color: #faf6f0;
+  --primary-color-contrast: #fffdf9;
+  --primary-color-shade: #7c2d12;
+
+  --secondary-color: #a16207;
+  --secondary-color-rgb: 161, 98, 7;
+  --secondary-background-color: #f3ece2;
+  --secondary-color-contrast: #fffdf9;
+
+  --tertiary-background-color: #efe6da;
+
+  --success-color: #3f6212;
+  --success-contrast: #ffffff;
+  --info-color: #1e40af;
+  --info-contrast: #ffffff;
+  --warning-color: #b45309;
+  --warning-contrast: #ffffff;
+  --danger-color: #b91c1c;
+  --danger-contrast: #ffffff;
+
+  --medium-color: #78695e;
+  --medium-contrast: #ffffff;
+  --disabled-color: #d6ccc0;
+
+  --primary-color-readable: #7c2d12;
+  --success-color-readable: #365314;
+  --warning-color-readable: #78350f;
+  --danger-color-readable: #991b1b;
+  --info-color-readable: #1e3a8a;
+
+  /* Ivory cards on warm linen */
+  --slice-surface: var(--primary-background-color);
+  --slice-surface-raised: #fffdf9;
+  --slice-surface-subtle: #f3ece2;
+  --slice-scrim: rgb(44 24 16 / 0.52);
+  --slice-surface-blur: none;
+
+  --slice-border: 1px;
+  --slice-border-width: 1px;
+  --slice-border-raised: #e3d7c8;
+  --slice-border-color: #e3d7c8;
+  --slice-border-color-strong: #c8b6a2;
+  --slice-border-color-subtle: #ede4d8;
+
+  /* Soft organic radii */
+  --border-radius-slice: 10px;
+  --slice-radius-xs: 4px;
+  --slice-radius-sm: 8px;
+  --slice-radius-md: 10px;
+  --slice-radius-lg: 14px;
+  --slice-radius-xl: 20px;
+  --slice-radius-full: 9999px;
+
+  /* Warm low-contrast diffused shadows */
+  --slice-shadow-xs: 0 1px 2px rgb(44 24 16 / 0.06);
+  --slice-shadow-sm: 0 2px 10px rgb(44 24 16 / 0.07);
+  --slice-shadow-md: 0 8px 24px rgb(44 24 16 / 0.11);
+  --slice-shadow-lg: 0 18px 44px rgb(44 24 16 / 0.16);
+  --card-shadow: var(--slice-shadow-sm);
+
+  /* Comfortable editorial rhythm */
+  --slice-density: 1.02;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.75rem;
+  --slice-control-px-md: 1rem;
+  --slice-control-px-lg: 1.25rem;
+  --slice-control-gap-sm: 0.375rem;
+  --slice-control-gap-md: 0.5rem;
+  --slice-control-gap-lg: 0.625rem;
+  --slice-control-font-sm: 0.8125rem;
+  --slice-control-font-md: 0.875rem;
+  --slice-control-font-lg: 1rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2.25rem;
+
+  --slice-gutter: clamp(0.875rem, 2vw, 1.5rem);
+  --slice-surface-pad-sm: 0.875rem;
+  --slice-surface-pad-md: 1.25rem;
+  --slice-surface-pad-lg: 1.625rem;
+
+  /* Typography — Cormorant Garamond display + Cabin warm humanist body */
+  --font-family: "Cabin", "Segoe UI", sans-serif;
+  --slice-font-sans: var(--font-family);
+  --slice-font-display: "Cormorant Garamond", Georgia, serif;
+  --slice-font-mono: ui-monospace, Consolas, monospace;
+  --slice-text-xs: 0.75rem;
+  --slice-text-sm: 0.8125rem;
+  --slice-text-md: 0.875rem;
+  --slice-text-lg: 1rem;
+  --slice-text-heading: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+  --slice-font-weight-medium: 500;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+
+  /* Focus & states */
+  --slice-focus-ring-color: #9a3412;
+  --slice-focus-ring-width: 2px;
+  --slice-focus-ring-offset: 2px;
+  --slice-focus-shadow: 0 0 0 3px rgb(154 52 18 / 0.18);
+  --slice-disabled-opacity: 0.52;
+
+  /* Graceful unhurried motion */
+  --slice-duration-fast: 150ms;
+  --slice-duration-base: 240ms;
+  --slice-duration-slow: 340ms;
+  --slice-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+
+  /* Tier 2 — Family skinning */
+  --slice-field-bg: #fffdf9;
+  --slice-field-border-color: #d6c7b4;
+  --slice-field-shadow: inset 0 1px 2px rgb(44 24 16 / 0.04);
+
+  --slice-action-border-color: rgb(44 24 16 / 0.14);
+  --slice-action-shadow: 0 2px 6px rgb(154 52 18 / 0.18);
+  --slice-action-shadow-hover: 0 4px 12px rgb(154 52 18 / 0.25);
+  --slice-action-shadow-active: none;
+  --slice-action-hover-transform: translateY(-1px);
+  --slice-action-active-transform: translateY(1px);
+  --slice-action-ripple-display: none;
+
+  --slice-overlay-bg: #fffdf9;
+  --slice-overlay-border-color: #d6c7b4;
+}
+
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+[data-slice-density="compact"] { --slice-density: 0.875; }
+[data-slice-density="comfortable"] { --slice-density: 1.1; }
+
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.75rem;
+    --slice-control-px-md: 0.875rem;
+    --slice-control-px-lg: 1.125rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 0.875rem;
+    --slice-surface-pad-lg: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
+}

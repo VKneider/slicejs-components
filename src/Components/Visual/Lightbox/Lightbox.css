@@ -2,15 +2,25 @@
 
 slice-lightbox {
   display: contents;
-}
-
-slice-lightbox .slice-lightbox {
-  --slice-lightbox-bg: rgb(8 8 12 / 0.96);
+  /* Full-screen photo viewer needs a dark, high-opacity theatre backdrop rather
+     than Modal's 50% --slice-scrim, while remaining overridable per theme/instance. */
+  --slice-lightbox-scrim: rgb(8 8 12 / 0.94);
+  --slice-lightbox-bg: var(--slice-lightbox-scrim);
   --slice-lightbox-fg: #f5f5f7;
   --slice-lightbox-muted: rgb(245 245 247 / 0.7);
   --slice-lightbox-control: rgb(255 255 255 / 0.1);
   --slice-lightbox-control-hover: rgb(255 255 255 / 0.2);
   --slice-lightbox-fade: 1;
+  --slice-lightbox-z: var(--slice-z-modal, 2000);
+  --slice-lightbox-radius: var(--slice-radius-lg, var(--border-radius-slice, 12px));
+  --slice-lightbox-control-radius: var(--slice-radius-full, 9999px);
+  --slice-lightbox-thumb-radius: var(--slice-radius-sm, 6px);
+  --slice-lightbox-font-family: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-lightbox-duration: var(--slice-duration-base, 200ms);
+  --slice-lightbox-ease: var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+slice-lightbox .slice-lightbox {
   box-sizing: border-box;
   width: 100vw;
   max-width: 100vw;
@@ -19,14 +29,18 @@ slice-lightbox .slice-lightbox {
   margin: 0;
   padding: 0;
   border: 0;
+  z-index: var(--slice-lightbox-z);
   background: transparent;
   color: var(--slice-lightbox-fg);
-  font-family: var(--font-family, inherit);
+  font-family: var(--slice-lightbox-font-family);
   overflow: hidden;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   opacity: 1;
-  transition: opacity 0.18s ease, overlay 0.18s allow-discrete, display 0.18s allow-discrete;
+  transition:
+    opacity var(--slice-lightbox-duration) var(--slice-lightbox-ease),
+    overlay var(--slice-lightbox-duration) allow-discrete,
+    display var(--slice-lightbox-duration) allow-discrete;
 }
 
 slice-lightbox .slice-lightbox:not([open]) {
@@ -40,7 +54,7 @@ slice-lightbox .slice-lightbox:not([open]) {
 
 /* ::backdrop does not inherit from the dialog in every browser: fallbacks. */
 slice-lightbox .slice-lightbox::backdrop {
-  background: var(--slice-lightbox-bg, rgb(8 8 12 / 0.96));
+  background: var(--slice-lightbox-bg, rgb(8 8 12 / 0.94));
   opacity: var(--slice-lightbox-fade, 1);
 }
 
@@ -58,14 +72,14 @@ slice-lightbox .slice-lightbox__bar {
 }
 
 slice-lightbox .slice-lightbox__count {
-  font-size: 0.88rem;
+  font-size: var(--slice-text-md, 0.875rem);
   font-variant-numeric: tabular-nums;
   color: var(--slice-lightbox-muted);
 }
 
 slice-lightbox .slice-lightbox__tools {
   display: flex;
-  gap: 6px;
+  gap: var(--slice-control-gap-sm, 6px);
   margin-inline-start: auto;
 }
 
@@ -76,11 +90,15 @@ slice-lightbox .slice-lightbox__nav {
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--slice-lightbox-control-radius);
   background: var(--slice-lightbox-control);
+  backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
+  -webkit-backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
   color: inherit;
   cursor: pointer;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
+  transition:
+    background-color var(--slice-duration-fast, 120ms) var(--slice-lightbox-ease),
+    opacity var(--slice-duration-fast, 120ms) var(--slice-lightbox-ease);
 }
 
 slice-lightbox .slice-lightbox__tool {
@@ -96,8 +114,8 @@ slice-lightbox .slice-lightbox__nav:hover:not(:disabled) {
 slice-lightbox .slice-lightbox__tool:focus-visible,
 slice-lightbox .slice-lightbox__nav:focus-visible,
 slice-lightbox .slice-lightbox__thumb:focus-visible {
-  outline: 2px solid var(--slice-lightbox-fg);
-  outline-offset: 2px;
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--slice-lightbox-fg));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
 }
 
 slice-lightbox .slice-lightbox.is-zoomed .slice-lightbox__zoom-plus {
@@ -118,10 +136,23 @@ slice-lightbox .slice-lightbox__stage {
   user-select: none;
 }
 
+slice-lightbox .slice-lightbox[data-single="true"] .slice-lightbox__stage {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 slice-lightbox .slice-lightbox__nav {
   width: 48px;
   height: 48px;
   z-index: 2;
+  grid-row: 1;
+}
+
+slice-lightbox .slice-lightbox__nav--prev {
+  grid-column: 1;
+}
+
+slice-lightbox .slice-lightbox__nav--next {
+  grid-column: 3;
 }
 
 slice-lightbox .slice-lightbox__nav:disabled {
@@ -130,14 +161,21 @@ slice-lightbox .slice-lightbox__nav:disabled {
 }
 
 slice-lightbox .slice-lightbox__figure {
+  grid-column: 2;
+  grid-row: 1;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   justify-items: center;
   align-items: center;
+  width: 100%;
   height: 100%;
   min-height: 0;
   min-width: 0;
   margin: 0;
+}
+
+slice-lightbox .slice-lightbox[data-single="true"] .slice-lightbox__figure {
+  grid-column: 1;
 }
 
 slice-lightbox .slice-lightbox__frame {
@@ -160,9 +198,11 @@ slice-lightbox .slice-lightbox__img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  border-radius: 4px;
+  border-radius: var(--slice-lightbox-radius);
   transform-origin: center;
-  transition: transform 0.22s ease, opacity 0.2s ease;
+  transition:
+    transform var(--slice-lightbox-duration) var(--slice-lightbox-ease),
+    opacity var(--slice-lightbox-duration) var(--slice-lightbox-ease);
   cursor: zoom-in;
   -webkit-user-drag: none;
 }
@@ -185,7 +225,7 @@ slice-lightbox .slice-lightbox__spinner {
   position: absolute;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--slice-lightbox-control-radius);
   border: 3px solid var(--slice-lightbox-control-hover);
   border-top-color: var(--slice-lightbox-fg);
   opacity: 0;
@@ -195,7 +235,7 @@ slice-lightbox .slice-lightbox__spinner {
 
 slice-lightbox .slice-lightbox__frame.is-loading .slice-lightbox__spinner {
   opacity: 1;
-  transition: opacity 0.2s ease 0.25s;
+  transition: opacity var(--slice-lightbox-duration) var(--slice-lightbox-ease) 0.25s;
 }
 
 slice-lightbox .slice-lightbox__error {
@@ -218,7 +258,7 @@ slice-lightbox .slice-lightbox__caption {
 /* ── Thumbnails ── */
 slice-lightbox .slice-lightbox__thumbs {
   display: flex;
-  gap: 8px;
+  gap: var(--slice-control-gap-md, 8px);
   justify-content: safe center;
   overflow-x: auto;
   padding: 10px 16px 14px;
@@ -231,12 +271,12 @@ slice-lightbox .slice-lightbox__thumb {
   height: 56px;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--slice-lightbox-thumb-radius);
   overflow: hidden;
   background: var(--slice-lightbox-control);
   opacity: 0.45;
   cursor: pointer;
-  transition: opacity 0.15s ease;
+  transition: opacity var(--slice-duration-fast, 120ms) var(--slice-lightbox-ease);
 }
 
 slice-lightbox .slice-lightbox__thumb:hover {
@@ -275,6 +315,14 @@ slice-lightbox .slice-lightbox__thumb img {
   slice-lightbox .slice-lightbox__thumb { width: 44px; height: 44px; }
 }
 
+@media (pointer: coarse) {
+  slice-lightbox .slice-lightbox__tool,
+  slice-lightbox .slice-lightbox__nav {
+    min-width: var(--slice-touch-target, 44px);
+    min-height: var(--slice-touch-target, 44px);
+  }
+}
+
 slice-lightbox .slice-lightbox:dir(rtl) .slice-lightbox__nav svg {
   transform: scaleX(-1);
 }
@@ -285,7 +333,10 @@ slice-lightbox .slice-lightbox:dir(rtl) .slice-lightbox__nav svg {
 
 @media (prefers-reduced-motion: reduce) {
   slice-lightbox .slice-lightbox,
-  slice-lightbox .slice-lightbox__img {
+  slice-lightbox .slice-lightbox__img,
+  slice-lightbox .slice-lightbox__tool,
+  slice-lightbox .slice-lightbox__nav,
+  slice-lightbox .slice-lightbox__thumb {
     transition: none;
   }
 }

@@ -1,12 +1,16 @@
 # Design system: scale, recipe table, and the theming surface
 
-Status: **SHELVED — started, partly landed, deliberately not continued.**
-A spike exists and is green; the architecture was never decided and is not being
-pursued right now. This file records the proposal, what the spike proved, and —
-more importantly — what it exposed. Read the "What the spike exposed" section
-before deciding anything.
+Status: **SUPERSEDED (2026-12-21)** — replaced by the three-tier responsive Token Design System in
+[`docs/TOKEN-DESIGN-SYSTEM.md`](./docs/TOKEN-DESIGN-SYSTEM.md),
+[`COMPONENT_API_STANDARDS.md`](./COMPONENT_API_STANDARDS.md) §11, and
+[`features/0035-three-tier-responsive-token-design-system.md`](./features/0035-three-tier-responsive-token-design-system.md).
+The findings below remain preserved as historical context for why `scale.css` (an unloaded opt-in
+file) was rejected in favor of theme-native tokens with literal component fallbacks and automated
+conformance tests (`token-contract.test.js` + `token-rhythm.spec.js`). The spike artifacts
+(`src/public/Themes/scale.css`, `src/Components/spike/recipes.js`, `tests/design-scale*.spec.js`)
+are scheduled for removal in Phase 1C of feature `0035`.
 
-> **Shelved on purpose (2026-10-15).** Continuing this means carrying `Input`'s
+> **Historical note — Shelved on purpose (2026-10-15).** Continuing this means carrying `Input`'s
 > and `Button`'s size recipe forward, which touches every control on every page.
 > That was declined. Two consequences are now accepted debt rather than
 > oversights:

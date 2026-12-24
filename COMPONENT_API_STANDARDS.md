@@ -1,12 +1,12 @@
 # Slice.js Component API & Naming Standards
 
 > **Status:** Canonical reference for authoring components in this repository.
-> **Scope:** This repo (`slicejs-components`) **is the official component registry** —
+> **Scope:** This repo (`slicejs-components`) **is the official component registry** â€”
 > the Slice CLI downloads components from
 > `raw.githubusercontent.com/VKneider/slicejs-components/master/src/Components`.
 > Therefore **every change here is a published, public API change** for all Slice.js
 > projects once it reaches `master`. Treat prop renames as breaking unless shipped with a
-> backward-compatible alias (see §7).
+> backward-compatible alias (see Â§7).
 
 ---
 
@@ -18,7 +18,7 @@
    component (a click handler is always `onClick`, never `onClickCallback` in one place and
    `onClick` in another).
 3. **Backward compatible by default.** Because this repo is the live registry, never remove or
-   rename a public prop without keeping the old name working as a deprecated alias (§7).
+   rename a public prop without keeping the old name working as a deprecated alias (Â§7).
 4. **Safe by default.** No `innerHTML` for dynamic/user content; no hover-only interactions;
    clean up global listeners; scope all CSS.
 
@@ -32,7 +32,7 @@
 | Boolean props | adjective, **no** `is`/`has` prefix | `disabled`, `checked`, `open`, `loading`, `selected` |
 | Event handler props | `on` + PascalCase event | `onClick`, `onChange`, `onSelect`, `onClose` |
 | Custom element tag | `slice-<kebab-name>` | `slice-button`, `slice-floating-dock` |
-| CSS classes (new components) | root class **identical to the component name**, parts in BEM, scoped under the tag (§8) | `slice-data-list`, `slice-data-list__item`, `slice-data-list__item.is-busy` |
+| CSS classes (new components) | root class **identical to the component name**, parts in BEM, scoped under the tag (Â§8) | `slice-data-list`, `slice-data-list__item`, `slice-data-list__item.is-busy` |
 | CSS classes (legacy) | `snake_case` under the tag; keep them, do not mix styles in one component | `slice-button .slice_button` |
 | State classes | `is-*` / `has-*` on the element they describe | `is-loading`, `is-active`, `has-error` |
 | Variants, sizes, tones | `data-*` attributes on the host, styled with attribute selectors | `slice-badge[data-tone='danger']` |
@@ -51,19 +51,19 @@
 | `onClick` | activation / navigation (Button, Card, TreeView/TreeItem) | `(event \| item)` |
 | `onChange` | value/state changed (Select, Switch, Tabs, Checkbox, Input) | the new value |
 | `onSelect` | an item was chosen from a set (when distinct from `onChange`) | the selected item |
-| `onClose` / `onOpen` | open/close transitions (modals, drawers) | — |
+| `onClose` / `onOpen` | open/close transitions (modals, drawers) | â€” |
 | `onRemove` | an item asked to be removed (`Chip`) | the removed item's label |
 | `onFiles` | files were picked or dropped (`FileUpload`) | `(filesArray, fileList)` |
 
 **`onFiles`, not `onChange`:** the payload is a `FileList`/`File[]`, not a value the component
 "holds". `onChange` would imply the component owns a value you can read back, which a file input
-does not — and a `File` cannot survive `JSON.stringify`, so it is not a *value* in the sense the
+does not â€” and a `File` cannot survive `JSON.stringify`, so it is not a *value* in the sense the
 rest of this table means.
 
 **When a component wraps another component's control, prefix the handler.** `EmptyState` builds a
 real `Button`; exposing its click as `onClick` would read as though the empty state itself were
 clickable, and would collide with any future `onClick` on the wrapper. So it is `buttonLabel` /
-`buttonRoute` / `buttonOnClick` — the prefix names *which* child control owns the click.
+`buttonRoute` / `buttonOnClick` â€” the prefix names *which* child control owns the click.
 
 **Deprecated aliases (still accepted, warn once):**
 
@@ -81,10 +81,10 @@ clickable, and would collide with any future `onClick` on the wrapper. So it is 
 | `value` | the component's current value (Button label text, Input value, Select selection) |
 | `checked` | boolean on/off (Checkbox, Switch) |
 | `disabled` | non-interactive state |
-| `loading` | async/busy state (a component that loads its own data drives it itself; see §13) |
+| `loading` | async/busy state (a component that loads its own data drives it itself; see Â§13) |
 | `error` | an error text to show in place of the content |
 | `open` | expanded/visible state (prefer over `isOpen`) |
-| `items` | array of structured entries the component renders (see §4) |
+| `items` | array of structured entries the component renders (see Â§4) |
 | `options` | array of selectable choices (Select, DropDown) |
 
 ### 3.3 Layout / variants
@@ -93,7 +93,7 @@ clickable, and would collide with any future `onClick` on the wrapper. So it is 
 | --- | --- |
 | `variant` | how **loud** it is, declared via `allowedValues`. Use Button's names where they fit: `'filled' \| 'outlined' \| 'ghost' \| 'soft'` (Badge, Alert, SideMenu follow them). Include a `danger` value on any destructive action control |
 | `tone` | what it **means**, separate from `variant`: `'neutral' \| 'accent' \| 'info' \| 'success' \| 'warning' \| 'danger'` (Badge, Alert). Never put meaning in `variant` |
-| `size` | `'md' \| 'sm'` — density modifier, declared via `allowedValues`. The class swap must be **idempotent**: remove the previous modifier before adding the next, and fall back to the default on an unknown value |
+| `size` | `'md' \| 'sm'` â€” density modifier, declared via `allowedValues`. The class swap must be **idempotent**: remove the previous modifier before adding the next, and fall back to the default on an unknown value |
 | `position` | `'static' \| 'fixed'` |
 | `direction` | `'normal' \| 'reverse'` |
 | `labelPlacement` | `'left' \| 'right' \| 'top' \| 'bottom'` |
@@ -118,7 +118,7 @@ Use the shape that matches the **semantics**, and keep it identical across simil
 | Link menu entries | `{ text, path }` | DropDown |
 | Tab definitions | `{ id, label }` | Tabs |
 | Tree nodes | `{ value, path?, items? }` | TreeView, TreeItem |
-| Table rows | `string \| number \| Node \| { html }` per cell (§6) | Table |
+| Table rows | `string \| number \| Node \| { html }` per cell (Â§6) | Table |
 
 > Rule of thumb: **navigation-like** items use `text` + `path`; **data/value** options use
 > `label` + `value`. Do not mix `text`/`label` arbitrarily within one domain.
@@ -153,8 +153,8 @@ customColor: { background, text, accent }
 | `text` | foreground / label color |
 | `accent` | active/checked/highlight color |
 
-Each component uses the subset it needs (Button → `background`/`text`; Switch & Checkbox →
-`accent`; Card → `background`/`text`/`accent` plus its own `card` surface).
+Each component uses the subset it needs (Button â†’ `background`/`text`; Switch & Checkbox â†’
+`accent`; Card â†’ `background`/`text`/`accent` plus its own `card` surface).
 
 **Deprecated forms (still accepted, warn once):**
 
@@ -163,7 +163,7 @@ Each component uses the subset it needs (Button → `background`/`text`; Switch 
 | `{ button, label }` (Button/Navbar) | `{ background, text }` |
 | a bare color string (Switch/Checkbox) | `{ accent }` |
 
-Always prefer **theme tokens** over hardcoded hex (`var(--primary-color)`, etc., §9).
+Always prefer **theme tokens** over hardcoded hex (`var(--primary-color)`, etc., Â§9).
 
 ---
 
@@ -212,15 +212,15 @@ Component styles must be **scoped under the custom-element tag**. App-wide style
 `src/Styles/sliceStyles.css`, never in a component's `.css`.
 
 ```css
-/* ❌ leaks globally */
+/* â�Œ leaks globally */
 .slice_button { ... }
 
-/* ✅ encapsulated */
+/* âœ… encapsulated */
 slice-button .slice_button { ... }
 ```
 
 - Generic class names (`.eye`, `.active`, `.disabled`, `.symbol`, `.menu_open`) are especially
-  dangerous unscoped — always prefix with the tag.
+  dangerous unscoped â€” always prefix with the tag.
 - Keyframe names are global: prefix them (`slice_input_shake`).
 - Elements appended to `document.body` (e.g. a tooltip bubble) are the exception and use a
   globally-unique class (`slice-tooltip-bubble`).
@@ -230,10 +230,10 @@ slice-button .slice_button { ... }
 A custom element with no `display` rule **defaults to `display: inline`**, which silently breaks
 `width`/`height`, drops vertical `margin`, and sits the component on the text baseline. There is no
 global default, so **every component must set `display` on its own tag** as the first rule of its
-`.css` — never rely on the inline default.
+`.css` â€” never rely on the inline default.
 
 ```css
-/* ✅ host display is explicit */
+/* âœ… host display is explicit */
 slice-input  { display: block; }         /* full-width form / layout / data blocks */
 slice-button { display: inline-block; }  /* content-sized controls that sit inline */
 ```
@@ -242,32 +242,32 @@ Pick the value by role:
 
 | `display` | Use for |
 | --- | --- |
-| `block` | form fields, layout/data containers, full-width strips (Input, Select, Textarea, Card, Grid, Form, Tabs, Navbar, Pagination, Breadcrumbs, TreeView, Layout, …) |
+| `block` | form fields, layout/data containers, full-width strips (Input, Select, Textarea, Card, Grid, Form, Tabs, Navbar, Pagination, Breadcrumbs, TreeView, Layout, â€¦) |
 | `inline-block` | content-sized interactive controls meant to flow inline (Button, Switch, Checkbox, Icon) |
 | `inline-flex` / `flex` | when the host itself is the flex container (ToolTip) |
 | `contents` | pure wrappers that must not introduce a box (Modal) |
 
 > The value is a low-specificity element selector, so a consuming app can still override it
 > (`slice-button { display: flex }` in app CSS, or a higher-specificity rule). Setting it just
-> removes the broken `inline` default — it doesn't lock layout.
+> removes the broken `inline` default â€” it doesn't lock layout.
 
 ### 8.2 If JS assigns `.hidden`, the CSS must carry a `[hidden]` companion
 
 `el.hidden = true` is silently **ignored** as soon as any author-level rule sets `display` on that
 element. The browser's `[hidden] { display: none }` lives in the **user-agent** stylesheet, and
-cascade *origin* is resolved before specificity — so any author rule at normal priority beats it at
+cascade *origin* is resolved before specificity â€” so any author rule at normal priority beats it at
 any specificity.
 
 ```css
-/* ❌ display wins; .hidden = true does nothing */
+/* â�Œ display wins; .hidden = true does nothing */
 slice-badge .slice_badge { display: inline-flex; }
 
-/* ✅ same-file companion, always */
+/* âœ… same-file companion, always */
 slice-badge .slice_badge[hidden] { display: none; }
 ```
 
 Rule: **in the same edit that adds a `display` to an element, add the `[hidden]` companion if
-anything in your JS toggles `.hidden` on it.** This is a silent failure — the element just stays
+anything in your JS toggles `.hidden` on it.** This is a silent failure â€” the element just stays
 visible and nothing errors.
 
 ---
@@ -282,8 +282,8 @@ visible and nothing errors.
 
 **Cleanup:** remove any `window`/`document` listeners, timers, and observers in
 `beforeDestroy()`. Listeners on the component's own node and Slice subscriptions
-(`slice.events.bind`, `slice.context.watch`) are auto-cleaned — do not clean those.
-- **`beforeDestroy()` is the ONLY teardown hook.** The framework calls that name and nothing else —
+(`slice.events.bind`, `slice.context.watch`) are auto-cleaned â€” do not clean those.
+- **`beforeDestroy()` is the ONLY teardown hook.** The framework calls that name and nothing else â€”
   a method called `destroy()`, `dispose()` or `teardown()` is **dead code that reads like it works**,
   which is the worst failure mode in a registry because consumers copy the pattern. This repo shipped
   it three times (`Route`, `MultiRoute`, `UnsavedChangesGuard`) before it was caught. Verified in
@@ -291,11 +291,11 @@ visible and nothing errors.
   invocation.
 - **Put teardown in `beforeDestroy()`, not `disconnectedCallback()`.** `disconnectedCallback` also
   fires on *temporary* detach (router caching, `innerHTML=''`) and `init()` does **not** re-run on
-  reconnect — tearing listeners down there breaks a detach/reattach cycle (see Modal).
+  reconnect â€” tearing listeners down there breaks a detach/reattach cycle (see Modal).
 - **Destroy any component/Service you built with `slice.build`.** A parent's destroy does **not**
   reliably cascade to them, and a **Service has no DOM so it is never auto-cleaned by anything**.
-  Destroy them explicitly with `slice.controller.destroyComponent(...)` (see Table → DataGridEngine +
-  Pagination). App-lifetime singletons are the exception — they are never destroyed.
+  Destroy them explicitly with `slice.controller.destroyComponent(...)` (see Table â†’ DataGridEngine +
+  Pagination). App-lifetime singletons are the exception â€” they are never destroyed.
 - **The destroy cascade only covers what was inside the parent's DOM when `init()` finished.** Anything
   appended to `document.body`, built *after* `init()`, or built outside the subtree is invisible to
   `childrenIndex` and must be destroyed by hand.
@@ -307,9 +307,9 @@ visible and nothing errors.
   turn a string into markup, that string is a trust boundary: route it through `esc()` as you
   interpolate, then `sanitize()` for your own HTML or `sanitizeRichText()` for content someone else
   wrote (`sanitize()` allows `<img>`, which leaks the reader's IP in foreign content). Do not widen
-  DOMPurify's allowlist to make something render — `sanitize()` already passes inline SVG through.
+  DOMPurify's allowlist to make something render â€” `sanitize()` already passes inline SVG through.
 - Build links/attributes with `setAttribute`/`textContent`, not string templates.
-- No hover-only dismissal (`mouseleave`/`mouseenter` as the only close path) — it breaks on
+- No hover-only dismissal (`mouseleave`/`mouseenter` as the only close path) â€” it breaks on
   touch. Use outside-click + an explicit close affordance; gate hover behavior with
   `matchMedia('(hover: hover) and (pointer: fine)')` if needed.
 
@@ -318,7 +318,7 @@ visible and nothing errors.
   (`Enter`/`Space`, `Escape` to dismiss).
 - Disclosure triggers expose `aria-expanded`; listboxes/options use `role="listbox"`/`option`
   + `aria-selected`; tooltips use `role="tooltip"`; tables set `scope="col"` on `<th>`.
-- Native `<button>` already gives focus + keyboard for free — prefer it, and add
+- Native `<button>` already gives focus + keyboard for free â€” prefer it, and add
   `type="button"` to avoid accidental form submits.
 - **Never hide a real `<input>` with `display: none`.** It is dropped from the accessibility tree
   *and* the tab order, so the control becomes keyboard-unreachable. Use the visually-hidden pattern
@@ -326,7 +326,7 @@ visible and nothing errors.
   surrogate, since the input itself has no box to outline.
 - Decorative animation (shakes, pops, spinners, ripples, press transforms) must run inside
   `@media (prefers-reduced-motion: no-preference)` or be neutralised in a
-  `prefers-reduced-motion: reduce` block. Never `infinite` on an *error* state — it is a
+  `prefers-reduced-motion: reduce` block. Never `infinite` on an *error* state â€” it is a
   persistent distraction, not feedback.
 
 ---
@@ -339,7 +339,7 @@ static props = {
   disabled: { type: 'boolean',  default: false },
   variant:  { type: 'string',   default: 'default', allowedValues: ['default', 'outlined'] },
   onChange: { type: 'function', default: null },
-  name:     { type: 'string',   required: true },   // no default → required
+  name:     { type: 'string',   required: true },   // no default â†’ required
 };
 ```
 
@@ -349,11 +349,11 @@ static props = {
   `_isActive` next to a deprecated `isActive` prop gets silently wiped to `null` at build time. Use a
   name no prop can derive (`_running`, `_mounted`).
 - Use `allowedValues` for enumerated props (dev-mode validation enforces it).
-- `type` is documentation/inspector metadata — **not** runtime-enforced — so setters must still
+- `type` is documentation/inspector metadata â€” **not** runtime-enforced â€” so setters must still
   guard their own inputs.
 - **`allowedValues` must be a literal array, never a reference to a shared constant.**
   `slice types generate` reads the AST of the component file and only understands literal values,
-  so `allowedValues: SIZE_VALUES` silently degrades the generated union to plain `string` — no error,
+  so `allowedValues: SIZE_VALUES` silently degrades the generated union to plain `string` â€” no error,
   no warning, just a wider type. Keep the list as the **single** source inside `static props` and
   have the setter read it back:
 
@@ -372,9 +372,25 @@ static props = {
 
 ---
 
-## 11. Canonical theme variables
+## 11. Canonical theme & design-system tokens
 
-Use these tokens instead of hardcoded colors. **Required** (15):
+The library uses a **three-tier CSS custom property architecture** documented in full in
+[`docs/TOKEN-DESIGN-SYSTEM.md`](./docs/TOKEN-DESIGN-SYSTEM.md) and enforced by
+`scripts/token-contract.mjs` + `src/Components/Visual/tokenContract.test.js`:
+
+1. **Tier 1 — System tokens (`:root` in themes):** the 15 required color tokens plus semantic
+   surface, border, radius, elevation, responsive control density, typography, focus, motion, and
+   `z-index` tokens under `--slice-*`.
+2. **Tier 2 — Family tokens (`:root` in themes):** role defaults for form fields
+   (`--slice-field-*`), action controls (`--slice-action-*`), and surfaces/overlays
+   (`--slice-overlay-*`) so an application can skin each control family without forking component
+   CSS.
+3. **Tier 3 — Component hooks (`slice-<name>` host):** component-scoped `--slice-<name>-<slot>`
+   variables reading from Tier 2 → Tier 1 → legacy alias (if any) → **literal fallback**.
+
+### 11.1 Required theme color tokens (15 — backward-compatible contract)
+
+Use these tokens instead of hardcoded colors:
 
 ```
 --primary-color              --primary-background-color   --primary-color-contrast
@@ -384,15 +400,58 @@ Use these tokens instead of hardcoded colors. **Required** (15):
 --danger-color               --medium-color               --disabled-color
 ```
 
-**Optional / recommended:**
+**Recommended color companions:**
 
 ```
---primary-color-rgb   --secondary-color-rgb   --accent-color
---success-contrast    --warning-contrast      --danger-contrast   --medium-contrast
---border-radius-slice --slice-border          --font-family       --font-family-code
+--primary-color-rgb          --secondary-color-rgb        --info-color
+--success-contrast           --warning-contrast           --danger-contrast
+--info-contrast              --medium-contrast
+--primary-color-readable     --success-color-readable     --warning-color-readable
+--danger-color-readable      --info-color-readable
 ```
 
 Prefer `color-mix(in srgb, var(--token) X%, transparent)` for tints over raw `rgba()`.
+
+### 11.2 Canonical Tier 1 structural & responsive tokens (`--slice-*`)
+
+| Group | Tokens |
+| --- | --- |
+| **Surfaces** | `--slice-surface`, `--slice-surface-raised`, `--slice-surface-subtle`, `--slice-scrim` |
+| **Borders** | `--slice-border-width` *(alias of `--slice-border`)*, `--slice-border-color`, `--slice-border-color-strong`, `--slice-border-color-subtle`, `--slice-border-raised` |
+| **Radii** | `--slice-radius-xs` (`4px`), `--slice-radius-sm` (`6px`), `--slice-radius-md` (`var(--border-radius-slice, 8px)`), `--slice-radius-lg` (`12px`), `--slice-radius-xl` (`16px`), `--slice-radius-full` (`9999px`) |
+| **Elevation** | `--slice-shadow-xs`, `--slice-shadow-sm`, `--slice-shadow-md`, `--slice-shadow-lg` |
+| **Control rhythm** | `--slice-density` (`1`), `--slice-control-height-sm\|md\|lg` (`2rem / 2.5rem / 3rem` fine; `2.5rem / 2.75rem / 3.25rem` coarse), `--slice-control-px-sm\|md\|lg`, `--slice-control-gap-sm\|md\|lg`, `--slice-control-font-sm\|md\|lg`, `--slice-field-font-min` (`0px` fine; `1rem` coarse), `--slice-touch-target` (`2rem` fine; `2.75rem` coarse) |
+| **Container rhythm** | `--slice-gutter`, `--slice-surface-pad-sm\|md\|lg` |
+| **Typography** | `--slice-font-sans` *(alias of `--font-family`)*, `--slice-font-display`, `--slice-font-mono` *(alias of `--font-family-code`)*, `--slice-text-xs\|sm\|md\|lg`, `--slice-text-heading`, `--slice-font-weight-medium\|semibold\|bold` *(max `700`)* |
+| **Focus & states** | `--slice-focus-ring-color`, `--slice-focus-ring-width`, `--slice-focus-ring-offset`, `--slice-focus-shadow`, `--slice-disabled-opacity` |
+| **Motion** | `--slice-duration-fast` (`120ms`), `--slice-duration-base` (`200ms`), `--slice-duration-slow` (`300ms`), `--slice-ease-standard` *(durations collapse to `0.01ms` under `prefers-reduced-motion: reduce`)* |
+| **Z-index** | `--slice-z-sticky` (`100`), `--slice-z-fixed` (`200`), `--slice-z-dropdown` (`1000`), `--slice-z-modal` (`2000`), `--slice-z-tooltip` (`3000`), `--slice-z-toast` (`4000`) |
+
+### 11.3 Canonical Tier 2 family tokens
+
+| Family | Tokens |
+| --- | --- |
+| **Fields** (`Input`, `Select`, `Textarea`, `DatePicker`, `ColorPicker`) | `--slice-field-bg`, `--slice-field-border-width`, `--slice-field-border-color`, `--slice-field-border-hover`, `--slice-field-border-focus`, `--slice-field-radius`, `--slice-field-shadow`, `--slice-field-focus-shadow` |
+| **Actions** (`Button`, `DropDown` trigger, `Pagination` buttons) | `--slice-action-border-width`, `--slice-action-border-color`, `--slice-action-radius`, `--slice-action-shadow`, `--slice-action-shadow-hover`, `--slice-action-shadow-active`, `--slice-action-hover-transform`, `--slice-action-active-transform`, `--slice-action-ripple-display` |
+| **Overlays & Surfaces** (`Card`, `Modal`, menus, `TourOverlay`, `ToolTip`) | `--slice-overlay-bg`, `--slice-overlay-border-width`, `--slice-overlay-border-color`, `--slice-overlay-radius`, `--slice-overlay-shadow` |
+
+### 11.4 Authoring rules (mandatory)
+
+1. **Always include a literal fallback** on every Tier 1/Tier 2 token consumed by a component so
+   standalone `slice get` installs never depend on a global token file.
+2. **Preserve legacy aliases** (`--border-radius-slice`, `--slice-border`, `--card-shadow`, and
+   pre-existing component vars like `--field-*`, `--select-*`, `--modal-*`) as intermediate
+   fallbacks — never break existing themes.
+3. **Single-line control parity:** set `box-sizing: border-box` and `height: var(--slice-<name>-height)`
+   (never `min-height` alone) on single-line controls so `sm`/`md`/`lg` align to the pixel across
+   `Button`, `Input`, `Select`, `DatePicker`, and `DropDown`.
+4. **iOS zoom & touch safety:** form fields compute font size with
+   `max(var(--slice-<name>-font-size), var(--slice-field-font-min, 0px))` and carry a local
+   `@media (pointer: coarse)` fallback setting `--slice-field-font-min: 1rem`. Small inner buttons
+   expand hit targets to `var(--slice-touch-target, 44px)` on coarse pointers.
+5. **No undocumented globals:** any new global `--slice-*` token must be added to
+   `scripts/token-contract.mjs` and synced to `LIGHT.css`, `DARK.css`, and the starter
+   themes in `slice.js`.
 
 ---
 
@@ -406,7 +465,7 @@ Prefer `color-mix(in srgb, var(--token) X%, transparent)` for tints over raw `rg
 | Switch | `toggle` | `onChange` |
 | Button (and nav button items) | `customColor: { button, label }` | `customColor: { background, text }` |
 | Switch, Checkbox | `customColor: '<string>'` | `customColor: { accent }` |
-| Table cells | raw HTML string → injected | text by default; DOM node, or `{ html }` opt-in |
+| Table cells | raw HTML string â†’ injected | text by default; DOM node, or `{ html }` opt-in |
 | Button | hardcoded icon size/colour | `icon: { size, color }` honoured per instance |
 | DropDown options | placeholder `href: '#'` for an action | `callback` key in the option |
 
@@ -437,13 +496,13 @@ So: `init()` builds the structure and returns. Data is started **without** `awai
 | --- | --- |
 | `items` (`rows` in Table) | an array the app owns; setting it again redraws |
 | `context` + `contextPath` | a `slice.context` context and the path of the data in it (`'items'` for lists, `''` when the state is the data). The component **watches** it, and **writes its changes back** to it |
-| `load` | `async ({ …query, signal }) => result`. Lists receive `{ page, pageSize, search, filters, sort, view, signal }` and return `{ items, total }` or an array; one record returns the record |
+| `load` | `async ({ â€¦query, signal }) => result`. Lists receive `{ page, pageSize, search, filters, sort, view, signal }` and return `{ items, total }` or an array; one record returns the record |
 
 - One request at a time: a new one **aborts** the previous (`AbortController`); `beforeDestroy()`
   aborts too. A late answer to an aborted request is ignored.
 - A burst of query changes (sort + page reset) makes **one** request (queue it in a microtask).
 - `reload()` asks again; `update()` (a cached route that came back) calls it.
-- `onError(error, { type, … })` for every failure: `type` is `'load'`, `'add'`, `'update'`,
+- `onError(error, { type, â€¦ })` for every failure: `type` is `'load'`, `'add'`, `'update'`,
   `'remove'`, `'edit'` or `'save'`.
 
 ### 13.3 The states every data component shows
@@ -460,11 +519,11 @@ So: `init()` builds the structure and returns. Data is started **without** `awai
 ### 13.4 Changing data: commit first, or optimistic with rollback
 
 - **CRUD methods** are `addItem` / `updateItem` / `removeItem` (`addRow` / `updateRow` /
-  `removeRow` in Table). Never `update()`: that name belongs to the framework (§9).
-- Options are always `{ commit, … }`. A **list change is optimistic**: it shows at once; if
-  `commit` throws, it is taken back and an error Alert says so. `removeItem(…, { undo: true })`
+  `removeRow` in Table). Never `update()`: that name belongs to the framework (Â§9).
+- Options are always `{ commit, â€¦ }`. A **list change is optimistic**: it shows at once; if
+  `commit` throws, it is taken back and an error Alert says so. `removeItem(â€¦, { undo: true })`
   waits for the undo time before calling `commit`.
-- A **field or cell edit is commit-first**: `commit({ key, value, previous, … })` runs while the
+- A **field or cell edit is commit-first**: `commit({ key, value, previous, â€¦ })` runs while the
   field is busy, and the record changes when it resolves. If it throws or returns `false`, the
   old value stays and the field shows the error's message. A returned object replaces the record.
 - Arrays and records are **never mutated**: every change makes a new one
@@ -482,7 +541,7 @@ step, validate(value, record), parse(value) }`. The control is chosen by
 
 ## 14. Code organisation: component, part or shared
 
-| It… | It is a… | Where |
+| Itâ€¦ | It is aâ€¦ | Where |
 | --- | --- | --- |
 | has markup of its own, and an app would use it alone with props | **component** | `Visual/<Name>/` (no markup but state: `Service/<Name>/`) |
 | is a piece of one component | **part** | `Visual/<Name>/parts/` |
@@ -500,33 +559,33 @@ step, validate(value, record), parse(value) }`. The control is chosen by
 
 ## 15. Checklist for a new/updated component
 
-- [ ] Props follow §3–§6 vocabulary; new aliases follow §7.
-- [ ] `static props` complete with defaults / `allowedValues` (§10).
-- [ ] CSS fully scoped under the tag; keyframes prefixed; **explicit host `display`** (§8 / §8.1).
-- [ ] No `innerHTML` for dynamic content; links via `setAttribute` (§9).
-- [ ] Teardown is in `beforeDestroy()` — never `destroy()`/`dispose()`/`unmount()` (§9).
-- [ ] Every element whose `.hidden` is toggled in JS has a `[hidden]` companion rule in the same file (§8.2).
-- [ ] No hover-only dismissal; touch works (§9).
-- [ ] `beforeDestroy()` cleans global listeners/timers/observers (§9) **and destroys any child
+- [ ] Props follow Â§3â€“Â§6 vocabulary; new aliases follow Â§7.
+- [ ] `static props` complete with defaults / `allowedValues` (Â§10).
+- [ ] CSS fully scoped under the tag; keyframes prefixed; **explicit host `display`** (Â§8 / Â§8.1).
+- [ ] No `innerHTML` for dynamic content; links via `setAttribute` (Â§9).
+- [ ] Teardown is in `beforeDestroy()` â€” never `destroy()`/`dispose()`/`unmount()` (Â§9).
+- [ ] Every element whose `.hidden` is toggled in JS has a `[hidden]` companion rule in the same file (Â§8.2).
+- [ ] No hover-only dismissal; touch works (Â§9).
+- [ ] `beforeDestroy()` cleans global listeners/timers/observers (Â§9) **and destroys any child
       Service/component built with `slice.build`** (not auto-cascaded; Services have no DOM).
-- [ ] Resource/listener teardown is in `beforeDestroy()`, not `disconnectedCallback()` (§9).
-- [ ] A11y: role/tabindex/keyboard/aria as applicable (§9).
-- [ ] Colors via theme tokens (§11).
+- [ ] Resource/listener teardown is in `beforeDestroy()`, not `disconnectedCallback()` (Â§9).
+- [ ] A11y: role/tabindex/keyboard/aria as applicable (Â§9).
+- [ ] Colors, surfaces, radii, shadows, borders, control heights, focus rings, motion, and z-index via canonical 3-tier tokens with literal fallbacks (§11).
 - [ ] Registered in `src/Components/components.js`.
 - [ ] **Test added/updated**: `<Component>.spec.js` next to the component, covering smoke
-      render, props/setters, deprecated aliases (§7) if any, handlers, and a11y. `pnpm run
+      render, props/setters, deprecated aliases (Â§7) if any, handlers, and a11y. `pnpm run
       test:e2e` passes. See `playwright/README.md`.
 - [ ] Markdown doc added/updated in `src/markdown/` using canonical names; run `docs:generate` + `docs:lint-md`.
       The doc says **when to use it and when not**, and its examples are complete app scenarios that
       use other components.
 - [ ] Root class identical to the component name (`slice-<name>`), parts in BEM, variants as
-      `data-*` (§2).
+      `data-*` (Â§2).
 - [ ] Loads data? Not awaited in `init()`/`update()`; `items`/`context`/`load`; skeleton, empty,
-      error with Try again; requests aborted on destroy (§13).
-- [ ] Changes data? `{ commit }` with rollback, never mutating the input (§13.4).
-- [ ] Code it shares lives in `shared/` (README updated), its private pieces in `parts/` (§14).
+      error with Try again; requests aborted on destroy (Â§13).
+- [ ] Changes data? `{ commit }` with rollback, never mutating the input (Â§13.4).
+- [ ] Code it shares lives in `shared/` (README updated), its private pieces in `parts/` (Â§14).
 - [ ] Built-in texts are `slice.*` keys with en/es defaults from `shared/text/texts.js`, marked with
-      `data-t` or read through `texts()`; text props win and routes use `slice.path` / `slice.href()` (§16).
+      `data-t` or read through `texts()`; text props win and routes use `slice.path` / `slice.href()` (Â§16).
 ## 16. Built-in texts, formatting and routes under `slice.translator`
 
 A component that writes text by itself (a close label, "No results", "Try again") does not hardcode
@@ -541,7 +600,7 @@ itself when the app enables it.
    import { texts } from '../../shared/text/texts.js';
    const t = texts('slice.notFound', {
       en: { title: 'Page Not Found' },
-      es: { title: 'P�gina no encontrada' },
+      es: { title: 'Página no encontrada' },
    });
    ```
    They go to the translator's `defaults` layer: an app dictionary always wins, and with the
@@ -558,7 +617,7 @@ itself when the app enables it.
 5. **Text passed as a prop is a marker**: `slice.t.ref('slice.modal.close')`, so it is
    re-assigned on a locale change.
 6. **Formatting** goes through `slice.translator.format.*` (dates, numbers, lists) unless the
-   component has an explicit `locale` prop for a fixed-format column � then that locale wins.
+   component has an explicit `locale` prop for a fixed-format column — then that locale wins.
 7. **Routes and links**: read `slice.path` and build anchors with `slice.href(path)`, never
    `window.location.pathname` or a raw `href`. The router owns locale prefixes and keeps `/en/x` out
    of route matching.

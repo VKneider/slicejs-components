@@ -1,0 +1,186 @@
+/* ============================================================================
+   Slice.js Reskin Preset: Swiss Editorial (Swiss Modernism 2.0)
+   Generated with ui-ux-pro-max (Swiss Modernism 2.0 + Classic Elegant Serif).
+   100% pure CSS tokens — stark ink, hairline borders, 0-2px corners, flat depth.
+   ============================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
+
+:root {
+  /* Tier 1 — Monochrome editorial ink + vermillion rose secondary */
+  --font-primary-color: #09090b;
+  --font-secondary-color: #52525b;
+
+  --primary-color: #18181b;
+  --primary-color-rgb: 24, 24, 27;
+  --primary-background-color: #fafafa;
+  --primary-color-contrast: #ffffff;
+  --primary-color-shade: #27272a;
+
+  --secondary-color: #e11d48;
+  --secondary-color-rgb: 225, 29, 72;
+  --secondary-background-color: #f4f4f5;
+  --secondary-color-contrast: #ffffff;
+
+  --tertiary-background-color: #ececee;
+
+  --success-color: #15803d;
+  --success-contrast: #ffffff;
+  --info-color: #1d4ed8;
+  --info-contrast: #ffffff;
+  --warning-color: #b45309;
+  --warning-contrast: #ffffff;
+  --danger-color: #dc2626;
+  --danger-contrast: #ffffff;
+
+  --medium-color: #71717a;
+  --medium-contrast: #ffffff;
+  --disabled-color: #d4d4d8;
+
+  --primary-color-readable: #09090b;
+  --success-color-readable: #14532d;
+  --warning-color-readable: #78350f;
+  --danger-color-readable: #991b1b;
+  --info-color-readable: #1e3a8a;
+
+  /* Surfaces & hairline Swiss grid rules */
+  --slice-surface: var(--primary-background-color);
+  --slice-surface-raised: #ffffff;
+  --slice-surface-subtle: #f4f4f5;
+  --slice-scrim: rgb(9 9 11 / 0.55);
+  --slice-surface-blur: none;
+
+  --slice-border: 1px;
+  --slice-border-width: 1px;
+  --slice-border-raised: #d4d4d8;
+  --slice-border-color: #d4d4d8;
+  --slice-border-color-strong: #18181b;
+  --slice-border-color-subtle: #e4e4e7;
+
+  /* Architectural razor-sharp radii */
+  --border-radius-slice: 2px;
+  --slice-radius-xs: 0px;
+  --slice-radius-sm: 2px;
+  --slice-radius-md: 2px;
+  --slice-radius-lg: 4px;
+  --slice-radius-xl: 4px;
+  --slice-radius-full: 2px;
+
+  /* Flat resting surfaces, minimal crisp elevation only on popovers/modals */
+  --slice-shadow-xs: none;
+  --slice-shadow-sm: none;
+  --slice-shadow-md: 0 4px 16px rgb(9 9 11 / 0.10);
+  --slice-shadow-lg: 0 12px 32px rgb(9 9 11 / 0.16);
+  --card-shadow: none;
+
+  /* Mathematical rhythm */
+  --slice-density: 1;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.75rem;
+  --slice-control-px-md: 1rem;
+  --slice-control-px-lg: 1.25rem;
+  --slice-control-gap-sm: 0.375rem;
+  --slice-control-gap-md: 0.5rem;
+  --slice-control-gap-lg: 0.625rem;
+  --slice-control-font-sm: 0.8125rem;
+  --slice-control-font-md: 0.875rem;
+  --slice-control-font-lg: 1rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2rem;
+
+  --slice-gutter: clamp(0.75rem, 2vw, 1.5rem);
+  --slice-surface-pad-sm: 0.75rem;
+  --slice-surface-pad-md: 1.25rem;
+  --slice-surface-pad-lg: 1.75rem;
+
+  /* Typography — Playfair Display headings + Inter Swiss grotesque */
+  --font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --slice-font-sans: var(--font-family);
+  --slice-font-display: "Playfair Display", Georgia, serif;
+  --slice-font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --slice-text-xs: 0.75rem;
+  --slice-text-sm: 0.8125rem;
+  --slice-text-md: 0.875rem;
+  --slice-text-lg: 1rem;
+  --slice-text-heading: clamp(1.15rem, 1rem + 0.45vw, 1.4rem);
+  --slice-font-weight-medium: 500;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+
+  /* Focus & states */
+  --slice-focus-ring-color: #18181b;
+  --slice-focus-ring-width: 2px;
+  --slice-focus-ring-offset: 2px;
+  --slice-focus-shadow: 0 0 0 2px #18181b;
+  --slice-disabled-opacity: 0.45;
+
+  /* Motion — restrained editorial precision */
+  --slice-duration-fast: 100ms;
+  --slice-duration-base: 160ms;
+  --slice-duration-slow: 240ms;
+  --slice-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+
+  /* Tier 2 — Family skinning */
+  --slice-field-bg: #ffffff;
+  --slice-field-border-color: #a1a1aa;
+  --slice-field-border-focus: #09090b;
+  --slice-field-shadow: none;
+
+  --slice-action-border-color: #18181b;
+  --slice-action-shadow: none;
+  --slice-action-shadow-hover: none;
+  --slice-action-shadow-active: none;
+  --slice-action-hover-transform: none;
+  --slice-action-active-transform: translateY(1px);
+  --slice-action-ripple-display: none;
+
+  --slice-overlay-bg: #ffffff;
+  --slice-overlay-border-color: #18181b;
+}
+
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+[data-slice-density="compact"] { --slice-density: 0.875; }
+[data-slice-density="comfortable"] { --slice-density: 1.1; }
+
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.75rem;
+    --slice-control-px-md: 0.875rem;
+    --slice-control-px-lg: 1.125rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 0.875rem;
+    --slice-surface-pad-lg: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
+}

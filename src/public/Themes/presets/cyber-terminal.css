@@ -1,0 +1,186 @@
+/* ============================================================================
+   Slice.js Reskin Preset: Cyber Terminal (OLED Developer / Observability)
+   Generated with ui-ux-pro-max (Dark Mode OLED + JetBrains Mono).
+   100% pure CSS tokens — deep obsidian, phosphor green, sharp monospace UI.
+   ============================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Tier 1 — True OLED obsidian + phosphor green + telemetry cyan */
+  --font-primary-color: #e6edf3;
+  --font-secondary-color: #8b949e;
+
+  --primary-color: #22c55e;
+  --primary-color-rgb: 34, 197, 94;
+  --primary-background-color: #05070a;
+  --primary-color-contrast: #03150a;
+  --primary-color-shade: #16a34a;
+
+  --secondary-color: #38bdf8;
+  --secondary-color-rgb: 56, 189, 248;
+  --secondary-background-color: #0d131b;
+  --secondary-color-contrast: #031420;
+
+  --tertiary-background-color: #131b26;
+
+  --success-color: #22c55e;
+  --success-contrast: #03150a;
+  --info-color: #38bdf8;
+  --info-contrast: #031420;
+  --warning-color: #facc15;
+  --warning-contrast: #1a1500;
+  --danger-color: #f85149;
+  --danger-contrast: #ffffff;
+
+  --medium-color: #6e7681;
+  --medium-contrast: #ffffff;
+  --disabled-color: #30363d;
+
+  --primary-color-readable: #4ade80;
+  --success-color-readable: #4ade80;
+  --warning-color-readable: #fde047;
+  --danger-color-readable: #ff7b72;
+  --info-color-readable: #7dd3fc;
+
+  /* OLED surfaces & high-legibility borders */
+  --slice-surface: var(--primary-background-color);
+  --slice-surface-raised: #0b1016;
+  --slice-surface-subtle: #111822;
+  --slice-scrim: rgb(0 0 0 / 0.82);
+  --slice-surface-blur: none;
+
+  --slice-border: 1px;
+  --slice-border-width: 1px;
+  --slice-border-raised: #24303e;
+  --slice-border-color: #24303e;
+  --slice-border-color-strong: rgb(34 197 94 / 0.55);
+  --slice-border-color-subtle: #18212c;
+
+  /* Sharp technical corners */
+  --border-radius-slice: 2px;
+  --slice-radius-xs: 0px;
+  --slice-radius-sm: 2px;
+  --slice-radius-md: 2px;
+  --slice-radius-lg: 4px;
+  --slice-radius-xl: 4px;
+  --slice-radius-full: 4px;
+
+  /* Crisp phosphor glow elevation */
+  --slice-shadow-xs: none;
+  --slice-shadow-sm: 0 0 0 1px rgb(34 197 94 / 0.14);
+  --slice-shadow-md: 0 8px 24px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(34 197 94 / 0.30);
+  --slice-shadow-lg: 0 16px 48px rgb(0 0 0 / 0.85), 0 0 24px -6px rgb(34 197 94 / 0.32);
+  --card-shadow: var(--slice-shadow-sm);
+
+  /* Technical compact rhythm (28.8 / 36 / 43.2px) */
+  --slice-density: 0.9;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.5625rem;
+  --slice-control-px-md: 0.75rem;
+  --slice-control-px-lg: 0.9375rem;
+  --slice-control-gap-sm: 0.375rem;
+  --slice-control-gap-md: 0.5rem;
+  --slice-control-gap-lg: 0.625rem;
+  --slice-control-font-sm: 0.75rem;
+  --slice-control-font-md: 0.8125rem;
+  --slice-control-font-lg: 0.9375rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2rem;
+
+  --slice-gutter: clamp(0.625rem, 1.5vw, 1.25rem);
+  --slice-surface-pad-sm: 0.625rem;
+  --slice-surface-pad-md: 0.875rem;
+  --slice-surface-pad-lg: 1.25rem;
+
+  /* Full monospace typography */
+  --font-family: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --slice-font-sans: var(--font-family);
+  --slice-font-display: var(--font-family);
+  --slice-font-mono: var(--font-family);
+  --slice-text-xs: 0.72rem;
+  --slice-text-sm: 0.78rem;
+  --slice-text-md: 0.82rem;
+  --slice-text-lg: 0.92rem;
+  --slice-text-heading: clamp(0.98rem, 0.92rem + 0.3vw, 1.15rem);
+  --slice-font-weight-medium: 500;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+
+  /* Phosphor focus ring */
+  --slice-focus-ring-color: #22c55e;
+  --slice-focus-ring-width: 2px;
+  --slice-focus-ring-offset: 2px;
+  --slice-focus-shadow: 0 0 0 3px rgb(34 197 94 / 0.28);
+  --slice-disabled-opacity: 0.42;
+
+  /* Fast crisp CLI motion */
+  --slice-duration-fast: 80ms;
+  --slice-duration-base: 130ms;
+  --slice-duration-slow: 200ms;
+  --slice-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+
+  /* Tier 2 — Family skinning */
+  --slice-field-bg: #070b10;
+  --slice-field-border-color: #263445;
+  --slice-field-border-focus: #22c55e;
+  --slice-field-shadow: none;
+
+  --slice-action-border-color: rgb(34 197 94 / 0.75);
+  --slice-action-shadow: 0 0 12px -4px rgb(34 197 94 / 0.45);
+  --slice-action-shadow-hover: 0 0 18px -2px rgb(34 197 94 / 0.65);
+  --slice-action-shadow-active: none;
+  --slice-action-hover-transform: none;
+  --slice-action-active-transform: translateY(1px);
+  --slice-action-ripple-display: none;
+
+  --slice-overlay-bg: #0b1016;
+  --slice-overlay-border-color: rgb(34 197 94 / 0.45);
+}
+
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+[data-slice-density="compact"] { --slice-density: 0.875; }
+[data-slice-density="comfortable"] { --slice-density: 1.1; }
+
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.75rem;
+    --slice-control-px-md: 0.875rem;
+    --slice-control-px-lg: 1.125rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 0.875rem;
+    --slice-surface-pad-lg: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
+}

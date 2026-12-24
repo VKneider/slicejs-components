@@ -1,6 +1,6 @@
 {
   "name": "slicejs-components",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Official Slice.js Components library and documentation registry for Visual and Service components",
   "main": "src/Components/index.js",
   "repository": {

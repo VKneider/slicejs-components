@@ -634,4 +634,36 @@ test.describe('Modal', () => {
     await page.evaluate(() => { window.__sliceMounted.layout = 'center'; });
     await expect(c.locator('.dnd-handle--se')).toHaveCount(1);
   });
+
+  test('sheet layout supports snapPoints, snapTo() and onSnapChange', async ({ mount, page }) => {
+    const c = await mount('Modal', {
+      title: 'Sheet snaps',
+      layout: 'sheet',
+      snapPoints: [0.35, 0.75],
+      initialSnap: 0,
+      open: true,
+    });
+    const dialog = c.locator('.slice-modal');
+    await expect(dialog).toBeVisible();
+    await page.waitForTimeout(260);
+
+    const first = await dialog.boundingBox();
+    const result = await page.evaluate(() => {
+      const m = window.__sliceMounted;
+      const changes = [];
+      m.onSnapChange = (detail) => changes.push(detail.index);
+      const beforeIdx = m.currentSnap;
+      m.snapTo(1);
+      return { beforeIdx, afterIdx: m.currentSnap, changes };
+    });
+
+    expect(result.beforeIdx).toBe(0);
+    expect(result.afterIdx).toBe(1);
+    expect(result.changes).toEqual([1]);
+
+    await page.waitForTimeout(260);
+    const second = await dialog.boundingBox();
+    expect(second.height).toBeGreaterThan(first.height + 100);
+    expect(c.pageErrors()).toEqual([]);
+  });
 });

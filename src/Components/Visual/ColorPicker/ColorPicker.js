@@ -16,7 +16,7 @@
 // gets right for free. This only adds the framing, the normalisation and the
 // readout.
 
-import { applySize, applyClassName, SIZE_VALUES } from '../../shared/props.js';
+import { applySize, applyClassName } from '../../shared/props.js';
 import { normalizeHex } from '../../shared/color/hex.js';
 
 const DEFAULT_COLOR = '#000000';
@@ -37,7 +37,7 @@ export default class ColorPicker extends HTMLElement {
       // note, anything the label alone doesn't say.
       hint: { type: 'string', default: '' },
       // Density, from the size list every control shares (shared/props.js).
-      size: { type: 'string', default: 'md', allowedValues: SIZE_VALUES },
+      size: { type: 'string', default: 'md', allowedValues: ['sm', 'md', 'lg'] },
       className: { type: 'string', default: '' },
       disabled: { type: 'boolean', default: false },
       // §6: a colour control has one meaningful slot, the swatch — `accent`.

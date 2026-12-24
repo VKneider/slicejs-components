@@ -1,48 +1,94 @@
 slice-notfound {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 100vh;
-    background: var(--primary-color);
+  --slice-not-found-bg: var(--primary-color, #7c3aed);
+  --slice-not-found-surface: var(--slice-surface-raised, transparent);
+  --slice-not-found-surface-subtle: var(--slice-surface-subtle, transparent);
+  --slice-not-found-fg: var(--primary-color-contrast, #ffffff);
+  --slice-not-found-border-width: var(--slice-border-width, var(--slice-border, 1px));
+  --slice-not-found-border-color: var(--slice-border-color, transparent);
+  --slice-not-found-radius: var(--slice-radius-lg, 12px);
+  --slice-not-found-pad-y: calc(var(--slice-surface-pad-lg, 1.5rem) * 2.5);
+  --slice-not-found-pad-x: var(--slice-surface-pad-lg, 1.5rem);
+  --slice-not-found-gap: var(--slice-surface-pad-md, 1rem);
+  --slice-not-found-font-family: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-not-found-display-font: var(--slice-font-display, var(--slice-font-sans, var(--font-family, inherit)));
+  --slice-not-found-subtitle-size: clamp(var(--slice-text-heading, 1.25rem), 4vw, 2.25rem);
+  --slice-not-found-message-size: clamp(var(--slice-text-md, 0.875rem), 1.5vw, 1.1rem);
+  --slice-not-found-focus-color: var(--slice-focus-ring-color, var(--primary-color-contrast, #ffffff));
+  --slice-not-found-focus-width: var(--slice-focus-ring-width, 2px);
+  --slice-not-found-focus-offset: var(--slice-focus-ring-offset, 2px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--slice-not-found-bg);
+  font-family: var(--slice-not-found-font-family);
 }
+
+slice-notfound[hidden] {
+  display: none;
+}
+
 slice-notfound .container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 4em 2em;
-    text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--slice-not-found-pad-y) var(--slice-not-found-pad-x);
+  border-radius: var(--slice-not-found-radius);
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
+  text-align: center;
+  box-sizing: border-box;
 }
+
 slice-notfound .error-code {
-    font-size: clamp(5rem, 15vw, 10rem);
-    /* 700, not 800: the shipped font stops at 700, so 800 is synthesised. See
-       Button.css for the measurement. */
-    font-weight: 700;
-    color: var(--primary-color-contrast);
-    margin: 0;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    opacity: 0.35;
-    user-select: none;
+  font-family: var(--slice-not-found-display-font);
+  font-size: clamp(5rem, 15vw, 10rem);
+  /* 700, not 800: the shipped font stops at 700, so 800 is synthesised. See
+     Button.css for the measurement. */
+  font-weight: var(--slice-font-weight-bold, 700);
+  color: var(--slice-not-found-fg);
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  opacity: 0.35;
+  user-select: none;
 }
+
 slice-notfound .error-subtitle {
-    font-size: clamp(1.5rem, 4vw, 2.25rem);
-    font-weight: 600;
-    color: var(--primary-color-contrast);
-    margin: 0.5em 0 0;
-    line-height: 1.3;
+  font-family: var(--slice-not-found-display-font);
+  font-size: var(--slice-not-found-subtitle-size);
+  font-weight: var(--slice-font-weight-semibold, 600);
+  color: var(--slice-not-found-fg);
+  margin: 0.5em 0 0;
+  line-height: 1.3;
 }
+
 slice-notfound .message {
-    color: var(--primary-color-contrast);
-    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
-    margin: 1.5em 0 2.5em;
-    text-align: center;
-    opacity: 0.75;
-    font-family: var(--font-family);
-    max-width: 26em;
-    line-height: 1.6;
+  color: var(--slice-not-found-fg);
+  font-size: var(--slice-not-found-message-size);
+  margin: 1.5em 0 2.5em;
+  text-align: center;
+  opacity: 0.75;
+  font-family: var(--slice-not-found-font-family);
+  max-width: 26em;
+  line-height: 1.6;
 }
+
 slice-notfound .home-btn-container {
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
+  gap: var(--slice-not-found-gap);
+}
+
+slice-notfound :focus-visible {
+  outline: var(--slice-not-found-focus-width) solid var(--slice-not-found-focus-color);
+  outline-offset: var(--slice-not-found-focus-offset);
+}
+
+@media (max-width: 640px) {
+  slice-notfound .message {
+    font-size: var(--slice-text-sm, 0.8125rem);
+  }
 }

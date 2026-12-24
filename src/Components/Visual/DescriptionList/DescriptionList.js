@@ -41,9 +41,6 @@ import { texts } from '../../shared/text/texts.js';
 // the new value written. A failed commit keeps the editor open with what
 // was typed and says so. Without `commit`, the value is written at once.
 
-const LAYOUTS = ['horizontal', 'stacked', 'grid'];
-const VARIANTS = ['outlined', 'separated', 'filled', 'ghost', 'sheet'];
-const DENSITIES = ['compact', 'comfortable', 'spacious'];
 const TYPES = ['text', 'number', 'currency', 'percent', 'date', 'datetime', 'relative', 'boolean',
    'email', 'url', 'phone', 'badge', 'avatar', 'tags', 'list', 'code', 'multiline'];
 const NARROW = 480;
@@ -129,11 +126,11 @@ export default class DescriptionList extends HTMLElement {
       onError: { type: 'function', default: null },
       readonly: { type: 'boolean', default: false },
       // Looks.
-      layout: { type: 'string', default: 'horizontal', allowedValues: LAYOUTS },
+      layout: { type: 'string', default: 'horizontal', allowedValues: ['horizontal', 'stacked', 'grid'] },
       columns: { type: 'number', default: 2 },
       labelWidth: { type: 'string', default: '' },
-      variant: { type: 'string', default: 'outlined', allowedValues: VARIANTS },
-      density: { type: 'string', default: 'comfortable', allowedValues: DENSITIES },
+      variant: { type: 'string', default: 'outlined', allowedValues: ['outlined', 'separated', 'filled', 'ghost', 'sheet'] },
+      density: { type: 'string', default: 'comfortable', allowedValues: ['compact', 'comfortable', 'spacious'] },
       loading: { type: 'boolean', default: false },
       hideEmpty: { type: 'boolean', default: false },
       locale: { type: 'string', default: '' },
@@ -314,7 +311,11 @@ export default class DescriptionList extends HTMLElement {
    }
 
    get layout() { return this._layout; }
-   set layout(value) { this._layout = LAYOUTS.includes(value) ? value : 'horizontal'; this._applyLooks(); }
+   set layout(value) {
+      const { allowedValues, default: fallback } = DescriptionList.props.layout;
+      this._layout = allowedValues.includes(value) ? value : fallback;
+      this._applyLooks();
+   }
 
    get columns() { return this._columns; }
    set columns(value) {
@@ -329,7 +330,8 @@ export default class DescriptionList extends HTMLElement {
    get variant() { return this._variant; }
    set variant(value) {
       const was = this._variant;
-      this._variant = VARIANTS.includes(value) ? value : 'outlined';
+      const { allowedValues, default: fallback } = DescriptionList.props.variant;
+      this._variant = allowedValues.includes(value) ? value : fallback;
       this._applyLooks();
       // The sheet has its own editor (in the cell) and its own tab stops.
       if ((was === 'sheet') !== (this._variant === 'sheet')) this._render();
@@ -338,7 +340,11 @@ export default class DescriptionList extends HTMLElement {
    get _sheet() { return this._variant === 'sheet'; }
 
    get density() { return this._density; }
-   set density(value) { this._density = DENSITIES.includes(value) ? value : 'comfortable'; this._applyLooks(); }
+   set density(value) {
+      const { allowedValues, default: fallback } = DescriptionList.props.density;
+      this._density = allowedValues.includes(value) ? value : fallback;
+      this._applyLooks();
+   }
 
    get loading() { return this._loading; }
    set loading(value) { this._loading = value === true; this._repaintAll(); }

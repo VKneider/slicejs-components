@@ -1,0 +1,167 @@
+slice-image-compare {
+   --slice-image-compare-radius: var(--slice-radius-lg, var(--border-radius-slice, 14px));
+   --slice-image-compare-border-width: var(--slice-border-width, var(--slice-border, 1px));
+   --slice-image-compare-border-color: var(--slice-border-color, var(--medium-color, #cbd5e1));
+   --slice-image-compare-bg: var(--slice-surface-subtle, var(--secondary-background-color, #f1f5f9));
+   --slice-image-compare-shadow: var(--slice-shadow-md, 0 8px 24px rgba(0, 0, 0, 0.12));
+   --slice-image-compare-accent: var(--primary-color, #9333ea);
+   --slice-image-compare-accent-contrast: var(--primary-color-contrast, #ffffff);
+   --slice-image-compare-font-family: var(--slice-font-sans, var(--font-family, inherit));
+
+   display: block;
+   width: 100%;
+   min-width: 0;
+   font-family: var(--slice-image-compare-font-family);
+}
+
+.slice_image_compare {
+   position: relative;
+   width: 100%;
+   overflow: hidden;
+   border-radius: var(--slice-image-compare-radius);
+   border: var(--slice-image-compare-border-width) solid var(--slice-image-compare-border-color);
+   background: var(--slice-image-compare-bg);
+   box-shadow: var(--slice-image-compare-shadow);
+   user-select: none;
+   touch-action: none;
+   cursor: ew-resize;
+}
+
+.slice_image_compare.is-vertical {
+   cursor: ns-resize;
+}
+
+.slice_image_compare.is-disabled {
+   opacity: var(--slice-disabled-opacity, 0.65);
+   pointer-events: none;
+}
+
+.slice_image_compare_layer {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+}
+
+.slice_image_compare_after {
+   position: relative;
+}
+
+.slice_image_compare_img {
+   display: block;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   pointer-events: none;
+}
+
+.slice_image_compare_badge {
+   position: absolute;
+   top: 12px;
+   padding: 5px 11px;
+   border-radius: var(--slice-radius-full, 9999px);
+   font-size: var(--slice-text-xs, 0.75rem);
+   font-weight: var(--slice-font-weight-semibold, 600);
+   letter-spacing: 0.02em;
+   background: rgba(15, 23, 42, 0.72);
+   color: #fff;
+   backdrop-filter: blur(6px);
+   -webkit-backdrop-filter: blur(6px);
+   pointer-events: none;
+}
+
+.slice_image_compare_badge[hidden] {
+   display: none;
+}
+
+.slice_image_compare_badge_before {
+   left: 12px;
+}
+
+.slice_image_compare_badge_after {
+   right: 12px;
+}
+
+.slice_image_compare.is-vertical .slice_image_compare_badge_before {
+   top: 12px;
+   left: 12px;
+}
+
+.slice_image_compare.is-vertical .slice_image_compare_badge_after {
+   top: auto;
+   bottom: 12px;
+   left: 12px;
+   right: auto;
+}
+
+.slice_image_compare_divider {
+   position: absolute;
+   z-index: 3;
+   background: #fff;
+   box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+   pointer-events: none;
+}
+
+.slice_image_compare:not(.is-vertical) .slice_image_compare_divider {
+   top: 0;
+   bottom: 0;
+   width: 2px;
+   transform: translateX(-1px);
+}
+
+.slice_image_compare.is-vertical .slice_image_compare_divider {
+   left: 0;
+   right: 0;
+   height: 2px;
+   transform: translateY(-1px);
+}
+
+.slice_image_compare_handle {
+   position: absolute;
+   z-index: 4;
+   width: var(--slice-control-height-md, 40px);
+   height: var(--slice-control-height-md, 40px);
+   border-radius: var(--slice-radius-full, 9999px);
+   border: 2.5px solid #fff;
+   background: var(--slice-image-compare-accent);
+   color: var(--slice-image-compare-accent-contrast);
+   box-shadow: var(--slice-shadow-md, 0 4px 16px rgba(0, 0, 0, 0.38));
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   font-size: var(--slice-text-lg, 1rem);
+   font-weight: var(--slice-font-weight-bold, 700);
+   cursor: inherit;
+   transform: translate(-50%, -50%);
+   padding: 0;
+   transition:
+      transform var(--slice-duration-fast, 140ms) var(--slice-ease-standard, ease),
+      box-shadow var(--slice-duration-fast, 140ms) var(--slice-ease-standard, ease);
+}
+
+.slice_image_compare_handle:hover {
+   transform: translate(-50%, -50%) scale(1.08);
+}
+
+.slice_image_compare_handle:focus-visible {
+   outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--slice-image-compare-accent));
+   outline-offset: var(--slice-focus-ring-offset, 3px);
+}
+
+.slice_image_compare.is-vertical .slice_image_compare_arrows {
+   transform: rotate(90deg);
+   display: inline-block;
+}
+
+@media (pointer: coarse) {
+   .slice_image_compare_handle {
+      width: var(--slice-touch-target, 44px);
+      height: var(--slice-touch-target, 44px);
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .slice_image_compare_handle {
+      transition: none;
+   }
+}

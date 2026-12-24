@@ -1,0 +1,20 @@
+<div class="documentation-content signaturepaddocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="signaturepad">
+    <span class="doc-title-text">SignaturePad</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>SignaturePad</code> captures handwritten signatures with mouse, touch, or stylus via Pointer Events. It renders smooth quadratic Bézier strokes on a HiDPI canvas, adapts stroke width to drawing speed, provides built-in undo/clear controls, and exports both PNG data URLs and crisp SVG vectors.</p>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<h2 id="api">API</h2>
+<ul><li><code>value</code> — PNG data URL when signed, or <code>''</code> when empty.</li><li><code>empty</code> / <code>strokeCount</code> — state getters.</li><li><code>undo()</code> / <code>clear()</code> — removes the last stroke or clears the canvas.</li><li><code>toDataURL(type?, quality?)</code> — exports a raster image data URL.</li><li><code>toSVG()</code> — exports the strokes as a standalone <code>&lt;svg&gt;</code> string.</li><li><code>validate()</code> — validates <code>required</code> and shows inline feedback.</li></ul>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<h2 id="best-practices">Best Practices</h2>
+<ul><li>Set <code>backgroundColor: '#ffffff'</code> when exporting PNG signatures destined for PDFs or light-mode emails so strokes remain legible regardless of viewer background.</li><li>Pair with <code>Form</code> and call <code>validate()</code> before submission when a signature is mandatory.</li></ul>
+<div class="doc-directive doc-directive-related"><p>Form, FileUpload, PinInput, UndoRedoService</p></div>
+<div class="component-block" data-block-id="doc-block-3"></div>
+</div>

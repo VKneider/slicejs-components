@@ -1,5 +1,19 @@
 slice-modal {
   display: contents;
+  --slice-modal-bg: var(--slice-overlay-bg, var(--slice-surface-raised, var(--primary-background-color, #fefbff)));
+  --slice-modal-text: var(--font-primary-color, #1a0b2e);
+  --slice-modal-accent: var(--primary-color, #9333ea);
+  --slice-modal-border-width: var(--slice-overlay-border-width, var(--slice-border-width, var(--slice-border, 1px)));
+  --slice-modal-border-color: var(--slice-overlay-border-color, var(--slice-border-color, var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color, #1a0b2e) 14%, transparent))));
+  --slice-modal-divider-color: var(--slice-border-color-subtle, color-mix(in srgb, var(--font-primary-color, #1a0b2e) 10%, transparent));
+  --slice-modal-radius: var(--slice-overlay-radius, var(--slice-radius-xl, var(--border-radius-slice, 16px)));
+  --slice-modal-shadow: var(--slice-overlay-shadow, var(--slice-shadow-lg, 0 24px 60px rgba(0, 0, 0, 0.25)));
+  --slice-modal-scrim: var(--slice-scrim, rgb(10 6 20 / 0.5));
+  --slice-modal-gutter: var(--slice-gutter, 16px);
+  --slice-modal-pad-x: var(--slice-surface-pad-lg, 1.5rem);
+  --slice-modal-font-family: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-modal-title-font: var(--slice-font-display, var(--slice-font-sans, var(--font-family, inherit)));
+  --slice-modal-ease: var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 /* ── The box ──────────────────────────────────────────────────────────
@@ -11,23 +25,24 @@ slice-modal {
    synchronous; only the picture lingers for 220ms. */
 
 slice-modal .slice-modal {
-  --modal-radius: var(--border-radius-slice, 0.875rem);
-  --modal-gutter: 16px;
   --modal-size: 520px;
-  --modal-pad-x: 1.5rem;
-  --modal-tone: var(--modal-accent, var(--primary-color, #9333ea));
+  --modal-tone: var(--modal-accent, var(--slice-modal-accent));
   --modal-from: translateY(10px) scale(0.97);
-  --modal-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --modal-ease: var(--slice-modal-ease);
 
+  box-sizing: border-box;
   padding: 0;
-  border: none;
+  border: var(--slice-modal-border-width) solid var(--slice-modal-border-color);
   border-top: 4px solid var(--modal-tone);
-  border-radius: var(--modal-radius);
-  background: var(--modal-bg, var(--primary-background-color, #fefbff));
-  color: var(--modal-text, var(--font-primary-color, #1a0b2e));
-  box-shadow: var(--slice-shadow-lg, 0 24px 60px rgba(0, 0, 0, 0.25));
-  width: var(--modal-width, min(calc(100vw - 2 * var(--modal-gutter)), var(--modal-size)));
-  max-width: var(--modal-max-width, calc(100vw - 2 * var(--modal-gutter)));
+  border-radius: var(--modal-radius, var(--slice-modal-radius));
+  background: var(--modal-bg, var(--slice-modal-bg));
+  color: var(--modal-text, var(--slice-modal-text));
+  font-family: var(--slice-modal-font-family);
+  box-shadow: var(--slice-modal-shadow);
+  backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
+  -webkit-backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
+  width: var(--modal-width, min(calc(100vw - 2 * var(--modal-gutter, var(--slice-modal-gutter))), var(--modal-size)));
+  max-width: var(--modal-max-width, calc(100vw - 2 * var(--modal-gutter, var(--slice-modal-gutter))));
   /* The dialog itself is the height constraint, and `overflow: hidden` is what
      makes it one: only then can the body (`flex: 1; min-height: 0`) shrink and
      scroll, keeping the header and footer in view. */
@@ -40,10 +55,10 @@ slice-modal .slice-modal {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.2s ease,
-    transform 0.24s var(--modal-ease),
-    overlay 0.24s allow-discrete,
-    display 0.24s allow-discrete;
+    opacity var(--slice-duration-base, 200ms) var(--modal-ease),
+    transform var(--slice-duration-base, 200ms) var(--modal-ease),
+    overlay var(--slice-duration-base, 200ms) allow-discrete,
+    display var(--slice-duration-base, 200ms) allow-discrete;
 }
 
 slice-modal .slice-modal:not([open]) {
@@ -60,12 +75,12 @@ slice-modal .slice-modal:not([open]) {
 }
 
 slice-modal .slice-modal::backdrop {
-  background: rgba(10, 6, 20, 0.5);
+  background: var(--slice-modal-scrim);
   opacity: 1;
   transition:
-    opacity 0.24s ease,
-    overlay 0.24s allow-discrete,
-    display 0.24s allow-discrete;
+    opacity var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    overlay var(--slice-duration-base, 200ms) allow-discrete,
+    display var(--slice-duration-base, 200ms) allow-discrete;
 }
 
 slice-modal .slice-modal:not([open])::backdrop {
@@ -86,7 +101,7 @@ slice-modal .slice-modal:focus-visible {
 }
 
 slice-modal .slice-modal--plain {
-  border-top: none;
+  border-top: var(--slice-modal-border-width) solid var(--slice-modal-border-color);
 }
 
 /* Drag moves the box with an inline transform: it must follow the pointer,
@@ -96,9 +111,28 @@ slice-modal .slice-modal.is-swiping {
   transition-property: opacity, overlay, display;
 }
 
+/* Keep corner resize handles inside the rounded overflow:hidden box so large
+   overlay radii (--slice-radius-xl) never clip the grab target. */
+slice-modal.is-resizable .slice-modal .dnd-handle--se {
+  right: 2px;
+  bottom: 2px;
+}
+slice-modal.is-resizable .slice-modal .dnd-handle--sw {
+  left: 2px;
+  bottom: 2px;
+}
+slice-modal.is-resizable .slice-modal .dnd-handle--ne {
+  right: 2px;
+  top: 2px;
+}
+slice-modal.is-resizable .slice-modal .dnd-handle--nw {
+  left: 2px;
+  top: 2px;
+}
+
 /* A backdrop click on a modal that will not close: a small shake says "no". */
 slice-modal .slice-modal.is-refusing {
-  animation: slice-modal_refuse 0.3s ease;
+  animation: slice-modal_refuse var(--slice-duration-slow, 300ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 @keyframes slice-modal_refuse {
@@ -115,8 +149,8 @@ slice-modal .slice-modal[data-size="lg"] { --modal-size: 720px; }
 slice-modal .slice-modal[data-size="xl"] { --modal-size: 960px; }
 slice-modal .slice-modal[data-size="full"] {
   --modal-size: 100vw;
-  height: calc(100dvh - 2 * var(--modal-gutter));
-  --modal-max-height: calc(100dvh - 2 * var(--modal-gutter));
+  height: calc(100dvh - 2 * var(--modal-gutter, var(--slice-modal-gutter)));
+  --modal-max-height: calc(100dvh - 2 * var(--modal-gutter, var(--slice-modal-gutter)));
 }
 
 /* ── Tones ────────────────────────────────────────────────────────── */
@@ -138,7 +172,8 @@ slice-modal .slice-modal[data-layout="top"] {
 /* drawer: a full-height panel from a side. */
 slice-modal .slice-modal[data-layout="drawer"] {
   --modal-gutter: 0px;
-  border-top: none;
+  --slice-modal-gutter: 0px;
+  border: none;
   border-radius: 0;
   max-height: 100dvh;
 }
@@ -155,13 +190,15 @@ slice-modal .slice-modal[data-layout="drawer"][data-side="left"] {
 
 slice-modal .slice-modal[data-layout="drawer"][data-side="right"] {
   margin: 0 0 0 auto;
-  border-radius: var(--modal-radius) 0 0 var(--modal-radius);
+  border-left: var(--slice-modal-border-width) solid var(--slice-modal-border-color);
+  border-radius: var(--modal-radius, var(--slice-modal-radius)) 0 0 var(--modal-radius, var(--slice-modal-radius));
   --modal-from: translateX(100%);
 }
 
 slice-modal .slice-modal[data-layout="drawer"][data-side="left"] {
   margin: 0 auto 0 0;
-  border-radius: 0 var(--modal-radius) var(--modal-radius) 0;
+  border-right: var(--slice-modal-border-width) solid var(--slice-modal-border-color);
+  border-radius: 0 var(--modal-radius, var(--slice-modal-radius)) var(--modal-radius, var(--slice-modal-radius)) 0;
   --modal-from: translateX(-100%);
 }
 
@@ -174,13 +211,15 @@ slice-modal .slice-modal[data-layout="drawer"][data-side="bottom"] {
 
 slice-modal .slice-modal[data-layout="drawer"][data-side="top"] {
   margin: 0 0 auto;
-  border-radius: 0 0 var(--modal-radius) var(--modal-radius);
+  border-bottom: var(--slice-modal-border-width) solid var(--slice-modal-border-color);
+  border-radius: 0 0 var(--modal-radius, var(--slice-modal-radius)) var(--modal-radius, var(--slice-modal-radius));
   --modal-from: translateY(-100%);
 }
 
 slice-modal .slice-modal[data-layout="drawer"][data-side="bottom"] {
   margin: auto 0 0;
-  border-radius: var(--modal-radius) var(--modal-radius) 0 0;
+  border-top: var(--slice-modal-border-width) solid var(--slice-modal-border-color);
+  border-radius: var(--modal-radius, var(--slice-modal-radius)) var(--modal-radius, var(--slice-modal-radius)) 0 0;
   --modal-from: translateY(100%);
 }
 
@@ -188,12 +227,20 @@ slice-modal .slice-modal[data-layout="drawer"][data-side="bottom"] {
    close. The phone-friendly form of a dialog. */
 slice-modal .slice-modal[data-layout="sheet"] {
   --modal-gutter: 0px;
+  --slice-modal-gutter: 0px;
   margin: auto auto 0;
-  border-top: none;
-  border-radius: calc(var(--modal-radius) + 6px) calc(var(--modal-radius) + 6px) 0 0;
-  max-height: 92dvh;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border: var(--slice-modal-border-width) solid var(--slice-modal-border-color);
+  border-bottom: none;
+  border-radius: calc(var(--modal-radius, var(--slice-modal-radius)) + 6px) calc(var(--modal-radius, var(--slice-modal-radius)) + 6px) 0 0;
+  max-height: 94dvh;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--modal-kb-offset, 0px));
   --modal-from: translateY(100%);
+  transition:
+    opacity var(--slice-duration-base, 200ms) var(--modal-ease),
+    transform var(--slice-duration-base, 240ms) var(--modal-ease),
+    height var(--slice-duration-base, 240ms) var(--modal-ease),
+    overlay var(--slice-duration-base, 240ms) allow-discrete,
+    display var(--slice-duration-base, 240ms) allow-discrete;
 }
 
 slice-modal .slice-modal[data-layout="sheet"][data-size="lg"],
@@ -209,13 +256,14 @@ slice-modal .slice-modal[data-layout="sheet"][data-size="full"] {
 /* fullscreen: the whole viewport. */
 slice-modal .slice-modal[data-layout="fullscreen"] {
   --modal-gutter: 0px;
+  --slice-modal-gutter: 0px;
   margin: 0;
   width: 100vw;
   max-width: 100vw;
   height: 100dvh;
   max-height: 100dvh;
   border-radius: 0;
-  border-top: none;
+  border: none;
   --modal-from: translateY(16px);
 }
 
@@ -232,7 +280,7 @@ slice-modal .slice-modal[data-layout="sheet"] .slice-modal__handle {
   width: 40px;
   height: 5px;
   margin: 8px 0 2px;
-  border-radius: 999px;
+  border-radius: var(--slice-radius-full, 9999px);
   background: color-mix(in srgb, currentColor 22%, transparent);
   cursor: grab;
   touch-action: none;
@@ -262,8 +310,8 @@ slice-modal .slice-modal__header {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  padding: 1.15rem var(--modal-pad-x) 0.9rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--modal-text, var(--font-primary-color, #1a0b2e)) 10%, transparent);
+  padding: 1.15rem var(--modal-pad-x, var(--slice-modal-pad-x)) 0.9rem;
+  border-bottom: var(--slice-border-width, 1px) solid var(--slice-modal-divider-color);
 }
 
 slice-modal .slice-modal__header[hidden] {
@@ -304,7 +352,7 @@ slice-modal .slice-modal__icon {
   width: 2.25rem;
   height: 2.25rem;
   margin-top: -0.1rem;
-  border-radius: 999px;
+  border-radius: var(--slice-radius-full, 9999px);
   color: var(--modal-tone);
   background: color-mix(in srgb, var(--modal-tone) 14%, transparent);
 }
@@ -325,8 +373,9 @@ slice-modal .slice-modal__heading {
 slice-modal .slice-modal__title {
   margin: 0;
   font: inherit;
+  font-family: var(--slice-modal-title-font);
   font-size: 1.12rem;
-  font-weight: 650;
+  font-weight: var(--slice-font-weight-semibold, 600);
   line-height: 1.35;
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
@@ -338,7 +387,7 @@ slice-modal .slice-modal__title:empty {
 
 slice-modal .slice-modal__description {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--slice-text-md, 0.875rem);
   line-height: 1.5;
   color: color-mix(in srgb, currentColor 66%, transparent);
 }
@@ -348,6 +397,7 @@ slice-modal .slice-modal__description[hidden] {
 }
 
 slice-modal .slice-modal__close {
+  position: relative;
   flex: none;
   display: inline-grid;
   place-items: center;
@@ -356,12 +406,14 @@ slice-modal .slice-modal__close {
   margin: -0.2rem -0.5rem 0 auto;
   padding: 0;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--slice-radius-full, 9999px);
   background: transparent;
   color: inherit;
   opacity: 0.6;
   cursor: pointer;
-  transition: opacity 0.15s ease, background-color 0.15s ease;
+  transition:
+    opacity var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-modal .slice-modal__header.is-bare .slice-modal__close {
@@ -375,8 +427,8 @@ slice-modal .slice-modal__close:hover {
 
 slice-modal .slice-modal__close:focus-visible {
   opacity: 1;
-  outline: 2px solid var(--modal-tone);
-  outline-offset: 1px;
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--modal-tone));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
 }
 
 slice-modal .slice-modal__close[hidden] {
@@ -386,7 +438,7 @@ slice-modal .slice-modal__close[hidden] {
 /* ── Body ─────────────────────────────────────────────────────────── */
 
 slice-modal .slice-modal__body {
-  padding: 1rem var(--modal-pad-x);
+  padding: 1rem var(--modal-pad-x, var(--slice-modal-pad-x));
   font-size: 0.92rem;
   line-height: 1.6;
   flex: 1 1 auto;
@@ -427,9 +479,9 @@ slice-modal .slice-modal__footer {
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.5rem;
-  padding: 0.85rem var(--modal-pad-x) 1.15rem;
-  border-top: 1px solid color-mix(in srgb, var(--modal-text, var(--font-primary-color, #1a0b2e)) 10%, transparent);
+  gap: var(--slice-control-gap-md, 0.5rem);
+  padding: 0.85rem var(--modal-pad-x, var(--slice-modal-pad-x)) 1.15rem;
+  border-top: var(--slice-border-width, 1px) solid var(--slice-modal-divider-color);
 }
 
 slice-modal .slice-modal__footer:empty {
@@ -455,16 +507,30 @@ slice-modal .slice-modal[data-layout="sheet"] .slice-modal__footer > .slice-moda
   width: 100%;
 }
 
+/* ── Touch ergonomics ─────────────────────────────────────────────── */
+
+@media (pointer: coarse) {
+  slice-modal .slice-modal__close {
+    min-width: var(--slice-touch-target, 44px);
+    min-height: var(--slice-touch-target, 44px);
+    margin: -0.45rem -0.65rem 0 auto;
+  }
+
+  slice-modal .slice-modal__header.is-bare .slice-modal__close {
+    margin: 0;
+  }
+}
+
 /* ── Motion ───────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
   slice-modal .slice-modal {
     --modal-from: none;
-    transition-duration: 0.01s;
+    transition-duration: 0.01ms;
   }
 
   slice-modal .slice-modal::backdrop {
-    transition-duration: 0.01s;
+    transition-duration: 0.01ms;
   }
 
   slice-modal .slice-modal.is-refusing {

@@ -1,0 +1,150 @@
+/* ============================================================================
+   Slice.js Reskin Preset: Shopify Polaris (light mode)
+   Category: production | Structural style: polaris-tactile
+   Commerce admin clarity — cool canvas, tactile bevels & merchant green
+   100% pure CSS tokens — drop into Themes/ and reference in sliceConfig.json.
+   ============================================================================ */
+:root {
+  --font-primary-color: #202223;
+  --font-secondary-color: #616161;
+  --primary-color: #008060;
+  --primary-color-rgb: 0, 128, 96;
+  --primary-background-color: #f1f2f4;
+  --primary-color-contrast: #ffffff;
+  --primary-color-shade: #006e52;
+  --secondary-color: #2c6ecb;
+  --secondary-color-rgb: 44, 110, 203;
+  --secondary-background-color: #e4e5e7;
+  --secondary-color-contrast: #ffffff;
+  --tertiary-background-color: #eaecef;
+  --success-color: #008060;
+  --success-contrast: #ffffff;
+  --info-color: #60a5fa;
+  --info-contrast: #0b1f3a;
+  --warning-color: #b98900;
+  --warning-contrast: #000000;
+  --danger-color: #d72c0d;
+  --danger-contrast: #ffffff;
+  --medium-color: #70707b;
+  --medium-contrast: #ffffff;
+  --disabled-color: #c9cccf;
+  --primary-color-readable: #005c45;
+  --success-color-readable: #005c45;
+  --warning-color-readable: #7a5900;
+  --danger-color-readable: #a61f08;
+  --info-color-readable: color-mix(in srgb, var(--info-color) 64%, #000);
+  --slice-surface: var(--primary-background-color);
+  --slice-surface-raised: #ffffff;
+  --slice-surface-subtle: #f7f7f8;
+  --slice-scrim: rgb(10 6 20 / 0.5);
+  --slice-surface-blur: none;
+  --slice-border-width: 1px;
+  --slice-border-raised: rgba(var(--primary-color-rgb), 0.16);
+  --slice-border-color: #d2d5d8;
+  --slice-border-color-strong: #8c9196;
+  --slice-border-color-subtle: color-mix(in srgb, var(--font-primary-color) 10%, transparent);
+  --slice-radius-xs: 4px;
+  --slice-radius-sm: 6px;
+  --slice-radius-md: 8px;
+  --slice-radius-lg: 12px;
+  --slice-radius-xl: 16px;
+  --slice-radius-full: 9999px;
+  --slice-shadow-xs: 0 1px 0 rgb(26 26 26 / 0.07);
+  --slice-shadow-sm: 0 1px 0 rgb(26 26 26 / 0.08), inset 0 -1px 0 rgb(26 26 26 / 0.08);
+  --slice-shadow-md: 0 4px 12px rgb(26 26 26 / 0.10), 0 1px 2px rgb(26 26 26 / 0.08);
+  --slice-shadow-lg: 0 12px 32px rgb(26 26 26 / 0.16);
+  --card-shadow: var(--slice-shadow-sm);
+  --slice-density: 0.95;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.625rem;
+  --slice-control-px-md: 0.75rem;
+  --slice-control-px-lg: 1rem;
+  --slice-control-gap-sm: 0.375rem;
+  --slice-control-gap-md: 0.5rem;
+  --slice-control-gap-lg: 0.625rem;
+  --slice-control-font-sm: 0.8125rem;
+  --slice-control-font-md: 0.875rem;
+  --slice-control-font-lg: 1rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2rem;
+  --slice-gutter: clamp(0.75rem, 2vw, 1.5rem);
+  --slice-surface-pad-sm: 0.75rem;
+  --slice-surface-pad-md: 1rem;
+  --slice-surface-pad-lg: 1.5rem;
+  --slice-font-sans: var(--font-family, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --slice-font-display: var(--slice-font-sans);
+  --slice-font-mono: var(--font-family-code, ui-monospace, "Cascadia Code", Consolas, monospace);
+  --slice-text-xs: 0.75rem;
+  --slice-text-sm: 0.8125rem;
+  --slice-text-md: 0.875rem;
+  --slice-text-lg: 1rem;
+  --slice-text-heading: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --slice-font-weight-medium: 500;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+  --slice-focus-ring-color: var(--primary-color);
+  --slice-focus-ring-width: 2px;
+  --slice-focus-ring-offset: 2px;
+  --slice-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--slice-focus-ring-color) 22%, transparent);
+  --slice-disabled-opacity: 0.55;
+  --slice-duration-fast: 120ms;
+  --slice-duration-base: 200ms;
+  --slice-duration-slow: 300ms;
+  --slice-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+  --slice-field-shadow: none;
+  --slice-action-border-color: rgb(0 0 0 / 0.16);
+  --slice-action-shadow: 0 1px 0 rgb(0 0 0 / 0.14), inset 0 -1px 0 rgb(0 0 0 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --slice-action-shadow-hover: 0 1px 2px rgb(0 0 0 / 0.18), inset 0 -1px 0 rgb(0 0 0 / 0.26);
+  --slice-action-shadow-active: inset 0 2px 3px rgb(0 0 0 / 0.24);
+  --slice-action-hover-transform: none;
+  --slice-action-active-transform: translateY(1px);
+  --slice-action-ripple-display: none;
+  --slice-action-radius: 8px;
+  --slice-field-bg: #ffffff;
+}
+
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+[data-slice-density="compact"] { --slice-density: 0.875; }
+[data-slice-density="comfortable"] { --slice-density: 1.1; }
+
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.75rem;
+    --slice-control-px-md: 0.875rem;
+    --slice-control-px-lg: 1.125rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 0.875rem;
+    --slice-surface-pad-lg: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
+}

@@ -113,6 +113,7 @@ export default class ComponentsPage extends HTMLElement {
          // add a second menu button: on phones the tree goes into the Navbar's panel.
          collapseBelow: `(max-width: ${breakpoint}px)`,
          collapsedSidebar: 'hidden',
+         skipLink: false,
          focusOnNavigate: true,
       });
       this.appendChild(layOut);

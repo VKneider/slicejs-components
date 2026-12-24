@@ -135,9 +135,12 @@ test.describe('ThemeCreator', () => {
 
    test('the preview is built from Slice components', async ({ mount }) => {
       const c = await mount('ThemeCreator');
-      await expect(c.locator('[data-el="preview-buttons"] slice-button')).toHaveCount(7);
-      await expect(c.locator('[data-el="preview-inputs"] slice-input')).toHaveCount(2);
+      await expect(c.locator('[data-el="preview-buttons"] slice-button')).toHaveCount(12);
+      await expect(c.locator('[data-el="preview-buttons"] slice-dropdown')).toHaveCount(1);
+      await expect(c.locator('[data-el="preview-inputs"] slice-input')).toHaveCount(1);
+      await expect(c.locator('[data-el="preview-inputs"] slice-select')).toHaveCount(1);
       await expect(c.locator('[data-el="preview-switches"] slice-switch')).toHaveCount(2);
+      await expect(c.locator('[data-el="preview-switches"] slice-checkbox')).toHaveCount(1);
       // Status surfaces are Cards reading var(--…) so they repaint with the rest.
       await expect(c.locator('[data-el="preview-status"] slice-card')).toHaveCount(3);
    });
@@ -541,5 +544,184 @@ test.describe('ThemeCreator', () => {
       // The pre-migration page shipped bare `.btn`, `.modal` and `.close`
       // selectors that styled every button in the host app.
       expect(leaked).toEqual([]);
+   });
+
+   test('stylePreset applies structural Tier 1/2 tokens to the live preview and CSS export', async ({ mount }) => {
+      const c = await mount('ThemeCreator', { stylePreset: 'sticker-book' });
+
+      const previewStyles = await c.component.evaluate((el) => {
+         const btn = el.querySelector('[data-el="preview-buttons"] slice-button .slice_button');
+         const cs = getComputedStyle(btn);
+         return {
+            borderWidth: cs.borderTopWidth,
+            radius: cs.borderTopLeftRadius,
+            shadow: cs.boxShadow,
+            css: el.generateCss('StickerBook'),
+         };
+      });
+
+      expect(previewStyles.borderWidth).toBe('2px');
+      expect(previewStyles.radius).toBe('10px');
+      expect(previewStyles.shadow).toContain('3px 3px 0px');
+      expect(previewStyles.css).toContain('--slice-action-ripple-display: none;');
+      expect(previewStyles.css).toContain('--slice-border-width: 2px;');
+
+      await c.component.evaluate((el) => {
+         el.stylePreset = 'compact';
+      });
+      const compactHeight = await c.component.evaluate((el) => {
+         const btn = el.querySelector('[data-el="preview-buttons"] slice-button .slice_button');
+         return Math.round(btn.getBoundingClientRect().height * 10) / 10;
+      });
+      expect(compactHeight).toBe(35);
+   });
+
+   test('design system presets load full palettes + structural tokens and build extra preview categories on demand', async ({ mount }) => {
+      const c = await mount('ThemeCreator');
+
+      // Initial mount builds ONLY the lightweight Core category (fast first paint)
+      for (const tag of ['slice-button', 'slice-dropdown', 'slice-input', 'slice-select', 'slice-switch', 'slice-checkbox', 'slice-card']) {
+         await expect(c.locator(`.theme-creator__preview ${tag}`).first()).toBeVisible();
+      }
+      // Heavy categories stay unmounted until requested on demand
+      await expect(c.locator('.theme-creator__preview slice-table')).toHaveCount(0);
+      await expect(c.locator('.theme-creator__preview slice-json-viewer')).toHaveCount(0);
+      await expect(c.locator('.theme-creator__preview slice-file-upload')).toHaveCount(0);
+
+      // Clicking "Data & JSON" mounts Table/JsonViewer on demand
+      await c.locator('[data-el="preview-categories"] [data-preview-category="data"]').click();
+      await expect(c.locator('.theme-creator__preview slice-table').first()).toBeVisible();
+      await expect(c.locator('.theme-creator__preview slice-json-viewer').first()).toBeVisible();
+
+      // Clicking "Show all (35+)" builds and shows all remaining categories on demand
+      await c.locator('[data-el="preview-categories"] [data-preview-category="all"]').click();
+      for (const tag of [
+         'slice-datepicker',
+         'slice-textarea',
+         'slice-radio-group',
+         'slice-slider',
+         'slice-rating',
+         'slice-badge',
+         'slice-chip',
+         'slice-avatar',
+         'slice-avatar-group',
+         'slice-progress-bar',
+         'slice-breadcrumbs',
+         'slice-tabs',
+         'slice-stepper',
+         'slice-details',
+         'slice-pagination',
+         'slice-section-header',
+         'slice-alert',
+         'slice-callout',
+         'slice-quote',
+         'slice-feature-list',
+         'slice-description-list',
+         'slice-data-list',
+         'slice-timeline',
+         'slice-file-upload',
+         'slice-emptystate',
+         'slice-errorstate',
+      ]) {
+         await expect(c.locator(`.theme-creator__preview ${tag}`).first()).toBeVisible();
+      }
+
+      // Clicking Glassmorphism (Apple Liquid Glass) updates pickers, stylePreset, theme name, and scoped preview
+      await c.locator('[data-el="design-systems"] slice-button[data-preset-id="glassmorphism"]').click();
+      await expect(pickerFor(c, '--primary-color')).toHaveValue('#7c3aed');
+      await expect(pickerFor(c, '--primary-background-color')).toHaveValue('#eef2ff');
+
+      const state = await c.component.evaluate((el) => ({
+         stylePreset: el.stylePreset,
+         themeName: el.getThemeName(),
+         rootUntouched: document.documentElement.style.getPropertyValue('--primary-background-color'),
+         previewBg: el.querySelector('.theme-creator__preview').style.getPropertyValue('--primary-background-color'),
+         hasGlassClass: el.querySelector('.theme-creator__preview').classList.contains('theme-creator__preview--glass'),
+         css: el.generateCss(),
+      }));
+
+      expect(state.stylePreset).toBe('glassmorphism');
+      expect(state.themeName).toBe('Glassmorphism');
+      expect(state.rootUntouched).toBe('');
+      expect(state.previewBg).toBe('#eef2ff');
+      expect(state.hasGlassClass).toBe(true);
+      expect(state.css).toContain('--slice-surface-blur: blur(18px) saturate(180%);');
+      expect(state.css).toContain('@media (pointer: coarse)');
+      expect(state.css).toContain('[data-slice-density="compact"]');
+
+      // Clicking Glassmorphism Dark switches to dark glass aurora backdrop
+      await c.locator('[data-el="design-systems"] slice-button[data-preset-id="glassmorphism-dark"]').click();
+      await expect(pickerFor(c, '--primary-background-color')).toHaveValue('#080d1a');
+      const darkGlass = await c.component.evaluate((el) => ({
+         hasDarkGlass: el.querySelector('.theme-creator__preview').classList.contains('theme-creator__preview--glass-dark'),
+         hasLightGlass: el.querySelector('.theme-creator__preview').classList.contains('theme-creator__preview--glass'),
+      }));
+      expect(darkGlass.hasDarkGlass).toBe(true);
+      expect(darkGlass.hasLightGlass).toBe(false);
+   });
+
+   test('interactive Structure & style controls tune border, radius, elevation, and blur live', async ({ mount }) => {
+      const c = await mount('ThemeCreator');
+
+      // Change border width to 2px and radius to Sharp via the interactive RadioGroups
+      await c.locator('[data-structure-control="border"] label').filter({ hasText: '2px' }).click();
+      await c.locator('[data-structure-control="radius"] label').filter({ hasText: 'Sharp' }).click();
+      await c.locator('[data-structure-control="blur"] label').filter({ hasText: 'Liquid Glass' }).click();
+
+      const out = await c.component.evaluate((el) => {
+         const preview = el.querySelector('.theme-creator__preview');
+         return {
+            borderWidth: preview.style.getPropertyValue('--slice-border-width').trim(),
+            radiusMd: preview.style.getPropertyValue('--slice-radius-md').trim(),
+            blur: preview.style.getPropertyValue('--slice-surface-blur').trim(),
+            hasGlass: preview.classList.contains('theme-creator__preview--glass'),
+            css: el.generateCss('TunedTheme'),
+         };
+      });
+
+      expect(out.borderWidth).toBe('2px');
+      expect(out.radiusMd).toBe('2px');
+      expect(out.blur).toBe('blur(18px) saturate(180%)');
+      expect(out.hasGlass).toBe(true);
+      expect(out.css).toContain('--slice-border-width: 2px;');
+      expect(out.css).toContain('--slice-radius-md: 2px;');
+      expect(out.css).toContain('@media (prefers-reduced-motion: reduce)');
+   });
+
+   test('preset category tabs filter presets and paired Light/Dark presets expose a one-click mode toggle', async ({ mount }) => {
+      const c = await mount('ThemeCreator');
+
+      // Filter down to Developer category — Catppuccin Mocha visible, Vercel Dark hidden
+      await c.locator('[data-el="preset-categories"] [data-preset-category="developer"]').click();
+      await expect(c.locator('[data-el="design-systems"] slice-button[data-preset-id="catppuccin-mocha"]')).toBeVisible();
+      await expect(c.locator('[data-el="design-systems"] slice-button[data-preset-id="vercel-dark"]')).toBeHidden();
+
+      // Load Catppuccin Mocha -> paired toggle appears for Catppuccin Latte
+      await c.locator('[data-el="design-systems"] slice-button[data-preset-id="catppuccin-mocha"]').click();
+      await expect(pickerFor(c, '--primary-background-color')).toHaveValue('#1e1e2e');
+      const pairBtn = c.locator('[data-el="preset-pair-toggle"] slice-button');
+      await expect(pairBtn).toBeVisible();
+      await expect(pairBtn).toContainText('Catppuccin Latte');
+
+      // Clicking the pair toggle switches cleanly to Catppuccin Latte
+      await pairBtn.click();
+      await expect(pickerFor(c, '--primary-background-color')).toHaveValue('#eff1f5');
+      await expect(pairBtn).toContainText('Catppuccin Mocha');
+
+      // Load an unpaired preset (Tokyo Night) -> pair toggle hides
+      await c.locator('[data-el="design-systems"] slice-button[data-preset-id="tokyo-night"]').click();
+      await expect(c.locator('[data-el="preset-pair-toggle"]')).toBeHidden();
+
+      // Switch to Production Apps and test Duolingo Playful's gamified-3d structural style
+      await c.locator('[data-el="preset-categories"] [data-preset-category="production"]').click();
+      await c.locator('[data-el="design-systems"] slice-button[data-preset-id="duolingo-playful"]').click();
+      const duo = await c.component.evaluate((el) => ({
+         stylePreset: el.stylePreset,
+         primary: el.getTokenValues()['--primary-color'],
+         actionShadow: el.getTokenValues()['--slice-action-shadow'],
+      }));
+      expect(duo.stylePreset).toBe('gamified-3d');
+      expect(duo.primary).toBe('#58cc02');
+      expect(duo.actionShadow).toContain('0 4px 0');
    });
 });

@@ -21,6 +21,10 @@ export default class ThemeSelector extends HTMLElement {
     super();
     slice.attachTemplate(this);
     this._texts = {};
+    this._onThemeChanged = (event) => {
+      this.currentTheme = event.detail.themeName;
+      this.syncActive();
+    };
     slice.controller.setComponentProps(this, props);
   }
 
@@ -38,10 +42,11 @@ export default class ThemeSelector extends HTMLElement {
 
     this.$toggle.addEventListener('click', () => this.toggle());
 
-    document.addEventListener('themeChanged', (event) => {
-      this.currentTheme = event.detail.themeName;
-      this.syncActive();
-    });
+    document.addEventListener('themeChanged', this._onThemeChanged);
+  }
+
+  beforeDestroy() {
+    document.removeEventListener('themeChanged', this._onThemeChanged);
   }
 
   get texts() { return this._texts; }

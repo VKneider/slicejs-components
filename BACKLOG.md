@@ -31,13 +31,11 @@ what was decided are not.
   every host and nothing read it. Measured before the fix, `Input` ignored
   `size` completely — 19px at `md` and 19px at `sm`.
 
-  The design-system spike is **shelved**: started, partly landed, deliberately
-  not continued. So unifying this means reopening the spike, not just moving a
-  declaration — which would mean either loading `scale.css` and deleting both
-  hardcoded rule sets, or dropping the scale and keeping one shared declaration
-  the components ship themselves. `DESIGN_SYSTEM.md` holds the proposal.
-  Until then, four duplicated numbers beat a declared public API that silently
-  does nothing.
+  The design-system spike is **superseded by [`features/0035-three-tier-responsive-token-design-system.md`](./features/0035-three-tier-responsive-token-design-system.md)**
+  (and [`docs/TOKEN-DESIGN-SYSTEM.md`](./docs/TOKEN-DESIGN-SYSTEM.md)). Phase 1 of feature `0035`
+  unifies `Button`, `Input`, `Select`, `DatePicker`, `DropDown`, and `ColorPicker` on
+  `--slice-control-height-sm|md|lg` (`32/40/48px` fine, `40/44/52px` coarse) and retires `scale.css`
+  and `spike/recipes.js`.
 
 - [ ] **Trees share open/closed state through `localStorage`, not just within a
   page.** *(verified 2026-10-15)* `TreeItem.getContainerKey()` returns
@@ -151,13 +149,11 @@ declares its enums, so it belongs somewhere discoverable.)*
   `--info-color` in the blue band, the only region of the wheel left that is both
   hue-separated and semantically neutral.
 
-  The root cause is still here: when a component needs a colour the palette does
-  not have, the only sanctioned move today is to add a **theme** token, which is
-  global by construction. The alternative is a component-level hook with a theme
-  fallback — `background: var(--btn-bg, var(--accent))`, the pattern the portfolio
-  uses — so a consumer retints one component without the library inventing a
-  palette entry. That touches all 43 components, which is why it is its own item
-  rather than something to fold into a palette change.
+  The root cause is addressed by **Tier 2/3 tokens in [`features/0035-three-tier-responsive-token-design-system.md`](./features/0035-three-tier-responsive-token-design-system.md)**
+  and [`COMPONENT_API_STANDARDS.md`](./COMPONENT_API_STANDARDS.md) §11: components expose
+  host-scoped `--slice-<component>-*` hooks that inherit from family/system tokens with literal
+  fallbacks, so a consumer retints or reskins a control or family without inventing new global
+  palette colors.
 
 - [ ] **`GamePage` is routed but never imported.** *(verified 2026-10-15)*
   `routes.js:6` maps `/game` to `GamePage` and `components.js:5` registers it,

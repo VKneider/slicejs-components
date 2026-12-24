@@ -534,6 +534,13 @@ export default class Lightbox extends HTMLElement {
  * @returns {LightboxItem | null}
  */
 function itemFrom(trigger) {
+   if (trigger.tagName === 'SLICE-IMAGE') {
+      const host = /** @type {any} */ (trigger);
+      const src = trigger.getAttribute('data-full') || host.currentSrc || host.src || '';
+      if (!src) return null;
+      const caption = trigger.getAttribute('data-caption') || host.caption || '';
+      return { src, alt: host.alt || '', caption, thumb: host.currentSrc || src };
+   }
    const img = trigger.tagName === 'IMG' ? /** @type {HTMLImageElement} */ (trigger) : trigger.querySelector('img');
    const href = trigger.tagName === 'A' ? /** @type {HTMLAnchorElement} */ (trigger).href : '';
    const src = trigger.getAttribute('data-full') || href || img?.currentSrc || img?.src || '';

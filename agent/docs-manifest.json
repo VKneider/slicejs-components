@@ -157,6 +157,29 @@
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/breadcrumbs.md"
     },
     {
+      "id": "broadcast-service",
+      "title": "BroadcastService",
+      "kind": "Service",
+      "component": "BroadcastService",
+      "sourcePath": "src/markdown/broadcast-service.md",
+      "route": "/docs/services/broadcast-service",
+      "section": "Services",
+      "group": "Networking",
+      "order": 34,
+      "description": "Cross-tab messaging and Slice context synchronization using BroadcastChannel with automatic localStorage storage-event fallback.",
+      "tags": [
+        "service",
+        "broadcast",
+        "tabs",
+        "sync",
+        "channel",
+        "context",
+        "messaging",
+        "storage"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/broadcast-service.md"
+    },
+    {
       "id": "button",
       "title": "Button",
       "kind": "Visual",
@@ -680,6 +703,32 @@
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/form.md"
     },
     {
+      "id": "gesture-service",
+      "title": "GestureService",
+      "kind": "Service",
+      "component": "GestureService",
+      "sourcePath": "src/markdown/gesture-service.md",
+      "route": "/docs/services/gesture-service",
+      "section": "Services",
+      "group": "Interaction",
+      "order": 65,
+      "description": "Headless Pointer Events gesture engine for tap, double-tap, long-press, continuous pan, 4-way swipe, edge-swipe, pinch zoom, and two-finger rotate.",
+      "tags": [
+        "service",
+        "gesture",
+        "touch",
+        "swipe",
+        "pan",
+        "pinch",
+        "rotate",
+        "longpress",
+        "doubletap",
+        "mobile",
+        "pointer"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/gesture-service.md"
+    },
+    {
       "id": "grid",
       "title": "Grid",
       "kind": "Visual",
@@ -753,6 +802,28 @@
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/guides/data-loading.md"
     },
     {
+      "id": "guides/design-tokens",
+      "title": "Design Tokens and Skinning",
+      "kind": "Documentation",
+      "sourcePath": "src/markdown/guides/design-tokens.md",
+      "route": "/docs/guides/design-tokens",
+      "section": "Guides",
+      "group": "Applications",
+      "order": 3,
+      "description": "How Slice.js Components share geometry, borders, radii, elevation, density, focus rings, motion, and responsive touch ergonomics across all 75 visual components through a three-tier CSS token system — enabling full brand skins with zero component forks.",
+      "tags": [
+        "guide",
+        "tokens",
+        "themes",
+        "design-system",
+        "responsive",
+        "skinning",
+        "density",
+        "customization"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/guides/design-tokens.md"
+    },
+    {
       "id": "heatmap",
       "title": "Heatmap",
       "kind": "Visual",
@@ -814,6 +885,106 @@
         "reference"
       ],
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/icon.md"
+    },
+    {
+      "id": "idle-service",
+      "title": "IdleService",
+      "kind": "Service",
+      "component": "IdleService",
+      "sourcePath": "src/markdown/idle-service.md",
+      "route": "/docs/services/idle-service",
+      "section": "Services",
+      "group": "Interaction",
+      "order": 68,
+      "description": "User inactivity detector with configurable timeout, pre-idle warning window, throttled activity listeners, visibility reconciliation, and Slice event hooks.",
+      "tags": [
+        "service",
+        "idle",
+        "inactivity",
+        "timeout",
+        "session",
+        "security",
+        "timer",
+        "visibility"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/idle-service.md"
+    },
+    {
+      "id": "image",
+      "title": "Image",
+      "kind": "Visual",
+      "component": "Image",
+      "sourcePath": "src/markdown/image.md",
+      "route": "/docs/display/image",
+      "section": "Display",
+      "group": "Content",
+      "order": 47.5,
+      "description": "Responsive, performance-optimized image component with layout presets, art-direction sources, CDN srcset loaders, blur-up/skeleton placeholders, fallback recovery, and Lightbox gallery zoom.",
+      "tags": [
+        "visual",
+        "image",
+        "media",
+        "responsive",
+        "picture",
+        "srcset",
+        "lazy",
+        "lightbox",
+        "gallery",
+        "preset",
+        "blur"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/image.md"
+    },
+    {
+      "id": "image-compare",
+      "title": "ImageCompare",
+      "kind": "Visual",
+      "component": "ImageCompare",
+      "sourcePath": "src/markdown/image-compare.md",
+      "route": "/docs/display/image-compare",
+      "section": "Display",
+      "group": "Content",
+      "order": 49,
+      "description": "Interactive touch, mouse, and keyboard before/after image comparator with pixel-aligned clip-path reveal, horizontal or vertical orientation, custom step, and programmatic control.",
+      "tags": [
+        "visual",
+        "image",
+        "compare",
+        "slider",
+        "before-after",
+        "touch",
+        "mobile",
+        "media",
+        "vertical",
+        "theme"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/image-compare.md"
+    },
+    {
+      "id": "image-cropper",
+      "title": "ImageCropper",
+      "kind": "Visual",
+      "component": "ImageCropper",
+      "sourcePath": "src/markdown/image-cropper.md",
+      "route": "/docs/display/image-cropper",
+      "section": "Display",
+      "group": "Content",
+      "order": 50,
+      "description": "Studio-grade canvas image cropper with independent movable crop frame, anchored corner and edge handles, pointer-centered zoom, 90-degree rotate, fine straighten, flip H/V, circular masks, drag-and-drop upload, and Blob/File export.",
+      "tags": [
+        "visual",
+        "image",
+        "cropper",
+        "canvas",
+        "avatar",
+        "photo",
+        "zoom",
+        "rotate",
+        "flip",
+        "straighten",
+        "upload"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/image-cropper.md"
     },
     {
       "id": "indexed-db-manager",
@@ -1013,6 +1184,32 @@
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/marquee.md"
     },
     {
+      "id": "media-capture-service",
+      "title": "MediaCaptureService",
+      "kind": "Service",
+      "component": "MediaCaptureService",
+      "sourcePath": "src/markdown/media-capture-service.md",
+      "route": "/docs/services/media-capture-service",
+      "section": "Services",
+      "group": "Interaction",
+      "order": 69,
+      "description": "Headless camera, microphone, screen capture, photo snapshot, MediaRecorder, audio volume meter, and mobile HEIC/HEIF photo normalization service.",
+      "tags": [
+        "service",
+        "media",
+        "camera",
+        "microphone",
+        "audio",
+        "screen",
+        "recorder",
+        "snapshot",
+        "heic",
+        "heif",
+        "webrtc"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/media-capture-service.md"
+    },
+    {
       "id": "mega-menu",
       "title": "MegaMenu",
       "kind": "Visual",
@@ -1111,6 +1308,30 @@
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/navbar.md"
     },
     {
+      "id": "network-status-service",
+      "title": "NetworkStatusService",
+      "kind": "Service",
+      "component": "NetworkStatusService",
+      "sourcePath": "src/markdown/network-status-service.md",
+      "route": "/docs/services/network-status-service",
+      "section": "Services",
+      "group": "Networking",
+      "order": 33,
+      "description": "Reactive connectivity monitor, real HTTP reachability probes, and an offline task queue with automatic reconnect flushing.",
+      "tags": [
+        "service",
+        "network",
+        "offline",
+        "online",
+        "connectivity",
+        "queue",
+        "ping",
+        "sync",
+        "toast"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/network-status-service.md"
+    },
+    {
       "id": "not-found",
       "title": "NotFound",
       "kind": "Visual",
@@ -1188,6 +1409,29 @@
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/parser-rules.md"
     },
     {
+      "id": "pin-input",
+      "title": "PinInput",
+      "kind": "Visual",
+      "component": "PinInput",
+      "sourcePath": "src/markdown/pin-input.md",
+      "route": "/docs/input/pin-input",
+      "section": "Input Components",
+      "group": "Basic",
+      "order": 16,
+      "description": "Segmented character input for OTPs, 2FA tokens, PINs, invite codes and license keys — with variable length, alphanumeric/custom filtering, visual grouping, smart paste, full-code copy and Form integration.",
+      "tags": [
+        "pin",
+        "otp",
+        "2fa",
+        "code",
+        "verification",
+        "license",
+        "input",
+        "forms"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/pin-input.md"
+    },
+    {
       "id": "progress-bar",
       "title": "ProgressBar",
       "kind": "Visual",
@@ -1208,6 +1452,29 @@
         "feedback"
       ],
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/progress-bar.md"
+    },
+    {
+      "id": "pull-to-refresh-service",
+      "title": "PullToRefreshService",
+      "kind": "Service",
+      "component": "PullToRefreshService",
+      "sourcePath": "src/markdown/pull-to-refresh-service.md",
+      "route": "/docs/services/pull-to-refresh-service",
+      "section": "Services",
+      "group": "Interaction",
+      "order": 67,
+      "description": "Headless pull-to-refresh service that attaches to any scrollable container with rubber-band physics, async refresh locking, and an optional lightweight indicator.",
+      "tags": [
+        "service",
+        "pull-to-refresh",
+        "mobile",
+        "touch",
+        "scroll",
+        "gesture",
+        "headless",
+        "feed"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/pull-to-refresh-service.md"
     },
     {
       "id": "query-service",
@@ -1456,6 +1723,30 @@
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/Sidemenu.md"
     },
     {
+      "id": "signature-pad",
+      "title": "SignaturePad",
+      "kind": "Visual",
+      "component": "SignaturePad",
+      "sourcePath": "src/markdown/signature-pad.md",
+      "route": "/docs/input/signature-pad",
+      "section": "Input Components",
+      "group": "Basic",
+      "order": 18,
+      "description": "Touch-friendly signature canvas with smooth Bezier strokes, velocity-sensitive stroke width, HiDPI rendering, undo/clear, and PNG/SVG export.",
+      "tags": [
+        "visual",
+        "signature",
+        "canvas",
+        "draw",
+        "touch",
+        "mobile",
+        "form",
+        "input",
+        "svg"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/signature-pad.md"
+    },
+    {
       "id": "skeleton-service",
       "title": "SkeletonService",
       "kind": "Service",
@@ -1568,6 +1859,29 @@
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/storage-service.md"
     },
     {
+      "id": "swipe-action-item",
+      "title": "SwipeActionItem",
+      "kind": "Visual",
+      "component": "SwipeActionItem",
+      "sourcePath": "src/markdown/swipe-action-item.md",
+      "route": "/docs/layout/swipe-action-item",
+      "section": "Layout",
+      "group": "Containers",
+      "order": 27,
+      "description": "Mobile swipeable list row with left/right action trays, rubber-band drag, full-swipe primary action, and list-group coordination.",
+      "tags": [
+        "visual",
+        "swipe",
+        "mobile",
+        "list",
+        "actions",
+        "touch",
+        "drawer",
+        "row"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/swipe-action-item.md"
+    },
+    {
       "id": "switch",
       "title": "Switch",
       "kind": "Visual",
@@ -1633,6 +1947,31 @@
         "panels"
       ],
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/tabs.md"
+    },
+    {
+      "id": "task-queue-service",
+      "title": "TaskQueueService",
+      "kind": "Service",
+      "component": "TaskQueueService",
+      "sourcePath": "src/markdown/task-queue-service.md",
+      "route": "/docs/services/task-queue-service",
+      "section": "Services",
+      "group": "Networking",
+      "order": 35,
+      "description": "Generic asynchronous operation queue with concurrency limits, priority ordering, exponential backoff retries, optional offline pause, and pluggable persistence.",
+      "tags": [
+        "service",
+        "queue",
+        "tasks",
+        "async",
+        "concurrency",
+        "retry",
+        "backoff",
+        "offline",
+        "sync",
+        "storage"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/task-queue-service.md"
     },
     {
       "id": "textarea",
@@ -1863,6 +2202,28 @@
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/treeview.md"
     },
     {
+      "id": "undo-redo-service",
+      "title": "UndoRedoService",
+      "kind": "Service",
+      "component": "UndoRedoService",
+      "sourcePath": "src/markdown/undo-redo-service.md",
+      "route": "/docs/services/undo-redo-service",
+      "section": "Services",
+      "group": "Storage",
+      "order": 25,
+      "description": "Bounded undo/redo history supporting immutable state snapshots, rapid-edit grouping, and imperative do/undo commands.",
+      "tags": [
+        "service",
+        "undo",
+        "redo",
+        "history",
+        "command",
+        "state",
+        "editor"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/undo-redo-service.md"
+    },
+    {
       "id": "unsaved-changes-guard",
       "title": "UnsavedChangesGuard",
       "kind": "Service",
@@ -1883,6 +2244,53 @@
         "dirty"
       ],
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/unsaved-changes-guard.md"
+    },
+    {
+      "id": "viewport-service",
+      "title": "ViewportService",
+      "kind": "Service",
+      "component": "ViewportService",
+      "sourcePath": "src/markdown/viewport-service.md",
+      "route": "/docs/services/viewport-service",
+      "section": "Services",
+      "group": "Interaction",
+      "order": 70,
+      "description": "Headless responsive viewport service with reactive breakpoints, matchMedia subscriptions, visualViewport keyboard detection, ResizeObserver, IntersectionObserver, and scroll-spy helpers.",
+      "tags": [
+        "service",
+        "viewport",
+        "responsive",
+        "breakpoints",
+        "matchMedia",
+        "resizeObserver",
+        "intersectionObserver",
+        "scrollSpy"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/viewport-service.md"
+    },
+    {
+      "id": "web-capabilities-service",
+      "title": "WebCapabilitiesService",
+      "kind": "Service",
+      "component": "WebCapabilitiesService",
+      "sourcePath": "src/markdown/web-capabilities-service.md",
+      "route": "/docs/services/web-capabilities-service",
+      "section": "Services",
+      "group": "Interaction",
+      "order": 66,
+      "description": "Unified wrapper for modern mobile & PWA browser APIs — install prompt, Web Share with clipboard fallback, Screen Wake Lock, and haptics.",
+      "tags": [
+        "service",
+        "pwa",
+        "share",
+        "clipboard",
+        "wakelock",
+        "haptic",
+        "vibrate",
+        "mobile",
+        "install"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/web-capabilities-service.md"
     }
   ]
 }

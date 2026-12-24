@@ -1,6 +1,3 @@
-const VARIANTS = ['neutral', 'accent', 'success', 'warning', 'danger'];
-const SIZES = ['sm', 'md'];
-
 export default class Chip extends HTMLElement {
 
    static props = {
@@ -10,13 +7,13 @@ export default class Chip extends HTMLElement {
          type: 'string',
          default: 'neutral',
          required: false,
-         allowedValues: VARIANTS,
+         allowedValues: ['neutral', 'accent', 'success', 'warning', 'danger'],
       },
       size: {
          type: 'string',
          default: 'md',
          required: false,
-         allowedValues: SIZES,
+         allowedValues: ['sm', 'md'],
       },
       disabled: { type: 'boolean', default: false },
       // A removable chip renders a real <button> for the remove affordance, so
@@ -54,6 +51,7 @@ export default class Chip extends HTMLElement {
    }
 
    beforeDestroy() {
+      this._inited = false;
       if (this._iconEl) {
          slice.controller.destroyComponent(this._iconEl);
          this._iconEl = null;
@@ -61,10 +59,12 @@ export default class Chip extends HTMLElement {
    }
 
    _applyClasses() {
-      for (const v of VARIANTS) this.$chip.classList.remove('slice_chip--' + v);
-      for (const s of SIZES) this.$chip.classList.remove('slice_chip--' + s);
+      for (const v of Chip.props.variant.allowedValues) this.$chip.classList.remove('slice_chip--' + v);
+      for (const s of Chip.props.size.allowedValues) this.$chip.classList.remove('slice_chip--' + s);
       this.$chip.classList.add('slice_chip--' + this._variant);
       this.$chip.classList.add('slice_chip--' + this._size);
+      this.dataset.variant = this._variant;
+      this.dataset.size = this._size;
       this.$chip.classList.toggle('is-disabled', this._disabled === true);
       this.$chip.classList.toggle('is-removable', this._removable === true);
    }
@@ -87,11 +87,17 @@ export default class Chip extends HTMLElement {
       }
       this.$iconSlot.replaceChildren();
       if (!this._icon) return;
-      this._iconEl = await slice.build('Icon', {
+      const iconEl = await slice.build('Icon', {
          name: this._icon,
          size: this._size === 'sm' ? 'small' : 'medium',
          color: 'currentColor',
       });
+      if (!iconEl) return;
+      if (!this._inited) {
+         slice.controller.destroyComponent(iconEl);
+         return;
+      }
+      this._iconEl = iconEl;
       this.$iconSlot.appendChild(this._iconEl);
    }
 
@@ -106,13 +112,15 @@ export default class Chip extends HTMLElement {
 
    get variant() { return this._variant; }
    set variant(v) {
-      this._variant = VARIANTS.includes(v) ? v : 'neutral';
+      const { allowedValues, default: fallback } = Chip.props.variant;
+      this._variant = allowedValues.includes(v) ? v : fallback;
       this._applyClasses();
    }
 
    get size() { return this._size; }
    set size(v) {
-      this._size = SIZES.includes(v) ? v : 'md';
+      const { allowedValues, default: fallback } = Chip.props.size;
+      this._size = allowedValues.includes(v) ? v : fallback;
       this._applyClasses();
       this._renderIcon();
    }

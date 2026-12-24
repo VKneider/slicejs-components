@@ -1,0 +1,22 @@
+<div class="documentation-content imagecropperdocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="imagecropper">
+    <span class="doc-title-text">ImageCropper</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>ImageCropper</code> is an interactive canvas cropper designed for profile avatars, cover banners, and photo uploads. It fits the full image cleanly inside the stage and overlays an independent crop frame you can drag freely across the photo or resize from any corner or edge handle (with the opposite corner anchored 1:1 to your cursor while the image stays steady). Scroll or slide to zoom toward your cursor and pan the magnified image smoothly, straighten horizons from <code>-45°</code> to <code>+45°</code> without dark corners, rotate in <code>90°</code> steps, flip horizontally/vertically, drop local image files directly onto the stage, and export as <code>dataURL</code>, <code>Blob</code>, or <code>File</code>.</p>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<h2 id="api">API</h2>
+<ul><li><code>cropToDataURL(options?) -&gt; string</code> — exports the cropped area as a Base64 data URL.</li><li><code>cropToBlob(options?) -&gt; Promise&lt;Blob | null&gt;</code> — exports the cropped area as a <code>Blob</code>.</li><li><code>cropToFile(filename?, options?) -&gt; Promise&lt;File | null&gt;</code> — exports the cropped area as a <code>File</code>.</li><li><code>loadFile(file)</code> — loads a local <code>File</code> or <code>Blob</code> directly into the cropper (also triggered by drag-and-drop or the empty-state upload button when <code>allowUpload</code> is <code>true</code>).</li><li><code>rotateBy(degrees)</code> / <code>zoomBy(delta)</code> / <code>toggleFlipX()</code> / <code>toggleFlipY()</code> / <code>reset()</code> — programmatic transform helpers.</li><li><strong>Keyboard shortcuts</strong> (when the stage is focused): Arrow keys move the frame or pan when zoomed (<code>Shift</code> + Arrow for <code>20px</code>), <code>+</code> / <code>-</code> zoom, <code>R</code> rotates <code>90°</code>, <code>H</code> flips horizontally, <code>0</code> resets, and double-click re-centers.</li><li><code>beforeDestroy()</code> — cleans up listeners, <code>ResizeObserver</code>, and any object URLs synchronously.</li></ul>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<div class="script-block" data-block-id="doc-block-3"></div>
+<div class="script-block" data-block-id="doc-block-4"></div>
+<h2 id="best-practices">Best Practices</h2>
+<ul><li>Set <code>outputWidth</code> (for example <code>512</code> for avatars or <code>1200</code> for cover banners) to cap upload payload sizes regardless of the original camera photo resolution.</li><li>Use <code>shape: 'circle'</code> with <code>outputFormat: 'image/png'</code> or <code>'image/webp'</code> when you want transparent circular avatar exports.</li><li>Keep <code>showGrid: 'active'</code> (default) so the rule-of-thirds guides stay subtle at rest and sharpen automatically while the user drags, resizes, zooms, or straightens.</li></ul>
+<div class="related-block" data-block-id="doc-block-5"></div>
+<div class="component-block" data-block-id="doc-block-6"></div>
+</div>

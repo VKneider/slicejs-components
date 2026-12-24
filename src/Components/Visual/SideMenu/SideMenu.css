@@ -2,22 +2,30 @@
 
 slice-side-menu {
   --slice-side-menu-accent: var(--primary-color);
+  --slice-side-menu-surface: var(--slice-surface-raised, var(--primary-background-color, #ffffff));
+  --slice-side-menu-surface-subtle: var(--slice-surface-subtle, var(--secondary-background-color, transparent));
   --slice-side-menu-text: var(--font-primary-color);
   --slice-side-menu-muted: var(--font-secondary-color);
   --slice-side-menu-danger: var(--danger-color-readable, var(--danger-color));
   --slice-side-menu-hover: color-mix(in srgb, var(--slice-side-menu-text) 7%, transparent);
-  --slice-side-menu-border: var(--slice-border-raised, var(--primary-color-shade));
-  --slice-side-menu-row-height: 40px;
-  --slice-side-menu-pad-x: 10px;
+  --slice-side-menu-border-width: var(--slice-border-width, var(--slice-border, 1px));
+  --slice-side-menu-border: var(--slice-border-color, var(--slice-border-raised, var(--primary-color-shade)));
+  --slice-side-menu-row-height: var(--slice-control-height-md, 2.5rem);
+  --slice-side-menu-pad-x: var(--slice-control-px-md, 0.75rem);
   --slice-side-menu-indent: 16px;
-  --slice-side-menu-radius: 8px;
-  --slice-side-menu-font-size: 0.92rem;
+  --slice-side-menu-depth: 0;
+  --slice-side-menu-radius: var(--slice-radius-md, var(--border-radius-slice, 8px));
+  --slice-side-menu-font-family: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-side-menu-font-size: var(--slice-control-font-md, 0.875rem);
   --slice-side-menu-gap: 2px;
+  --slice-side-menu-z: var(--slice-z-fixed, 200);
 
   display: block;
   min-width: 0;
+  backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
+  -webkit-backdrop-filter: var(--slice-overlay-blur, var(--slice-surface-blur, none));
   color: var(--slice-side-menu-text);
-  font-family: inherit;
+  font-family: var(--slice-side-menu-font-family);
   font-size: var(--slice-side-menu-font-size);
 }
 
@@ -26,16 +34,16 @@ slice-side-menu[hidden] {
 }
 
 slice-side-menu[data-size='sm'] {
-  --slice-side-menu-row-height: 32px;
-  --slice-side-menu-pad-x: 8px;
-  --slice-side-menu-font-size: 0.85rem;
+  --slice-side-menu-row-height: var(--slice-control-height-sm, 2rem);
+  --slice-side-menu-pad-x: var(--slice-control-px-sm, 0.625rem);
+  --slice-side-menu-font-size: var(--slice-control-font-sm, 0.8125rem);
   --slice-side-menu-indent: 14px;
 }
 
 slice-side-menu[data-size='lg'] {
-  --slice-side-menu-row-height: 48px;
-  --slice-side-menu-pad-x: 12px;
-  --slice-side-menu-font-size: 1rem;
+  --slice-side-menu-row-height: var(--slice-control-height-lg, 3rem);
+  --slice-side-menu-pad-x: var(--slice-control-px-lg, 1rem);
+  --slice-side-menu-font-size: var(--slice-control-font-lg, 1rem);
   --slice-side-menu-indent: 18px;
 }
 
@@ -53,7 +61,7 @@ slice-side-menu .slice-side-menu__header {
   min-height: var(--slice-side-menu-row-height);
   margin-bottom: 4px;
   padding-bottom: 4px;
-  border-bottom: 1px solid var(--slice-side-menu-border);
+  border-bottom: var(--slice-side-menu-border-width) solid var(--slice-side-menu-border);
 }
 
 slice-side-menu .slice-side-menu__header[hidden] {
@@ -62,7 +70,7 @@ slice-side-menu .slice-side-menu__header[hidden] {
 
 slice-side-menu .slice-side-menu__title {
   padding-inline: var(--slice-side-menu-pad-x);
-  font-weight: 700;
+  font-weight: var(--slice-font-weight-bold, 700);
   font-size: 0.8em;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -72,7 +80,7 @@ slice-side-menu .slice-side-menu__title {
 slice-side-menu .slice-side-menu__back {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--slice-control-gap-sm, 0.375rem);
   width: 100%;
   min-height: var(--slice-side-menu-row-height);
   padding: 0 var(--slice-side-menu-pad-x) 0 4px;
@@ -81,9 +89,10 @@ slice-side-menu .slice-side-menu__back {
   background: none;
   color: var(--slice-side-menu-text);
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--slice-font-weight-bold, 700);
   text-align: start;
   cursor: pointer;
+  transition: background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-side-menu .slice-side-menu__back:hover {
@@ -146,12 +155,12 @@ slice-side-menu .slice-side-menu__row {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--slice-control-gap-lg, 0.625rem);
   box-sizing: border-box;
   width: 100%;
   min-height: var(--slice-side-menu-row-height);
   padding-block: 6px;
-  padding-inline: calc(var(--slice-side-menu-pad-x) + var(--slice-side-menu-depth, 0) * var(--slice-side-menu-indent)) var(--slice-side-menu-pad-x);
+  padding-inline: calc(var(--slice-side-menu-pad-x) + var(--slice-side-menu-depth) * var(--slice-side-menu-indent)) var(--slice-side-menu-pad-x);
   border: 0;
   border-radius: var(--slice-side-menu-radius);
   background: none;
@@ -161,7 +170,9 @@ slice-side-menu .slice-side-menu__row {
   text-align: start;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-side-menu .slice-side-menu__row:hover {
@@ -172,13 +183,13 @@ slice-side-menu .slice-side-menu__row:focus-visible,
 slice-side-menu .slice-side-menu__toggle:focus-visible,
 slice-side-menu .slice-side-menu__back:focus-visible,
 slice-side-menu .slice-side-menu__retry:focus-visible {
-  outline: 2px solid var(--slice-side-menu-accent);
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--slice-side-menu-accent));
   outline-offset: -2px;
 }
 
 slice-side-menu .slice-side-menu__row:disabled,
 slice-side-menu .slice-side-menu__row[aria-disabled='true'] {
-  opacity: 0.45;
+  opacity: var(--slice-disabled-opacity, 0.55);
   cursor: not-allowed;
   background: none;
 }
@@ -189,7 +200,7 @@ slice-side-menu .slice-side-menu__row.is-danger {
 
 slice-side-menu .slice-side-menu__row[data-overview] {
   color: var(--slice-side-menu-accent);
-  font-weight: 600;
+  font-weight: var(--slice-font-weight-semibold, 600);
 }
 
 slice-side-menu .slice-side-menu__icon,
@@ -237,7 +248,7 @@ slice-side-menu .slice-side-menu__badge {
 
 slice-side-menu .slice-side-menu__chevron {
   color: var(--slice-side-menu-muted);
-  transition: transform 0.2s ease;
+  transition: transform var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-side-menu[data-mode='tree'] .slice-side-menu__item.is-open > .slice-side-menu__row .slice-side-menu__chevron,
@@ -269,6 +280,7 @@ slice-side-menu .slice-side-menu__toggle {
   background: none;
   color: inherit;
   cursor: pointer;
+  transition: background-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
 slice-side-menu .slice-side-menu__toggle:hover {
@@ -281,7 +293,7 @@ slice-side-menu .slice-side-menu__toggle:hover {
 slice-side-menu .slice-side-menu__row.is-current {
   background: color-mix(in srgb, var(--slice-side-menu-accent) 13%, transparent);
   color: var(--slice-side-menu-accent);
-  font-weight: 600;
+  font-weight: var(--slice-font-weight-semibold, 600);
 }
 
 slice-side-menu .slice-side-menu__row.is-current .slice-side-menu__icon {
@@ -305,7 +317,7 @@ slice-side-menu[data-variant='ghost'] .slice-side-menu__row.is-current::before {
   inset-block: 8px;
   inset-inline-start: 0;
   width: 3px;
-  border-radius: 3px;
+  border-radius: var(--slice-radius-full, 9999px);
   background: var(--slice-side-menu-accent);
 }
 
@@ -321,16 +333,16 @@ slice-side-menu .slice-side-menu__row.has-current .slice-side-menu__icon {
 /* ── Groups and separators ──────────────────────────────────────── */
 
 slice-side-menu .slice-side-menu__group-label {
-  padding: 12px var(--slice-side-menu-pad-x) 4px calc(var(--slice-side-menu-pad-x) + var(--slice-side-menu-depth, 0) * var(--slice-side-menu-indent));
+  padding: 12px var(--slice-side-menu-pad-x) 4px calc(var(--slice-side-menu-pad-x) + var(--slice-side-menu-depth) * var(--slice-side-menu-indent));
   font-size: 0.75em;
-  font-weight: 700;
+  font-weight: var(--slice-font-weight-bold, 700);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--slice-side-menu-muted);
 }
 
 slice-side-menu .slice-side-menu__separator {
-  height: 1px;
+  height: var(--slice-side-menu-border-width);
   margin: 6px var(--slice-side-menu-pad-x);
   background: var(--slice-side-menu-border);
 }
@@ -341,9 +353,9 @@ slice-side-menu .slice-side-menu__status {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--slice-control-gap-md, 0.5rem);
   min-height: var(--slice-side-menu-row-height);
-  padding-inline: calc(var(--slice-side-menu-pad-x) + var(--slice-side-menu-depth, 0) * var(--slice-side-menu-indent)) var(--slice-side-menu-pad-x);
+  padding-inline: calc(var(--slice-side-menu-pad-x) + var(--slice-side-menu-depth) * var(--slice-side-menu-indent)) var(--slice-side-menu-pad-x);
   color: var(--slice-side-menu-muted);
   font-size: 0.9em;
 }
@@ -354,8 +366,8 @@ slice-side-menu .slice-side-menu__status.is-error {
 
 slice-side-menu .slice-side-menu__retry {
   padding: 2px 8px;
-  border: 1px solid currentColor;
-  border-radius: 6px;
+  border: var(--slice-side-menu-border-width) solid currentColor;
+  border-radius: var(--slice-radius-sm, 6px);
   background: none;
   color: inherit;
   font: inherit;
@@ -367,7 +379,7 @@ slice-side-menu .slice-side-menu__spinner {
   height: 14px;
   border: 2px solid color-mix(in srgb, var(--slice-side-menu-accent) 25%, transparent);
   border-top-color: var(--slice-side-menu-accent);
-  border-radius: 50%;
+  border-radius: var(--slice-radius-full, 9999px);
   animation: slice-side-menu-spin 0.8s linear infinite;
 }
 
@@ -386,6 +398,8 @@ slice-side-menu .slice-side-menu__live {
 
 @media (prefers-reduced-motion: reduce) {
   slice-side-menu .slice-side-menu__row,
+  slice-side-menu .slice-side-menu__back,
+  slice-side-menu .slice-side-menu__toggle,
   slice-side-menu .slice-side-menu__chevron {
     transition: none;
   }

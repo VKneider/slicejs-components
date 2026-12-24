@@ -21,6 +21,7 @@ export default class NotFound extends HTMLElement {
    constructor(props) {
       super();
       slice.attachTemplate(this);
+      this._homeBtn = null;
 
       slice.controller.setComponentProps(this, props);
    }
@@ -36,7 +37,15 @@ export default class NotFound extends HTMLElement {
             customColor: { background: 'var(--primary-color-contrast)', text: 'var(--primary-color)' },
             onClick: () => slice.router.navigate('/'),
          });
+         this._homeBtn = homeBtn;
          container.appendChild(homeBtn);
+      }
+   }
+
+   beforeDestroy() {
+      if (this._homeBtn) {
+         slice.controller.destroyComponent(this._homeBtn);
+         this._homeBtn = null;
       }
    }
 }

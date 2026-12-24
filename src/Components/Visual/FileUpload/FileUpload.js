@@ -1,4 +1,4 @@
-import { applySize, SIZE_VALUES } from '../../shared/props.js';
+import { applySize } from '../../shared/props.js';
 import { fieldId } from '../../shared/validation/fieldRules.js';
 import { texts } from '../../shared/text/texts.js';
 
@@ -160,13 +160,13 @@ export default class FileUpload extends HTMLElement {
       list: { type: 'boolean', default: true },
       preview: { type: 'boolean', default: true },
       paste: { type: 'boolean', default: true },
-      variant: { type: 'string', default: 'dropzone', allowedValues: VARIANTS },
-      size: { type: 'string', default: 'md', allowedValues: SIZE_VALUES },
+      variant: { type: 'string', default: 'dropzone', allowedValues: ['dropzone', 'compact'] },
+      size: { type: 'string', default: 'md', allowedValues: ['sm', 'md', 'lg'] },
       // upload(file, { signal, onProgress }) => Promise<result>
       upload: { type: 'function', default: null },
       autoUpload: { type: 'boolean', default: true },
       concurrency: { type: 'number', default: 3 },
-      validateOn: { type: 'string', default: 'change', allowedValues: VALIDATE_ON },
+      validateOn: { type: 'string', default: 'change', allowedValues: ['change', 'manual'] },
       messages: { type: 'object', default: null },
       texts: { type: 'object', default: null },
       onFiles: { type: 'function', default: null },

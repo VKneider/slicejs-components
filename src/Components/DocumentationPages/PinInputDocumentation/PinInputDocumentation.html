@@ -1,0 +1,36 @@
+<div class="documentation-content pininputdocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="pininput">
+    <span class="doc-title-text">PinInput</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>PinInput</code> captures fixed-length codes across individual character slots: 6-digit 2FA tokens, 4-digit PINs, alphanumeric invite codes, hex keys or grouped license keys (<code>ABCD-EF12-3456</code>).</p>
+<p>Each slot is a native <code>&lt;input&gt;</code> inside a <code>&lt;fieldset role="group"&gt;</code>, paired with a single hidden input so native <code>&lt;form&gt;</code> submissions and <span data-inline-link="0"></span> read one clean string in <code>value</code>. Pasting a formatted code (<code>482-910</code> or <code>ab12 cd34</code>) strips separators automatically, and pressing <code>Ctrl+C</code>/<code>Cmd+C</code> (or clicking the optional <code>copyable</code> button) copies the full code rather than a single slot.</p>
+<h3 id="when-to-use-it">When to use it</h3>
+<ul><li><strong>Two-factor authentication and SMS/email OTPs</strong> (<code>length: 6</code>, <code>type: 'numeric'</code>, <code>otp: true</code>).</li><li><strong>PINs and masked security codes</strong> (<code>length: 4</code>, <code>mask: true</code>).</li><li><strong>Alphanumeric invite, voucher, recovery or license codes</strong> (<code>type: 'alphanumeric'</code>, <code>groups: [4, 4]</code>, <code>caseTransform: 'upper'</code>, <code>copyable: true</code>).</li><li><strong>Custom-charset tokens</strong> (<code>type: 'hex'</code> or a custom single-character <code>pattern</code>).</li></ul>
+<h3 id="when-not-to-use-it">When not to use it</h3>
+<ul><li><strong>Free-form text, emails or passwords of arbitrary length</strong>: use <span data-inline-link="1"></span>.</li><li><strong>Long multi-line keys or certificates (PEM, SSH keys)</strong>: use <span data-inline-link="2"></span>.</li><li><strong>Choosing from a predefined list of codes</strong>: use <span data-inline-link="3"></span>.</li></ul>
+<h2 id="core-behavior">Core Behavior</h2>
+<ul><li><strong>Variable length and grouping</strong>: <code>length</code> supports 1 to 16 slots (default <code>6</code>). Pass <code>groups</code> (such as <code>[3, 3]</code> or <code>[4, 4, 4]</code>) and <code>separator</code> (default <code>'-'</code>) to insert visual separators between groups without polluting <code>value</code>.</li><li><strong>Character modes</strong>: <code>type</code> accepts <code>'numeric'</code> (default), <code>'alphanumeric'</code>, <code>'alpha'</code>, <code>'hex'</code> or <code>'any'</code>. For custom rules, pass a single-character regex in <code>pattern</code> (e.g. <code>'^[A-F0-9]$'</code>). Combine with <code>caseTransform</code> (<code>'none'</code>, <code>'upper'</code>, <code>'lower'</code>) to normalize input automatically.</li><li><strong>Smart paste &amp; OTP autofill</strong>: pasting strips spaces and separators, filters disallowed characters, and distributes characters across slots (a full-length paste fills from slot 0 even if another slot was focused). When <code>otp</code> is <code>true</code> (default), slot 0 carries <code>autocomplete="one-time-code"</code> for browser/SMS autofill.</li><li><strong>Full-code copy &amp; clear</strong>: <code>Ctrl+C</code> / <code>Cmd+C</code> on any slot copies the full <code>value</code> (disabled automatically when <code>mask</code> is <code>true</code> unless <code>copyable</code> is also set). Enable <code>copyable</code> or <code>clearable</code> to show inline action buttons, or call <code>copy()</code> and <code>clear()</code> imperatively.</li><li><strong>Events</strong>: <code>onChange(value, { complete, chars })</code> fires on every user edit, <code>onComplete(value)</code> fires once when every slot is filled, and <code>onCopy(value)</code> fires when copied. A bubbling <code>change</code> event notifies <span data-inline-link="4"></span>.</li><li><strong>Validation</strong>: inside <span data-inline-link="5"></span>, <code>required: true</code> blocks both empty and partially filled codes via <code>validationMessage</code>. Standalone, use <code>help</code> and <code>error</code> (rendered with <code>role="alert"</code>).</li><li><strong>Built-in translations</strong>: slot labels, button captions and live announcements ship in English and Spanish under <code>slice.pinInput.*</code> and can be overridden via <code>texts</code>.</li></ul>
+<h3 id="keyboard">Keyboard</h3>
+<ul><li><strong>Typing</strong> fills the focused slot and advances to the next slot; disallowed characters are ignored.</li><li><strong>Backspace</strong> clears the current slot, or moves to the previous slot and clears it when the current slot is already empty.</li><li><strong>Delete</strong> clears the current slot in place.</li><li><strong>ArrowLeft / ArrowRight</strong> (RTL-aware), <strong>Home</strong> and <strong>End</strong> move focus across slots.</li><li><strong>Ctrl+C / Cmd+C</strong> copies the full code; <strong>Ctrl+V / Cmd+V</strong> pastes and distributes across slots.</li></ul>
+<h2 id="looks">Looks</h2>
+<ul><li><code>size</code>: <code>'sm'</code>, <code>'md'</code> (default) or <code>'lg'</code>.</li><li><code>variant</code>: <code>'outlined'</code> (default), <code>'filled'</code> or <code>'ghost'</code> (underline style).</li><li>CSS variables: <code>--slice-pin-slot-width</code>, <code>--slice-pin-slot-height</code>, <code>--slice-pin-font-size</code>, <code>--slice-pin-gap</code>, <code>--slice-pin-radius</code>, <code>--slice-pin-border</code>, <code>--slice-pin-bg</code>, <code>--slice-pin-accent</code>, <code>--slice-pin-danger</code>, <code>--slice-pin-success</code>.</li></ul>
+<h2 id="live-preview">Live Preview</h2>
+<div class="component-block" data-block-id="doc-block-1"></div>
+<h2 id="examples">Examples</h2>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<div class="script-block" data-block-id="doc-block-3"></div>
+<div class="script-block" data-block-id="doc-block-4"></div>
+<h2 id="best-practices">Best Practices</h2>
+<div class="callout-block" data-block-id="doc-block-5"></div>
+<p>Use <code>groups</code> (<code>[3, 3]</code> or <code>[4, 4]</code>) for codes of 6 or more characters—chunking reduces transcription errors while keeping <code>value</code> clean and unformatted.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<div class="callout-block" data-block-id="doc-block-6"></div>
+<div class="compare-block" data-block-id="doc-block-7"></div>
+<div class="related-block" data-block-id="doc-block-8"></div>
+<div class="component-block" data-block-id="doc-block-9"></div>
+</div>

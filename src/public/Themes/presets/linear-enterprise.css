@@ -1,0 +1,185 @@
+/* ============================================================================
+   Slice.js Reskin Preset: Linear Enterprise (Compact Dark Slate SaaS)
+   Generated with ui-ux-pro-max (Minimalism & Enterprise Dashboard — Fira pairing).
+   100% pure CSS tokens — compact 0.875 density, layered dark slate, crisp indigo.
+   ============================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Tier 1 — Deep slate hierarchy + indigo primary + run emerald */
+  --font-primary-color: #f8fafc;
+  --font-secondary-color: #94a3b8;
+
+  --primary-color: #6366f1;
+  --primary-color-rgb: 99, 102, 241;
+  --primary-background-color: #0b1120;
+  --primary-color-contrast: #ffffff;
+  --primary-color-shade: #4f46e5;
+
+  --secondary-color: #22c55e;
+  --secondary-color-rgb: 34, 197, 94;
+  --secondary-background-color: #162032;
+  --secondary-color-contrast: #052e16;
+
+  --tertiary-background-color: #1e293b;
+
+  --success-color: #22c55e;
+  --success-contrast: #052e16;
+  --info-color: #38bdf8;
+  --info-contrast: #082f49;
+  --warning-color: #f59e0b;
+  --warning-contrast: #1c1917;
+  --danger-color: #ef4444;
+  --danger-contrast: #ffffff;
+
+  --medium-color: #64748b;
+  --medium-contrast: #ffffff;
+  --disabled-color: #475569;
+
+  --primary-color-readable: #a5b4fc;
+  --success-color-readable: #4ade80;
+  --warning-color-readable: #fbbf24;
+  --danger-color-readable: #f87171;
+  --info-color-readable: #7dd3fc;
+
+  /* Layered slate surfaces */
+  --slice-surface: var(--primary-background-color);
+  --slice-surface-raised: #111827;
+  --slice-surface-subtle: #162032;
+  --slice-scrim: rgb(2 6 23 / 0.75);
+  --slice-surface-blur: none;
+
+  --slice-border: 1px;
+  --slice-border-width: 1px;
+  --slice-border-raised: rgb(148 163 184 / 0.20);
+  --slice-border-color: rgb(148 163 184 / 0.20);
+  --slice-border-color-strong: rgb(148 163 184 / 0.38);
+  --slice-border-color-subtle: rgb(148 163 184 / 0.12);
+
+  /* Tight precision radii */
+  --border-radius-slice: 6px;
+  --slice-radius-xs: 3px;
+  --slice-radius-sm: 4px;
+  --slice-radius-md: 6px;
+  --slice-radius-lg: 8px;
+  --slice-radius-xl: 12px;
+  --slice-radius-full: 9999px;
+
+  /* Deep subtle dark elevation */
+  --slice-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.45);
+  --slice-shadow-sm: 0 2px 6px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --slice-shadow-md: 0 8px 24px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(148 163 184 / 0.15);
+  --slice-shadow-lg: 0 18px 48px rgb(0 0 0 / 0.72), 0 0 0 1px rgb(148 163 184 / 0.20);
+  --card-shadow: var(--slice-shadow-sm);
+
+  /* Compact enterprise density (28 / 35 / 42px controls) */
+  --slice-density: 0.875;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.5rem;
+  --slice-control-px-md: 0.6875rem;
+  --slice-control-px-lg: 0.875rem;
+  --slice-control-gap-sm: 0.3125rem;
+  --slice-control-gap-md: 0.4375rem;
+  --slice-control-gap-lg: 0.5625rem;
+  --slice-control-font-sm: 0.75rem;
+  --slice-control-font-md: 0.8125rem;
+  --slice-control-font-lg: 0.9375rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2rem;
+
+  --slice-gutter: clamp(0.625rem, 1.5vw, 1.25rem);
+  --slice-surface-pad-sm: 0.625rem;
+  --slice-surface-pad-md: 0.875rem;
+  --slice-surface-pad-lg: 1.25rem;
+
+  /* Typography — Fira Sans UI + Fira Code display/mono */
+  --font-family: "Fira Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --slice-font-sans: var(--font-family);
+  --slice-font-display: "Fira Sans", sans-serif;
+  --slice-font-mono: "Fira Code", ui-monospace, Consolas, monospace;
+  --slice-text-xs: 0.72rem;
+  --slice-text-sm: 0.78rem;
+  --slice-text-md: 0.84rem;
+  --slice-text-lg: 0.95rem;
+  --slice-text-heading: clamp(1rem, 0.94rem + 0.3vw, 1.2rem);
+  --slice-font-weight-medium: 500;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+
+  /* Focus & states */
+  --slice-focus-ring-color: #818cf8;
+  --slice-focus-ring-width: 2px;
+  --slice-focus-ring-offset: 2px;
+  --slice-focus-shadow: 0 0 0 3px rgb(99 102 241 / 0.30);
+  --slice-disabled-opacity: 0.48;
+
+  /* Snappy tool motion */
+  --slice-duration-fast: 100ms;
+  --slice-duration-base: 160ms;
+  --slice-duration-slow: 240ms;
+  --slice-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+
+  /* Tier 2 — Family skinning */
+  --slice-field-bg: #0f172a;
+  --slice-field-border-color: rgb(148 163 184 / 0.25);
+  --slice-field-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35);
+
+  --slice-action-border-color: rgb(255 255 255 / 0.12);
+  --slice-action-shadow: 0 1px 2px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.14);
+  --slice-action-shadow-hover: 0 2px 6px rgb(99 102 241 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.2);
+  --slice-action-shadow-active: inset 0 1px 2px rgb(0 0 0 / 0.4);
+  --slice-action-hover-transform: none;
+  --slice-action-active-transform: translateY(1px);
+  --slice-action-ripple-display: none;
+
+  --slice-overlay-bg: #111827;
+  --slice-overlay-border-color: rgb(148 163 184 / 0.24);
+}
+
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+[data-slice-density="compact"] { --slice-density: 0.875; }
+[data-slice-density="comfortable"] { --slice-density: 1.1; }
+
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.75rem;
+    --slice-control-px-md: 0.875rem;
+    --slice-control-px-lg: 1.125rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 0.875rem;
+    --slice-surface-pad-lg: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
+}

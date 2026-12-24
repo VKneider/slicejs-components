@@ -188,4 +188,40 @@ test.describe('Lightbox', () => {
       await expect(c.component.getByRole('button', { name: 'Siguiente' })).toBeVisible();
       await expect(c.locator('.slice-lightbox__count')).toHaveText('1 de 3');
    });
+
+   test('single-image lightbox centers the figure and image in the viewport', async ({ mount, page }) => {
+      const c = await mount('Lightbox', { items: [ITEMS[0]] });
+      await c.component.evaluate((el) => el.open(0));
+      await expect(dialog(c)).toBeVisible();
+      const box = await c.locator('.slice-lightbox__img').boundingBox();
+      const vp = page.viewportSize();
+      expect(box).not.toBeNull();
+      const imgCenterX = box.x + box.width / 2;
+      expect(Math.abs(imgCenterX - vp.width / 2)).toBeLessThan(12);
+      expect(box.width).toBeGreaterThan(300);
+   });
+
+   test('attach() reads src, alt, and caption natively from slice-image elements', async ({ mount, page }) => {
+      const c = await mount('Lightbox', {});
+      await page.evaluate(async (items) => {
+         const wrap = document.createElement('div');
+         wrap.id = 'slice-img-gallery';
+         for (const item of items) {
+            const img = await slice.build('Image', {
+               src: item.src,
+               alt: item.alt,
+               caption: item.caption || '',
+               preset: 'card',
+            });
+            wrap.appendChild(img);
+         }
+         document.querySelector('[data-test-root]').appendChild(wrap);
+         document.querySelector('slice-lightbox').attach(wrap, { selector: 'slice-image' });
+      }, ITEMS);
+
+      await page.locator('#slice-img-gallery slice-image').nth(1).click();
+      await expect(dialog(c)).toBeVisible();
+      await expect(c.locator('.slice-lightbox__count')).toHaveText('2 / 3');
+      await expect(c.locator('.slice-lightbox__caption')).toHaveText('Description 2');
+   });
 });

@@ -1,0 +1,150 @@
+/* ============================================================================
+   Slice.js Reskin Preset: Neumorphism Soft (light mode)
+   Category: industry | Structural style: neumorphism
+   Extruded monochromatic Soft UI with recessed fields & tactile pillows
+   100% pure CSS tokens — drop into Themes/ and reference in sliceConfig.json.
+   ============================================================================ */
+:root {
+  --font-primary-color: #1e293b;
+  --font-secondary-color: #475569;
+  --primary-color: #4f46e5;
+  --primary-color-rgb: 79, 70, 229;
+  --primary-background-color: #e4eaf2;
+  --primary-color-contrast: #ffffff;
+  --primary-color-shade: #4338ca;
+  --secondary-color: #0284c7;
+  --secondary-color-rgb: 2, 132, 199;
+  --secondary-background-color: #dce4ef;
+  --secondary-color-contrast: #ffffff;
+  --tertiary-background-color: #d5dfec;
+  --success-color: #059669;
+  --success-contrast: #000000;
+  --info-color: #60a5fa;
+  --info-contrast: #0b1f3a;
+  --warning-color: #d97706;
+  --warning-contrast: #000000;
+  --danger-color: #dc2626;
+  --danger-contrast: #ffffff;
+  --medium-color: #64748b;
+  --medium-contrast: #ffffff;
+  --disabled-color: #b6c2d4;
+  --primary-color-readable: #3730a3;
+  --success-color-readable: #047857;
+  --warning-color-readable: #92400e;
+  --danger-color-readable: #b91c1c;
+  --info-color-readable: color-mix(in srgb, var(--info-color) 64%, #000);
+  --slice-surface: var(--primary-background-color);
+  --slice-surface-raised: #e4eaf2;
+  --slice-surface-subtle: #dde5ef;
+  --slice-scrim: rgb(10 6 20 / 0.5);
+  --slice-surface-blur: none;
+  --slice-border-width: 1px;
+  --slice-border-raised: rgba(var(--primary-color-rgb), 0.16);
+  --slice-border-color: rgb(255 255 255 / 0.55);
+  --slice-border-color-strong: rgb(148 163 184 / 0.38);
+  --slice-border-color-subtle: color-mix(in srgb, var(--font-primary-color) 10%, transparent);
+  --slice-radius-xs: 8px;
+  --slice-radius-sm: 12px;
+  --slice-radius-md: 16px;
+  --slice-radius-lg: 20px;
+  --slice-radius-xl: 26px;
+  --slice-radius-full: 9999px;
+  --slice-shadow-xs: 3px 3px 6px rgb(163 177 198 / 0.45), -3px -3px 6px rgb(255 255 255 / 0.85);
+  --slice-shadow-sm: 6px 6px 12px rgb(163 177 198 / 0.52), -6px -6px 12px rgb(255 255 255 / 0.90);
+  --slice-shadow-md: 10px 10px 20px rgb(163 177 198 / 0.56), -10px -10px 20px rgb(255 255 255 / 0.92);
+  --slice-shadow-lg: 14px 14px 28px rgb(163 177 198 / 0.62), -14px -14px 28px rgb(255 255 255 / 0.94);
+  --card-shadow: var(--slice-shadow-sm);
+  --slice-density: 1.04;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.625rem;
+  --slice-control-px-md: 0.75rem;
+  --slice-control-px-lg: 1rem;
+  --slice-control-gap-sm: 0.375rem;
+  --slice-control-gap-md: 0.5rem;
+  --slice-control-gap-lg: 0.625rem;
+  --slice-control-font-sm: 0.8125rem;
+  --slice-control-font-md: 0.875rem;
+  --slice-control-font-lg: 1rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2rem;
+  --slice-gutter: clamp(0.75rem, 2vw, 1.5rem);
+  --slice-surface-pad-sm: 0.75rem;
+  --slice-surface-pad-md: 1rem;
+  --slice-surface-pad-lg: 1.5rem;
+  --slice-font-sans: var(--font-family, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --slice-font-display: var(--slice-font-sans);
+  --slice-font-mono: var(--font-family-code, ui-monospace, "Cascadia Code", Consolas, monospace);
+  --slice-text-xs: 0.75rem;
+  --slice-text-sm: 0.8125rem;
+  --slice-text-md: 0.875rem;
+  --slice-text-lg: 1rem;
+  --slice-text-heading: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --slice-font-weight-medium: 500;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+  --slice-focus-ring-color: var(--primary-color);
+  --slice-focus-ring-width: 2px;
+  --slice-focus-ring-offset: 2px;
+  --slice-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--slice-focus-ring-color) 22%, transparent);
+  --slice-disabled-opacity: 0.55;
+  --slice-duration-fast: 120ms;
+  --slice-duration-base: 200ms;
+  --slice-duration-slow: 300ms;
+  --slice-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+  --slice-field-shadow: inset 4px 4px 8px rgb(163 177 198 / 0.46), inset -4px -4px 8px rgb(255 255 255 / 0.85);
+  --slice-action-border-color: rgb(255 255 255 / 0.40);
+  --slice-action-shadow: 5px 5px 10px rgb(163 177 198 / 0.50), -5px -5px 10px rgb(255 255 255 / 0.85);
+  --slice-action-shadow-hover: 7px 7px 14px rgb(163 177 198 / 0.56), -7px -7px 14px rgb(255 255 255 / 0.92);
+  --slice-action-shadow-active: inset 4px 4px 8px rgb(15 23 42 / 0.18), inset -3px -3px 6px rgb(255 255 255 / 0.35);
+  --slice-action-hover-transform: translateY(-1px);
+  --slice-action-active-transform: scale(0.985);
+  --slice-action-ripple-display: none;
+  --slice-action-radius: 14px;
+  --slice-field-bg: #e4eaf2;
+}
+
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+[data-slice-density="compact"] { --slice-density: 0.875; }
+[data-slice-density="comfortable"] { --slice-density: 1.1; }
+
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.75rem;
+    --slice-control-px-md: 0.875rem;
+    --slice-control-px-lg: 1.125rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 0.875rem;
+    --slice-surface-pad-lg: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
+}

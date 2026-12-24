@@ -1,0 +1,150 @@
+/* ============================================================================
+   Slice.js Reskin Preset: Duolingo Playful (light mode)
+   Category: production | Structural style: gamified-3d
+   Gamified 3D keycap buttons, feather green & bouncy tactile feedback
+   100% pure CSS tokens — drop into Themes/ and reference in sliceConfig.json.
+   ============================================================================ */
+:root {
+  --font-primary-color: #3c3c3c;
+  --font-secondary-color: #777777;
+  --primary-color: #58cc02;
+  --primary-color-rgb: 88, 204, 2;
+  --primary-background-color: #ffffff;
+  --primary-color-contrast: #ffffff;
+  --primary-color-shade: #46a302;
+  --secondary-color: #1cb0f6;
+  --secondary-color-rgb: 28, 176, 246;
+  --secondary-background-color: #f7f7f7;
+  --secondary-color-contrast: #ffffff;
+  --tertiary-background-color: #f0f5eb;
+  --success-color: #58cc02;
+  --success-contrast: #000000;
+  --info-color: #60a5fa;
+  --info-contrast: #0b1f3a;
+  --warning-color: #ffc800;
+  --warning-contrast: #000000;
+  --danger-color: #ff4b4b;
+  --danger-contrast: #000000;
+  --medium-color: #8c8c8c;
+  --medium-contrast: #000000;
+  --disabled-color: #e5e5e5;
+  --primary-color-readable: #3b8a00;
+  --success-color-readable: #3b8a00;
+  --warning-color-readable: #997000;
+  --danger-color-readable: #c92a2a;
+  --info-color-readable: color-mix(in srgb, var(--info-color) 64%, #000);
+  --slice-surface: var(--primary-background-color);
+  --slice-surface-raised: #ffffff;
+  --slice-surface-subtle: #f7f7f7;
+  --slice-scrim: rgb(10 6 20 / 0.5);
+  --slice-surface-blur: none;
+  --slice-border-width: 2px;
+  --slice-border-raised: rgba(var(--primary-color-rgb), 0.16);
+  --slice-border-color: #e5e5e5;
+  --slice-border-color-strong: #cecece;
+  --slice-border-color-subtle: color-mix(in srgb, var(--font-primary-color) 10%, transparent);
+  --slice-radius-xs: 8px;
+  --slice-radius-sm: 10px;
+  --slice-radius-md: 14px;
+  --slice-radius-lg: 18px;
+  --slice-radius-xl: 22px;
+  --slice-radius-full: 9999px;
+  --slice-shadow-xs: 0 2px 0 color-mix(in srgb, var(--font-primary-color) 16%, transparent);
+  --slice-shadow-sm: 0 4px 0 color-mix(in srgb, var(--font-primary-color) 16%, transparent);
+  --slice-shadow-md: 0 5px 0 color-mix(in srgb, var(--font-primary-color) 18%, transparent);
+  --slice-shadow-lg: 0 8px 0 color-mix(in srgb, var(--font-primary-color) 18%, transparent);
+  --card-shadow: var(--slice-shadow-sm);
+  --slice-density: 1.05;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.625rem;
+  --slice-control-px-md: 0.75rem;
+  --slice-control-px-lg: 1rem;
+  --slice-control-gap-sm: 0.375rem;
+  --slice-control-gap-md: 0.5rem;
+  --slice-control-gap-lg: 0.625rem;
+  --slice-control-font-sm: 0.8125rem;
+  --slice-control-font-md: 0.875rem;
+  --slice-control-font-lg: 1rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2rem;
+  --slice-gutter: clamp(0.75rem, 2vw, 1.5rem);
+  --slice-surface-pad-sm: 0.75rem;
+  --slice-surface-pad-md: 1rem;
+  --slice-surface-pad-lg: 1.5rem;
+  --slice-font-sans: var(--font-family, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --slice-font-display: var(--slice-font-sans);
+  --slice-font-mono: var(--font-family-code, ui-monospace, "Cascadia Code", Consolas, monospace);
+  --slice-text-xs: 0.75rem;
+  --slice-text-sm: 0.8125rem;
+  --slice-text-md: 0.875rem;
+  --slice-text-lg: 1rem;
+  --slice-text-heading: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --slice-font-weight-medium: 500;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+  --slice-focus-ring-color: var(--primary-color);
+  --slice-focus-ring-width: 2px;
+  --slice-focus-ring-offset: 2px;
+  --slice-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--slice-focus-ring-color) 22%, transparent);
+  --slice-disabled-opacity: 0.55;
+  --slice-duration-fast: 90ms;
+  --slice-duration-base: 200ms;
+  --slice-duration-slow: 300ms;
+  --slice-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+  --slice-field-shadow: none;
+  --slice-action-border-color: var(--primary-color-shade);
+  --slice-action-shadow: 0 4px 0 var(--primary-color-shade);
+  --slice-action-shadow-hover: 0 5px 0 var(--primary-color-shade);
+  --slice-action-shadow-active: 0 1px 0 var(--primary-color-shade);
+  --slice-action-hover-transform: translateY(-1px);
+  --slice-action-active-transform: translateY(3px);
+  --slice-action-ripple-display: none;
+  --slice-action-radius: 14px;
+  --slice-field-bg: #f7f7f7;
+}
+
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+[data-slice-density="compact"] { --slice-density: 0.875; }
+[data-slice-density="comfortable"] { --slice-density: 1.1; }
+
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.75rem;
+    --slice-control-px-md: 0.875rem;
+    --slice-control-px-lg: 1.125rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 0.875rem;
+    --slice-surface-pad-lg: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
+}

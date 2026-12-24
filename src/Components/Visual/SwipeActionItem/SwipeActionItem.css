@@ -1,0 +1,132 @@
+slice-swipe-action-item {
+   --slice-swipe-radius: var(--slice-radius-md, var(--border-radius-slice, 10px));
+   --slice-swipe-border-width: var(--slice-border-width, var(--slice-border, 1px));
+   --slice-swipe-border-color: var(--slice-border-color, var(--medium-color, #cbd5e1));
+   --slice-swipe-bg: var(--slice-surface-raised, var(--primary-background-color, #ffffff));
+   --slice-swipe-tray-bg: var(--slice-surface-subtle, var(--secondary-background-color, #f1f5f9));
+   --slice-swipe-shadow: var(--slice-shadow-xs, none);
+   --slice-swipe-pad-y: var(--slice-surface-pad-sm, 14px);
+   --slice-swipe-pad-x: var(--slice-surface-pad-md, 16px);
+   --slice-swipe-font-family: var(--slice-font-sans, var(--font-family, inherit));
+
+   display: block;
+   font-family: var(--slice-swipe-font-family);
+}
+
+.slice_swipe_item {
+   position: relative;
+   overflow: hidden;
+   border-radius: var(--slice-swipe-radius);
+   border: var(--slice-swipe-border-width) solid var(--slice-swipe-border-color);
+   background: var(--slice-swipe-tray-bg);
+   box-shadow: var(--slice-swipe-shadow);
+   backdrop-filter: var(--slice-surface-blur, none);
+   -webkit-backdrop-filter: var(--slice-surface-blur, none);
+   user-select: none;
+}
+
+.slice_swipe_item.is-disabled {
+   opacity: var(--slice-disabled-opacity, 0.6);
+   pointer-events: none;
+}
+
+.slice_swipe_actions {
+   position: absolute;
+   top: 0;
+   bottom: 0;
+   display: flex;
+   align-items: stretch;
+   z-index: 1;
+}
+
+.slice_swipe_actions_left {
+   left: 0;
+}
+
+.slice_swipe_actions_right {
+   right: 0;
+}
+
+.slice_swipe_action_btn {
+   border: none;
+   margin: 0;
+   padding: 0 var(--slice-control-px-sm, 12px);
+   min-width: 72px;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   font-family: inherit;
+   font-size: var(--slice-text-sm, 0.82rem);
+   font-weight: var(--slice-font-weight-semibold, 600);
+   cursor: pointer;
+   color: var(--primary-color-contrast, #ffffff);
+   background: var(--primary-color, #9333ea);
+   transition: filter var(--slice-duration-fast, 150ms) var(--slice-ease-standard, ease);
+}
+
+.slice_swipe_action_btn:hover {
+   filter: brightness(1.08);
+}
+
+.slice_swipe_action_btn:focus-visible {
+   outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color, #9333ea));
+   outline-offset: -2px;
+}
+
+.slice_swipe_action_btn[data-tone="success"] {
+   background: var(--success-color, #059669);
+   color: var(--success-contrast, #ffffff);
+}
+
+.slice_swipe_action_btn[data-tone="warning"] {
+   background: var(--warning-color, #d97706);
+   color: var(--warning-contrast, #111111);
+}
+
+.slice_swipe_action_btn[data-tone="danger"] {
+   background: var(--danger-color, #dc2626);
+   color: var(--danger-contrast, #ffffff);
+}
+
+.slice_swipe_action_btn[data-tone="neutral"] {
+   background: var(--medium-color, #64748b);
+   color: var(--medium-contrast, var(--font-primary-color, #ffffff));
+}
+
+.slice_swipe_surface {
+   position: relative;
+   z-index: 2;
+   background: var(--slice-swipe-bg);
+   color: var(--font-primary-color, #1a0b2e);
+   padding: var(--slice-swipe-pad-y) var(--slice-swipe-pad-x);
+   touch-action: pan-y;
+   cursor: grab;
+   transform: translateX(0);
+   transition: transform var(--slice-duration-base, 220ms) var(--slice-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
+   outline: none;
+}
+
+.slice_swipe_surface:focus-visible {
+   box-shadow: inset 0 0 0 var(--slice-focus-ring-width, 2px) var(--slice-focus-ring-color, var(--primary-color, #9333ea));
+}
+
+.slice_swipe_surface:active {
+   cursor: grabbing;
+}
+
+.slice_swipe_item.is-dragging .slice_swipe_surface {
+   transition: none;
+}
+
+@media (pointer: coarse) {
+   .slice_swipe_surface {
+      min-height: var(--slice-touch-target, 44px);
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .slice_swipe_surface,
+   .slice_swipe_action_btn {
+      transition: none;
+   }
+}

@@ -1,0 +1,215 @@
+/* ============================================================================
+   Slice.js Reskin Preset: Glassmorphism Dark (Apple Dark Liquid Glass)
+   Optional dark frosted-glass reskin variant — NOT applied to default themes.
+   100% pure CSS tokens: dark translucent frosted glass, crisp white specular
+   hairlines, deep midnight aurora backdrop, and luminous violet/cyan accents.
+   ============================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap");
+
+:root {
+  /* Tier 1 — Deep midnight indigo canvas + luminous violet & electric cyan */
+  --font-primary-color: #f8fafc;
+  --font-secondary-color: #94a3b8;
+
+  --primary-color: #a78bfa;
+  --primary-color-rgb: 167, 139, 250;
+  --primary-background-color: #080d1a;
+  --primary-color-contrast: #0f0720;
+  --primary-color-shade: #8b5cf6;
+
+  --secondary-color: #22d3ee;
+  --secondary-color-rgb: 34, 211, 238;
+  --secondary-background-color: #11192e;
+  --secondary-color-contrast: #041d29;
+
+  --tertiary-background-color: #162038;
+
+  --success-color: #34d399;
+  --success-contrast: #042016;
+  --info-color: #38bdf8;
+  --info-contrast: #041c2c;
+  --warning-color: #fbbf24;
+  --warning-contrast: #1f1402;
+  --danger-color: #fb7185;
+  --danger-contrast: #24050c;
+
+  --medium-color: #64748b;
+  --medium-contrast: #ffffff;
+  --disabled-color: #334155;
+
+  --primary-color-readable: #c4b5fd;
+  --success-color-readable: #6ee7b7;
+  --warning-color-readable: #fcd34d;
+  --danger-color-readable: #fda4af;
+  --info-color-readable: #7dd3fc;
+
+  /* Dark Liquid Glass translucent surfaces + real backdrop-filter refraction */
+  --slice-surface: rgb(15 23 42 / 0.56);
+  --slice-surface-raised: rgb(22 32 56 / 0.58);
+  --slice-surface-subtle: rgb(30 41 68 / 0.44);
+  --slice-scrim: rgb(2 6 23 / 0.76);
+  --slice-surface-blur: blur(18px) saturate(180%);
+
+  /* Specular dark-glass hairline rims */
+  --slice-border: 1px;
+  --slice-border-width: 1px;
+  --slice-border-raised: rgb(255 255 255 / 0.16);
+  --slice-border-color: rgb(255 255 255 / 0.15);
+  --slice-border-color-strong: rgb(167 139 250 / 0.42);
+  --slice-border-color-subtle: rgb(255 255 255 / 0.09);
+
+  /* Continuous Apple-inspired glass radii */
+  --border-radius-slice: 14px;
+  --slice-radius-xs: 8px;
+  --slice-radius-sm: 12px;
+  --slice-radius-md: 16px;
+  --slice-radius-lg: 22px;
+  --slice-radius-xl: 28px;
+  --slice-radius-full: 9999px;
+
+  /* Dark refractive glass depth: subtle top specular catchlight + deep shadow */
+  --slice-shadow-xs:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 2px 10px rgb(0 0 0 / 0.40);
+  --slice-shadow-sm:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(255 255 255 / 0.05),
+    0 8px 28px rgb(0 0 0 / 0.45);
+  --slice-shadow-md:
+    inset 0 1px 1px rgb(255 255 255 / 0.20),
+    inset 0 -1px 0 rgb(255 255 255 / 0.06),
+    0 14px 36px rgb(0 0 0 / 0.55);
+  --slice-shadow-lg:
+    inset 0 1px 1px rgb(255 255 255 / 0.24),
+    0 24px 64px rgb(0 0 0 / 0.70);
+  --card-shadow: var(--slice-shadow-md);
+
+  /* Comfortable glass rhythm */
+  --slice-density: 1.04;
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+  --slice-control-px-sm: 0.875rem;
+  --slice-control-px-md: 1.125rem;
+  --slice-control-px-lg: 1.375rem;
+  --slice-control-gap-sm: 0.4375rem;
+  --slice-control-gap-md: 0.5625rem;
+  --slice-control-gap-lg: 0.75rem;
+  --slice-control-font-sm: 0.8125rem;
+  --slice-control-font-md: 0.875rem;
+  --slice-control-font-lg: 1rem;
+  --slice-field-font-min: 0px;
+  --slice-touch-target: 2.25rem;
+
+  --slice-gutter: clamp(0.875rem, 2.2vw, 1.75rem);
+  --slice-surface-pad-sm: 0.875rem;
+  --slice-surface-pad-md: 1.25rem;
+  --slice-surface-pad-lg: 1.75rem;
+
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --slice-font-sans: var(--font-family);
+  --slice-font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  --slice-font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --slice-text-xs: 0.75rem;
+  --slice-text-sm: 0.8125rem;
+  --slice-text-md: 0.875rem;
+  --slice-text-lg: 1rem;
+  --slice-text-heading: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  --slice-font-weight-medium: 500;
+  --slice-font-weight-semibold: 600;
+  --slice-font-weight-bold: 700;
+
+  --slice-focus-ring-color: #a78bfa;
+  --slice-focus-ring-width: 2px;
+  --slice-focus-ring-offset: 2px;
+  --slice-focus-shadow: 0 0 0 4px rgb(167 139 250 / 0.28);
+  --slice-disabled-opacity: 0.45;
+
+  --slice-duration-fast: 140ms;
+  --slice-duration-base: 240ms;
+  --slice-duration-slow: 340ms;
+  --slice-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --slice-z-sticky: 100;
+  --slice-z-fixed: 200;
+  --slice-z-dropdown: 1000;
+  --slice-z-modal: 2000;
+  --slice-z-tooltip: 3000;
+  --slice-z-toast: 4000;
+
+  /* Tier 2 — Frosted dark fields, liquid pill actions & deep frosted overlays */
+  --slice-field-bg: rgb(15 23 42 / 0.54);
+  --slice-field-border-color: rgb(255 255 255 / 0.18);
+  --slice-field-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 2px 10px rgb(0 0 0 / 0.35);
+
+  --slice-action-radius: 9999px;
+  --slice-action-border-color: rgb(255 255 255 / 0.22);
+  --slice-action-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.32),
+    0 6px 22px -4px rgb(139 92 246 / 0.45);
+  --slice-action-shadow-hover:
+    inset 0 1px 1px rgb(255 255 255 / 0.45),
+    0 10px 28px -4px rgb(139 92 246 / 0.58);
+  --slice-action-shadow-active:
+    inset 0 2px 4px rgb(0 0 0 / 0.35),
+    0 2px 8px rgb(139 92 246 / 0.28);
+  --slice-action-hover-transform: translateY(-1px);
+  --slice-action-active-transform: scale(0.985);
+  --slice-action-ripple-display: block;
+
+  --slice-overlay-bg: rgb(15 23 42 / 0.72);
+  --slice-overlay-border-color: rgb(255 255 255 / 0.20);
+  --slice-overlay-blur: blur(26px) saturate(200%);
+}
+
+/* Optional dark aurora backdrop so frosted dark glass visibly refracts */
+body {
+  background:
+    radial-gradient(at 14% 12%, rgb(124 58 237 / 0.34) 0px, transparent 50%),
+    radial-gradient(at 86% 18%, rgb(6 182 212 / 0.28) 0px, transparent 48%),
+    radial-gradient(at 72% 86%, rgb(236 72 153 / 0.22) 0px, transparent 50%),
+    radial-gradient(at 18% 82%, rgb(16 185 129 / 0.20) 0px, transparent 48%),
+    var(--primary-background-color);
+  background-attachment: fixed;
+}
+
+[data-slice-density] {
+  --slice-control-height-sm: calc(2rem * var(--slice-density));
+  --slice-control-height-md: calc(2.5rem * var(--slice-density));
+  --slice-control-height-lg: calc(3rem * var(--slice-density));
+}
+[data-slice-density="compact"] { --slice-density: 0.875; }
+[data-slice-density="comfortable"] { --slice-density: 1.1; }
+
+@media (pointer: coarse) {
+  :root,
+  [data-slice-density] {
+    --slice-control-height-sm: calc(2.5rem * var(--slice-density));
+    --slice-control-height-md: calc(2.75rem * var(--slice-density));
+    --slice-control-height-lg: calc(3.25rem * var(--slice-density));
+    --slice-control-px-sm: 0.875rem;
+    --slice-control-px-md: 1.125rem;
+    --slice-control-px-lg: 1.375rem;
+    --slice-field-font-min: 1rem;
+    --slice-touch-target: 2.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --slice-gutter: 0.75rem;
+    --slice-surface-pad-md: 1rem;
+    --slice-surface-pad-lg: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --slice-duration-fast: 0.01ms;
+    --slice-duration-base: 0.01ms;
+    --slice-duration-slow: 0.01ms;
+  }
+}

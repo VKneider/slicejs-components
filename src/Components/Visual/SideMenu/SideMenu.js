@@ -1,4 +1,4 @@
-import { applySize, SIZE_VALUES } from '../../shared/props.js';
+import { applySize } from '../../shared/props.js';
 import { texts } from '../../shared/text/texts.js';
 // SideMenu — a navigation menu whose items open more items, as deep as needed.
 //
@@ -21,9 +21,6 @@ import { texts } from '../../shared/text/texts.js';
 // and can have an icon, a badge, a description, `disabled`, `hidden` and
 // `danger`. A submenu with a `path` too gets an "All …" link at its top in
 // drill mode, and a link label beside its own toggle in tree mode.
-
-const MODES = ['drill', 'tree', 'auto'];
-const VARIANTS = ['soft', 'filled', 'ghost'];
 
 const TEXTS = {
    label: 'Menu',
@@ -63,7 +60,7 @@ function reducedMotion() {
 export default class SideMenu extends HTMLElement {
    static props = {
       items: { type: 'array', default: [] },
-      mode: { type: 'string', default: 'drill', allowedValues: MODES },
+      mode: { type: 'string', default: 'drill', allowedValues: ['drill', 'tree', 'auto'] },
       // mode 'auto': the menu's own width (px) from which it is a tree.
       breakpoint: { type: 'number', default: 480 },
       // The name of the first level, shown above it in drill mode.
@@ -75,8 +72,8 @@ export default class SideMenu extends HTMLElement {
       followRoute: { type: 'boolean', default: true },
       // Tree: false keeps one submenu open per level.
       multiple: { type: 'boolean', default: true },
-      variant: { type: 'string', default: 'soft', allowedValues: VARIANTS },
-      size: { type: 'string', default: 'md', allowedValues: SIZE_VALUES },
+      variant: { type: 'string', default: 'soft', allowedValues: ['soft', 'filled', 'ghost'] },
+      size: { type: 'string', default: 'md', allowedValues: ['sm', 'md', 'lg'] },
       label: { type: 'string', default: '' },
       texts: { type: 'object', default: null },
       // (item, { event, menu }) — return false to stop the navigation.
@@ -194,7 +191,8 @@ export default class SideMenu extends HTMLElement {
 
    get mode() { return this._mode; }
    set mode(value) {
-      this._mode = MODES.includes(value) ? value : 'drill';
+      const { allowedValues, default: fallback } = SideMenu.props.mode;
+      this._mode = allowedValues.includes(value) ? value : fallback;
       this._syncAuto();
       this._setView(this._mode === 'auto' ? this._autoView() : this._mode === 'tree' ? 'tree' : 'drill');
    }
@@ -228,7 +226,8 @@ export default class SideMenu extends HTMLElement {
 
    get variant() { return this._variant; }
    set variant(value) {
-      this._variant = VARIANTS.includes(value) ? value : 'soft';
+      const { allowedValues, default: fallback } = SideMenu.props.variant;
+      this._variant = allowedValues.includes(value) ? value : fallback;
       this.dataset.variant = this._variant;
    }
 

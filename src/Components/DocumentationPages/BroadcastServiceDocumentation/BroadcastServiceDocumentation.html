@@ -1,0 +1,20 @@
+<div class="documentation-content broadcastservicedocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="broadcastservice">
+    <span class="doc-title-text">BroadcastService</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>BroadcastService</code> keeps multiple open browser tabs of your Slice.js app in sync without a server round-trip. Use it to propagate logout events, theme switches, shopping cart updates, or <code>slice.context</code> patches across tabs. It uses the native <code>BroadcastChannel</code> API when available and falls back automatically to <code>window</code> <code>storage</code> events.</p>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<h2 id="api">API</h2>
+<ul><li><code>post(type, payload?) -&gt; boolean</code> — broadcasts a typed message to all other tabs on the same <code>channel</code> (never echoes back to the sender).</li><li><code>on(type, componentOrFn, fn?) -&gt; unsubscribe</code> — subscribes to a message <code>type</code> or <code>'*'</code> for all messages. Passing a Slice component as the second argument auto-prunes the listener when the component is destroyed.</li><li><code>syncContext(contextName, keys?) -&gt; unsubscribe</code> — mirrors incoming context patches into <code>slice.context.patch(contextName, ...)</code>.</li><li><code>broadcastContext(contextName, patch) -&gt; boolean</code> — patches local <code>slice.context</code> and broadcasts the same patch to other tabs.</li><li><code>tabId</code> — unique identifier for the current tab instance.</li><li><code>transport</code> — active transport (<code>'broadcast-channel'</code>, <code>'storage'</code>, or <code>'none'</code>).</li><li><code>listenerCount</code> — number of active subscriptions.</li><li><code>beforeDestroy()</code> — closes the channel and removes all listeners synchronously.</li></ul>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<h2 id="best-practices">Best Practices</h2>
+<ul><li>Use a descriptive <code>channel</code> name (for example <code>'acme-dashboard'</code>) so unrelated apps on the same origin do not collide.</li><li>Pass <code>contextKeys</code> when calling <code>syncContext()</code> to avoid replicating ephemeral UI state across tabs.</li></ul>
+<div class="doc-directive doc-directive-related"><p>NetworkStatusService, RealtimeService, StorageManager</p></div>
+<div class="component-block" data-block-id="doc-block-3"></div>
+</div>

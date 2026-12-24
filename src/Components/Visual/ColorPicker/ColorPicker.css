@@ -1,8 +1,50 @@
 /* ColorPicker — scoped under the host tag (§8). */
 
 slice-color-picker {
+  --slice-color-picker-height: var(--slice-control-height-md, 2.5rem);
+  --slice-color-picker-pad-x: var(--slice-control-px-md, 0.75rem);
+  --slice-color-picker-gap: var(--slice-control-gap-md, 0.5rem);
+  --slice-color-picker-font-size: var(--slice-control-font-md, 0.875rem);
+  --slice-color-picker-font-family: var(--slice-font-sans, var(--font-family, system-ui, sans-serif));
+  --slice-color-picker-mono-font: var(--slice-font-mono, var(--font-family-code, ui-monospace, monospace));
+  --slice-color-picker-radius: var(--slice-field-radius, var(--slice-radius-md, var(--border-radius-slice, 8px)));
+  --slice-color-picker-bg: var(--slice-field-bg, var(--slice-surface-raised, var(--primary-background-color)));
+  --slice-color-picker-border-width: var(--slice-field-border-width, var(--slice-border-width, var(--slice-border, 1px)));
+  --slice-color-picker-border-color: var(--slice-field-border-color, var(--slice-border-color, var(--slice-border-raised, var(--primary-color-shade))));
+  --slice-color-picker-border-hover: var(--slice-field-border-hover, var(--primary-color));
+  --slice-color-picker-border-focus: var(--slice-field-border-focus, var(--slice-focus-ring-color, var(--primary-color)));
+  --slice-color-picker-shadow: var(--slice-field-shadow, none);
+  --slice-color-picker-focus-shadow: var(--slice-field-focus-shadow, var(--slice-focus-shadow, 0 0 0 3px color-mix(in srgb, var(--primary-color) 14%, transparent)));
+  --slice-color-picker-swatch-width: 36px;
+
   /* §8.1: without an explicit display the host falls back to `inline`. */
   display: block;
+  font-family: var(--slice-color-picker-font-family);
+  font-size: max(var(--slice-color-picker-font-size), var(--slice-field-font-min, 0px));
+}
+
+slice-color-picker[hidden] {
+  display: none;
+}
+
+/* Density. `data-size` is set on the host by applySize (shared/props.js)
+   so the values stay in step with Button/Input instead of drifting into a fourth
+   set of numbers. */
+slice-color-picker[data-size='sm'] {
+  --slice-color-picker-height: var(--slice-control-height-sm, 2rem);
+  --slice-color-picker-pad-x: var(--slice-control-px-sm, 0.625rem);
+  --slice-color-picker-gap: var(--slice-control-gap-sm, 0.375rem);
+  --slice-color-picker-font-size: var(--slice-control-font-sm, 0.8125rem);
+  --slice-color-picker-radius: calc(var(--slice-field-radius, var(--slice-radius-md, var(--border-radius-slice, 8px))) * 0.75);
+  --slice-color-picker-swatch-width: 28px;
+}
+
+slice-color-picker[data-size='lg'] {
+  --slice-color-picker-height: var(--slice-control-height-lg, 3rem);
+  --slice-color-picker-pad-x: var(--slice-control-px-lg, 1rem);
+  --slice-color-picker-gap: var(--slice-control-gap-lg, 0.625rem);
+  --slice-color-picker-font-size: var(--slice-control-font-lg, 1rem);
+  --slice-color-picker-swatch-width: 44px;
 }
 
 slice-color-picker .slice_color_picker {
@@ -12,8 +54,8 @@ slice-color-picker .slice_color_picker {
 }
 
 slice-color-picker .slice_color_picker__label {
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.93em;
+  font-weight: var(--slice-font-weight-semibold, 600);
   color: var(--font-primary-color);
 }
 
@@ -26,29 +68,41 @@ slice-color-picker .slice_color_picker__hint[hidden] {
 }
 
 slice-color-picker .slice_color_picker__control {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border: 1px solid var(--slice-border-raised, var(--primary-color-shade));
-  border-radius: 10px;
-  background: var(--primary-background-color);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  gap: var(--slice-color-picker-gap);
+  height: var(--slice-color-picker-height);
+  padding: 0 var(--slice-color-picker-pad-x) 0 calc(var(--slice-color-picker-pad-x) * 0.5);
+  border: var(--slice-color-picker-border-width) solid var(--slice-color-picker-border-color);
+  border-radius: var(--slice-color-picker-radius);
+  background: var(--slice-color-picker-bg);
+  box-shadow: var(--slice-color-picker-shadow);
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
+  transition:
+    border-color var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    box-shadow var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 }
 
-slice-color-picker .slice_color_picker__control:hover,
+slice-color-picker .slice_color_picker__control:hover {
+  border-color: var(--slice-color-picker-border-hover);
+}
+
 slice-color-picker .slice_color_picker__control:focus-within {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 14%, transparent);
+  border-color: var(--slice-color-picker-border-focus);
+  box-shadow: var(--slice-color-picker-focus-shadow);
 }
 
 slice-color-picker .slice_color_picker__input {
+  box-sizing: border-box;
   flex: none;
-  width: 44px;
-  height: 32px;
+  width: var(--slice-color-picker-swatch-width);
+  height: calc(var(--slice-color-picker-height) - 10px - 2 * var(--slice-color-picker-border-width));
+  min-height: 18px;
   padding: 0;
-  border: 1px solid var(--slice-border-raised, var(--primary-color-shade));
-  border-radius: 8px;
+  border: var(--slice-border-width, var(--slice-border, 1px)) solid var(--slice-border-color, var(--slice-border-raised, var(--primary-color-shade)));
+  border-radius: var(--slice-radius-xs, 4px);
   background: none;
   cursor: pointer;
   /* The UA swatch draws its own inner frame; drop it so the colour fills the
@@ -63,59 +117,49 @@ slice-color-picker .slice_color_picker__input::-webkit-color-swatch-wrapper {
 
 slice-color-picker .slice_color_picker__input::-webkit-color-swatch {
   border: none;
-  border-radius: 6px;
+  border-radius: 3px;
 }
 
 slice-color-picker .slice_color_picker__input::-moz-color-swatch {
   border: none;
-  border-radius: 6px;
+  border-radius: 3px;
 }
 
 slice-color-picker .slice_color_picker__input:focus-visible {
-  outline: 2px solid var(--primary-color);
-  outline-offset: 2px;
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
 }
 
 slice-color-picker .slice_color_picker__input:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: var(--slice-disabled-opacity, 0.55);
 }
 
 slice-color-picker .slice_color_picker__value {
-  font-family: var(--font-family-code, monospace);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-family: var(--slice-color-picker-mono-font);
+  font-size: 0.92em;
+  font-weight: var(--slice-font-weight-semibold, 600);
   font-variant-numeric: tabular-nums;
   color: var(--font-secondary-color);
 }
 
 slice-color-picker .slice_color_picker__hint {
   margin: 0;
-  font-family: var(--font-family-code, monospace);
-  font-size: 0.7rem;
+  font-family: var(--slice-color-picker-mono-font);
+  font-size: var(--slice-text-xs, 0.75rem);
   color: var(--font-secondary-color);
   word-break: break-all;
 }
 
-/* Density. `data-size` is set on the host by applySize (shared/props.js)
-   so the values stay in step with Button/Input instead of drifting into a fourth
-   set of numbers. */
-slice-color-picker[data-size='sm'] .slice_color_picker__control {
-  padding: 5px 8px;
-  gap: 8px;
-}
+/* Touch / coarse pointer: iOS 16px floor + generous swatch target. */
+@media (pointer: coarse) {
+  slice-color-picker {
+    --slice-field-font-min: 1rem;
+  }
 
-slice-color-picker[data-size='sm'] .slice_color_picker__input {
-  width: 34px;
-  height: 26px;
-}
-
-slice-color-picker[data-size='sm'] .slice_color_picker__label {
-  font-size: 0.78rem;
-}
-
-slice-color-picker[data-size='sm'] .slice_color_picker__value {
-  font-size: 0.74rem;
+  slice-color-picker .slice_color_picker__input {
+    min-width: var(--slice-touch-target, 44px);
+  }
 }
 
 /* The ring on hover/focus is decorative — never animate it for a reader who

@@ -5,10 +5,28 @@ slice-stepper {
   --slice-stepper-color: var(--primary-color, #7c3aed);
   --slice-stepper-ink: var(--primary-color-readable, color-mix(in srgb, var(--primary-color, #7c3aed) 88%, #000));
   --slice-stepper-on-color: var(--primary-color-contrast, #fff);
+  --slice-stepper-surface: var(--slice-surface-raised, var(--primary-background-color, #fff));
+  --slice-stepper-border-width: var(--slice-border-width, var(--slice-border, 1px));
+  --slice-stepper-border-color: var(--slice-border-color, color-mix(in srgb, var(--slice-stepper-color) 28%, transparent));
+  --slice-stepper-radius: var(--slice-radius-full, 9999px);
+  --slice-stepper-trigger-radius: var(--slice-radius-md, var(--border-radius-slice, 8px));
   --slice-stepper-marker: 32px;
-  --slice-stepper-gap: 16px;
+  --slice-stepper-gap: var(--slice-surface-pad-md, 16px);
   --slice-stepper-space: 28px;
-  --slice-stepper-line: 2px;
+  --slice-stepper-line: calc(var(--slice-stepper-border-width) * 2);
+  --slice-stepper-count: 1;
+  --slice-stepper-font-family: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-stepper-title-font: var(--slice-font-display, var(--slice-font-sans, var(--font-family, inherit)));
+  --slice-stepper-title-size: var(--slice-text-lg, 1rem);
+  --slice-stepper-text-size: var(--slice-text-md, 0.875rem);
+  --slice-stepper-marker-font-size: max(var(--slice-text-xs, 0.75rem), calc(var(--slice-stepper-marker) * 0.42));
+  --slice-stepper-focus-color: var(--slice-focus-ring-color, var(--slice-stepper-color));
+  --slice-stepper-focus-width: var(--slice-focus-ring-width, 2px);
+  --slice-stepper-focus-offset: var(--slice-focus-ring-offset, 2px);
+  --slice-stepper-disabled-opacity: var(--slice-disabled-opacity, 0.55);
+  --slice-stepper-duration-fast: var(--slice-duration-fast, 120ms);
+  --slice-stepper-duration: var(--slice-duration-base, 200ms);
+  --slice-stepper-ease: var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
 
   display: block;
   /* A content block takes its row, also inside a flex or grid parent (and a container
@@ -19,7 +37,7 @@ slice-stepper {
   min-width: 0;
   container-type: inline-size;
   container-name: slice-stepper;
-  font-family: var(--font-family, inherit);
+  font-family: var(--slice-stepper-font-family);
   color: var(--font-primary-color, #1d1b29);
 }
 
@@ -29,8 +47,10 @@ slice-stepper[hidden] {
 
 slice-stepper[data-size='sm'] {
   --slice-stepper-marker: 26px;
-  --slice-stepper-gap: 12px;
+  --slice-stepper-gap: var(--slice-surface-pad-sm, 12px);
   --slice-stepper-space: 20px;
+  --slice-stepper-title-size: var(--slice-text-md, 0.875rem);
+  --slice-stepper-text-size: var(--slice-text-sm, 0.8125rem);
 }
 
 slice-stepper[data-tone='neutral'] {
@@ -88,8 +108,9 @@ slice-stepper.has-connector .slice-stepper__item:not(:last-child) .slice-stepper
   width: var(--slice-stepper-line);
   min-height: 12px;
   margin-block: 6px;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--slice-stepper-color) 28%, transparent);
+  border-radius: var(--slice-stepper-radius);
+  background: color-mix(in srgb, var(--slice-stepper-color) 28%, var(--slice-stepper-border-color));
+  transition: background-color var(--slice-stepper-duration) var(--slice-stepper-ease);
 }
 
 slice-stepper .slice-stepper__body {
@@ -116,15 +137,21 @@ slice-stepper .slice-stepper__marker {
   box-sizing: border-box;
   width: var(--slice-stepper-marker);
   height: var(--slice-stepper-marker);
-  border-radius: 999px;
-  font-size: calc(var(--slice-stepper-marker) * 0.42);
-  font-weight: 700;
+  border-radius: var(--slice-stepper-radius);
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
+  font-size: var(--slice-stepper-marker-font-size);
+  font-weight: var(--slice-font-weight-bold, 700);
   font-variant-numeric: tabular-nums;
   line-height: 1;
+  transition:
+    background-color var(--slice-stepper-duration) var(--slice-stepper-ease),
+    color var(--slice-stepper-duration) var(--slice-stepper-ease),
+    border-color var(--slice-stepper-duration) var(--slice-stepper-ease);
 }
 
 slice-stepper[data-variant='soft'] .slice-stepper__marker {
-  background: color-mix(in srgb, var(--slice-stepper-color) 14%, var(--primary-background-color, #fff));
+  background: color-mix(in srgb, var(--slice-stepper-color) 14%, var(--slice-stepper-surface));
   color: var(--slice-stepper-ink);
 }
 
@@ -134,8 +161,8 @@ slice-stepper[data-variant='filled'] .slice-stepper__marker {
 }
 
 slice-stepper[data-variant='outlined'] .slice-stepper__marker {
-  background: var(--primary-background-color, #fff);
-  border: 2px solid var(--slice-stepper-color);
+  background: var(--slice-stepper-surface);
+  border: calc(var(--slice-stepper-border-width) * 2) solid var(--slice-stepper-color);
   color: var(--slice-stepper-ink);
 }
 
@@ -154,7 +181,7 @@ slice-stepper[data-marker='dot'] .slice-stepper__rail {
 
 slice-stepper[data-marker='dot'] .slice-stepper__marker {
   border: 3px solid var(--slice-stepper-color);
-  background: var(--primary-background-color, #fff);
+  background: var(--slice-stepper-surface);
 }
 
 slice-stepper[data-marker='dot'][data-variant='filled'] .slice-stepper__marker {
@@ -167,34 +194,23 @@ slice-stepper .slice-stepper__title {
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: 1rem;
-  font-weight: 650;
+  font-family: var(--slice-stepper-title-font);
+  font-size: var(--slice-stepper-title-size);
+  font-weight: var(--slice-font-weight-semibold, 600);
   line-height: 1.4;
-}
-
-slice-stepper[data-marker='dot'] .slice-stepper__title {
-  font-size: 0.98rem;
 }
 
 slice-stepper .slice-stepper__text {
   margin: 0;
   color: var(--font-secondary-color, #5d5a6d);
-  font-size: 0.93rem;
+  font-size: var(--slice-stepper-text-size);
   line-height: 1.55;
-}
-
-slice-stepper[data-size='sm'] .slice-stepper__title {
-  font-size: 0.93rem;
-}
-
-slice-stepper[data-size='sm'] .slice-stepper__text {
-  font-size: 0.86rem;
 }
 
 slice-stepper .slice-stepper__content {
   display: grid;
-  gap: 8px;
-  margin-top: 6px;
+  gap: var(--slice-control-gap-md, 8px);
+  margin-top: var(--slice-control-gap-sm, 6px);
   min-width: 0;
 }
 
@@ -250,11 +266,64 @@ slice-stepper .slice-stepper__content > :is(slice-button, slice-badge, slice-chi
 }
 
 /* Interactive state uses the same content layout as static instructions. */
-slice-stepper .slice-stepper__trigger { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: inherit; line-height: inherit; text-align: start; cursor: pointer; }
-slice-stepper .slice-stepper__trigger:focus-visible { outline: 2px solid var(--slice-stepper-color); outline-offset: 5px; border-radius: 3px; }
-slice-stepper .slice-stepper__trigger:disabled { color: var(--font-secondary-color); cursor: default; }
-slice-stepper[data-mode='interactive'] .slice-stepper__item[data-status='current'] .slice-stepper__marker { background: var(--slice-stepper-color); color: var(--slice-stepper-on-color); outline: 3px solid color-mix(in srgb, var(--slice-stepper-color) 20%, transparent); outline-offset: 3px; }
-slice-stepper .slice-stepper__item[data-status='done'] .slice-stepper__marker { background: var(--success-color); color: var(--success-contrast, white); }
-slice-stepper .slice-stepper__item[data-status='error'] .slice-stepper__marker { background: var(--danger-color); color: var(--danger-contrast, white); }
-slice-stepper .slice-stepper__item.is-disabled { opacity: .55; }
-slice-stepper .slice-stepper__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+slice-stepper .slice-stepper__trigger {
+  padding: 0;
+  border: 0;
+  border-radius: var(--slice-stepper-trigger-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: color var(--slice-stepper-duration-fast) var(--slice-stepper-ease);
+}
+
+slice-stepper .slice-stepper__trigger:focus-visible {
+  outline: var(--slice-stepper-focus-width) solid var(--slice-stepper-focus-color);
+  outline-offset: var(--slice-stepper-focus-offset);
+}
+
+slice-stepper .slice-stepper__trigger:disabled {
+  color: var(--font-secondary-color, #5d5a6d);
+  cursor: default;
+}
+
+slice-stepper[data-mode='interactive'] .slice-stepper__item[data-status='current'] .slice-stepper__marker {
+  background: var(--slice-stepper-color);
+  color: var(--slice-stepper-on-color);
+  outline: 3px solid color-mix(in srgb, var(--slice-stepper-color) 20%, transparent);
+  outline-offset: 3px;
+}
+
+slice-stepper .slice-stepper__item[data-status='done'] .slice-stepper__marker {
+  background: var(--success-color, #16a34a);
+  color: var(--success-contrast, white);
+}
+
+slice-stepper .slice-stepper__item[data-status='error'] .slice-stepper__marker {
+  background: var(--danger-color, #dc2626);
+  color: var(--danger-contrast, white);
+}
+
+slice-stepper .slice-stepper__item.is-disabled {
+  opacity: var(--slice-stepper-disabled-opacity);
+}
+
+slice-stepper .slice-stepper__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  slice-stepper .slice-stepper__marker,
+  slice-stepper .slice-stepper__trigger,
+  slice-stepper.has-connector .slice-stepper__item:not(:last-child) .slice-stepper__rail::after {
+    transition: none;
+  }
+}

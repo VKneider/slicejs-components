@@ -10,9 +10,16 @@ export default class Route extends HTMLElement {
          this.props.path = ' ';
       }
 
-      // If no component is given, derive it from routes.js (the Router's pathToRouteMap).
+      // Derive missing component/metadata/errorComponent from routes.js (Router's pathToRouteMap).
+      const routeEntry = slice.router?.pathToRouteMap?.get(this.props.path);
       if (!this.props.component) {
-         this.props.component = slice.router.pathToRouteMap.get(this.props.path)?.component || ' ';
+         this.props.component = routeEntry?.component || ' ';
+      }
+      if (!this.props.metadata && routeEntry?.metadata) {
+         this.props.metadata = routeEntry.metadata;
+      }
+      if (!this.props.errorComponent && routeEntry?.errorComponent) {
+         this.props.errorComponent = routeEntry.errorComponent;
       }
       // NOTE: Route does NOT register itself in the Router. `routes.js` is the single source of
       // truth for what the Router knows. The Router resolves the URL on first load / refresh /
@@ -88,27 +95,59 @@ export default class Route extends HTMLElement {
       };
    }
 
+   _swapContent(node) {
+      if (this.children.length === 1 && this.firstElementChild === node) {
+         return;
+      }
+      if (typeof this.replaceChildren === 'function') {
+         this.replaceChildren(node);
+         return;
+      }
+      this.innerHTML = '';
+      this.appendChild(node);
+   }
+
+   _refreshCachedProps(cachedComponent, params, metadata) {
+      if (cachedComponent.props) {
+         cachedComponent.props = {
+            ...cachedComponent.props,
+            params: params,
+            metadata: metadata
+         };
+      }
+
+      const declaredProps = cachedComponent.constructor?.props;
+      if (declaredProps && typeof declaredProps === 'object') {
+         const patch = {};
+         if (Object.prototype.hasOwnProperty.call(declaredProps, 'params')) {
+            patch.params = params;
+         }
+         if (Object.prototype.hasOwnProperty.call(declaredProps, 'metadata')) {
+            patch.metadata = metadata;
+         }
+         if (Object.keys(patch).length > 0) {
+            if (typeof slice.setComponentProps === 'function') {
+               slice.setComponentProps(cachedComponent, patch);
+            } else if (typeof slice.controller?.setComponentProps === 'function') {
+               slice.controller.setComponentProps(cachedComponent, patch);
+            }
+         }
+      }
+   }
+
    async render(params = {}) {
       const metadata = this.props.metadata || {};
 
       if (Route.componentCache[this.props.component]) {
          const cachedComponent = Route.componentCache[this.props.component];
-         this.innerHTML = '';
+         this._refreshCachedProps(cachedComponent, params, metadata);
 
-         // Actualizar props del componente cacheado
-         if (cachedComponent.props) {
-            cachedComponent.props = {
-               ...cachedComponent.props,
-               params: params,
-               metadata: metadata // ✅ Incluir metadata
-            };
-         }
-
+         // Keep the current view mounted while awaiting update() to prevent blank-frame flicker.
          if (cachedComponent.update) {
             await cachedComponent.update();
          }
 
-         this.appendChild(cachedComponent);
+         this._swapContent(cachedComponent);
       } else {
          if (!this.props.component) {
             return;
@@ -120,14 +159,26 @@ export default class Route extends HTMLElement {
          }
 
          // Crear el componente con los parámetros y metadata de la ruta
-         const component = await slice.build(this.props.component, {
-            sliceId: this.props.component,
-            params: params, // ✅ Pasar los parámetros al componente
-            metadata: metadata // ✅ Pasar metadata al componente
-         });
+         const buildOptions = this.props.errorComponent
+            ? { fallback: this.props.errorComponent, boundary: this }
+            : undefined;
+         const component = buildOptions
+            ? await slice.build(
+                 this.props.component,
+                 { sliceId: this.props.component, params: params, metadata: metadata },
+                 buildOptions
+              )
+            : await slice.build(this.props.component, {
+                 sliceId: this.props.component,
+                 params: params,
+                 metadata: metadata
+              });
 
-         this.innerHTML = '';
-         this.appendChild(component);
+         if (!component) {
+            return;
+         }
+
+         this._swapContent(component);
          Route.componentCache[this.props.component] = component;
          // Mark as intentionally cached so the dev LeakInspector does not flag it
          // when it sits detached from the DOM between route changes.
@@ -143,19 +194,12 @@ export default class Route extends HTMLElement {
          if (this.rendered) {
             if (Route.componentCache[this.props.component]) {
                const cachedComponent = Route.componentCache[this.props.component];
-               
-               // Actualizar params y metadata en el componente cacheado
-               if (cachedComponent.props) {
-                  cachedComponent.props = {
-                     ...cachedComponent.props,
-                     params: params,
-                     metadata: this.props.metadata || {}
-                  };
-               }
+               this._refreshCachedProps(cachedComponent, params, this.props.metadata || {});
 
                if (cachedComponent.update) {
                   await cachedComponent.update();
                }
+               this._swapContent(cachedComponent);
                return true;
             }
          }

@@ -20,6 +20,19 @@
 import { normalizeHex, hexToRgb, readableOn, hexToHsv } from '../../shared/color/hex.js';
 import ThemeOverride from './ThemeOverride.js';
 import { generatePalette } from './palette.js';
+import {
+   STYLE_PRESETS,
+   STYLE_PRESET_KEYS,
+   STYLE_PRESET_OPTIONS,
+   PRESET_CATEGORIES,
+   DESIGN_SYSTEM_PRESETS,
+   RADIUS_SCALE_TOKENS,
+   ELEVATION_STYLE_TOKENS,
+   GLASS_BLUR_TOKENS,
+   ALL_PRESET_VARS,
+} from './presets.js';
+import { buildPreviewShowcase } from './previewShowcase.js';
+import { generateThemeCss, detectThemeMode } from './exportCss.js';
 
 /**
  * The 15 required tokens, grouped the way the panel presents them.
@@ -140,7 +153,31 @@ export default class ThemeCreator extends HTMLElement {
       paletteMode: {
          type: 'string',
          default: 'auto',
-         allowedValues: PALETTE_MODES,
+         allowedValues: ['auto', 'light', 'dark'],
+      },
+      /** Structural token preset (radii, borders, shadows, density, motion). */
+      stylePreset: {
+         type: 'string',
+         default: 'default',
+         allowedValues: [
+            'default',
+            'glassmorphism',
+            'glassmorphism-dark',
+            'sticker-book',
+            'claymorphism',
+            'neumorphism',
+            'material-expressive',
+            'gamified-3d',
+            'polaris-tactile',
+            'e-ink-paper',
+            'high-contrast-aaa',
+            'compact',
+            'sharp',
+            'soft-saas',
+            'swiss-editorial',
+            'cyber-terminal',
+            'warm-craft',
+         ],
       },
       /** Render the live preview panel at all. */
       preview: { type: 'boolean', default: true },
@@ -162,15 +199,16 @@ export default class ThemeCreator extends HTMLElement {
       this.$badge = this.querySelector('[data-el="badge"]');
       this.$actions = this.querySelector('[data-el="actions"]');
       this.$paletteMode = this.querySelector('[data-el="palette-mode"]');
+      this.$stylePreset = this.querySelector('[data-el="style-preset"]');
+      this.$presetCategories = this.querySelector('[data-el="preset-categories"]');
+      this.$presetPairToggle = this.querySelector('[data-el="preset-pair-toggle"]');
+      this.$designSystems = this.querySelector('[data-el="design-systems"]');
       this.$paletteHint = this.querySelector('[data-el="palette-hint"]');
       this.$nameSlot = this.querySelector('[data-el="name-input"]');
       this.$groups = this.querySelector('[data-el="groups"]');
+      this.$structureControls = this.querySelector('[data-el="structure-controls"]');
       this.$previewPanel = this.querySelector('[data-el="preview-panel"]');
       this.$preview = this.querySelector('[data-el="preview"]');
-      this.$previewButtons = this.querySelector('[data-el="preview-buttons"]');
-      this.$previewInputs = this.querySelector('[data-el="preview-inputs"]');
-      this.$previewSwitches = this.querySelector('[data-el="preview-switches"]');
-      this.$previewStatus = this.querySelector('[data-el="preview-status"]');
 
       // Colour state, keyed by token `key` rather than by CSS variable: the
       // pickers are addressed by key and the export by variable, and keeping one
@@ -181,10 +219,20 @@ export default class ThemeCreator extends HTMLElement {
       this._nameInput = null;
       this.$navbarEl = null;
       this.$exportModal = null;
+      this.$previewModal = null;
       this._modalPromise = null;
       this._downloads = null;
       this._override = null;
       this.$modeSelect = null;
+      this.$presetSelect = null;
+      this._activeDesignSystem = null;
+      this._activePresetCategory = 'all';
+      this._extraTokens = {};
+      this._structuralOverrides = {};
+      this._structureWidgets = {};
+      this._designSystemButtons = new Map();
+      this._presetCategoryTabs = new Map();
+      this.$pairToggleBtn = null;
 
       // Bound once so beforeDestroy() can remove the exact same listener.
       this._onThemeChanged = () => this.loadCurrentTheme();
@@ -209,11 +257,14 @@ export default class ThemeCreator extends HTMLElement {
       ThemeOverride.shared().restore();
 
       await this._buildGroups();
+      await this._buildStructureControls();
 
       await this._buildThemeName();
       await this._buildNavbar();
       await this._buildActionBar();
       await this._buildPaletteMode();
+      await this._buildStylePreset();
+      await this._buildDesignSystems();
       await this._buildPreview();
 
       // The shared instance, built eagerly (not on first click) so the button's
@@ -254,6 +305,10 @@ export default class ThemeCreator extends HTMLElement {
       if (this.$exportModal) {
          slice.controller.destroyComponent(this.$exportModal);
          this.$exportModal = null;
+      }
+      if (this.$previewModal) {
+         slice.controller.destroyComponent(this.$previewModal);
+         this.$previewModal = null;
       }
       this._modalPromise = null;
 
@@ -297,6 +352,168 @@ export default class ThemeCreator extends HTMLElement {
       }
 
       this.$groups.replaceChildren(groups);
+   }
+
+   /**
+    * Interactive Tier 1 / Tier 2 structural controls (density, radius scale,
+    * border width, elevation style, and optional glass blur) that let users
+    * fine-tune geometry on top of any palette or preset.
+    */
+   async _buildStructureControls() {
+      if (!this.$structureControls) return;
+
+      const applyStructural = (patch) => {
+         Object.assign(this._structuralOverrides, patch);
+         if (this._autoPreview) this.applyPreview();
+         this._notifyChange();
+      };
+
+      const densitySlider = await slice.build('Slider', {
+         label: 'Density scale',
+         value: 1,
+         min: 0.85,
+         max: 1.15,
+         step: 0.025,
+         size: 'sm',
+         variant: 'plain',
+         onChange: (val) => {
+            const num = Number(val);
+            if (!Number.isFinite(num)) return;
+            applyStructural({ '--slice-density': String(Math.round(num * 1000) / 1000) });
+         },
+      });
+      densitySlider.dataset.structureControl = 'density';
+
+      const radiusGroup = await slice.build('RadioGroup', {
+         label: 'Corner radius',
+         value: 'balanced',
+         variant: 'buttons',
+         size: 'sm',
+         orientation: 'horizontal',
+         options: [
+            { label: 'Sharp', value: 'sharp' },
+            { label: 'Balanced', value: 'balanced' },
+            { label: 'Soft', value: 'soft' },
+            { label: 'Plump', value: 'plump' },
+         ],
+         onChange: (val) => {
+            const tokens = RADIUS_SCALE_TOKENS[val];
+            if (tokens) applyStructural(tokens);
+         },
+      });
+      radiusGroup.dataset.structureControl = 'radius';
+
+      const borderGroup = await slice.build('RadioGroup', {
+         label: 'Border width',
+         value: '1px',
+         variant: 'buttons',
+         size: 'sm',
+         orientation: 'horizontal',
+         options: [
+            { label: '1px', value: '1px' },
+            { label: '1.5px', value: '1.5px' },
+            { label: '2px', value: '2px' },
+         ],
+         onChange: (val) => {
+            if (!val) return;
+            applyStructural({ '--slice-border-width': val, '--slice-border': val });
+         },
+      });
+      borderGroup.dataset.structureControl = 'border';
+
+      const elevationGroup = await slice.build('RadioGroup', {
+         label: 'Elevation style',
+         value: 'soft',
+         variant: 'buttons',
+         size: 'sm',
+         orientation: 'horizontal',
+         options: [
+            { label: 'Flat', value: 'flat' },
+            { label: 'Soft', value: 'soft' },
+            { label: 'Hard', value: 'hard' },
+            { label: 'Glass', value: 'glass' },
+         ],
+         onChange: (val) => {
+            const tokens = ELEVATION_STYLE_TOKENS[val];
+            if (tokens) applyStructural(tokens);
+         },
+      });
+      elevationGroup.dataset.structureControl = 'elevation';
+
+      const blurGroup = await slice.build('RadioGroup', {
+         label: 'Glass blur (optional)',
+         value: 'none',
+         variant: 'buttons',
+         size: 'sm',
+         orientation: 'horizontal',
+         options: [
+            { label: 'None', value: 'none' },
+            { label: 'Subtle', value: 'subtle' },
+            { label: 'Liquid Glass', value: 'liquid' },
+         ],
+         onChange: (val) => {
+            const tokens = GLASS_BLUR_TOKENS[val];
+            if (!tokens) return;
+            const mode = detectThemeMode(this.getTokenValues());
+            const surfacePatch =
+               val === 'none'
+                  ? {
+                       '--slice-surface': this._colors.get('primaryBg') || '#fefbff',
+                       '--slice-surface-raised': this._colors.get('primaryBg') || '#fefbff',
+                       '--slice-surface-subtle': this._colors.get('secondaryBg') || '#f0f9ff',
+                       '--slice-field-bg': this._colors.get('primaryBg') || '#fefbff',
+                    }
+                  : mode === 'dark'
+                     ? {
+                          '--slice-surface': 'rgb(15 23 42 / 0.56)',
+                          '--slice-surface-raised': 'rgb(22 32 56 / 0.58)',
+                          '--slice-surface-subtle': 'rgb(30 41 68 / 0.44)',
+                          '--slice-field-bg': 'rgb(15 23 42 / 0.54)',
+                       }
+                     : {
+                          '--slice-surface': 'rgb(255 255 255 / 0.56)',
+                          '--slice-surface-raised': 'rgb(255 255 255 / 0.62)',
+                          '--slice-surface-subtle': 'rgb(255 255 255 / 0.42)',
+                          '--slice-field-bg': 'rgb(255 255 255 / 0.54)',
+                       };
+            applyStructural({ ...tokens, ...surfacePatch });
+         },
+      });
+      blurGroup.dataset.structureControl = 'blur';
+
+      this._structureWidgets = { densitySlider, radiusGroup, borderGroup, elevationGroup, blurGroup };
+      this.$structureControls.replaceChildren(densitySlider, radiusGroup, borderGroup, elevationGroup, blurGroup);
+   }
+
+   _syncStructureControlsFromValues(values) {
+      const { densitySlider, radiusGroup, borderGroup, elevationGroup, blurGroup } = this._structureWidgets || {};
+      if (!densitySlider) return;
+
+      const density = parseFloat(values['--slice-density'] || '1');
+      if (Number.isFinite(density)) densitySlider.value = Math.min(1.15, Math.max(0.85, density));
+
+      const radMd = parseFloat(values['--slice-radius-md'] || '8');
+      if (radiusGroup) {
+         radiusGroup.value = radMd <= 3 ? 'sharp' : radMd <= 10 ? 'balanced' : radMd <= 16 ? 'soft' : 'plump';
+      }
+
+      const bw = String(values['--slice-border-width'] || '1px').trim();
+      if (borderGroup) {
+         borderGroup.value = bw === '2px' ? '2px' : bw === '1.5px' ? '1.5px' : '1px';
+      }
+
+      const shadowMd = String(values['--slice-shadow-md'] || '');
+      if (elevationGroup) {
+         if (shadowMd.includes('0 var(--font-primary-color)') || shadowMd.includes('0 #')) elevationGroup.value = 'hard';
+         else if (shadowMd.includes('inset 0 1px')) elevationGroup.value = 'glass';
+         else if (shadowMd === 'none' || values['--slice-shadow-sm'] === 'none') elevationGroup.value = 'flat';
+         else elevationGroup.value = 'soft';
+      }
+
+      const blur = String(values['--slice-surface-blur'] || 'none');
+      if (blurGroup) {
+         blurGroup.value = blur.includes('18px') ? 'liquid' : blur !== 'none' && blur.includes('blur(') ? 'subtle' : 'none';
+      }
    }
 
    /**
@@ -409,6 +626,184 @@ export default class ThemeCreator extends HTMLElement {
       this._syncPaletteHint();
    }
 
+   async _buildStylePreset() {
+      if (!this.$stylePreset) return;
+
+      this.$presetSelect = await slice.build('Select', {
+         label: 'Style preset',
+         placeholder: 'Modern default',
+         options: STYLE_PRESET_OPTIONS,
+         selected: this._stylePreset,
+         onChange: (next) => {
+            const key = String(next ?? '');
+            this._stylePreset = STYLE_PRESET_KEYS.includes(key) ? key : 'default';
+            this._structuralOverrides = {};
+            this._syncStructureControlsFromValues(this.getTokenValues());
+            if (this._autoPreview) this.applyPreview();
+            this._notifyChange();
+         },
+      });
+
+      this.$stylePreset.replaceChildren(this.$presetSelect);
+   }
+
+   async _buildDesignSystems() {
+      if (!this.$designSystems) return;
+
+      // Category filter tabs (All / Signature / Production Apps / Developer / Industry & A11y)
+      if (this.$presetCategories) {
+         this._presetCategoryTabs.clear();
+         const tabFrag = document.createDocumentFragment();
+         for (const cat of PRESET_CATEGORIES) {
+            const count =
+               cat.id === 'all'
+                  ? DESIGN_SYSTEM_PRESETS.length
+                  : DESIGN_SYSTEM_PRESETS.filter((p) => p.category === cat.id).length;
+            const tab = document.createElement('button');
+            tab.type = 'button';
+            tab.className = 'theme-creator__preset-tab';
+            tab.setAttribute('role', 'tab');
+            tab.dataset.presetCategory = cat.id;
+            tab.textContent = `${cat.label} (${count})`;
+            tab.addEventListener('click', () => this.setPresetCategory(cat.id));
+            this._presetCategoryTabs.set(cat.id, tab);
+            tabFrag.appendChild(tab);
+         }
+         this.$presetCategories.replaceChildren(tabFrag);
+      }
+
+      // Paired Light/Dark quick-toggle button (shown whenever active preset has `pairWith`)
+      if (this.$presetPairToggle) {
+         this.$pairToggleBtn = await slice.build('Button', {
+            value: 'Switch mode',
+            icon: { name: 'sun', color: 'currentColor' },
+            size: 'sm',
+            variant: 'outlined',
+            onClick: () => this.togglePairedPreset(),
+         });
+         this.$pairToggleBtn.dataset.presetAction = 'toggle-pair';
+         this.$presetPairToggle.replaceChildren(this.$pairToggleBtn);
+         this.$presetPairToggle.hidden = true;
+      }
+
+      this._designSystemButtons.clear();
+      const frag = document.createDocumentFragment();
+
+      const activeBtn = await slice.build('Button', {
+         value: 'Active theme',
+         size: 'sm',
+         variant: 'filled',
+         onClick: () => this.reset(),
+      });
+      activeBtn.dataset.presetId = 'active';
+      activeBtn.dataset.presetCategory = 'all';
+      this._designSystemButtons.set('active', activeBtn);
+      frag.appendChild(activeBtn);
+
+      for (const preset of DESIGN_SYSTEM_PRESETS) {
+         const btn = await slice.build('Button', {
+            value: preset.label,
+            size: 'sm',
+            variant: 'outlined',
+            onClick: () => this.applyDesignSystemPreset(preset.id),
+         });
+         btn.dataset.presetId = preset.id;
+         btn.dataset.presetCategory = preset.category || 'signature';
+         btn.dataset.presetMode = preset.mode || 'light';
+         btn.title = preset.tagline;
+         this._designSystemButtons.set(preset.id, btn);
+         frag.appendChild(btn);
+      }
+
+      this.$designSystems.replaceChildren(frag);
+      this.setPresetCategory(this._activePresetCategory);
+   }
+
+   setPresetCategory(categoryId) {
+      const valid = PRESET_CATEGORIES.some((c) => c.id === categoryId) ? categoryId : 'all';
+      this._activePresetCategory = valid;
+      for (const [id, tab] of this._presetCategoryTabs) {
+         const active = id === valid;
+         tab.classList.toggle('theme-creator__preset-tab--active', active);
+         tab.setAttribute('aria-selected', String(active));
+      }
+      for (const [id, btn] of this._designSystemButtons) {
+         if (id === 'active') {
+            btn.hidden = false;
+            continue;
+         }
+         const cat = btn.dataset.presetCategory || 'signature';
+         btn.hidden = valid !== 'all' && cat !== valid;
+      }
+   }
+
+   togglePairedPreset() {
+      if (!this._activeDesignSystem) return;
+      const current = DESIGN_SYSTEM_PRESETS.find((item) => item.id === this._activeDesignSystem);
+      if (current?.pairWith) {
+         this.applyDesignSystemPreset(current.pairWith);
+      }
+   }
+
+   _syncDesignSystemButtons() {
+      const current = this._activeDesignSystem || 'active';
+      for (const [id, btn] of this._designSystemButtons) {
+         btn.variant = id === current ? 'filled' : 'outlined';
+      }
+      if (this.$presetPairToggle && this.$pairToggleBtn) {
+         const preset = DESIGN_SYSTEM_PRESETS.find((item) => item.id === this._activeDesignSystem);
+         const partner = preset?.pairWith
+            ? DESIGN_SYSTEM_PRESETS.find((item) => item.id === preset.pairWith)
+            : null;
+         if (partner) {
+            const targetDark = partner.mode === 'dark';
+            this.$pairToggleBtn.value = targetDark ? `Switch to ${partner.label}` : `Switch to ${partner.label}`;
+            this.$pairToggleBtn.icon = { name: targetDark ? 'moon' : 'sun', color: 'currentColor' };
+            this.$presetPairToggle.hidden = false;
+         } else {
+            this.$presetPairToggle.hidden = true;
+         }
+      }
+   }
+
+   /**
+    * Load a turnkey Design System preset (15-color palette + surface/readable
+    * companions + structural Tier 1/Tier 2 preset) into all pickers and the
+    * scoped live preview.
+    *
+    * @param {string} id
+    */
+   applyDesignSystemPreset(id) {
+      const preset = DESIGN_SYSTEM_PRESETS.find((item) => item.id === id);
+      if (!preset) return;
+
+      this._activeDesignSystem = preset.id;
+      this._extraTokens = { ...(preset.extraVars || {}) };
+      this._structuralOverrides = {};
+
+      for (const token of ALL_TOKENS) {
+         const hex = preset.colors[token.key];
+         if (!hex) continue;
+         this._colors.set(token.key, hex);
+         const picker = this._pickers.get(token.key);
+         if (picker) picker.value = hex;
+      }
+
+      this._stylePreset = STYLE_PRESET_KEYS.includes(preset.stylePreset) ? preset.stylePreset : 'default';
+      if (this.$presetSelect) {
+         this.$presetSelect.value = [STYLE_PRESET_OPTIONS.find((o) => o.value === this._stylePreset)];
+      }
+      if (this._nameInput && preset.themeName) {
+         this._nameInput.value = preset.themeName;
+      }
+
+      this._syncDesignSystemButtons();
+      this._syncStructureControlsFromValues(this.getTokenValues());
+      if (this._autoPreview) this.applyPreview();
+      this._notifyChange();
+      this._notify(`Loaded ${preset.label} preset — ${preset.tagline}.`, 'success');
+   }
+
    /** Spell out what "Follow theme" currently resolves to, and why it matters. */
    _syncPaletteHint() {
       if (!this.$paletteHint) return;
@@ -442,6 +837,9 @@ export default class ThemeCreator extends HTMLElement {
     * NAME, because 'DARK' is a convention and the luminance is the fact.
     */
    randomizeTheme() {
+      this._activeDesignSystem = null;
+      this._extraTokens = {};
+      this._syncDesignSystemButtons();
       const mode = this._resolvePaletteMode();
       const { values, harmony, temperature } = generatePalette({ mode });
 
@@ -518,68 +916,50 @@ export default class ThemeCreator extends HTMLElement {
       if (this.$previewPanel) {
          this.$previewPanel.hidden = !this._preview;
       }
-      if (!this._preview) return;
+      if (!this._preview || !this.$preview) return;
 
-      // The template ships empty slots; each becomes a Grid so the preview lays
-      // out responsively with the rest of the library instead of a bespoke
-      // flex-wrap rule.
-      const asGrid = async (slot) => {
-         const grid = await slice.build('Grid', {
-            columnTemplate: 'repeat(auto-fit, minmax(150px, 1fr))',
-            gap: '10px',
+      await buildPreviewShowcase(this.$preview, {
+         statusSurfaces: STATUS_SURFACES,
+         onOpenPreviewModal: () => this._openSampleModal(),
+         onPreviewToast: () => this._notify(`Preview toast in "${this.getThemeName()}" theme.`, 'info'),
+      });
+   }
+
+   async _openSampleModal() {
+      if (!this.$previewModal) {
+         const modal = await slice.build('Modal', {
+            title: 'Themed Modal Preview',
+            width: '520px',
          });
-         slot.replaceChildren(grid);
-         return grid;
-      };
-
-      const buttonsGrid = await asGrid(this.$previewButtons);
-      const inputsGrid = await asGrid(this.$previewInputs);
-      const switchesGrid = await asGrid(this.$previewSwitches);
-      const statusGrid = await asGrid(this.$previewStatus);
-
-      const buttons = [
-         {
-            label: 'Primary',
-            customColor: { background: 'var(--primary-color)', text: 'var(--primary-color-contrast)' },
-         },
-         {
-            label: 'Secondary',
-            customColor: { background: 'var(--secondary-color)', text: 'var(--secondary-color-contrast)' },
-         },
-      ];
-      for (const button of buttons) {
-         buttonsGrid.setItem(await slice.build('Button', { value: button.label, customColor: button.customColor }));
-      }
-      for (const variant of /** @type {const} */ (['filled', 'outlined', 'ghost', 'soft', 'danger'])) {
-         buttonsGrid.setItem(await slice.build('Button', { value: variant, variant }));
+         if (!modal || !this.isConnected) {
+            if (modal) slice.controller.destroyComponent(modal);
+            return;
+         }
+         const bodyText = document.createElement('p');
+         bodyText.className = 'theme-creator__export-desc';
+         bodyText.textContent =
+            'Modals inherit overlay background, border width/color, radius, shadow, display font, and optional --slice-overlay-blur directly from your tokens.';
+         const closeBtn = await slice.build('Button', {
+            value: 'Close preview',
+            onClick: () => {
+               modal.open = false;
+            },
+         });
+         modal.appendBody(bodyText);
+         modal.appendFooter(closeBtn);
+         document.body.appendChild(modal);
+         this.$previewModal = modal;
       }
 
-      inputsGrid.setItem(await slice.build('Input', { placeholder: 'Primary input', value: 'Example text' }));
-      inputsGrid.setItem(await slice.build('Input', { placeholder: 'Secondary input', value: 'Another text' }));
-
-      switchesGrid.setItem(await slice.build('Switch', { checked: true, label: 'Enabled' }));
-      switchesGrid.setItem(await slice.build('Switch', { checked: false, label: 'Disabled' }));
-      switchesGrid.setItem(
-         await slice.build('Checkbox', { label: 'Primary checkbox', checked: true })
-      );
-
-      // Surface samples: the fastest way to see whether a colour pair is
-      // actually readable, which a swatch alone cannot tell you. Card is the
-      // library's surface primitive, and its customColor takes the token pair
-      // directly — the sample repaints when the preview subtree repaints,
-      // because it reads `var(--…)` rather than a baked-in value.
-      for (const surface of STATUS_SURFACES) {
-         statusGrid.setItem(
-            await slice.build('Card', {
-               title: surface.label,
-               variant: 'minimal',
-               customColor: {
-                  background: `var(${surface.cssVar})`,
-                  text: `var(${surface.contrastVar})`,
-               },
-            })
-         );
+      // Apply the current edited tokens onto the modal host so the user sees
+      // the exact Modal appearance for their theme without touching `:root`.
+      for (const cssVar of ALL_PRESET_VARS) {
+         this.$previewModal.style.removeProperty(cssVar);
       }
+      for (const [cssVar, value] of Object.entries(this.getTokenValues())) {
+         this.$previewModal.style.setProperty(cssVar, value);
+      }
+      this.$previewModal.open = true;
    }
 
    /**
@@ -592,10 +972,22 @@ export default class ThemeCreator extends HTMLElement {
     */
    applyPreview() {
       if (!this.$preview) return;
+      for (const cssVar of ALL_PRESET_VARS) {
+         this.$preview.style.removeProperty(cssVar);
+      }
       const values = this.getTokenValues();
       for (const [cssVar, value] of Object.entries(values)) {
          this.$preview.style.setProperty(cssVar, value);
       }
+      if (values['--slice-density']) {
+         this.$preview.setAttribute('data-slice-density', '');
+      } else {
+         this.$preview.removeAttribute('data-slice-density');
+      }
+      const hasGlassBlur = Boolean(values['--slice-surface-blur'] && values['--slice-surface-blur'] !== 'none');
+      const isDark = detectThemeMode(values) === 'dark';
+      this.$preview.classList.toggle('theme-creator__preview--glass', hasGlassBlur && !isDark);
+      this.$preview.classList.toggle('theme-creator__preview--glass-dark', hasGlassBlur && isDark);
    }
 
    /**
@@ -636,6 +1028,26 @@ export default class ThemeCreator extends HTMLElement {
 
       for (const [colorVar, contrastVar] of DERIVED_CONTRASTS) {
          values[contrastVar] = readableOn(values[colorVar]);
+      }
+
+      // Keep Tier 1 surface tokens coupled to the edited palette inside scoped
+      // subtrees (otherwise `:root`'s LIGHT `--slice-surface` would bleed into
+      // dark presets/rolls on components like Alert and Badge).
+      values['--slice-surface'] = values['--primary-background-color'];
+      values['--slice-surface-raised'] = values['--primary-background-color'];
+      values['--slice-surface-subtle'] = values['--secondary-background-color'];
+
+      const presetTokens = STYLE_PRESETS[this._stylePreset] || {};
+      for (const [cssVar, value] of Object.entries(presetTokens)) {
+         values[cssVar] = value;
+      }
+
+      for (const [cssVar, value] of Object.entries(this._extraTokens || {})) {
+         values[cssVar] = value;
+      }
+
+      for (const [cssVar, value] of Object.entries(this._structuralOverrides || {})) {
+         values[cssVar] = value;
       }
 
       return values;
@@ -688,6 +1100,13 @@ export default class ThemeCreator extends HTMLElement {
    }
 
    reset() {
+      this._activeDesignSystem = null;
+      this._extraTokens = {};
+      this._structuralOverrides = {};
+      this.stylePreset = 'default';
+      if (this._nameInput) this._nameInput.value = this._themeName || 'CustomTheme';
+      this._syncDesignSystemButtons();
+      this._syncStructureControlsFromValues(this.getTokenValues());
       this.loadCurrentTheme();
       this._notify('Swatches reset to the active theme.', 'info');
    }
@@ -853,18 +1272,7 @@ export default class ThemeCreator extends HTMLElement {
    }
 
    generateCss(themeName = this.getThemeName()) {
-      const values = this.getTokenValues();
-      const lines = Object.entries(values).map(([cssVar, value]) => `  ${cssVar}: ${value};`);
-
-      return [
-         `/* ${themeName} — Slice.js theme */`,
-         '/* Generated by ThemeCreator. Tokens marked "derived" are computed, not editable. */',
-         '',
-         ':root {',
-         ...lines,
-         '}',
-         '',
-      ].join('\n');
+      return generateThemeCss(themeName, this.getTokenValues());
    }
 
    generateConfig(themeName = this.getThemeName()) {
@@ -965,6 +1373,19 @@ export default class ThemeCreator extends HTMLElement {
          this.$modeSelect.value = [PALETTE_MODE_OPTIONS.find((o) => o.value === this._paletteMode)];
       }
       this._syncPaletteHint();
+   }
+
+   get stylePreset() {
+      return this._stylePreset;
+   }
+   set stylePreset(value) {
+      this._stylePreset = STYLE_PRESET_KEYS.includes(value) ? value : 'default';
+      this._structuralOverrides = {};
+      if (this.$presetSelect) {
+         this.$presetSelect.value = [STYLE_PRESET_OPTIONS.find((o) => o.value === this._stylePreset)];
+      }
+      this._syncStructureControlsFromValues(this.getTokenValues());
+      if (this._autoPreview) this.applyPreview();
    }
 
    get preview() {

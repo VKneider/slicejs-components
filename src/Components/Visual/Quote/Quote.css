@@ -7,9 +7,18 @@ slice-quote {
      part of the quote's accent rather than as an emoji. Override with
      --slice-quote-star for a different rating colour. */
   --slice-quote-star: var(--primary-color, #7c3aed);
-  --slice-quote-text-size: 1.05rem;
-  --slice-quote-pad: 24px;
-  --slice-quote-radius: 16px;
+  --slice-quote-bg: var(--slice-surface-raised, var(--primary-background-color, #ffffff));
+  --slice-quote-subtle-bg: var(--slice-surface-subtle, var(--secondary-background-color, #f0f9ff));
+  --slice-quote-border-width: var(--slice-border-width, var(--slice-border, 1px));
+  --slice-quote-border-color: var(
+    --slice-border-color,
+    var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color, #1d1b29) 14%, transparent))
+  );
+  --slice-quote-font-family: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-quote-display-font: var(--slice-font-display, var(--slice-font-sans, inherit));
+  --slice-quote-text-size: var(--slice-text-heading, 1.05rem);
+  --slice-quote-pad: var(--slice-surface-pad-lg, 24px);
+  --slice-quote-radius: var(--slice-radius-xl, var(--slice-radius-lg, 16px));
 
   display: block;
   box-sizing: border-box;
@@ -17,7 +26,7 @@ slice-quote {
   max-width: 100%;
   min-width: 0;
   height: 100%;
-  font-family: var(--font-family, inherit);
+  font-family: var(--slice-quote-font-family);
   color: var(--font-primary-color, #1d1b29);
 }
 
@@ -26,13 +35,14 @@ slice-quote[hidden] {
 }
 
 slice-quote[data-size='sm'] {
-  --slice-quote-text-size: 0.95rem;
-  --slice-quote-pad: 18px;
+  --slice-quote-text-size: var(--slice-text-md, 0.95rem);
+  --slice-quote-pad: var(--slice-surface-pad-md, 16px);
+  --slice-quote-radius: var(--slice-radius-md, var(--border-radius-slice, 8px));
 }
 
 slice-quote[data-size='lg'] {
   --slice-quote-text-size: clamp(1.25rem, 1rem + 1.1vw, 1.65rem);
-  --slice-quote-pad: 32px;
+  --slice-quote-pad: calc(var(--slice-surface-pad-lg, 24px) * 1.33);
 }
 
 slice-quote[data-tone='neutral'] { --slice-quote-color: var(--medium-color, #8a8799); --slice-quote-ink: var(--font-secondary-color, #5d5a6d); }
@@ -55,15 +65,17 @@ slice-quote[data-variant='soft'] .slice-quote__figure,
 slice-quote[data-variant='outlined'] .slice-quote__figure {
   padding: var(--slice-quote-pad);
   border-radius: var(--slice-quote-radius);
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
 }
 
 slice-quote[data-variant='soft'] .slice-quote__figure {
-  background: color-mix(in srgb, var(--slice-quote-color) 7%, var(--primary-background-color, #fff));
+  background: color-mix(in srgb, var(--slice-quote-color) 7%, var(--slice-quote-subtle-bg));
 }
 
 slice-quote[data-variant='outlined'] .slice-quote__figure {
-  border: 1px solid var(--slice-border-raised, color-mix(in srgb, var(--font-primary-color, #1d1b29) 14%, transparent));
-  background: var(--primary-background-color, #fff);
+  border: var(--slice-quote-border-width) solid var(--slice-quote-border-color);
+  background: var(--slice-quote-bg);
 }
 
 slice-quote[data-align='center'] .slice-quote__figure {
@@ -78,7 +90,7 @@ slice-quote .slice-quote__mark {
   margin-bottom: -2px;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: calc(var(--slice-quote-text-size) * 3.2);
-  font-weight: 700;
+  font-weight: var(--slice-font-weight-bold, 700);
   line-height: 1;
   color: color-mix(in srgb, var(--slice-quote-color) 55%, transparent);
   user-select: none;
@@ -97,7 +109,7 @@ slice-quote .slice-quote__source[hidden] {
 slice-quote .slice-quote__rating {
   display: inline-flex;
   gap: 2px;
-  font-size: 1rem;
+  font-size: var(--slice-text-lg, 1rem);
   line-height: 1;
 }
 
@@ -128,7 +140,8 @@ slice-quote .slice-quote__text {
 }
 
 slice-quote[data-size='lg'] .slice-quote__text {
-  font-weight: 550;
+  font-family: var(--slice-quote-display-font);
+  font-weight: var(--slice-font-weight-medium, 500);
   line-height: 1.45;
   letter-spacing: -0.01em;
 }
@@ -160,12 +173,12 @@ slice-quote .slice-quote__who {
   display: grid;
   gap: 1px;
   min-width: 0;
-  font-size: 0.9rem;
+  font-size: var(--slice-text-md, 0.875rem);
   line-height: 1.4;
 }
 
 slice-quote .slice-quote__author {
-  font-weight: 650;
+  font-weight: var(--slice-font-weight-semibold, 600);
 }
 
 slice-quote .slice-quote__meta {
@@ -173,7 +186,7 @@ slice-quote .slice-quote__meta {
 }
 
 slice-quote .slice-quote__source {
-  font-size: 0.82rem;
+  font-size: var(--slice-text-sm, 0.8125rem);
   font-style: normal;
   color: var(--font-secondary-color, #5d5a6d);
 }
@@ -181,4 +194,17 @@ slice-quote .slice-quote__source {
 slice-quote .slice-quote__source a {
   color: var(--slice-quote-ink);
   text-underline-offset: 2px;
+  border-radius: var(--slice-radius-xs, 4px);
+  transition: color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+slice-quote .slice-quote__source a:focus-visible {
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color, #7c3aed));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  slice-quote .slice-quote__source a {
+    transition: none;
+  }
 }

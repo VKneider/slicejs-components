@@ -18,9 +18,10 @@ tags: [route, routing, container]
 
 ## Core Behavior
 - Shows its `component` when the current URL matches `path`; matching is case-insensitive and tolerant of a trailing slash.
+- Derives `component`, `metadata`, and `errorComponent` automatically from `routes.js` (`slice.router.pathToRouteMap`) when omitted.
 - Supports dynamic segments using `${param}` syntax.
-- Passes `params` and `metadata` to the routed component.
-- Reuses cached component instances and calls `update()` when needed.
+- Passes `params` and `metadata` to the routed component — propagating updates on cached revisits both on `cachedComponent.props` (legacy) and via `slice.setComponentProps()` for Pattern A components declaring `params` or `metadata` in `static props`.
+- Reuses cached component instances, keeps the current view mounted while `await update()` runs, and swaps atomically via `replaceChildren()` (zero blank-frame flicker) while staying null-safe if a build fails.
 - Does **not** register its path with the Router. Declare the path in `routes.js` too, or a direct load of that URL resolves before the container mounts.
 
 ## Prop Scenarios

@@ -5,16 +5,28 @@ export default class MultiRoute extends HTMLElement {
       this.renderedComponents = new Map(); // Cache para componentes renderizados
    }
 
+   _resolveRoutes() {
+      if (Array.isArray(this.props?.routes)) {
+         return this.props.routes;
+      }
+      if (typeof this.props?.parentPath === 'string' && typeof slice?.router?.getChildRoutes === 'function') {
+         const derived = slice.router.getChildRoutes(this.props.parentPath);
+         this.props.routes = derived;
+         return derived;
+      }
+      return null;
+   }
+
    init() {
-      if (!this.props.routes || !Array.isArray(this.props.routes)) {
-         slice.logger.logError('MultiRoute', 'No valid routes array provided in props.');
+      const routes = this._resolveRoutes();
+      if (!routes || !Array.isArray(routes)) {
+         slice.logger.logError('MultiRoute', 'No valid routes array or parentPath provided in props.');
          return;
       }
       // NOTE: MultiRoute does NOT register its routes in the Router. `routes.js` is the single
-      // source of truth for what the Router knows. The Router resolves the URL on first load /
-      // refresh / deep-link BEFORE this component mounts, so a path that only lived inside a
-      // MultiRoute would 404 on a direct load — incoherent. Declare every section path in
-      // `routes.js` (pointing at the shell); MultiRoute just chooses which one to show.
+      // source of truth for what the Router knows. Pass `parentPath` to derive child routes
+      // directly from `routes.js` (`children: [...]`), or pass an explicit `routes` array
+      // matching paths already declared in `routes.js`.
    }
 
    /**
@@ -22,12 +34,17 @@ export default class MultiRoute extends HTMLElement {
     * Soporta rutas estáticas y dinámicas con parámetros ${param}
     */
    matchRoute(currentPath) {
+      const routes = this._resolveRoutes();
+      if (!Array.isArray(routes) || routes.length === 0) {
+         return { route: null, params: {} };
+      }
+
       // Normalize trailing slash so '/about/' behaves like '/about' (keep root '/').
       currentPath = currentPath.length > 1 ? currentPath.replace(/\/+$/, '') : currentPath;
 
       // 1. Match exacto, case-insensitive ('/About' coincide con '/about')
       const lowerPath = currentPath.toLowerCase();
-      const exactMatch = this.props.routes.find(
+      const exactMatch = routes.find(
          (route) => (route.path.length > 1 ? route.path.replace(/\/+$/, '') : route.path).toLowerCase() === lowerPath
       );
       if (exactMatch) {
@@ -35,7 +52,7 @@ export default class MultiRoute extends HTMLElement {
       }
 
       // 2. Si no hay match exacto, buscar rutas dinámicas
-      for (const route of this.props.routes) {
+      for (const route of routes) {
          if (route.path.includes('${')) {
             const { regex, paramNames } = this.compilePathPattern(route.path);
             const match = currentPath.match(regex);
@@ -137,10 +154,16 @@ export default class MultiRoute extends HTMLElement {
             }
 
             // Crear el componente con los parámetros y metadata de la ruta
-            const newComponent = await slice.build(component, {
-               params: params,
-               metadata: nextMetadata
-            });
+            const buildOptions = routeMatch.errorComponent
+               ? { fallback: routeMatch.errorComponent, boundary: this }
+               : undefined;
+            const newComponent = buildOptions
+               ? await slice.build(component, { params: params, metadata: nextMetadata }, buildOptions)
+               : await slice.build(component, { params: params, metadata: nextMetadata });
+
+            if (!newComponent) {
+               return;
+            }
             
             this._swapContent(newComponent);
             this.renderedComponents.set(component, newComponent);

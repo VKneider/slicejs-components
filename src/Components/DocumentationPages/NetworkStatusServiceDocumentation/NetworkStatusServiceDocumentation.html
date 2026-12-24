@@ -1,0 +1,30 @@
+<div class="documentation-content networkstatusservicedocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="networkstatusservice">
+    <span class="doc-title-text">NetworkStatusService</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>NetworkStatusService</code> tracks browser connectivity (<code>online</code>, <code>offline</code>, and Network Information API metrics), verifies real reachability with cache-busted HTTP probes, and queues deferred tasks while offline so they flush automatically once the connection returns.</p>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<div class="code-block" data-block-id="doc-block-2"></div>
+<h2 id="api">API</h2>
+<ul><li><code>getStatus()</code> — returns <code>{ online, status, effectiveType, downlink, rtt, saveData, pendingCount, lastChangedAt, lastCheckedAt }</code>.</li><li><code>online</code> / <code>offline</code> / <code>status</code> — reactive getters (<code>status</code> is <code>'online'</code>, <code>'slow'</code>, or <code>'offline'</code>).</li><li><code>watch(component, callback, { immediate })</code> or <code>watch(callback, { immediate })</code> — subscribes to status changes and returns an unsubscribe function. Passing a Slice component auto-prunes the subscription when that component is destroyed.</li><li><code>checkNow(url?) -&gt; Promise&lt;Snapshot&gt;</code> — runs a real <code>HEAD</code>/<code>GET</code> reachability probe with an <code>AbortController</code> timeout (or re-reads <code>navigator.onLine</code> if no URL is configured).</li><li><code>startPolling(intervalMs?)</code> / <code>stopPolling()</code> — starts or stops periodic reachability checks.</li><li><code>enqueue(task, { key?, runIfOnline?, retries?, queueOnError? }) -&gt; Promise&lt;any&gt;</code> — executes immediately when online, or queues while offline. Tasks sharing the same <code>key</code> replace older queued entries so only the latest payload runs on reconnect.</li><li><code>flush() -&gt; Promise&lt;{ total, succeeded, failed, remaining, results }&gt;</code> — drains queued tasks sequentially while online.</li><li><code>clearQueue() -&gt; number</code> — discards all pending tasks safely.</li><li><code>beforeDestroy()</code> — removes <code>window</code> and <code>navigator.connection</code> listeners, stops polling, aborts any in-flight probe, and clears watchers and pending tasks.</li></ul>
+<h3 id="slice-events-context-sync">Slice Events &amp; Context Sync</h3>
+<p>Every connectivity change emits global events through <code>slice.events</code>:</p>
+<ul><li><code>network:change</code> — emitted on any connectivity or Network Information change.</li><li><code>network:online</code> — emitted when transitioning from offline to online.</li><li><code>network:offline</code> — emitted when transitioning from online to offline.</li><li><code>network:flush</code> — emitted after the offline queue completes a flush pass.</li></ul>
+<p>Pass <code>context</code> and <code>contextPath</code> (default <code>'network'</code>) to mirror the status snapshot into a <code>slice.context</code> store automatically.</p>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-3"></div>
+<div class="script-block" data-block-id="doc-block-4"></div>
+<h2 id="best-practices">Best Practices</h2>
+<ul><li>Build <code>NetworkStatusService</code> once with <code>{ singleton: true }</code> at app startup so every view shares the same connectivity state and offline queue.</li><li>Pass <code>this</code> as the first argument to <code>watch(this, fn)</code> inside visual components so subscriptions are pruned automatically when the component is destroyed.</li><li>Use <code>key</code> on <code>enqueue(task, { key: 'save-profile' })</code> for idempotent saves so repeated offline edits collapse into a single request on reconnect.</li></ul>
+<div class="callout-block" data-block-id="doc-block-5"></div>
+<div class="callout-block" data-block-id="doc-block-6"></div>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul><li><strong>Waiting on <code>checkNow()</code> inside <code>init()</code></strong>: Never <code>await</code> network probes during route initialization; let the page mount immediately and react via <code>watch()</code>.</li><li><strong>Using non-idempotent tasks with <code>retries</code></strong>: Only set <code>retries &gt; 0</code> on tasks that are safe to repeat if a previous attempt timed out after reaching the server.</li></ul>
+<div class="doc-directive doc-directive-related"><p>TaskQueueService, FetchManager, QueryService, RealtimeService, ToastProvider</p></div>
+<div class="component-block" data-block-id="doc-block-7"></div>
+</div>

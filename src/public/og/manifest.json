@@ -8,331 +8,363 @@
   },
   "images": {
     "/": {
-      "path": "/og/home-b05069b481.jpg",
+      "path": "/og/home-d802ac25bc.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 46122,
+      "bytes": 46325,
       "kind": "page"
     },
     "/docs": {
-      "path": "/og/docs-72b247fb32.jpg",
+      "path": "/og/docs-d60ce85360.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 64266,
+      "bytes": 61037,
       "kind": "page"
     },
     "/docs/data/datalist": {
-      "path": "/og/docs-data-datalist-6510b75e2f.png",
+      "path": "/og/docs-data-datalist-0bf7a22f82.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 42975,
+      "bytes": 43076,
       "kind": "demo"
     },
     "/docs/data/description-list": {
-      "path": "/og/docs-data-description-list-d87cfeb1b3.png",
+      "path": "/og/docs-data-description-list-ac012915e2.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 38290,
+      "bytes": 37341,
       "kind": "demo"
     },
     "/docs/data/pagination": {
-      "path": "/og/docs-data-pagination-63fe9c628e.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 41881,
-      "kind": "demo"
-    },
-    "/docs/data/table": {
-      "path": "/og/docs-data-table-2aecf67f6d.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 48786,
-      "kind": "demo"
-    },
-    "/docs/developer/mini-inspector": {
-      "path": "/og/docs-developer-mini-inspector-52d0580860.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 29492,
-      "kind": "demo"
-    },
-    "/docs/display/animated-background": {
-      "path": "/og/docs-display-animated-background-ebcc3f77ab.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 95679,
-      "kind": "demo"
-    },
-    "/docs/display/avatar": {
-      "path": "/og/docs-display-avatar-9c54ff41c3.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 46752,
-      "kind": "demo"
-    },
-    "/docs/display/avatar-group": {
-      "path": "/og/docs-display-avatar-group-afaacf9d11.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 43463,
-      "kind": "demo"
-    },
-    "/docs/display/badge": {
-      "path": "/og/docs-display-badge-2228dd1f4a.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 38735,
-      "kind": "demo"
-    },
-    "/docs/display/callout": {
-      "path": "/og/docs-display-callout-3ceca309cc.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 52481,
-      "kind": "demo"
-    },
-    "/docs/display/chip": {
-      "path": "/og/docs-display-chip-6dcc6808c9.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 24488,
-      "kind": "demo"
-    },
-    "/docs/display/code-visualizer": {
-      "path": "/og/docs-display-code-visualizer-8835b6eefc.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 38157,
-      "kind": "demo"
-    },
-    "/docs/display/confirm-action-modal": {
-      "path": "/og/docs-display-confirm-action-modal-680f1ddb83.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 33645,
-      "kind": "demo"
-    },
-    "/docs/display/empty-state": {
-      "path": "/og/docs-display-empty-state-54511bca11.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 35532,
-      "kind": "demo"
-    },
-    "/docs/display/error-state": {
-      "path": "/og/docs-display-error-state-37f4b0581c.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 46651,
-      "kind": "demo"
-    },
-    "/docs/display/feature-list": {
-      "path": "/og/docs-display-feature-list-a048200094.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 60112,
-      "kind": "demo"
-    },
-    "/docs/display/heatmap": {
-      "path": "/og/docs-display-heatmap-82986a21a8.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 77060,
-      "kind": "demo"
-    },
-    "/docs/display/icon": {
-      "path": "/og/docs-display-icon-06a8bc078b.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 24790,
-      "kind": "demo"
-    },
-    "/docs/display/json-viewer": {
-      "path": "/og/docs-display-json-viewer-63b52b4000.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 44675,
-      "kind": "demo"
-    },
-    "/docs/display/lightbox": {
-      "path": "/og/docs-display-lightbox-8e0bcdf698.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 50463,
-      "kind": "demo"
-    },
-    "/docs/display/marquee": {
-      "path": "/og/docs-display-marquee-79b19f4c82.png",
-      "width": 1200,
-      "height": 630,
-      "type": "image/png",
-      "bytes": 39377,
-      "kind": "demo"
-    },
-    "/docs/display/progress-bar": {
-      "path": "/og/docs-display-progress-bar-a0d934dafd.png",
+      "path": "/og/docs-data-pagination-91ff523087.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
       "bytes": 41791,
       "kind": "demo"
     },
-    "/docs/display/quote": {
-      "path": "/og/docs-display-quote-494ab5f830.png",
+    "/docs/data/table": {
+      "path": "/og/docs-data-table-fd2ed8fec5.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 55617,
+      "bytes": 49495,
+      "kind": "demo"
+    },
+    "/docs/developer/mini-inspector": {
+      "path": "/og/docs-developer-mini-inspector-d302953249.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 30424,
+      "kind": "demo"
+    },
+    "/docs/display/animated-background": {
+      "path": "/og/docs-display-animated-background-469cc77442.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 95701,
+      "kind": "demo"
+    },
+    "/docs/display/avatar": {
+      "path": "/og/docs-display-avatar-99d63e169b.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 48725,
+      "kind": "demo"
+    },
+    "/docs/display/avatar-group": {
+      "path": "/og/docs-display-avatar-group-6b72b85760.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 46460,
+      "kind": "demo"
+    },
+    "/docs/display/badge": {
+      "path": "/og/docs-display-badge-700e5ea33d.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 37135,
+      "kind": "demo"
+    },
+    "/docs/display/callout": {
+      "path": "/og/docs-display-callout-78593a3804.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 52176,
+      "kind": "demo"
+    },
+    "/docs/display/chip": {
+      "path": "/og/docs-display-chip-466559c106.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 24678,
+      "kind": "demo"
+    },
+    "/docs/display/code-visualizer": {
+      "path": "/og/docs-display-code-visualizer-f46ebb7c68.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 36404,
+      "kind": "demo"
+    },
+    "/docs/display/confirm-action-modal": {
+      "path": "/og/docs-display-confirm-action-modal-81ae4c412b.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 31866,
+      "kind": "demo"
+    },
+    "/docs/display/empty-state": {
+      "path": "/og/docs-display-empty-state-7291cfd1e0.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 35538,
+      "kind": "demo"
+    },
+    "/docs/display/error-state": {
+      "path": "/og/docs-display-error-state-5cee90c7cb.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 45852,
+      "kind": "demo"
+    },
+    "/docs/display/feature-list": {
+      "path": "/og/docs-display-feature-list-68402baf94.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 57166,
+      "kind": "demo"
+    },
+    "/docs/display/heatmap": {
+      "path": "/og/docs-display-heatmap-94c9616a2a.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 91423,
+      "kind": "demo"
+    },
+    "/docs/display/icon": {
+      "path": "/og/docs-display-icon-7791591425.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 24756,
+      "kind": "demo"
+    },
+    "/docs/display/image": {
+      "path": "/og/docs-display-image-d4512666f1.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 62516,
+      "kind": "demo"
+    },
+    "/docs/display/image-compare": {
+      "path": "/og/docs-display-image-compare-bbb6aff48d.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 51965,
+      "kind": "demo"
+    },
+    "/docs/display/image-cropper": {
+      "path": "/og/docs-display-image-cropper-7b7acbe4c3.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 65806,
+      "kind": "demo"
+    },
+    "/docs/display/json-viewer": {
+      "path": "/og/docs-display-json-viewer-f7074d9a66.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 43057,
+      "kind": "demo"
+    },
+    "/docs/display/lightbox": {
+      "path": "/og/docs-display-lightbox-3f95199c75.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 49464,
+      "kind": "demo"
+    },
+    "/docs/display/marquee": {
+      "path": "/og/docs-display-marquee-550d348473.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 39362,
+      "kind": "demo"
+    },
+    "/docs/display/progress-bar": {
+      "path": "/og/docs-display-progress-bar-03522040c4.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 41505,
+      "kind": "demo"
+    },
+    "/docs/display/quote": {
+      "path": "/og/docs-display-quote-c25c4c20a1.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 57053,
       "kind": "demo"
     },
     "/docs/display/scroll-story": {
-      "path": "/og/docs-display-scroll-story-ced7f241d1.png",
+      "path": "/og/docs-display-scroll-story-b9663e7138.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 41451,
+      "bytes": 31414,
       "kind": "demo"
     },
     "/docs/display/section-header": {
-      "path": "/og/docs-display-section-header-96ee6f9046.png",
+      "path": "/og/docs-display-section-header-2d1bc361e7.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 49394,
+      "bytes": 50424,
       "kind": "demo"
     },
     "/docs/display/stepper": {
-      "path": "/og/docs-display-stepper-86d07b79ab.png",
+      "path": "/og/docs-display-stepper-1e8a134cdd.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 65369,
+      "bytes": 64556,
       "kind": "demo"
     },
     "/docs/display/timeline": {
-      "path": "/og/docs-display-timeline-9703fb14ac.png",
+      "path": "/og/docs-display-timeline-29c28762dd.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 41955,
+      "bytes": 40492,
       "kind": "demo"
     },
     "/docs/display/tooltip": {
-      "path": "/og/docs-display-tooltip-f73e56b3a6.png",
+      "path": "/og/docs-display-tooltip-599c67ab5c.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 20365,
+      "bytes": 20340,
       "kind": "demo"
     },
     "/docs/feedback/alert": {
-      "path": "/og/docs-feedback-alert-97398e1b96.png",
+      "path": "/og/docs-feedback-alert-b8d74152f1.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 25235,
+      "bytes": 25383,
       "kind": "demo"
     },
     "/docs/feedback/loading": {
-      "path": "/og/docs-feedback-loading-0c576fb01c.png",
+      "path": "/og/docs-feedback-loading-b63826a26c.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 30452,
+      "bytes": 30678,
       "kind": "demo"
     },
     "/docs/feedback/modal": {
-      "path": "/og/docs-feedback-modal-38cbeca2ba.png",
+      "path": "/og/docs-feedback-modal-a161ebcb62.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 44802,
+      "bytes": 44385,
       "kind": "demo"
     },
     "/docs/feedback/toast": {
-      "path": "/og/docs-feedback-toast-a06aae3261.png",
+      "path": "/og/docs-feedback-toast-384f19f81d.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 44495,
+      "bytes": 47836,
       "kind": "demo"
     },
     "/docs/guides/data-and-loading": {
-      "path": "/og/docs-guides-data-and-loading-8efc9c1085.png",
+      "path": "/og/docs-guides-data-and-loading-2a1d05a0eb.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 28861,
+      "bytes": 27973,
       "kind": "demo"
     },
     "/docs/guides/data-components": {
-      "path": "/og/docs-guides-data-components-e638a28b2e.jpg",
+      "path": "/og/docs-guides-data-components-6b904b493b.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 95258,
+      "bytes": 96226,
       "kind": "page"
     },
-    "/docs/input/button": {
-      "path": "/og/docs-input-button-d89e7b5428.png",
+    "/docs/guides/design-tokens": {
+      "path": "/og/docs-guides-design-tokens-802b566907.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 22298,
+      "bytes": 92610,
+      "kind": "demo"
+    },
+    "/docs/input/button": {
+      "path": "/og/docs-input-button-d46e37b6c8.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 22259,
       "kind": "demo"
     },
     "/docs/input/checkbox": {
-      "path": "/og/docs-input-checkbox-9ed1a06038.png",
+      "path": "/og/docs-input-checkbox-4e3895d20c.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 25032,
+      "bytes": 24608,
       "kind": "demo"
     },
     "/docs/input/color-picker": {
-      "path": "/og/docs-input-color-picker-b184e9079e.png",
+      "path": "/og/docs-input-color-picker-48b90f17b5.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 25794,
+      "bytes": 25059,
       "kind": "demo"
     },
     "/docs/input/datepicker": {
-      "path": "/og/docs-input-datepicker-3343f53703.png",
+      "path": "/og/docs-input-datepicker-7ffe7d6050.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 34520,
+      "bytes": 34423,
       "kind": "demo"
     },
     "/docs/input/file-upload": {
-      "path": "/og/docs-input-file-upload-c86c36ddad.png",
+      "path": "/og/docs-input-file-upload-65b3acbdc2.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 32507,
+      "bytes": 32209,
       "kind": "demo"
     },
     "/docs/input/form": {
@@ -344,395 +376,499 @@
       "kind": "demo"
     },
     "/docs/input/input": {
-      "path": "/og/docs-input-input-fb170350ab.png",
+      "path": "/og/docs-input-input-b580f56328.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 27875,
+      "bytes": 28837,
+      "kind": "demo"
+    },
+    "/docs/input/pin-input": {
+      "path": "/og/docs-input-pin-input-053b161ae8.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 30034,
       "kind": "demo"
     },
     "/docs/input/radio-group": {
-      "path": "/og/docs-input-radio-group-55d8dcde8e.png",
+      "path": "/og/docs-input-radio-group-2a87559bb9.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 27359,
+      "bytes": 26587,
       "kind": "demo"
     },
     "/docs/input/rating": {
-      "path": "/og/docs-input-rating-2a4f58913d.png",
+      "path": "/og/docs-input-rating-f453725ff7.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 34877,
+      "bytes": 35682,
       "kind": "demo"
     },
     "/docs/input/select": {
-      "path": "/og/docs-input-select-cf9291ed40.png",
+      "path": "/og/docs-input-select-648e425929.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 22151,
+      "bytes": 22247,
+      "kind": "demo"
+    },
+    "/docs/input/signature-pad": {
+      "path": "/og/docs-input-signature-pad-18100dbf69.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 47889,
       "kind": "demo"
     },
     "/docs/input/slider": {
-      "path": "/og/docs-input-slider-fcc43616a7.png",
+      "path": "/og/docs-input-slider-cdd58a5c4a.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 22721,
+      "bytes": 21559,
       "kind": "demo"
     },
     "/docs/input/switch": {
-      "path": "/og/docs-input-switch-d435117244.png",
+      "path": "/og/docs-input-switch-c265485438.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 23334,
+      "bytes": 22570,
       "kind": "demo"
     },
     "/docs/input/textarea": {
-      "path": "/og/docs-input-textarea-1403dc7b8b.png",
+      "path": "/og/docs-input-textarea-ca3a056056.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 24009,
+      "bytes": 24358,
       "kind": "demo"
     },
     "/docs/input/theme-selector": {
-      "path": "/og/docs-input-theme-selector-9851c00eba.jpg",
+      "path": "/og/docs-input-theme-selector-2e612b51fe.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 86512,
+      "bytes": 84944,
       "kind": "page"
     },
     "/docs/input/theme-switcher": {
-      "path": "/og/docs-input-theme-switcher-0ba9bb59f2.png",
+      "path": "/og/docs-input-theme-switcher-cb23a47c44.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 23734,
+      "bytes": 23574,
       "kind": "demo"
     },
     "/docs/input/transfer-list": {
-      "path": "/og/docs-input-transfer-list-81b8fde9aa.png",
+      "path": "/og/docs-input-transfer-list-c477e12dc5.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 39303,
+      "bytes": 39412,
       "kind": "demo"
     },
     "/docs/internal/css-conventions": {
-      "path": "/og/docs-internal-css-conventions-77fc9e3d11.png",
+      "path": "/og/docs-internal-css-conventions-4af54fda90.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 27360,
+      "bytes": 27092,
       "kind": "demo"
     },
     "/docs/internal/markdown-parser-rules": {
-      "path": "/og/docs-internal-markdown-parser-rules-0a6d2fa41b.jpg",
+      "path": "/og/docs-internal-markdown-parser-rules-c425e97e3d.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 69604,
+      "bytes": 69438,
       "kind": "page"
     },
     "/docs/layout/card": {
-      "path": "/og/docs-layout-card-5156e3f059.png",
+      "path": "/og/docs-layout-card-22ececa0e5.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 50275,
+      "bytes": 48348,
       "kind": "demo"
     },
     "/docs/layout/details": {
-      "path": "/og/docs-layout-details-13dc851f4a.png",
+      "path": "/og/docs-layout-details-de89ed12a4.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 41034,
+      "bytes": 41585,
       "kind": "demo"
     },
     "/docs/layout/dock-layout": {
-      "path": "/og/docs-layout-dock-layout-13c2557aeb.png",
+      "path": "/og/docs-layout-dock-layout-8173aeb34b.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 51274,
+      "bytes": 50616,
       "kind": "demo"
     },
     "/docs/layout/element-carrousel": {
-      "path": "/og/docs-layout-element-carrousel-87d294bd14.png",
+      "path": "/og/docs-layout-element-carrousel-8627e2da7a.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 79529,
+      "bytes": 77544,
       "kind": "demo"
     },
     "/docs/layout/grid": {
-      "path": "/og/docs-layout-grid-27802e3c3d.png",
+      "path": "/og/docs-layout-grid-921ccd76e9.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 40200,
+      "bytes": 40183,
       "kind": "demo"
     },
     "/docs/layout/layout": {
-      "path": "/og/docs-layout-layout-1ba726e1ef.png",
+      "path": "/og/docs-layout-layout-3b0bde8a90.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 32155,
+      "bytes": 32716,
       "kind": "demo"
     },
     "/docs/layout/overflow-list": {
-      "path": "/og/docs-layout-overflow-list-024e829d93.png",
+      "path": "/og/docs-layout-overflow-list-24010babce.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 48745,
+      "bytes": 48181,
       "kind": "demo"
     },
     "/docs/layout/split-pane": {
-      "path": "/og/docs-layout-split-pane-322f1a6f78.png",
+      "path": "/og/docs-layout-split-pane-dca53ce5ec.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 54315,
+      "bytes": 52657,
+      "kind": "demo"
+    },
+    "/docs/layout/swipe-action-item": {
+      "path": "/og/docs-layout-swipe-action-item-14d43fc033.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 45581,
       "kind": "demo"
     },
     "/docs/navigation/bottom-nav": {
-      "path": "/og/docs-navigation-bottom-nav-a3e61f014d.png",
+      "path": "/og/docs-navigation-bottom-nav-eacbd2da47.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 69043,
+      "bytes": 68196,
       "kind": "demo"
     },
     "/docs/navigation/breadcrumbs": {
-      "path": "/og/docs-navigation-breadcrumbs-12cc5b6d84.png",
+      "path": "/og/docs-navigation-breadcrumbs-bcbe538494.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 25998,
+      "bytes": 25462,
       "kind": "demo"
     },
     "/docs/navigation/dropdown": {
-      "path": "/og/docs-navigation-dropdown-bfda9aa542.png",
+      "path": "/og/docs-navigation-dropdown-26114d8da8.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 22217,
+      "bytes": 22119,
       "kind": "demo"
     },
     "/docs/navigation/mega-menu": {
-      "path": "/og/docs-navigation-mega-menu-092639944e.png",
+      "path": "/og/docs-navigation-mega-menu-ebdc3596f6.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 29059,
+      "bytes": 29606,
       "kind": "demo"
     },
     "/docs/navigation/navbar": {
-      "path": "/og/docs-navigation-navbar-b74193a60e.png",
+      "path": "/og/docs-navigation-navbar-3d80c6f927.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 57542,
+      "bytes": 57634,
       "kind": "demo"
     },
     "/docs/navigation/not-found": {
-      "path": "/og/docs-navigation-not-found-a1ed5e129a.png",
+      "path": "/og/docs-navigation-not-found-a2e3c01b7b.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 25886,
+      "bytes": 25667,
       "kind": "demo"
     },
     "/docs/navigation/side-menu": {
-      "path": "/og/docs-navigation-side-menu-955e434b68.png",
+      "path": "/og/docs-navigation-side-menu-8998a93842.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 41574,
+      "bytes": 40709,
       "kind": "demo"
     },
     "/docs/navigation/tabs": {
-      "path": "/og/docs-navigation-tabs-64f995d280.png",
+      "path": "/og/docs-navigation-tabs-1c5689e2ef.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 34446,
+      "bytes": 33582,
       "kind": "demo"
     },
     "/docs/navigation/treeview": {
-      "path": "/og/docs-navigation-treeview-968b5bccbe.png",
+      "path": "/og/docs-navigation-treeview-c9a3c64783.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 37905,
+      "bytes": 34977,
       "kind": "demo"
     },
     "/docs/routing/link": {
-      "path": "/og/docs-routing-link-f6324ecbed.png",
+      "path": "/og/docs-routing-link-08ad8aafb0.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 17237,
+      "bytes": 17193,
       "kind": "demo"
     },
     "/docs/routing/multi-route": {
-      "path": "/og/docs-routing-multi-route-f07825eb53.png",
+      "path": "/og/docs-routing-multi-route-ccaf93abb3.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 23753,
+      "bytes": 24227,
       "kind": "demo"
     },
     "/docs/routing/route": {
-      "path": "/og/docs-routing-route-9b87d66803.png",
+      "path": "/og/docs-routing-route-359c39f2e0.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 22617,
+      "bytes": 23135,
+      "kind": "demo"
+    },
+    "/docs/services/broadcast-service": {
+      "path": "/og/docs-services-broadcast-service-fb8adb04bf.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 39761,
       "kind": "demo"
     },
     "/docs/services/dom-service": {
-      "path": "/og/docs-services-dom-service-f49302c3ca.png",
+      "path": "/og/docs-services-dom-service-2c4b80eb06.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 29952,
+      "bytes": 30197,
       "kind": "demo"
     },
     "/docs/services/drag-drop": {
-      "path": "/og/docs-services-drag-drop-af0bf53373.png",
+      "path": "/og/docs-services-drag-drop-cc8db9624b.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 25999,
+      "bytes": 25957,
       "kind": "demo"
     },
     "/docs/services/fetch-manager": {
-      "path": "/og/docs-services-fetch-manager-34ae70848d.jpg",
+      "path": "/og/docs-services-fetch-manager-bba85cb3f1.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 86932,
+      "bytes": 85651,
       "kind": "page"
     },
     "/docs/services/file-download-service": {
-      "path": "/og/docs-services-file-download-service-1fc6bd13c8.png",
+      "path": "/og/docs-services-file-download-service-1ac95a0e19.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 30828,
+      "bytes": 30248,
+      "kind": "demo"
+    },
+    "/docs/services/gesture-service": {
+      "path": "/og/docs-services-gesture-service-a476b78303.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 74302,
       "kind": "demo"
     },
     "/docs/services/html-service": {
-      "path": "/og/docs-services-html-service-3c0e13eee8.png",
+      "path": "/og/docs-services-html-service-2e3ac0bae1.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 52412,
+      "bytes": 50579,
+      "kind": "demo"
+    },
+    "/docs/services/idle-service": {
+      "path": "/og/docs-services-idle-service-f42334a4a4.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 28286,
       "kind": "demo"
     },
     "/docs/services/indexed-db-manager": {
-      "path": "/og/docs-services-indexed-db-manager-acd3315054.png",
+      "path": "/og/docs-services-indexed-db-manager-5395ebc9c9.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 48653,
+      "bytes": 47664,
       "kind": "demo"
     },
     "/docs/services/infinite-scroll": {
-      "path": "/og/docs-services-infinite-scroll-96796986de.png",
+      "path": "/og/docs-services-infinite-scroll-66e12c19e4.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 40687,
+      "bytes": 41777,
+      "kind": "demo"
+    },
+    "/docs/services/media-capture-service": {
+      "path": "/og/docs-services-media-capture-service-efd17f9e94.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 55730,
+      "kind": "demo"
+    },
+    "/docs/services/network-status-service": {
+      "path": "/og/docs-services-network-status-service-7723e36c2e.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 41599,
+      "kind": "demo"
+    },
+    "/docs/services/pull-to-refresh-service": {
+      "path": "/og/docs-services-pull-to-refresh-service-d24f369f2d.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 42082,
       "kind": "demo"
     },
     "/docs/services/query-service": {
-      "path": "/og/docs-services-query-service-be2533f29b.png",
+      "path": "/og/docs-services-query-service-522296a62b.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 47818,
+      "bytes": 47174,
       "kind": "demo"
     },
     "/docs/services/realtime-service": {
-      "path": "/og/docs-services-realtime-service-35b5288363.jpg",
+      "path": "/og/docs-services-realtime-service-fa2f97c315.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 74098,
+      "bytes": 71868,
       "kind": "page"
     },
     "/docs/services/shortcut-service": {
-      "path": "/og/docs-services-shortcut-service-60eabbb9f0.png",
+      "path": "/og/docs-services-shortcut-service-b539d85fa2.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 54463,
+      "bytes": 53308,
       "kind": "demo"
     },
     "/docs/services/skeleton-service": {
-      "path": "/og/docs-services-skeleton-service-aa09ef7bc7.png",
+      "path": "/og/docs-services-skeleton-service-576e66b04c.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 47869,
+      "bytes": 47477,
       "kind": "demo"
     },
     "/docs/services/storage-service": {
-      "path": "/og/docs-services-storage-service-67311abcf8.png",
+      "path": "/og/docs-services-storage-service-85643d5322.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 37191,
+      "bytes": 35186,
+      "kind": "demo"
+    },
+    "/docs/services/task-queue-service": {
+      "path": "/og/docs-services-task-queue-service-3fd15a5863.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 39628,
       "kind": "demo"
     },
     "/docs/services/toast-provider": {
-      "path": "/og/docs-services-toast-provider-a6ef3ccfe7.png",
+      "path": "/og/docs-services-toast-provider-13064f1f8d.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 24795,
+      "bytes": 24614,
       "kind": "demo"
     },
     "/docs/services/tooltip-provider": {
-      "path": "/og/docs-services-tooltip-provider-7717eaf996.png",
+      "path": "/og/docs-services-tooltip-provider-3824336bae.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 25877,
+      "bytes": 25809,
       "kind": "demo"
     },
     "/docs/services/tour-service": {
-      "path": "/og/docs-services-tour-service-cd4e6a1398.png",
+      "path": "/og/docs-services-tour-service-b9b0396d2b.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 49699,
+      "bytes": 48440,
+      "kind": "demo"
+    },
+    "/docs/services/undo-redo-service": {
+      "path": "/og/docs-services-undo-redo-service-e39019af5d.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 35183,
       "kind": "demo"
     },
     "/docs/services/unsaved-changes-guard": {
-      "path": "/og/docs-services-unsaved-changes-guard-5024979878.png",
+      "path": "/og/docs-services-unsaved-changes-guard-edf279d0bd.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 41854,
+      "bytes": 41126,
       "kind": "demo"
     },
-    "/theme-creator": {
-      "path": "/og/theme-creator-b1ce5f1738.jpg",
+    "/docs/services/viewport-service": {
+      "path": "/og/docs-services-viewport-service-f6616b52c9.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 64387,
+      "bytes": 86559,
+      "kind": "page"
+    },
+    "/docs/services/web-capabilities-service": {
+      "path": "/og/docs-services-web-capabilities-service-641dc0a11a.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 53206,
+      "kind": "demo"
+    },
+    "/theme-creator": {
+      "path": "/og/theme-creator-609b75b943.jpg",
+      "width": 1200,
+      "height": 630,
+      "type": "image/jpeg",
+      "bytes": 85129,
       "kind": "page"
     }
   }

@@ -1,0 +1,25 @@
+<div class="documentation-content imagecomparedocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="imagecompare">
+    <span class="doc-title-text">ImageCompare</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>ImageCompare</code> overlays two images with a draggable divider using CSS <code>clip-path</code> so both layers stay pixel-aligned at any viewport size. It supports <code>horizontal</code> and <code>vertical</code> orientations, touch and mouse dragging, double-click reset to <code>50%</code>, custom keyboard <code>step</code> increments, <code>disabled</code> lock state, and full ARIA slider semantics (<code>role="slider"</code>, <code>Arrow</code> keys, <code>Home</code>, <code>End</code>).</p>
+<h3 id="common-use-cases">Common use cases</h3>
+<ul><li><strong>Theme / Design System comparisons</strong>: preview Light vs Dark mode or before/after token reskins side by side.</li><li><strong>Photo editing, color grading &amp; AI upscaling</strong>: compare RAW vs graded exposures or noisy vs denoised frames.</li><li><strong>UI &amp; product redesigns</strong>: inspect wireframe vs production UI with a horizontal or vertical curtain.</li><li><strong>Real estate, architecture &amp; geospatial maps</strong>: compare day vs night lighting or historical vs current imagery.</li></ul>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<h2 id="api">API</h2>
+<ul><li><code>setPosition(percent, emit?)</code> — moves the divider programmatically (<code>0</code> to <code>100</code>).</li><li><code>currentPosition</code> — read-only current divider percentage (<code>0</code>–<code>100</code>).</li><li><strong>Keyboard controls</strong> (when handle is focused): <code>ArrowLeft</code>/<code>ArrowRight</code> (or <code>ArrowUp</code>/<code>ArrowDown</code> in vertical mode) move by <code>step</code> (<code>5%</code> default), <code>Home</code> jumps to <code>0%</code>, <code>End</code> jumps to <code>100%</code>, and double-clicking the handle resets to <code>50%</code>.</li></ul>
+<h2 id="prop-scenarios">Prop Scenarios</h2>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<div class="script-block" data-block-id="doc-block-3"></div>
+<div class="script-block" data-block-id="doc-block-4"></div>
+<div class="script-block" data-block-id="doc-block-5"></div>
+<h2 id="best-practices">Best Practices</h2>
+<ul><li>Use matching dimensions or aspect ratios for <code>beforeSrc</code> and <code>afterSrc</code> so visual landmarks line up cleanly across the split line.</li><li>Provide descriptive <code>beforeAlt</code> and <code>afterAlt</code> text for screen readers, and concise <code>beforeLabel</code>/<code>afterLabel</code> badges when the difference isn't self-evident.</li><li>Use <code>orientation: 'vertical'</code> for tall mobile layouts or top-to-bottom architectural/UI reveals.</li></ul>
+<div class="related-block" data-block-id="doc-block-6"></div>
+<div class="component-block" data-block-id="doc-block-7"></div>
+</div>

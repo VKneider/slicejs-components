@@ -1,5 +1,5 @@
 import DataGridEngine from '../../Service/DataGridEngine/DataGridEngine.js';
-import { applySize, SIZE_VALUES } from '../../shared/props.js';
+import { applySize } from '../../shared/props.js';
 import { texts } from '../../shared/text/texts.js';
 // Pagination — moves through pages of a list, a table or search results.
 //
@@ -20,11 +20,6 @@ import { texts } from '../../shared/text/texts.js';
 // to be set — for when the page lives somewhere else (a router, a Table).
 // `hrefTemplate` ("?page={page}") renders real links, so pages can be opened
 // in a new tab and crawled.
-
-const VARIANTS = ['outlined', 'soft', 'ghost', 'segmented', 'underline'];
-const MODES = ['pages', 'compact', 'dots'];
-const SHAPES = ['rounded', 'circle'];
-const ALIGNS = ['start', 'center', 'end', 'between'];
 
 const TEXTS = {
    label: 'Pagination',
@@ -88,11 +83,11 @@ export default class Pagination extends HTMLElement {
       showLabels: { type: 'boolean', default: false },
       showInfo: { type: 'boolean', default: false },
       showJump: { type: 'boolean', default: false },
-      mode: { type: 'string', default: 'pages', allowedValues: MODES },
-      variant: { type: 'string', default: 'outlined', allowedValues: VARIANTS },
-      shape: { type: 'string', default: 'rounded', allowedValues: SHAPES },
-      size: { type: 'string', default: 'md', allowedValues: SIZE_VALUES },
-      align: { type: 'string', default: 'start', allowedValues: ALIGNS },
+      mode: { type: 'string', default: 'pages', allowedValues: ['pages', 'compact', 'dots'] },
+      variant: { type: 'string', default: 'outlined', allowedValues: ['outlined', 'soft', 'ghost', 'segmented', 'underline'] },
+      shape: { type: 'string', default: 'rounded', allowedValues: ['rounded', 'circle'] },
+      size: { type: 'string', default: 'md', allowedValues: ['sm', 'md', 'lg'] },
+      align: { type: 'string', default: 'start', allowedValues: ['start', 'center', 'end', 'between'] },
       hrefTemplate: { type: 'string', default: '' },
       controlled: { type: 'boolean', default: false },
       disabled: { type: 'boolean', default: false },
@@ -231,26 +226,36 @@ export default class Pagination extends HTMLElement {
 
    get mode() { return this._mode; }
    set mode(value) {
-      this._mode = MODES.includes(value) ? value : 'pages';
+      const { allowedValues, default: fallback } = Pagination.props.mode;
+      this._mode = allowedValues.includes(value) ? value : fallback;
       this.dataset.mode = this._mode;
       this._render();
    }
 
    get variant() { return this._variant; }
    set variant(value) {
-      this._variant = VARIANTS.includes(value) ? value : 'outlined';
-      for (const v of VARIANTS) this.classList.remove(`slice-pagination--${v}`);
+      const { allowedValues, default: fallback } = Pagination.props.variant;
+      this._variant = allowedValues.includes(value) ? value : fallback;
+      for (const v of allowedValues) this.classList.remove(`slice-pagination--${v}`);
       this.classList.add(`slice-pagination--${this._variant}`);
    }
 
    get shape() { return this._shape; }
-   set shape(value) { this._shape = SHAPES.includes(value) ? value : 'rounded'; this.dataset.shape = this._shape; }
+   set shape(value) {
+      const { allowedValues, default: fallback } = Pagination.props.shape;
+      this._shape = allowedValues.includes(value) ? value : fallback;
+      this.dataset.shape = this._shape;
+   }
 
    get size() { return this._size; }
    set size(value) { this._size = applySize(this, value, 'md'); }
 
    get align() { return this._align; }
-   set align(value) { this._align = ALIGNS.includes(value) ? value : 'start'; this.dataset.align = this._align; }
+   set align(value) {
+      const { allowedValues, default: fallback } = Pagination.props.align;
+      this._align = allowedValues.includes(value) ? value : fallback;
+      this.dataset.align = this._align;
+   }
 
    get hrefTemplate() { return this._hrefTemplate; }
    set hrefTemplate(value) { this._hrefTemplate = value ? String(value) : ''; this._render(); }

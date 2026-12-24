@@ -1,29 +1,69 @@
+/* ComponentShowcase — responsive grid of component variant cards. */
+
 slice-component-showcase {
+  --slice-component-showcase-bg: var(--slice-surface-raised, var(--primary-background-color, #ffffff));
+  --slice-component-showcase-header-bg: color-mix(
+    in srgb,
+    var(--slice-surface-raised, var(--primary-background-color, #ffffff)) 96%,
+    var(--primary-color, #7c3aed)
+  );
+  --slice-component-showcase-preview-bg: var(
+    --slice-surface-subtle,
+    color-mix(in srgb, var(--primary-background-color, #ffffff) 92%, var(--secondary-background-color, #f0f9ff))
+  );
+  --slice-component-showcase-border-width: var(--slice-border-width, var(--slice-border, 1px));
+  --slice-component-showcase-border-color: var(
+    --slice-border-color,
+    var(--slice-border-raised, var(--primary-color-shade, #cbd5e1))
+  );
+  --slice-component-showcase-border-subtle: var(
+    --slice-border-color-subtle,
+    color-mix(in srgb, var(--primary-color-shade, #7c3aed) 60%, transparent)
+  );
+  --slice-component-showcase-radius: var(--slice-radius-lg, var(--border-radius-slice, 12px));
+  --slice-component-showcase-preview-radius: var(--slice-radius-sm, 6px);
+  --slice-component-showcase-shadow-hover: var(--slice-shadow-sm, var(--card-shadow, 0 2px 8px rgb(0 0 0 / 0.1)));
+  --slice-component-showcase-pad: var(--slice-surface-pad-sm, 12px);
+  --slice-component-showcase-gap: var(--slice-surface-pad-md, 16px);
+  --slice-component-showcase-font-family: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-component-showcase-font-mono: var(--slice-font-mono, var(--font-family-code, ui-monospace, monospace));
+  --slice-component-showcase-title-font: var(--slice-font-display, var(--slice-font-sans, inherit));
+
   display: block;
-  font-family: var(--font-family);
+  font-family: var(--slice-component-showcase-font-family);
   margin: 1.25em 0;
+}
+
+slice-component-showcase[hidden] {
+  display: none;
 }
 
 slice-component-showcase .showcase-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
+  gap: var(--slice-component-showcase-gap);
 }
 
 slice-component-showcase .showcase-title {
   margin: 0 0 0.75em;
-  font-size: 1.05em;
-  font-weight: 600;
-  color: var(--font-primary-color);
+  font-family: var(--slice-component-showcase-title-font);
+  font-size: var(--slice-text-heading, 1.05rem);
+  font-weight: var(--slice-font-weight-semibold, 600);
+  color: var(--font-primary-color, #1d1b29);
 }
 
 slice-component-showcase .variant-card {
-  border: 1px solid var(--primary-color-shade);
-  border-radius: var(--border-radius-slice);
-  background: var(--primary-background-color);
+  border: var(--slice-component-showcase-border-width) solid var(--slice-component-showcase-border-color);
+  border-radius: var(--slice-component-showcase-radius);
+  background: var(--slice-component-showcase-bg);
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
   overflow: hidden;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-  animation: slice_showcase_fade_in 0.35s ease both;
+  transition:
+    box-shadow var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    border-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    transform var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
+  animation: slice_showcase_fade_in var(--slice-duration-slow, 300ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)) both;
 }
 
 slice-component-showcase .variant-card:nth-child(2) { animation-delay: 0.05s; }
@@ -35,55 +75,64 @@ slice-component-showcase .variant-card:nth-child(7) { animation-delay: 0.3s; }
 slice-component-showcase .variant-card:nth-child(8) { animation-delay: 0.35s; }
 
 slice-component-showcase .variant-card:hover {
-  box-shadow: var(--card-shadow);
-  border-color: color-mix(in srgb, var(--primary-color-shade) 70%, var(--primary-color));
+  box-shadow: var(--slice-component-showcase-shadow-hover);
+  border-color: color-mix(in srgb, var(--slice-component-showcase-border-color) 70%, var(--primary-color, #7c3aed));
   transform: translateY(-2px);
+}
+
+slice-component-showcase .variant-card:focus-visible {
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color, #7c3aed));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
 }
 
 slice-component-showcase .variant-header {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 12px 0;
-  background: color-mix(in srgb, var(--primary-background-color) 96%, var(--primary-color));
+  padding: 10px var(--slice-component-showcase-pad) 0;
+  background: var(--slice-component-showcase-header-bg);
 }
 
 slice-component-showcase .variant-badge {
-  font-size: 0.6em;
-  font-weight: 700;
+  font-size: var(--slice-text-xs, 0.75rem);
+  font-weight: var(--slice-font-weight-bold, 700);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--primary-color);
-  background: color-mix(in srgb, var(--primary-background-color) 85%, var(--primary-color));
+  color: var(--primary-color, #7c3aed);
+  background: color-mix(in srgb, var(--slice-component-showcase-bg) 85%, var(--primary-color, #7c3aed));
   padding: 2px 7px;
-  border-radius: 3px;
+  border-radius: var(--slice-radius-xs, 4px);
   line-height: 1.4;
 }
 
 slice-component-showcase .variant-label {
-  font-size: 0.88em;
-  font-weight: 600;
-  color: var(--font-primary-color);
+  font-size: var(--slice-text-md, 0.875rem);
+  font-weight: var(--slice-font-weight-semibold, 600);
+  color: var(--font-primary-color, #1d1b29);
 }
 
 slice-component-showcase .variant-preview {
-  margin: 12px;
+  margin: var(--slice-component-showcase-pad);
   padding: 14px;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--primary-background-color) 92%, var(--secondary-background-color));
+  border-radius: var(--slice-component-showcase-preview-radius);
+  background: var(--slice-component-showcase-preview-bg);
   min-height: 40px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
-  border: 1px dashed color-mix(in srgb, var(--primary-color-shade) 60%, transparent);
+  border: var(--slice-component-showcase-border-width) dashed var(--slice-component-showcase-border-subtle);
 }
 
 slice-component-showcase .variant-description {
-  margin: 0 12px 12px;
-  font-size: 0.8em;
-  color: var(--font-secondary-color);
+  margin: 0 var(--slice-component-showcase-pad) var(--slice-component-showcase-pad);
+  font-size: var(--slice-text-sm, 0.8125rem);
+  color: var(--font-secondary-color, #5d5a6d);
   line-height: 1.45;
+}
+
+slice-component-showcase .variant-description code {
+  font-family: var(--slice-component-showcase-font-mono);
 }
 
 @keyframes slice_showcase_fade_in {
@@ -100,5 +149,16 @@ slice-component-showcase .variant-description {
 @media (max-width: 640px) {
   slice-component-showcase .showcase-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  slice-component-showcase .variant-card {
+    animation: none;
+    transition: none;
+  }
+
+  slice-component-showcase .variant-card:hover {
+    transform: none;
   }
 }

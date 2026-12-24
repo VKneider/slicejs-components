@@ -1,4 +1,4 @@
-import { TooltipCore, DEFAULTS, PLACEMENTS, VARIANTS, MODES, focusableInside, normalizeConfig } from '../../shared/tooltip/tooltipCore.js';
+import { TooltipCore, DEFAULTS, focusableInside, normalizeConfig } from '../../shared/tooltip/tooltipCore.js';
 
 // ToolTip — wraps a control and explains it.
 //
@@ -21,14 +21,18 @@ export default class ToolTip extends HTMLElement {
       title: { type: 'string', default: '' },
       shortcut: { type: 'string', default: '' },
       content: { type: 'any', default: null },
-      placement: { type: 'string', default: 'top', allowedValues: PLACEMENTS },
+      placement: {
+         type: 'string',
+         default: 'top',
+         allowedValues: ['top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left', 'left-start', 'left-end', 'right', 'right-start', 'right-end'],
+      },
       offset: { type: 'number', default: DEFAULTS.offset },
       maxWidth: { type: 'number', default: DEFAULTS.maxWidth },
       showDelay: { type: 'number', default: DEFAULTS.showDelay },
       hideDelay: { type: 'number', default: DEFAULTS.hideDelay },
-      variant: { type: 'string', default: 'inverse', allowedValues: VARIANTS },
+      variant: { type: 'string', default: 'inverse', allowedValues: ['inverse', 'light', 'accent'] },
       size: { type: 'string', default: 'md', allowedValues: ['sm', 'md'] },
-      mode: { type: 'string', default: 'tooltip', allowedValues: MODES },
+      mode: { type: 'string', default: 'tooltip', allowedValues: ['tooltip', 'toggletip'] },
       arrow: { type: 'boolean', default: true },
       disabled: { type: 'boolean', default: false },
       customColor: { type: 'object', default: null },
@@ -102,7 +106,10 @@ export default class ToolTip extends HTMLElement {
    set content(v) { this._set('content', v ?? null); }
 
    get placement() { return this._config.placement; }
-   set placement(v) { this._set('placement', PLACEMENTS.includes(v) ? v : 'top'); }
+   set placement(v) {
+      const { allowedValues, default: fallback } = ToolTip.props.placement;
+      this._set('placement', allowedValues.includes(v) ? v : fallback);
+   }
 
    get offset() { return this._config.offset; }
    set offset(v) { this._set('offset', v); }
@@ -117,14 +124,23 @@ export default class ToolTip extends HTMLElement {
    set hideDelay(v) { this._set('hideDelay', v); }
 
    get variant() { return this._config.variant; }
-   set variant(v) { this._set('variant', VARIANTS.includes(v) ? v : 'inverse'); }
+   set variant(v) {
+      const { allowedValues, default: fallback } = ToolTip.props.variant;
+      this._set('variant', allowedValues.includes(v) ? v : fallback);
+   }
 
    get size() { return this._config.size; }
-   set size(v) { this._set('size', v === 'sm' ? 'sm' : 'md'); }
+   set size(v) {
+      const { allowedValues, default: fallback } = ToolTip.props.size;
+      const next = allowedValues.includes(v) ? v : fallback;
+      this.dataset.size = next;
+      this._set('size', next);
+   }
 
    get mode() { return this._config.mode; }
    set mode(v) {
-      this._set('mode', MODES.includes(v) ? v : 'tooltip');
+      const { allowedValues, default: fallback } = ToolTip.props.mode;
+      this._set('mode', allowedValues.includes(v) ? v : fallback);
       this._ready && this._syncFocus();
    }
 

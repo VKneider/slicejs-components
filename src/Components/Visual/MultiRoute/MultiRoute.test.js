@@ -152,6 +152,58 @@ test('MultiRoute skips slice.setComponentProps when cached component does not de
       assert.deepEqual(cached.props.metadata, { kind: 'demo' });
    } finally {
       globalThis.slice = origSlice;
+   }
+});
+
+test('MultiRoute derives routes from slice.router.getChildRoutes(parentPath), forwards errorComponent, and stays null-safe on failed build', async () => {
+   const origSlice = globalThis.slice;
+   const buildCalls = [];
+
+   globalThis.slice = {
+      path: '/admin/users',
+      router: {
+         getChildRoutes(parentPath) {
+            assert.equal(parentPath, '/admin');
+            return [
+               { path: '/admin', component: 'AdminOverview', metadata: { title: 'Overview' } },
+               { path: '/admin/users', component: 'AdminUsers', metadata: { title: 'Users' }, errorComponent: 'AdminError' },
+               { path: '/admin/broken', component: 'BrokenView' }
+            ];
+         }
+      },
+      controller: {
+         componentCategories: new Map([
+            ['AdminOverview', 'AppComponents'],
+            ['AdminUsers', 'AppComponents'],
+            ['BrokenView', 'AppComponents']
+         ])
+      },
+      async build(name, props, opts) {
+         buildCalls.push({ name, props, opts });
+         if (name === 'BrokenView') return null;
+         return { tagName: 'SLICE-VIEW', name, props };
+      },
+      logger: { logError() {}, logWarning() {} }
+   };
+
+   try {
+      const mr = new MultiRoute({ parentPath: '/admin' });
+      mr.init();
+      assert.equal(mr.props.routes.length, 3);
+
+      await mr.render();
+      assert.equal(buildCalls.length, 1);
+      assert.equal(buildCalls[0].name, 'AdminUsers');
+      assert.equal(buildCalls[0].opts?.fallback, 'AdminError');
+      assert.equal(mr.children.length, 1);
+      assert.equal(mr.children[0].name, 'AdminUsers');
+
+      // Failed build returning null must not crash or blank the current view
+      globalThis.slice.path = '/admin/broken';
+      await assert.doesNotReject(() => mr.render());
+      assert.equal(mr.renderedComponents.has('BrokenView'), false);
+   } finally {
+      globalThis.slice = origSlice;
       globalThis.HTMLElement = origHTMLElement;
       globalThis.customElements = origCustomElements;
       globalThis.CustomEvent = origCustomEvent;

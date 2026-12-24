@@ -264,6 +264,17 @@ const docsIndex = [
     tags: ['heatmap', 'calendar', 'activity', 'contributions', 'chart', 'grid', 'data', 'display']
   },
   {
+    title: 'Image',
+    route: '/docs/display/image',
+    description: 'Responsive, performance-optimized image component with layout presets, art-direction sources, CDN srcset loaders, blur-up/skeleton placeholders, fallback recovery, and Lightbox gallery zoom.',
+    section: 'Display',
+    group: 'Content',
+    order: 47.5,
+    navLabel: 'Image',
+    component: 'ImageDocumentation',
+    tags: ['visual', 'image', 'media', 'responsive', 'picture', 'srcset', 'lazy', 'lightbox', 'gallery', 'preset', 'blur']
+  },
+  {
     title: 'Lightbox',
     route: '/docs/display/lightbox',
     description: 'Photos at full size, one at a time — keyboard, swipe, zoom with pan, thumbnails, captions and preloading — on a native modal dialog. Open it from code or turn an existing gallery of links into one with attach().',
@@ -273,6 +284,28 @@ const docsIndex = [
     navLabel: 'Lightbox',
     component: 'LightboxDocumentation',
     tags: ['lightbox', 'gallery', 'image', 'photo', 'viewer', 'zoom', 'swipe', 'media', 'display']
+  },
+  {
+    title: 'ImageCompare',
+    route: '/docs/display/image-compare',
+    description: 'Interactive touch, mouse, and keyboard before/after image comparator with pixel-aligned clip-path reveal, horizontal or vertical orientation, custom step, and programmatic control.',
+    section: 'Display',
+    group: 'Content',
+    order: 49,
+    navLabel: 'ImageCompare',
+    component: 'ImageCompareDocumentation',
+    tags: ['visual', 'image', 'compare', 'slider', 'before-after', 'touch', 'mobile', 'media', 'vertical', 'theme']
+  },
+  {
+    title: 'ImageCropper',
+    route: '/docs/display/image-cropper',
+    description: 'Studio-grade canvas image cropper with independent movable crop frame, anchored corner and edge handles, pointer-centered zoom, 90-degree rotate, fine straighten, flip H/V, circular masks, drag-and-drop upload, and Blob/File export.',
+    section: 'Display',
+    group: 'Content',
+    order: 50,
+    navLabel: 'ImageCropper',
+    component: 'ImageCropperDocumentation',
+    tags: ['visual', 'image', 'cropper', 'canvas', 'avatar', 'photo', 'zoom', 'rotate', 'flip', 'straighten', 'upload']
   },
   {
     title: 'ConfirmActionModal',
@@ -361,6 +394,17 @@ const docsIndex = [
     navLabel: 'Data and loading',
     component: 'DataAndLoadingDocumentation',
     tags: ['guide', 'data', 'fetch', 'server', 'loading', 'first load', 'context', 'skeleton', 'performance', 'stale-while-revalidate']
+  },
+  {
+    title: 'Design Tokens and Skinning',
+    route: '/docs/guides/design-tokens',
+    description: 'How Slice.js Components share geometry, borders, radii, elevation, density, focus rings, motion, and responsive touch ergonomics across all 75 visual components through a three-tier CSS token system — enabling full brand skins with zero component forks.',
+    section: 'Guides',
+    group: 'Applications',
+    order: 3,
+    navLabel: 'Design tokens',
+    component: 'DesignTokensDocumentation',
+    tags: ['guide', 'tokens', 'themes', 'design-system', 'responsive', 'skinning', 'density', 'customization']
   },
   {
     title: 'Writing a component that loads data',
@@ -517,6 +561,17 @@ const docsIndex = [
     tags: ['datepicker', 'date', 'calendar', 'range', 'forms']
   },
   {
+    title: 'PinInput',
+    route: '/docs/input/pin-input',
+    description: 'Segmented character input for OTPs, 2FA tokens, PINs, invite codes and license keys — with variable length, alphanumeric/custom filtering, visual grouping, smart paste, full-code copy and Form integration.',
+    section: 'Input Components',
+    group: 'Basic',
+    order: 16,
+    navLabel: 'PinInput',
+    component: 'PinInputDocumentation',
+    tags: ['pin', 'otp', '2fa', 'code', 'verification', 'license', 'input', 'forms']
+  },
+  {
     title: 'ThemeSwitcher',
     route: '/docs/input/theme-switcher',
     description: 'A one-click control that cycles through your registered themes and keeps every theme control in sync.',
@@ -537,6 +592,17 @@ const docsIndex = [
     navLabel: 'ColorPicker',
     component: 'ColorPickerDocumentation',
     tags: ['color', 'colour', 'picker', 'swatch', 'theme', 'hex', 'form']
+  },
+  {
+    title: 'SignaturePad',
+    route: '/docs/input/signature-pad',
+    description: 'Touch-friendly signature canvas with smooth Bezier strokes, velocity-sensitive stroke width, HiDPI rendering, undo/clear, and PNG/SVG export.',
+    section: 'Input Components',
+    group: 'Basic',
+    order: 18,
+    navLabel: 'SignaturePad',
+    component: 'SignaturePadDocumentation',
+    tags: ['visual', 'signature', 'canvas', 'draw', 'touch', 'mobile', 'form', 'input', 'svg']
   },
   {
     title: 'TransferList',
@@ -658,6 +724,17 @@ const docsIndex = [
     navLabel: 'OverflowList',
     component: 'OverflowListDocumentation',
     tags: ['overflow', 'responsive', 'toolbar', 'actions', 'chips', 'layout']
+  },
+  {
+    title: 'SwipeActionItem',
+    route: '/docs/layout/swipe-action-item',
+    description: 'Mobile swipeable list row with left/right action trays, rubber-band drag, full-swipe primary action, and list-group coordination.',
+    section: 'Layout',
+    group: 'Containers',
+    order: 27,
+    navLabel: 'SwipeActionItem',
+    component: 'SwipeActionItemDocumentation',
+    tags: ['visual', 'swipe', 'mobile', 'list', 'actions', 'touch', 'drawer', 'row']
   },
   {
     title: 'Navbar',
@@ -858,6 +935,72 @@ const docsIndex = [
     tags: ['service', 'skeleton', 'loading', 'placeholder', 'shimmer', 'aria-busy', 'async', 'data']
   },
   {
+    title: 'GestureService',
+    route: '/docs/services/gesture-service',
+    description: 'Headless Pointer Events gesture engine for tap, double-tap, long-press, continuous pan, 4-way swipe, edge-swipe, pinch zoom, and two-finger rotate.',
+    section: 'Services',
+    group: 'Interaction',
+    order: 65,
+    navLabel: 'GestureService',
+    component: 'GestureServiceDocumentation',
+    tags: ['service', 'gesture', 'touch', 'swipe', 'pan', 'pinch', 'rotate', 'longpress', 'doubletap', 'mobile', 'pointer']
+  },
+  {
+    title: 'WebCapabilitiesService',
+    route: '/docs/services/web-capabilities-service',
+    description: 'Unified wrapper for modern mobile & PWA browser APIs — install prompt, Web Share with clipboard fallback, Screen Wake Lock, and haptics.',
+    section: 'Services',
+    group: 'Interaction',
+    order: 66,
+    navLabel: 'WebCapabilitiesService',
+    component: 'WebCapabilitiesServiceDocumentation',
+    tags: ['service', 'pwa', 'share', 'clipboard', 'wakelock', 'haptic', 'vibrate', 'mobile', 'install']
+  },
+  {
+    title: 'PullToRefreshService',
+    route: '/docs/services/pull-to-refresh-service',
+    description: 'Headless pull-to-refresh service that attaches to any scrollable container with rubber-band physics, async refresh locking, and an optional lightweight indicator.',
+    section: 'Services',
+    group: 'Interaction',
+    order: 67,
+    navLabel: 'PullToRefreshService',
+    component: 'PullToRefreshServiceDocumentation',
+    tags: ['service', 'pull-to-refresh', 'mobile', 'touch', 'scroll', 'gesture', 'headless', 'feed']
+  },
+  {
+    title: 'IdleService',
+    route: '/docs/services/idle-service',
+    description: 'User inactivity detector with configurable timeout, pre-idle warning window, throttled activity listeners, visibility reconciliation, and Slice event hooks.',
+    section: 'Services',
+    group: 'Interaction',
+    order: 68,
+    navLabel: 'IdleService',
+    component: 'IdleServiceDocumentation',
+    tags: ['service', 'idle', 'inactivity', 'timeout', 'session', 'security', 'timer', 'visibility']
+  },
+  {
+    title: 'MediaCaptureService',
+    route: '/docs/services/media-capture-service',
+    description: 'Headless camera, microphone, screen capture, photo snapshot, MediaRecorder, audio volume meter, and mobile HEIC/HEIF photo normalization service.',
+    section: 'Services',
+    group: 'Interaction',
+    order: 69,
+    navLabel: 'MediaCaptureService',
+    component: 'MediaCaptureServiceDocumentation',
+    tags: ['service', 'media', 'camera', 'microphone', 'audio', 'screen', 'recorder', 'snapshot', 'heic', 'heif', 'webrtc']
+  },
+  {
+    title: 'ViewportService',
+    route: '/docs/services/viewport-service',
+    description: 'Headless responsive viewport service with reactive breakpoints, matchMedia subscriptions, visualViewport keyboard detection, ResizeObserver, IntersectionObserver, and scroll-spy helpers.',
+    section: 'Services',
+    group: 'Interaction',
+    order: 70,
+    navLabel: 'ViewportService',
+    component: 'ViewportServiceDocumentation',
+    tags: ['service', 'viewport', 'responsive', 'breakpoints', 'matchMedia', 'resizeObserver', 'intersectionObserver', 'scrollSpy']
+  },
+  {
     title: 'FetchManager',
     route: '/docs/services/fetch-manager',
     description: 'The app\'s HTTP client. get, post, patch… that return the data or throw an HttpError; baseUrl, default headers, query objects, JSON bodies, timeouts with your own signal, safe retries, and hooks to add a token or handle a 401 in one place.',
@@ -889,6 +1032,39 @@ const docsIndex = [
     navLabel: 'RealtimeService',
     component: 'RealtimeServiceDocumentation',
     tags: ['service', 'websocket', 'sse', 'server-sent events', 'realtime', 'live', 'push', 'reconnect', 'subscribe', 'channels', 'query', 'invalidate']
+  },
+  {
+    title: 'NetworkStatusService',
+    route: '/docs/services/network-status-service',
+    description: 'Reactive connectivity monitor, real HTTP reachability probes, and an offline task queue with automatic reconnect flushing.',
+    section: 'Services',
+    group: 'Networking',
+    order: 33,
+    navLabel: 'NetworkStatusService',
+    component: 'NetworkStatusServiceDocumentation',
+    tags: ['service', 'network', 'offline', 'online', 'connectivity', 'queue', 'ping', 'sync', 'toast']
+  },
+  {
+    title: 'BroadcastService',
+    route: '/docs/services/broadcast-service',
+    description: 'Cross-tab messaging and Slice context synchronization using BroadcastChannel with automatic localStorage storage-event fallback.',
+    section: 'Services',
+    group: 'Networking',
+    order: 34,
+    navLabel: 'BroadcastService',
+    component: 'BroadcastServiceDocumentation',
+    tags: ['service', 'broadcast', 'tabs', 'sync', 'channel', 'context', 'messaging', 'storage']
+  },
+  {
+    title: 'TaskQueueService',
+    route: '/docs/services/task-queue-service',
+    description: 'Generic asynchronous operation queue with concurrency limits, priority ordering, exponential backoff retries, optional offline pause, and pluggable persistence.',
+    section: 'Services',
+    group: 'Networking',
+    order: 35,
+    navLabel: 'TaskQueueService',
+    component: 'TaskQueueServiceDocumentation',
+    tags: ['service', 'queue', 'tasks', 'async', 'concurrency', 'retry', 'backoff', 'offline', 'sync', 'storage']
   },
   {
     title: 'ToolTipProvider',
@@ -966,6 +1142,17 @@ const docsIndex = [
     navLabel: 'IndexedDbManager',
     component: 'IndexedDbManagerDocumentation',
     tags: ['service', 'indexeddb', 'database', 'offline', 'storage', 'index', 'query', 'transaction', 'upgrade']
+  },
+  {
+    title: 'UndoRedoService',
+    route: '/docs/services/undo-redo-service',
+    description: 'Bounded undo/redo history supporting immutable state snapshots, rapid-edit grouping, and imperative do/undo commands.',
+    section: 'Services',
+    group: 'Storage',
+    order: 25,
+    navLabel: 'UndoRedoService',
+    component: 'UndoRedoServiceDocumentation',
+    tags: ['service', 'undo', 'redo', 'history', 'command', 'state', 'editor']
   },
 ];
 

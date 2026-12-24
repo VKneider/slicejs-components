@@ -1,40 +1,75 @@
+/* DemoBox — live example frame with label, expected result, code, and preview. */
+
 slice-demo-box {
+  --slice-demo-box-bg: var(--slice-surface-raised, var(--primary-background-color, #ffffff));
+  --slice-demo-box-header-bg: var(
+    --slice-surface-subtle,
+    color-mix(in srgb, var(--primary-background-color, #ffffff) 92%, var(--primary-color, #7c3aed))
+  );
+  --slice-demo-box-border-width: var(--slice-border-width, var(--slice-border, 1px));
+  --slice-demo-box-border-color: var(
+    --slice-border-color,
+    var(--slice-border-raised, var(--primary-color-shade, #cbd5e1))
+  );
+  --slice-demo-box-divider: var(--slice-border-color-subtle, var(--primary-color-shade, #cbd5e1));
+  --slice-demo-box-radius: var(--slice-radius-md, var(--border-radius-slice, 8px));
+  --slice-demo-box-shadow-hover: var(--slice-shadow-sm, var(--card-shadow, 0 2px 8px rgb(0 0 0 / 0.1)));
+  --slice-demo-box-pad-sm: var(--slice-surface-pad-sm, 12px);
+  --slice-demo-box-pad: var(--slice-surface-pad-md, 16px);
+  --slice-demo-box-font-family: var(--slice-font-sans, var(--font-family, inherit));
+  --slice-demo-box-font-mono: var(--slice-font-mono, var(--font-family-code, ui-monospace, monospace));
+
   display: block;
-  font-family: var(--font-family);
-  border: 1px solid var(--primary-color-shade);
-  border-radius: var(--border-radius-slice);
+  font-family: var(--slice-demo-box-font-family);
+  border: var(--slice-demo-box-border-width) solid var(--slice-demo-box-border-color);
+  border-radius: var(--slice-demo-box-radius);
+  backdrop-filter: var(--slice-surface-blur, none);
+  -webkit-backdrop-filter: var(--slice-surface-blur, none);
   margin-bottom: 14px;
   overflow: visible;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  transition:
+    box-shadow var(--slice-duration-base, 200ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1)),
+    border-color var(--slice-duration-fast, 120ms) var(--slice-ease-standard, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+slice-demo-box[hidden] {
+  display: none;
 }
 
 slice-demo-box:hover {
-  box-shadow: var(--card-shadow);
-  border-color: color-mix(in srgb, var(--primary-color-shade) 70%, var(--primary-color));
+  box-shadow: var(--slice-demo-box-shadow-hover);
+  border-color: color-mix(in srgb, var(--slice-demo-box-border-color) 70%, var(--primary-color, #7c3aed));
+}
+
+slice-demo-box:focus-visible {
+  outline: var(--slice-focus-ring-width, 2px) solid var(--slice-focus-ring-color, var(--primary-color, #7c3aed));
+  outline-offset: var(--slice-focus-ring-offset, 2px);
 }
 
 slice-demo-box .demobox-header {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  padding: 8px 14px;
-  background: color-mix(in srgb, var(--primary-background-color) 92%, var(--primary-color));
-  border-bottom: 1px solid var(--primary-color-shade);
+  padding: 8px var(--slice-demo-box-pad-sm);
+  background: var(--slice-demo-box-header-bg);
+  border-bottom: var(--slice-demo-box-border-width) solid var(--slice-demo-box-divider);
+  border-radius: var(--slice-demo-box-radius) var(--slice-demo-box-radius) 0 0;
 }
 
 slice-demo-box .demobox-label {
-  font-weight: 600;
-  font-size: 0.92em;
-  color: var(--font-primary-color);
+  font-weight: var(--slice-font-weight-semibold, 600);
+  font-size: var(--slice-text-md, 0.875rem);
+  color: var(--font-primary-color, #1d1b29);
 }
 
 slice-demo-box .demobox-expected {
-  font-size: 0.8em;
-  color: var(--font-secondary-color);
+  font-size: var(--slice-text-sm, 0.8125rem);
+  color: var(--font-secondary-color, #5d5a6d);
 }
 
 slice-demo-box .demobox-code {
-  border-bottom: 1px solid var(--primary-color-shade);
+  border-bottom: var(--slice-demo-box-border-width) solid var(--slice-demo-box-divider);
+  font-family: var(--slice-demo-box-font-mono);
 }
 
 slice-demo-box .demobox-code > *:first-child {
@@ -46,11 +81,18 @@ slice-demo-box .demobox-code > *:last-child {
 }
 
 slice-demo-box .demobox-preview {
-  padding: 14px;
+  padding: var(--slice-demo-box-pad);
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
   min-height: 36px;
-  background: var(--primary-background-color);
+  background: var(--slice-demo-box-bg);
+  border-radius: 0 0 var(--slice-demo-box-radius) var(--slice-demo-box-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  slice-demo-box {
+    transition: none;
+  }
 }

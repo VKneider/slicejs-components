@@ -1,4 +1,3 @@
-import { SIZE_VALUES } from '../../shared/props.js';
 import { texts } from '../../shared/text/texts.js';
 
 // Loading — shows that the app is busy: over the whole page, or over one part
@@ -92,11 +91,11 @@ export default class Loading extends HTMLElement {
    // Props without a default fall back to sliceConfig.loading, then to the
    // built-in value (see _opt).
    static props = {
-      variant: { type: 'string', allowedValues: VARIANTS },
-      size: { type: 'string', allowedValues: SIZE_VALUES },
+      variant: { type: 'string', allowedValues: ['slice', 'spinner', 'dots', 'bar'] },
+      size: { type: 'string', allowedValues: ['sm', 'md', 'lg'] },
       // Text under the indicator ("Saving…"). Screen readers hear it too.
       label: { type: 'string' },
-      backdrop: { type: 'string', allowedValues: BACKDROPS },
+      backdrop: { type: 'string', allowedValues: ['dim', 'blur', 'solid', 'none'] },
       // Show only when the work takes longer than this (no flash for fast work).
       delayMs: { type: 'number' },
       // Once shown, stay at least this long (no flicker).
@@ -169,7 +168,7 @@ export default class Loading extends HTMLElement {
    get variant() { const v = this._opt('variant', 'slice'); return VARIANTS.includes(v) ? v : 'slice'; }
    set variant(value) { this._setGiven('variant', value); }
 
-   get size() { const v = this._opt('size', 'md'); return SIZE_VALUES.includes(v) ? v : 'md'; }
+   get size() { const v = this._opt('size', 'md'); return Loading.props.size.allowedValues.includes(v) ? v : 'md'; }
    set size(value) { this._setGiven('size', value); }
 
    get label() { return String(this._opt('label', '') ?? ''); }

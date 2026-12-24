@@ -1,0 +1,25 @@
+<div class="documentation-content designtokensdocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="design-tokens-and-skinning">
+    <span class="doc-title-text">Design Tokens and Skinning</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p>Slice.js Components ship a <strong>three-tier CSS custom property architecture</strong> so sibling controls (<code>Button</code>, <code>Input</code>, <code>Select</code>, <code>DatePicker</code>, <code>DropDown</code>, <code>ColorPicker</code>, <code>Tabs</code>) share exact pixel heights, radii, borders, shadows, focus rings, motion, and touch ergonomics — while letting any application completely reskin the library from one theme CSS file without editing installed component stylesheets.</p>
+<h2 id="three-tier-architecture">Three-tier architecture</h2>
+<ol><li><strong>Tier 1 — System tokens (<code>:root</code> in themes):</strong> the 15 required color tokens (<code>--primary-color</code>, <code>--primary-background-color</code>, <code>--font-primary-color</code>, …) plus semantic <code>--slice-*</code> structural tokens: surfaces, borders, 5-step radii, 4-step elevation shadows, responsive control heights, typography, focus rings, motion durations, and <code>z-index</code> layers.</li><li><strong>Tier 2 — Family tokens (<code>:root</code> or subtree):</strong> semantic role hooks for <strong>fields</strong> (<code>--slice-field-*</code>), <strong>actions</strong> (<code>--slice-action-*</code>), and <strong>surfaces/overlays</strong> (<code>--slice-overlay-*</code>). Pass-through hooks remain unset on <code>:root</code> in canonical themes so Tier 1 overrides cascade cleanly into subtrees (such as <code>ThemeCreator</code> previews), while custom themes can set any Tier 2 hook to give buttons, fields, and modals distinct treatments.</li><li><strong>Tier 3 — Component hooks (<code>slice-&lt;name&gt;</code> host):</strong> component-scoped <code>--slice-&lt;component&gt;-*</code> variables chaining Tier 2 → Tier 1 → legacy aliases → <strong>literal fallback</strong>. Because every reference ends in a literal value, standalone <code>slice get</code> installs never depend on a global token stylesheet.</li></ol>
+<h2 id="built-in-control-rhythm-responsiveness">Built-in control rhythm &amp; responsiveness</h2>
+<p>All single-line controls share one <code>rem</code>-based 8px scale (<code>height</code> + <code>box-sizing: border-box</code>) that adapts automatically to input precision and user preferences:</p>
+<div class="table-block" data-block-id="doc-block-1"></div>
+<ul><li><strong>iOS Safari auto-zoom prevention:</strong> under <code>@media (pointer: coarse)</code>, <code>--slice-field-font-min</code> switches to <code>1rem</code> (<code>16px</code>) so <code>Input</code>, <code>Select</code>, <code>DatePicker</code>, and <code>Textarea</code> never drop below 16px on touch devices.</li><li><strong>Touch targets:</strong> small inner buttons (<code>clear</code>, <code>close</code>, password toggle, chip remove, rating stars) expand hit areas to <code>--slice-touch-target</code> (<code>44px</code>) on coarse pointers.</li><li><strong>Reduced motion:</strong> <code>@media (prefers-reduced-motion: reduce)</code> collapses <code>--slice-duration-fast|base|slow</code> to <code>0.01ms</code> at <code>:root</code>.</li></ul>
+<div class="script-block" data-block-id="doc-block-2"></div>
+<h2 id="ready-to-use-reskin-presets">Ready-to-use reskin presets</h2>
+<p>Nine complete, standalone drop-in theme stylesheets ship under <code>src/public/Themes/presets/</code>. Copy any file into your app's <code>src/public/Themes/</code> folder to reskin every component with zero CSS forks — or customize colors, density, radii, borders, elevation, and optional glass blur live and export a self-contained CSS file from <code>/theme-creator</code>:</p>
+<div class="table-block" data-block-id="doc-block-3"></div>
+<h2 id="skinning-an-app-in-one-css-file">Skinning an app in one CSS file</h2>
+<p>Place your overrides under <code>:root</code> inside <code>src/public/Themes/&lt;YourTheme&gt;.css</code>. Pair the 15 required color tokens with any Tier 1 or Tier 2 <code>--slice-*</code> tokens:</p>
+<div class="code-block" data-block-id="doc-block-4"></div>
+<p>You can also experiment visually and export ready-to-paste CSS from <code>/theme-creator</code> using the <strong>Style preset</strong> selector.</p>
+</div>

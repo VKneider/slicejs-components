@@ -32,10 +32,6 @@ import { texts } from '../../shared/text/texts.js';
 // what it shares with DescriptionList and Table lives in shared/data/ (see
 // shared/README.md). The undo and error bar is an Alert.
 
-const LAYOUTS = ['list', 'grid'];
-const VARIANTS = ['outlined', 'separated', 'filled', 'ghost'];
-const DENSITIES = ['compact', 'comfortable', 'spacious'];
-const SELECTION = ['none', 'single', 'multiple'];
 const PAGINATION = ['none', 'pages', 'load-more', 'infinite'];
 const NARROW = 520;
 const UNDO_MS = 5000;
@@ -184,7 +180,7 @@ export default class DataList extends HTMLElement {
 
       // Actions, selection and bulk actions.
       actions: { type: 'any', default: null },
-      selection: { type: 'string', default: 'none', allowedValues: SELECTION },
+      selection: { type: 'string', default: 'none', allowedValues: ['none', 'single', 'multiple'] },
       selected: { type: 'array', default: [] },
       onSelectionChange: { type: 'function', default: null },
       bulkActions: { type: 'array', default: [] },
@@ -219,10 +215,10 @@ export default class DataList extends HTMLElement {
       emptyState: { type: 'object', default: null },
 
       // Looks.
-      layout: { type: 'string', default: 'list', allowedValues: LAYOUTS },
+      layout: { type: 'string', default: 'list', allowedValues: ['list', 'grid'] },
       minItemWidth: { type: 'number', default: 260 },
-      variant: { type: 'string', default: 'outlined', allowedValues: VARIANTS },
-      density: { type: 'string', default: 'comfortable', allowedValues: DENSITIES },
+      variant: { type: 'string', default: 'outlined', allowedValues: ['outlined', 'separated', 'filled', 'ghost'] },
+      density: { type: 'string', default: 'comfortable', allowedValues: ['compact', 'comfortable', 'spacious'] },
       label: { type: 'string', default: '' },
       texts: { type: 'object', default: null },
       stateKey: { type: 'string', default: '' },
@@ -527,7 +523,8 @@ export default class DataList extends HTMLElement {
 
    get selection() { return this._picked.mode; }
    set selection(value) {
-      this._picked.mode = SELECTION.includes(value) ? value : 'none';
+      const { allowedValues, default: fallback } = DataList.props.selection;
+      this._picked.mode = allowedValues.includes(value) ? value : fallback;
       if (this._picked.mode === 'none') this._picked.clear();
       this.dataset.selection = this._picked.mode;
       if (this._ready) { this._rowRev += 1; this._render(); }
@@ -630,13 +627,25 @@ export default class DataList extends HTMLElement {
    set error(value) { this._errorText = value ? String(value) : ''; this._ready && this._render(); }
 
    get layout() { return this._layout; }
-   set layout(value) { this._layout = LAYOUTS.includes(value) ? value : 'list'; this._applyLooks(); }
+   set layout(value) {
+      const { allowedValues, default: fallback } = DataList.props.layout;
+      this._layout = allowedValues.includes(value) ? value : fallback;
+      this._applyLooks();
+   }
 
    get variant() { return this._variant; }
-   set variant(value) { this._variant = VARIANTS.includes(value) ? value : 'outlined'; this._applyLooks(); }
+   set variant(value) {
+      const { allowedValues, default: fallback } = DataList.props.variant;
+      this._variant = allowedValues.includes(value) ? value : fallback;
+      this._applyLooks();
+   }
 
    get density() { return this._density; }
-   set density(value) { this._density = DENSITIES.includes(value) ? value : 'comfortable'; this._applyLooks(); }
+   set density(value) {
+      const { allowedValues, default: fallback } = DataList.props.density;
+      this._density = allowedValues.includes(value) ? value : fallback;
+      this._applyLooks();
+   }
 
    get minItemWidth() { return this._minItemWidth; }
    set minItemWidth(value) { this._minItemWidth = Math.max(120, Number(value) || 260); this._applyLooks(); }

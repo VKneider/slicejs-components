@@ -106,6 +106,10 @@ export default class Modal extends HTMLElement {
       draggable: { type: 'boolean', default: false },
       resizable: { type: 'boolean', default: false },
       customColor: { type: 'object', default: null },
+      // Multi-detent sheet heights (e.g. [0.4, 0.85] or ['40%', '85%']) when effectiveLayout === 'sheet'.
+      snapPoints: { type: 'array', default: [] },
+      initialSnap: { type: 'number', default: 0 },
+      onSnapChange: { type: 'function', default: null },
       onOpen: { type: 'function', default: null },
       onBeforeClose: { type: 'function', default: null },
       onClose: { type: 'function', default: null }
@@ -177,6 +181,11 @@ export default class Modal extends HTMLElement {
       this._mq = null;
       this._swipe = null;
       this._pressedOnBackdrop = false;
+      this._snapList = [];
+      this._snapStart = 0;
+      this._snapIndex = 0;
+      this._snapHandler = null;
+      this._vvAttached = false;
 
       this._handleClose = this._handleClose.bind(this);
       this._handleKeyDown = this._handleKeyDown.bind(this);
@@ -190,6 +199,7 @@ export default class Modal extends HTMLElement {
       this._handleSwipeStart = this._handleSwipeStart.bind(this);
       this._handleSwipeMove = this._handleSwipeMove.bind(this);
       this._handleSwipeEnd = this._handleSwipeEnd.bind(this);
+      this._handleViewportResize = this._handleViewportResize.bind(this);
 
       slice.controller.setComponentProps(this, props || {});
       this._syncHeader();
@@ -253,6 +263,7 @@ export default class Modal extends HTMLElement {
 
    set size(value) {
       this._size = this._pick('size', value);
+      this.dataset.size = this._size;
       if (this.$dialog) this.$dialog.dataset.size = this._size;
    }
    get size() { return this._size; }
@@ -398,6 +409,32 @@ export default class Modal extends HTMLElement {
    set onClose(value) { this._onClose = typeof value === 'function' ? value : null; }
    get onClose() { return this._onClose; }
 
+   set snapPoints(value) {
+      this._snapList = Array.isArray(value) ? value.filter((v) => v !== null && v !== undefined && v !== '') : [];
+      if (this._snapIndex >= this._snapList.length) this._snapIndex = Math.max(0, this._snapList.length - 1);
+      if (this.$dialog?.open) {
+         if (this._hasSnapPoints()) this._applySnap(this._snapIndex, false);
+         else if (!this._dndEnabled()) this.$dialog.style.height = '';
+      }
+   }
+   get snapPoints() { return [...this._snapList]; }
+
+   set initialSnap(value) {
+      const n = Number(value);
+      this._snapStart = Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+   }
+   get initialSnap() { return this._snapStart; }
+
+   set onSnapChange(value) { this._snapHandler = typeof value === 'function' ? value : null; }
+   get onSnapChange() { return this._snapHandler; }
+
+   get currentSnap() { return this._snapIndex; }
+
+   snapTo(index) {
+      if (!this._hasSnapPoints()) return;
+      this._applySnap(index, true);
+   }
+
    // ── Public API ─────────────────────────────────────────────────
 
    showModal() {
@@ -417,7 +454,9 @@ export default class Modal extends HTMLElement {
       // auto-focusing the dialog ("scroll the dialog into view" step).
       if (this._scrollLockEnabled) this._lockScroll();
       if (this._dndEnabled()) this._resetDnDLayout();
+      if (this._hasSnapPoints()) this._applySnap(this._snapStart, false);
       this.$dialog.showModal();
+      if (this.effectiveLayout === 'sheet') this._attachViewport();
       this._focusInitial();
       if (this._dndEnabled()) this._pinForDnD();
       if (this._onOpen) this._onOpen({ modal: this });
@@ -542,6 +581,7 @@ export default class Modal extends HTMLElement {
       this._settleWaiters({ returnValue: '', reason: 'destroy' });
       if (this._dnd) this._dnd.detach(this.$dialog);
       this._endSwipe(false);
+      this._detachViewport();
       this._removeListeners();
       if (this._mq) {
          this._mq.removeEventListener('change', this._handleMedia);
@@ -949,9 +989,12 @@ export default class Modal extends HTMLElement {
       // selection (which would cancel the pointer half-way through).
       if (fromBar && event.pointerType === 'mouse') event.preventDefault();
       const at = dir.axis === 'x' ? event.clientX : event.clientY;
+      const snapMode = dir.axis === 'y' && dir.sign === 1 && this._hasSnapPoints();
       this._swipe = {
          id: event.pointerId,
          dir,
+         snapMode,
+         startHeight: snapMode ? this.$dialog.offsetHeight : 0,
          start: at,
          startCross: dir.axis === 'x' ? event.clientY : event.clientX,
          last: at,
@@ -987,6 +1030,24 @@ export default class Modal extends HTMLElement {
       s.velocity = ((at - s.last) * s.dir.sign) / Math.max(1, now - s.lastT);
       s.last = at;
       s.lastT = now;
+
+      if (s.snapMode) {
+         const points = this._resolvedSnaps();
+         const minPx = points[0].px;
+         const maxPx = points[points.length - 1].px;
+         const rawHeight = s.startHeight - (at - s.start);
+         if (rawHeight >= minPx) {
+            s.dist = 0;
+            this.$dialog.style.height = `${Math.min(maxPx + 24, Math.round(rawHeight))}px`;
+            this.$dialog.style.transform = '';
+         } else {
+            s.dist = minPx - rawHeight;
+            this.$dialog.style.height = `${minPx}px`;
+            this.$dialog.style.transform = `translateY(${Math.round(s.dist)}px)`;
+         }
+         return;
+      }
+
       s.dist = Math.max(0, along);
       const offset = s.dist * s.dir.sign;
       this.$dialog.style.transform = s.dist
@@ -997,6 +1058,47 @@ export default class Modal extends HTMLElement {
    async _handleSwipeEnd(event) {
       const s = this._swipe;
       if (!s || (event && event.pointerId !== s.id)) return;
+      if (s.snapMode) {
+         const points = this._resolvedSnaps();
+         const minPx = points[0].px;
+         const curHeight = this.$dialog.offsetHeight;
+         const isPointerUp = event?.type === 'pointerup';
+         const dismiss = s.locked && isPointerUp && (
+            s.dist > minPx * 0.3
+            || (s.dist > 24 && s.velocity > 0.6)
+         );
+         this._endSwipe(true);
+         if (dismiss && this._dismissable) {
+            const closed = await this.requestClose('swipe');
+            if (!closed) {
+               this.$dialog.style.transform = '';
+               this._applySnap(this._snapIndex, false);
+            }
+            return;
+         }
+         this.$dialog.style.transform = '';
+         const curPos = points.findIndex((p) => p.index === this._snapIndex);
+         let target;
+         if (isPointerUp && s.velocity < -0.55 && curPos >= 0 && curPos < points.length - 1) {
+            target = points[curPos + 1].index;
+         } else if (isPointerUp && s.velocity > 0.55 && curPos > 0) {
+            target = points[curPos - 1].index;
+         } else {
+            let best = points[0];
+            let bestDiff = Math.abs(curHeight - best.px);
+            for (let i = 1; i < points.length; i++) {
+               const diff = Math.abs(curHeight - points[i].px);
+               if (diff < bestDiff) {
+                  best = points[i];
+                  bestDiff = diff;
+               }
+            }
+            target = best.index;
+         }
+         this._applySnap(target, true);
+         return;
+      }
+
       const size = (s.dir.axis === 'x' ? this.$dialog.offsetWidth : this.$dialog.offsetHeight) || 1;
       const dismiss = s.locked && event?.type === 'pointerup' && (s.dist > size * 0.3 || (s.dist > 24 && s.velocity > 0.6));
       this._endSwipe(true);
@@ -1006,6 +1108,74 @@ export default class Modal extends HTMLElement {
       } else {
          this.$dialog.style.transform = '';
       }
+   }
+
+   // ── Sheet snap points & visualViewport keyboard offset ─────────
+
+   _hasSnapPoints() {
+      return this.effectiveLayout === 'sheet' && this._snapList.length > 0;
+   }
+
+   _resolveSnapPx(snap) {
+      const vh = window.visualViewport?.height || window.innerHeight || 800;
+      const cap = Math.round(vh * 0.94);
+      let px = cap;
+      if (typeof snap === 'number' && Number.isFinite(snap)) {
+         px = snap > 0 && snap <= 1 ? Math.round(vh * snap) : Math.round(snap);
+      } else if (typeof snap === 'string') {
+         const trimmed = snap.trim();
+         const num = parseFloat(trimmed);
+         if (Number.isFinite(num)) {
+            if (trimmed.endsWith('%') || trimmed.endsWith('vh') || trimmed.endsWith('dvh')) {
+               px = Math.round(vh * (num / 100));
+            } else {
+               px = Math.round(num);
+            }
+         }
+      }
+      return Math.max(80, Math.min(cap, px));
+   }
+
+   _resolvedSnaps() {
+      return this._snapList
+         .map((value, index) => ({ index, value, px: this._resolveSnapPx(value) }))
+         .sort((a, b) => a.px - b.px);
+   }
+
+   _applySnap(index, notify) {
+      if (!this._snapList.length || !this.$dialog) return;
+      const clamped = Math.max(0, Math.min(this._snapList.length - 1, Math.floor(Number(index) || 0)));
+      const changed = clamped !== this._snapIndex;
+      this._snapIndex = clamped;
+      const value = this._snapList[clamped];
+      const height = this._resolveSnapPx(value);
+      this.$dialog.style.height = `${height}px`;
+      if (notify && changed && this._snapHandler) {
+         this._snapHandler({ index: clamped, value, height, modal: this });
+      }
+   }
+
+   _attachViewport() {
+      if (this._vvAttached || !window.visualViewport) return;
+      this._vvAttached = true;
+      window.visualViewport.addEventListener('resize', this._handleViewportResize);
+      window.visualViewport.addEventListener('scroll', this._handleViewportResize);
+      this._handleViewportResize();
+   }
+
+   _detachViewport() {
+      if (this._vvAttached && window.visualViewport) {
+         window.visualViewport.removeEventListener('resize', this._handleViewportResize);
+         window.visualViewport.removeEventListener('scroll', this._handleViewportResize);
+      }
+      this._vvAttached = false;
+      this.$dialog?.style.removeProperty('--modal-kb-offset');
+   }
+
+   _handleViewportResize() {
+      if (!window.visualViewport || !this.$dialog) return;
+      const kb = Math.max(0, Math.round(window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop));
+      this.$dialog.style.setProperty('--modal-kb-offset', `${kb}px`);
    }
 
    _endSwipe(keepTransform) {
@@ -1056,6 +1226,7 @@ export default class Modal extends HTMLElement {
       // here is the single source of truth so no path can leave the page locked.
       this._restoreScroll();
       this._endSwipe(false);
+      this._detachViewport();
       const reason = this._closeReason || 'form';
       this._closeReason = null;
       const detail = { returnValue: this.$dialog.returnValue, reason };
