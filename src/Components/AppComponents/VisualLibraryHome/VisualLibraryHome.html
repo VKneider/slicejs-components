@@ -1,95 +1,101 @@
-<main class="vl-root">
-  <!-- Hero + Live Component Workbench -->
-  <section class="vl-hero" aria-labelledby="vl-hero-title">
-    <div class="vl-hero-copy">
-      <div class="vl-brand-row">
-        <img class="vl-brand-mark" src="/images/slicejs-mark-light.svg" alt="" width="24" height="28" />
-        <span class="vl-brand-tag">Slice.js Registry</span>
-        <span class="vl-brand-meta">Copy-and-own</span>
+<main class="vl-page">
+  <!-- 00 · Quiet 2-Column Hero (flat canvas + bespoke 4:3 isometric artwork) -->
+  <section class="vl-section vl-hero-section" aria-labelledby="vl-hero-title">
+    <div class="vl-hero">
+      <div class="vl-hero-copy">
+        <div class="vl-brand-row">
+          <svg class="vl-brand-mark" viewBox="0 0 100 118" fill="none" width="22" height="26" role="img" aria-label="Slice.js">
+            <path fill="currentColor" d="M9 22 C35 4 65 4 91 22 C93 23.4 93.4 26 92 28 L87.5 34.5 C64 19 36 19 12.5 34.5 L8 28 C6.6 26 7 23.4 9 22 Z" />
+            <path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M16 39 C38 25 62 25 84 39 C74.5 58 64 76.5 62 92 L62 98.5 A 5.25 5.25 0 0 1 51.5 98.5 L51.5 93 A 2.75 2.75 0 0 0 46 93 L46 107.5 A 5.5 5.5 0 0 1 35 107.5 L35 90 C33.8 75 24.5 57.5 16 39 Z M38 50 m-7.5 0 a7.5 7.5 0 1 0 15 0 a7.5 7.5 0 1 0 -15 0 M61 58 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M45.5 73 m-6.5 0 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0" />
+          </svg>
+          <span class="vl-brand-tag">Slice.js Registry</span>
+          <span class="vl-brand-meta">Copy-and-own</span>
+        </div>
+
+        <h1 id="vl-hero-title" class="vl-hero-title">Own every component you ship.</h1>
+        <p class="vl-hero-tagline">Build your apps one slice at a time.</p>
+        <p class="vl-hero-lede">
+          Native Web Components and browser services styled by one three-tier token system — copied directly into source so you inspect, customize, and sync on your terms.
+        </p>
+
+        <div class="cta-buttons"></div>
+
+        <div class="vl-cli-bar" role="region" aria-label="Install components command">
+          <code class="vl-cli-cmd">npx slicejs-cli get Button Card Input</code>
+          <button type="button" class="vl-cli-copy" data-cli-copy aria-label="Copy install command">
+            <span class="vl-cli-copy-icon" aria-hidden="true"></span>
+            <span class="vl-cli-copy-label">Copy</span>
+          </button>
+        </div>
       </div>
 
-      <h1 id="vl-hero-title" class="vl-hero-title">Own every component you ship.</h1>
-      <p class="vl-hero-tagline">Build your apps one slice at a time.</p>
-
-      <p class="vl-hero-lede">
-        Native Web Components and browser services styled by one 3-tier token system.
-        Install straight into <code>src/Components/</code> with <code>slice get</code>,
-        customize freely, and pull upstream fixes with <code>slice sync</code>.
-      </p>
-
-      <div class="cta-buttons"></div>
-
-      <div class="vl-cli-bar" role="region" aria-label="Install components command">
-        <code class="vl-cli-cmd">npx slicejs-cli get Button Card Input</code>
-        <button type="button" class="vl-cli-copy" aria-label="Copy install command">
-          <span class="vl-cli-copy-icon" aria-hidden="true"></span>
-          <span class="vl-cli-copy-label">Copy</span>
-        </button>
-      </div>
-      <span class="vl-sr-only vl-cli-status" aria-live="polite"></span>
-
-      <dl class="vl-metrics" aria-label="Registry summary">
-        <div class="vl-metric">
-          <dt class="vl-metric-label">Visual components</dt>
-          <dd class="vl-metric-value vl-count-visual">--</dd>
+      <figure class="vl-hero-visual">
+        <div class="vl-hero-frame">
+          <img
+            class="vl-hero-artwork"
+            src="/images/hero-components-light.jpg"
+            alt="Layered isometric Slice.js interface components including toggles, sliders, buttons, and cards"
+            width="1152"
+            height="864"
+            decoding="async"
+            fetchpriority="high"
+          />
         </div>
-        <div class="vl-metric">
-          <dt class="vl-metric-label">Browser services</dt>
-          <dd class="vl-metric-value vl-count-services">--</dd>
-        </div>
-        <div class="vl-metric">
-          <dt class="vl-metric-label">Runtime dependencies</dt>
-          <dd class="vl-metric-value">0</dd>
-        </div>
-      </dl>
+      </figure>
     </div>
-
-    <figure class="vl-hero-visual">
-      <div class="vl-hero-frame">
-        <img
-          class="vl-hero-artwork"
-          src="/images/hero-components-light.jpg"
-          alt="Layered isometric Slice.js interface components including toggles, sliders, buttons, and cards"
-          width="1152"
-          height="864"
-          decoding="async"
-          fetchpriority="high"
-        />
-      </div>
-    </figure>
   </section>
 
-  <!-- Category Directory -->
-  <section class="vl-section vl-categories" aria-labelledby="vl-categories-heading">
-    <div class="vl-section-head">
-      <div>
-        <h2 id="vl-categories-heading" class="vl-section-title">Explore the registry</h2>
-        <p class="vl-section-desc">
-          Every component is self-contained, keyboard accessible, and documented with live prop scenarios.
-        </p>
+  <!-- 01 · Live Token & Density Showcase (no tabs — direct tactile specimen) -->
+  <section class="vl-section vl-specimen" aria-label="Live token and density showcase">
+    <div class="vl-specimen-header-slot"></div>
+    <div class="vl-specimen-shell">
+      <div class="vl-specimen-bar">
+        <div class="vl-density-switch-slot"></div>
+        <div class="vl-specimen-meta">
+          <code class="vl-token-readout">density: comfortable · --slice-radius-md · --primary-color</code>
+        </div>
       </div>
-      <div class="vl-section-meta vl-total-summary"></div>
+      <div class="vl-specimen-grid">
+        <div class="vl-specimen-col vl-specimen-left"></div>
+        <div class="vl-specimen-col vl-specimen-right"></div>
+      </div>
+      <div class="vl-specimen-foot">
+        <span class="vl-specimen-status" aria-live="polite">Interact with any control above or toggle Compact density to observe live --slice-* token scoping.</span>
+      </div>
     </div>
+  </section>
+
+  <!-- 02 · Dedicated Browser Services (FeatureList plain + CodeVisualizer) -->
+  <section class="vl-section vl-services" aria-label="Browser services">
+    <div class="vl-services-header-slot"></div>
+    <div class="vl-services-grid">
+      <div class="vl-services-list-slot"></div>
+      <div class="vl-services-code-wrap">
+        <div class="vl-services-code-head">services-setup.js · Singleton Services with slice get</div>
+        <div class="vl-services-code-slot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Category Directory + Animated Component Marquee -->
+  <section class="vl-section vl-categories" aria-label="Component registry directory">
+    <div class="vl-cat-header-slot"></div>
     <div class="vl-categories-grid"></div>
+    <div class="vl-marquee-wrap">
+      <div class="vl-marquee-label">Visual UI &amp; Browser Services · Ready for slice get</div>
+      <div class="vl-marquee-slot"></div>
+    </div>
   </section>
 
-  <!-- Copy-and-Own Workflow -->
-  <section class="vl-section vl-workflow" aria-labelledby="vl-workflow-heading">
-    <div class="vl-section-head">
-      <div>
-        <h2 id="vl-workflow-heading" class="vl-section-title">Copy-and-own, without drift</h2>
-        <p class="vl-section-desc">
-          No black-box npm UI wrapper. Source files live in your repository so you can read, debug, and extend them directly.
-        </p>
-      </div>
-    </div>
-
+  <!-- 04 · Copy-and-Own Workflow (01–03) -->
+  <section class="vl-section vl-workflow" aria-label="Copy-and-own workflow">
+    <div class="vl-workflow-header-slot"></div>
     <ol class="vl-steps">
       <li class="vl-step">
         <span class="vl-step-num">01</span>
         <h3 class="vl-step-title">Inspect live contracts</h3>
         <p class="vl-step-desc">
-          Browse interactive previews, static props, keyboard behavior, and dark/light token contrast in <code>/docs</code> or via <code>slice browse</code>.
+          Browse interactive previews, static props, keyboard behavior, and light/dark token contrast in <code>/docs</code> or via <code>slice browse</code>.
         </p>
       </li>
       <li class="vl-step">
@@ -103,16 +109,40 @@
         <span class="vl-step-num">03</span>
         <h3 class="vl-step-title">Theme once, sync safely</h3>
         <p class="vl-step-desc">
-          Customize your app theme with 3-tier CSS tokens in Theme Creator, and run <code>slice sync</code> to diff and pull upstream updates cleanly.
+          Customize your app palette with 3-tier CSS tokens in Theme Creator, and run <code>slice sync</code> to diff and pull upstream fixes cleanly.
         </p>
       </li>
     </ol>
   </section>
 
+  <!-- Closing CLI CTA -->
+  <section class="vl-section vl-cta" aria-label="Install components">
+    <div class="vl-cta-inner">
+      <div class="vl-cta-copy">
+        <h2 class="vl-cta-title">Add your first component in seconds.</h2>
+        <p class="vl-cta-desc">Pull any Visual component or browser Service into your repository with zero npm UI lock-in.</p>
+      </div>
+      <div class="vl-cta-controls">
+        <div class="vl-cli-bar vl-cli-bar--closing" role="region" aria-label="Install command">
+          <code class="vl-cli-cmd">npx slicejs-cli get Button Card Table</code>
+          <button type="button" class="vl-cli-copy" data-cli-copy aria-label="Copy install command">
+            <span class="vl-cli-copy-icon" aria-hidden="true"></span>
+            <span class="vl-cli-copy-label">Copy</span>
+          </button>
+        </div>
+        <div class="vl-cta-btn-slot"></div>
+      </div>
+    </div>
+    <span class="vl-sr-only vl-cli-status" aria-live="polite"></span>
+  </section>
+
   <!-- Quiet Ecosystem Footer -->
   <footer class="vl-footer">
     <div class="vl-footer-brand">
-      <img class="vl-footer-mark" src="/images/slicejs-mark-light.svg" alt="" width="20" height="24" />
+      <svg class="vl-footer-mark" viewBox="0 0 100 118" fill="none" width="24" height="28" role="img" aria-label="Slice.js">
+        <path fill="currentColor" d="M9 22 C35 4 65 4 91 22 C93 23.4 93.4 26 92 28 L87.5 34.5 C64 19 36 19 12.5 34.5 L8 28 C6.6 26 7 23.4 9 22 Z" />
+        <path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M16 39 C38 25 62 25 84 39 C74.5 58 64 76.5 62 92 L62 98.5 A 5.25 5.25 0 0 1 51.5 98.5 L51.5 93 A 2.75 2.75 0 0 0 46 93 L46 107.5 A 5.5 5.5 0 0 1 35 107.5 L35 90 C33.8 75 24.5 57.5 16 39 Z M38 50 m-7.5 0 a7.5 7.5 0 1 0 15 0 a7.5 7.5 0 1 0 -15 0 M61 58 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M45.5 73 m-6.5 0 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0" />
+      </svg>
       <div>
         <div class="vl-footer-title">Slice.js Components · MIT Open Source</div>
         <p class="vl-footer-tagline">Build your apps one slice at a time.</p>

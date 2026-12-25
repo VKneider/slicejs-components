@@ -1,5 +1,5 @@
-/* Slice.js Components landing page — Deep Ocean & Petrol editorial layout.
-   Strictly scoped under slice-visual-library-home. */
+/* Slice.js Components landing page — "The Tactile Catalog"
+   100% scoped under slice-visual-library-home; Deep Ocean & Petrol tokens only. */
 
 slice-visual-library-home {
   display: block;
@@ -9,10 +9,8 @@ slice-visual-library-home {
   background: var(--primary-background-color);
 }
 
-slice-visual-library-home .vl-root {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: clamp(2.25rem, 5vw, 4rem) clamp(1.25rem, 3.5vw, 2.25rem) 0;
+slice-visual-library-home .vl-page {
+  width: 100%;
 }
 
 slice-visual-library-home .vl-sr-only {
@@ -27,15 +25,33 @@ slice-visual-library-home .vl-sr-only {
   border: 0;
 }
 
-/* ── Hero ─────────────────────────────────────────────────────────────────── */
+/* ── Shared Section Rhythm ────────────────────────────────────────────────── */
+
+slice-visual-library-home .vl-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(3rem, 5.5vw, 4.75rem) clamp(1.25rem, 3.5vw, 2.25rem);
+  border-bottom: 1px solid var(--slice-border-color, var(--primary-color-shade));
+}
+
+slice-visual-library-home .vl-hero-section {
+  padding-top: clamp(2.25rem, 4.5vw, 3.75rem);
+}
+
+slice-visual-library-home .vl-specimen-header-slot,
+slice-visual-library-home .vl-services-header-slot,
+slice-visual-library-home .vl-cat-header-slot,
+slice-visual-library-home .vl-workflow-header-slot {
+  margin-bottom: 2rem;
+}
+
+/* ── 00 · Quiet 2-Column Hero ─────────────────────────────────────────────── */
 
 slice-visual-library-home .vl-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(2rem, 4.5vw, 4rem);
   align-items: center;
-  padding-bottom: clamp(3rem, 6vw, 4.75rem);
-  border-bottom: 1px solid var(--slice-border-color, var(--primary-color-shade));
 }
 
 slice-visual-library-home .vl-hero-copy {
@@ -49,7 +65,7 @@ slice-visual-library-home .vl-brand-row {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
   font-family: var(--slice-font-mono, var(--font-family-code));
   font-size: 0.78rem;
   color: var(--font-secondary-color);
@@ -58,7 +74,8 @@ slice-visual-library-home .vl-brand-row {
 slice-visual-library-home .vl-brand-mark {
   display: block;
   width: 22px;
-  height: 26px;
+  height: auto;
+  color: var(--primary-color);
 }
 
 slice-visual-library-home .vl-brand-tag {
@@ -82,7 +99,7 @@ slice-visual-library-home .vl-hero-title {
 }
 
 slice-visual-library-home .vl-hero-tagline {
-  margin: 0 0 1rem;
+  margin: 0 0 0.9rem;
   font-size: 1.125rem;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -90,22 +107,12 @@ slice-visual-library-home .vl-hero-tagline {
 }
 
 slice-visual-library-home .vl-hero-lede {
-  margin: 0 0 1.75rem;
-  max-width: 52ch;
-  font-size: 1.03rem;
-  line-height: 1.65;
+  margin: 0 0 1.65rem;
+  max-width: 50ch;
+  font-size: 1.02rem;
+  line-height: 1.64;
   text-wrap: pretty;
   color: var(--font-secondary-color);
-}
-
-slice-visual-library-home .vl-hero-lede code {
-  font-family: var(--slice-font-mono, var(--font-family-code));
-  font-size: 0.88em;
-  padding: 2px 6px;
-  border-radius: 5px;
-  background: var(--secondary-background-color);
-  border: 1px solid var(--slice-border-color-subtle, var(--slice-border-color));
-  color: var(--font-primary-color);
 }
 
 slice-visual-library-home .cta-buttons {
@@ -116,7 +123,7 @@ slice-visual-library-home .cta-buttons {
   margin-bottom: 1.25rem;
 }
 
-/* CLI copy bar */
+/* Shared CLI Copy Bar */
 slice-visual-library-home .vl-cli-bar {
   display: inline-flex;
   align-items: center;
@@ -152,7 +159,7 @@ slice-visual-library-home .vl-cli-copy {
   font-weight: 500;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+  transition: border-color 140ms ease, color 140ms ease, transform 120ms ease;
 }
 
 slice-visual-library-home .vl-cli-copy:hover {
@@ -179,39 +186,7 @@ slice-visual-library-home .vl-cli-copy-icon {
   align-items: center;
 }
 
-/* Inline metrics */
-slice-visual-library-home .vl-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, auto));
-  gap: 1.5rem 2.25rem;
-  margin: 2rem 0 0;
-  padding: 1.25rem 0 0;
-  width: 100%;
-  border-top: 1px solid var(--slice-border-color-subtle, var(--slice-border-color));
-}
-
-slice-visual-library-home .vl-metric {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 2px;
-}
-
-slice-visual-library-home .vl-metric-value {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-  color: var(--font-primary-color);
-}
-
-slice-visual-library-home .vl-metric-label {
-  font-size: 0.78rem;
-  color: var(--font-secondary-color);
-}
-
-/* ── Hero Visual Artwork ──────────────────────────────────────────────────── */
-
+/* Bespoke 4:3 Hero Artwork */
 slice-visual-library-home .vl-hero-visual {
   margin: 0;
   min-width: 0;
@@ -235,48 +210,108 @@ slice-visual-library-home .vl-hero-artwork {
   user-select: none;
 }
 
-/* ── Shared Section Framing ───────────────────────────────────────────────── */
+/* ── 01 · Live Token & Density Showcase (No Tabs) ─────────────────────────── */
 
-slice-visual-library-home .vl-section {
-  padding: clamp(2.75rem, 5.5vw, 4.25rem) 0;
+slice-visual-library-home .vl-specimen-shell {
+  border: 1px solid var(--slice-border-color, var(--primary-color-shade));
+  border-radius: var(--slice-radius-lg, 12px);
+  background: var(--secondary-background-color);
+  overflow: hidden;
+}
+
+slice-visual-library-home .vl-specimen-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding: 12px 18px;
+  background: var(--tertiary-background-color);
   border-bottom: 1px solid var(--slice-border-color, var(--primary-color-shade));
 }
 
-slice-visual-library-home .vl-section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  margin-bottom: 1.75rem;
-}
-
-slice-visual-library-home .vl-section-title {
-  margin: 0 0 0.45rem;
-  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
-  font-weight: 700;
-  letter-spacing: -0.024em;
-  text-wrap: balance;
-  color: var(--font-primary-color);
-}
-
-slice-visual-library-home .vl-section-desc {
-  margin: 0;
-  max-width: 58ch;
-  font-size: 0.96rem;
-  line-height: 1.6;
-  text-wrap: pretty;
-  color: var(--font-secondary-color);
-}
-
-slice-visual-library-home .vl-section-meta {
+slice-visual-library-home .vl-token-readout {
   font-family: var(--slice-font-mono, var(--font-family-code));
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
   color: var(--font-secondary-color);
 }
 
-/* ── Category Bento Grid ──────────────────────────────────────────────────── */
+slice-visual-library-home .vl-specimen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 22px;
+  background: var(--primary-background-color);
+}
+
+slice-visual-library-home .vl-specimen-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+slice-visual-library-home .vl-specimen-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+slice-visual-library-home .vl-specimen-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+slice-visual-library-home .vl-specimen-foot {
+  padding: 11px 18px;
+  background: var(--secondary-background-color);
+  border-top: 1px solid var(--slice-border-color-subtle, var(--slice-border-color));
+  font-family: var(--slice-font-mono, var(--font-family-code));
+  font-size: 0.76rem;
+  color: var(--font-secondary-color);
+}
+
+/* ── 02 · Dedicated Browser Services Section ──────────────────────────────── */
+
+slice-visual-library-home .vl-services-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+}
+
+slice-visual-library-home .vl-services-code-wrap {
+  border: 1px solid var(--slice-border-color, var(--primary-color-shade));
+  border-radius: var(--slice-radius-lg, 12px);
+  background: var(--secondary-background-color);
+  overflow: hidden;
+  min-width: 0;
+}
+
+slice-visual-library-home .vl-services-code-head {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--slice-border-color-subtle, var(--slice-border-color));
+  background: var(--tertiary-background-color);
+  font-family: var(--slice-font-mono, var(--font-family-code));
+  font-size: 0.74rem;
+  color: var(--font-secondary-color);
+}
+
+slice-visual-library-home .vl-services-code-slot {
+  padding: 0;
+}
+
+slice-visual-library-home .vl-services-code-slot slice-codevisualizer .codevisualizer_container {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ── 03 · Category Directory + Marquee ────────────────────────────────────── */
 
 slice-visual-library-home .vl-categories-grid {
   display: grid;
@@ -367,7 +402,36 @@ slice-visual-library-home .vl-cat-samples {
   color: var(--primary-color);
 }
 
-/* ── Copy-and-Own Workflow Strip ──────────────────────────────────────────── */
+slice-visual-library-home .vl-marquee-wrap {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--slice-border-color-subtle, var(--slice-border-color));
+}
+
+slice-visual-library-home .vl-marquee-label {
+  margin-bottom: 1rem;
+  font-family: var(--slice-font-mono, var(--font-family-code));
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--font-secondary-color);
+}
+
+slice-visual-library-home .vl-marquee-slot slice-marquee .slice-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  min-height: 34px;
+  border-radius: var(--slice-radius-sm, 6px);
+  border: 1px solid var(--slice-border-color, var(--primary-color-shade));
+  background: var(--secondary-background-color);
+  color: var(--font-primary-color);
+  font-family: var(--slice-font-mono, var(--font-family-code));
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+/* ── 04 · Copy-and-Own Workflow Strip ─────────────────────────────────────── */
 
 slice-visual-library-home .vl-steps {
   display: grid;
@@ -425,15 +489,54 @@ slice-visual-library-home .vl-step-desc code {
   color: var(--font-primary-color);
 }
 
+/* ── Closing CTA ──────────────────────────────────────────────────────────── */
+
+slice-visual-library-home .vl-cta-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--slice-radius-lg, 12px);
+  border: 1px solid var(--slice-border-color, var(--primary-color-shade));
+  background: var(--secondary-background-color);
+}
+
+slice-visual-library-home .vl-cta-title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--font-primary-color);
+}
+
+slice-visual-library-home .vl-cta-desc {
+  margin: 0;
+  max-width: 50ch;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--font-secondary-color);
+}
+
+slice-visual-library-home .vl-cta-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 /* ── Footer ───────────────────────────────────────────────────────────────── */
 
 slice-visual-library-home .vl-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem clamp(1.25rem, 3.5vw, 2.25rem) 3.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  padding: 2rem 0 3.75rem;
   font-size: 0.84rem;
   color: var(--font-secondary-color);
 }
@@ -446,8 +549,9 @@ slice-visual-library-home .vl-footer-brand {
 
 slice-visual-library-home .vl-footer-mark {
   display: block;
-  width: 22px;
-  height: 26px;
+  width: 24px;
+  height: auto;
+  color: var(--primary-color);
 }
 
 slice-visual-library-home .vl-footer-title {
@@ -488,7 +592,9 @@ slice-visual-library-home .vl-footer-link:focus-visible {
 /* ── Responsive ───────────────────────────────────────────────────────────── */
 
 @media (max-width: 980px) {
-  slice-visual-library-home .vl-hero {
+  slice-visual-library-home .vl-hero,
+  slice-visual-library-home .vl-specimen-grid,
+  slice-visual-library-home .vl-services-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -511,13 +617,9 @@ slice-visual-library-home .vl-footer-link:focus-visible {
 }
 
 @media (max-width: 640px) {
-  slice-visual-library-home .vl-categories-grid {
+  slice-visual-library-home .vl-categories-grid,
+  slice-visual-library-home .vl-specimen-fields {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  slice-visual-library-home .vl-metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
   }
 }
 

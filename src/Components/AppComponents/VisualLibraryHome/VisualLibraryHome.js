@@ -1,5 +1,56 @@
 import documentationRoutes from '../ComponentsPage/documentationRoutes.generated.js';
 
+const COPY_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+const CHECK_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+const SERVICES_HIGHLIGHTS = [
+   {
+      icon: 'arrow-up-right-from-square',
+      title: 'FetchManager',
+      text: 'Typed HTTP client with base URLs, timeouts, retries, interceptors, and structured error handling.',
+      href: '/docs/services/fetch-manager'
+   },
+   {
+      icon: 'database',
+      title: 'QueryService',
+      text: 'Client-side server-state cache with stale-while-revalidate, deduplication, and automatic cleanup.',
+      href: '/docs/services/query-service'
+   },
+   {
+      icon: 'layers',
+      title: 'IndexedDbManager',
+      text: 'Promise-based browser database wrapper for offline records, versioned stores, and bulk transactions.',
+      href: '/docs/services/indexed-db-manager'
+   },
+   {
+      icon: 'cog',
+      title: 'RealtimeService & Workspace Utilities',
+      text: 'WebSocket/SSE reconnection, ShortcutService, UndoRedoService, DragDropService, and TourService.',
+      href: '/docs/services/realtime-service'
+   }
+];
+
+const SERVICES_CODE = `// Install Services directly into src/Components/Service/
+// $ npx slicejs-cli get FetchManager QueryService
+
+// Register app-wide singletons in your composition root
+const http = await slice.build('FetchManager', {
+  singleton: true,
+  baseUrl: '/api',
+  timeout: 8000
+});
+
+const queries = await slice.build('QueryService', {
+  singleton: true,
+  staleTime: 30_000
+});
+
+// Consume in any component with automatic lifecycle cleanup
+const orders = await queries.fetch(
+  'orders:list',
+  () => http.get('/orders')
+);`;
+
 const CATEGORY_META = {
    Display: {
       icon: 'eye',
@@ -39,8 +90,32 @@ const CATEGORY_META = {
    }
 };
 
-const COPY_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
-const CHECK_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+const MARQUEE_ITEMS = [
+   'Table',
+   'ScrollStory',
+   'SplitPane',
+   'MiniInspector',
+   'Timeline',
+   'Modal',
+   'Form',
+   'TreeView',
+   'DatePicker',
+   'Card',
+   'Button',
+   'Callout',
+   'FetchManager',
+   'QueryService',
+   'RealtimeService',
+   'IndexedDbManager',
+   'ShortcutService',
+   'UndoRedoService',
+   'DragDropService',
+   'TourService',
+   'Navbar',
+   'DataList',
+   'Toast',
+   'Tabs'
+];
 
 export default class VisualLibraryHome extends HTMLElement {
    constructor(props) {
@@ -48,21 +123,28 @@ export default class VisualLibraryHome extends HTMLElement {
       slice.attachTemplate(this);
       slice.controller.setComponentProps(this, props);
       this.debuggerProps = [];
-      this._copyTimer = null;
+      this._copyTimers = new Map();
       this._onThemeChanged = null;
+      this._themeSub = null;
    }
 
    async init() {
-      this._syncThemeAssets();
+      await this._buildHeroCtas();
+      await this._buildSpecimen();
+      await this._buildServicesSection();
+      await this._buildCategoriesAndMarquee();
+      await this._buildWorkflowAndCta();
+
+      this._syncArtwork();
       this._onThemeChanged = (event) => {
-         this._syncThemeAssets(event?.detail?.themeName);
+         this._syncArtwork(event?.detail?.themeName || event?.theme);
       };
       document.addEventListener('themeChanged', this._onThemeChanged);
+      this._themeSub = slice.events?.subscribe?.('theme:change', (payload) => {
+         this._syncArtwork(payload?.theme || payload?.themeName);
+      }, { component: this });
 
-      await this._buildHeroCtas();
-      this._setupCliCopy();
-      this._populateMetrics();
-      await this._renderCategories();
+      this._bindCopyButtons();
       this._setupInternalLinks();
    }
 
@@ -71,10 +153,14 @@ export default class VisualLibraryHome extends HTMLElement {
          document.removeEventListener('themeChanged', this._onThemeChanged);
          this._onThemeChanged = null;
       }
-      if (this._copyTimer) {
-         clearTimeout(this._copyTimer);
-         this._copyTimer = null;
+      if (this._themeSub && typeof slice.events?.unsubscribe === 'function') {
+         slice.events.unsubscribe('theme:change', this._themeSub);
+         this._themeSub = null;
       }
+      for (const timer of this._copyTimers.values()) {
+         clearTimeout(timer);
+      }
+      this._copyTimers.clear();
       if (slice.controller?.destroyByContainer) {
          slice.controller.destroyByContainer(this);
       }
@@ -84,15 +170,9 @@ export default class VisualLibraryHome extends HTMLElement {
       return slice.stylesManager?.themeManager?.currentTheme || 'LIGHT';
    }
 
-   _syncThemeAssets(themeName) {
+   _syncArtwork(themeName) {
       const theme = themeName || this._currentTheme();
-      const isDark = theme === 'DARK';
-      const markSrc = isDark ? '/images/slicejs-mark-dark.svg' : '/images/slicejs-mark-light.svg';
-      const heroSrc = isDark ? '/images/hero-components-dark.jpg' : '/images/hero-components-light.jpg';
-
-      this.querySelectorAll('.vl-brand-mark, .vl-footer-mark').forEach((img) => {
-         img.src = markSrc;
-      });
+      const heroSrc = theme === 'DARK' ? '/images/hero-components-dark.jpg' : '/images/hero-components-light.jpg';
       const artwork = this.querySelector('.vl-hero-artwork');
       if (artwork) {
          artwork.src = heroSrc;
@@ -103,63 +183,211 @@ export default class VisualLibraryHome extends HTMLElement {
       const ctaHost = this.querySelector('.cta-buttons');
       if (!ctaHost) return;
 
-      const browseButton = await slice.build('Button', {
-         value: 'Browse Components',
-         variant: 'filled',
-         onClick: () => slice.router.navigate('/docs')
-      });
-
-      const themeButton = await slice.build('Button', {
-         value: 'Theme Creator',
-         variant: 'soft',
-         onClick: () => slice.router.navigate('/theme-creator')
-      });
-
-      const githubButton = await slice.build('Button', {
-         value: 'GitHub',
-         variant: 'outlined',
-         icon: { name: 'github', size: '18' },
-         ariaLabel: 'Slice.js Components on GitHub',
-         onClick: () => window.open(
-            'https://github.com/VKneider/slicejs-components',
-            '_blank',
-            'noopener,noreferrer'
-         )
-      });
+      const [browseButton, themeButton, githubButton] = await Promise.all([
+         slice.build('Button', {
+            value: 'Explore Components',
+            variant: 'filled',
+            onClick: () => slice.router.navigate('/docs')
+         }),
+         slice.build('Button', {
+            value: 'Theme Creator',
+            variant: 'soft',
+            onClick: () => slice.router.navigate('/theme-creator')
+         }),
+         slice.build('Button', {
+            value: 'GitHub',
+            variant: 'outlined',
+            icon: { name: 'github', size: '18' },
+            ariaLabel: 'Slice.js Components on GitHub',
+            onClick: () => window.open(
+               'https://github.com/VKneider/slicejs-components',
+               '_blank',
+               'noopener,noreferrer'
+            )
+         })
+      ]);
 
       ctaHost.append(browseButton, themeButton, githubButton);
    }
 
-   _setupCliCopy() {
-      const btn = this.querySelector('.vl-cli-copy');
-      const iconSlot = this.querySelector('.vl-cli-copy-icon');
-      const labelSlot = this.querySelector('.vl-cli-copy-label');
-      const statusSlot = this.querySelector('.vl-cli-status');
-      const cmd = this.querySelector('.vl-cli-cmd')?.textContent?.trim() || 'npx slicejs-cli get Button Card Input';
+   async _buildSpecimen() {
+      const headerSlot = this.querySelector('.vl-specimen-header-slot');
+      const switchSlot = this.querySelector('.vl-density-switch-slot');
+      const gridEl = this.querySelector('.vl-specimen-grid');
+      const leftCol = this.querySelector('.vl-specimen-left');
+      const rightCol = this.querySelector('.vl-specimen-right');
+      const tokenReadout = this.querySelector('.vl-token-readout');
+      const statusEl = this.querySelector('.vl-specimen-status');
+      if (!headerSlot || !switchSlot || !gridEl || !leftCol || !rightCol) return;
 
-      if (iconSlot) iconSlot.innerHTML = COPY_SVG;
-      if (!btn) return;
+      const setStatus = (msg) => {
+         if (statusEl) statusEl.textContent = msg;
+      };
 
-      btn.addEventListener('click', async () => {
-         try {
-            await navigator.clipboard?.writeText(cmd);
-         } catch {
-            // Fallback silently when clipboard API is blocked
-         }
-         if (iconSlot) iconSlot.innerHTML = CHECK_SVG;
-         if (labelSlot) labelSlot.textContent = 'Copied';
-         if (statusSlot) statusSlot.textContent = 'Command copied to clipboard.';
-         btn.classList.add('is-copied');
-
-         if (this._copyTimer) clearTimeout(this._copyTimer);
-         this._copyTimer = setTimeout(() => {
-            if (iconSlot) iconSlot.innerHTML = COPY_SVG;
-            if (labelSlot) labelSlot.textContent = 'Copy';
-            if (statusSlot) statusSlot.textContent = '';
-            btn.classList.remove('is-copied');
-            this._copyTimer = null;
-         }, 1800);
+      const header = await slice.build('SectionHeader', {
+         eyebrow: '01 / Live Tokens & Density',
+         title: 'One token layer. Every primitive.',
+         description:
+            'Every component reads the same three-tier --slice-* CSS variables. Toggle Compact density below or switch Light/Dark in the navbar to inspect real token scoping.',
+         headingLevel: 2,
+         actions: [{ label: 'Open Theme Creator', href: '/theme-creator' }]
       });
+      headerSlot.appendChild(header);
+
+      const densitySwitch = await slice.build('Switch', {
+         label: 'Compact density',
+         checked: false,
+         onChange: (checked) => {
+            const compact = Boolean(checked);
+            if (compact) {
+               gridEl.setAttribute('data-slice-density', 'compact');
+            } else {
+               gridEl.removeAttribute('data-slice-density');
+            }
+            if (tokenReadout) {
+               tokenReadout.textContent = compact
+                  ? 'data-slice-density="compact" · --slice-control-h-md · --primary-color'
+                  : 'density: comfortable · --slice-radius-md · --primary-color';
+            }
+            setStatus(compact ? 'Density switched to compact via data-slice-density="compact".' : 'Density restored to comfortable defaults.');
+         }
+      });
+      switchSlot.appendChild(densitySwitch);
+
+      // Left column: Badges, Buttons, Callout
+      const badgeRow = document.createElement('div');
+      badgeRow.className = 'vl-specimen-row';
+      const [bLive, bAccent, bInfo, bNeutral] = await Promise.all([
+         slice.build('Badge', { label: 'Live tokens', tone: 'success', indicator: true, pulse: true, size: 'sm' }),
+         slice.build('Badge', { label: '3-tier CSS', tone: 'accent', size: 'sm' }),
+         slice.build('Badge', { label: 'WAI-ARIA', tone: 'info', size: 'sm' }),
+         slice.build('Badge', { label: '0 deps', tone: 'neutral', variant: 'outlined', size: 'sm' })
+      ]);
+      badgeRow.append(bLive, bAccent, bInfo, bNeutral);
+
+      const btnRow = document.createElement('div');
+      btnRow.className = 'vl-specimen-row';
+      const [btnFilled, btnSoft, btnOutlined, btnDanger] = await Promise.all([
+         slice.build('Button', {
+            value: 'Primary',
+            variant: 'filled',
+            size: 'sm',
+            onClick: () => setStatus('Button clicked: variant="filled"')
+         }),
+         slice.build('Button', {
+            value: 'Secondary',
+            variant: 'soft',
+            size: 'sm',
+            onClick: () => setStatus('Button clicked: variant="soft"')
+         }),
+         slice.build('Button', {
+            value: 'Outlined',
+            variant: 'outlined',
+            size: 'sm',
+            onClick: () => setStatus('Button clicked: variant="outlined"')
+         }),
+         slice.build('Button', {
+            value: 'Delete',
+            variant: 'danger',
+            size: 'sm',
+            onClick: () => setStatus('Button clicked: variant="danger"')
+         })
+      ]);
+      btnRow.append(btnFilled, btnSoft, btnOutlined, btnDanger);
+
+      const callout = await slice.build('Callout', {
+         tone: 'info',
+         variant: 'soft',
+         size: 'sm',
+         title: 'Theme-native primitives',
+         text: 'Surface elevation, hairline borders, focus rings, and spacing all derive from your active DARK.css or LIGHT.css theme.'
+      });
+
+      leftCol.append(badgeRow, btnRow, callout);
+
+      // Right column: Input + Select, Checkbox, Card
+      const fieldsRow = document.createElement('div');
+      fieldsRow.className = 'vl-specimen-fields';
+
+      const [nameInput, scopeSelect] = await Promise.all([
+         slice.build('Input', {
+            label: 'Component name',
+            value: 'OrderCard',
+            size: 'sm',
+            onChange: (val) => setStatus(`Input updated: component="${val || 'OrderCard'}"`)
+         }),
+         slice.build('Select', {
+            label: 'Token tier',
+            size: 'sm',
+            options: [
+               { value: 'semantic', label: 'Tier 2 · Semantic' },
+               { value: 'component', label: 'Tier 3 · Component' },
+               { value: 'density', label: 'Scoped · Density' }
+            ],
+            selected: 'semantic',
+            onChange: (val) => setStatus(`Select updated: tier="${val}"`)
+         })
+      ]);
+      fieldsRow.append(nameInput, scopeSelect);
+
+      const depsCheckbox = await slice.build('Checkbox', {
+         label: 'Resolve transitive Visual & Service dependencies automatically',
+         checked: true,
+         labelPlacement: 'right',
+         onChange: (checked) => setStatus(`Checkbox updated: resolveDeps=${Boolean(checked)}`)
+      });
+
+      const cardAction = await slice.build('Button', {
+         value: 'View Card docs',
+         variant: 'soft',
+         size: 'sm',
+         onClick: () => slice.router.navigate('/docs/display/card')
+      });
+
+      const card = await slice.build('Card', {
+         title: 'InvoiceSummary',
+         subtitle: 'Visual · Copy-and-own',
+         text: 'Standard Custom Element built with zero framework wrapper overhead.',
+         badge: { label: 'Synced', tone: 'success' },
+         variant: 'outlined',
+         size: 'sm',
+         actions: [cardAction]
+      });
+
+      rightCol.append(fieldsRow, depsCheckbox, card);
+   }
+
+   async _buildServicesSection() {
+      const headerSlot = this.querySelector('.vl-services-header-slot');
+      const listSlot = this.querySelector('.vl-services-list-slot');
+      const codeSlot = this.querySelector('.vl-services-code-slot');
+      if (!headerSlot || !listSlot || !codeSlot) return;
+
+      const [header, featureList, codeVis] = await Promise.all([
+         slice.build('SectionHeader', {
+            eyebrow: '02 / Browser Services',
+            title: 'More than UI primitives.',
+            description:
+               'Alongside Visual components, install focused browser Services for HTTP requests, server-state caching, IndexedDB, realtime streams, keyboard shortcuts, and undo/redo.',
+            headingLevel: 2,
+            actions: [{ label: 'Browse Services', href: '/docs/services/fetch-manager' }]
+         }),
+         slice.build('FeatureList', {
+            items: SERVICES_HIGHLIGHTS,
+            layout: 'list',
+            variant: 'plain',
+            tone: 'accent',
+            headingLevel: 3
+         }),
+         slice.build('CodeVisualizer', {
+            value: SERVICES_CODE,
+            language: 'javascript'
+         })
+      ]);
+
+      headerSlot.appendChild(header);
+      listSlot.appendChild(featureList);
+      codeSlot.appendChild(codeVis);
    }
 
    _getPublicSections() {
@@ -174,33 +402,36 @@ export default class VisualLibraryHome extends HTMLElement {
          );
    }
 
-   _populateMetrics() {
-      const sections = this._getPublicSections();
-      let servicesCount = 0;
-      let visualCount = 0;
-
-      for (const [key, section] of sections) {
-         if (key === 'Services') servicesCount += section.items.length;
-         else visualCount += section.items.length;
-      }
-
-      const visualEl = this.querySelector('.vl-count-visual');
-      const servicesEl = this.querySelector('.vl-count-services');
-      const summaryEl = this.querySelector('.vl-total-summary');
-
-      if (visualEl) visualEl.textContent = String(visualCount);
-      if (servicesEl) servicesEl.textContent = String(servicesCount);
-      if (summaryEl) {
-         summaryEl.textContent = `${visualCount + servicesCount} items across ${sections.length} categories`;
-      }
-   }
-
-   async _renderCategories() {
+   async _buildCategoriesAndMarquee() {
+      const headerSlot = this.querySelector('.vl-cat-header-slot');
       const grid = this.querySelector('.vl-categories-grid');
-      if (!grid) return;
+      const marqueeSlot = this.querySelector('.vl-marquee-slot');
+      if (!headerSlot || !grid || !marqueeSlot) return;
+
+      const [header, marquee] = await Promise.all([
+         slice.build('SectionHeader', {
+            eyebrow: '03 / Registry',
+            title: 'Explore the registry.',
+            description:
+               'Every Visual component and browser Service is self-contained, keyboard accessible, and documented with live prop scenarios.',
+            headingLevel: 2,
+            actions: [{ label: 'Explore Components', href: '/docs' }]
+         }),
+         slice.build('Marquee', {
+            items: MARQUEE_ITEMS,
+            speed: 28,
+            gap: 12,
+            pauseOnHover: true,
+            controls: true,
+            fade: true,
+            ariaLabel: 'Official Slice.js Visual and Service components'
+         })
+      ]);
+
+      headerSlot.appendChild(header);
+      marqueeSlot.appendChild(marquee);
 
       const sections = this._getPublicSections();
-
       for (const [key, section] of sections) {
          const meta = CATEGORY_META[key] || {
             icon: 'grid',
@@ -248,6 +479,64 @@ export default class VisualLibraryHome extends HTMLElement {
          card.append(top, title, desc, samples);
          grid.appendChild(card);
       }
+   }
+
+   async _buildWorkflowAndCta() {
+      const headerSlot = this.querySelector('.vl-workflow-header-slot');
+      const ctaBtnSlot = this.querySelector('.vl-cta-btn-slot');
+
+      if (headerSlot) {
+         const header = await slice.build('SectionHeader', {
+            eyebrow: '04 / Copy-and-Own',
+            title: 'Copy-and-own, without drift.',
+            description:
+               'Source files live in your repository so you can inspect, customize, and extend them freely while pulling upstream fixes whenever you choose.',
+            headingLevel: 2
+         });
+         headerSlot.appendChild(header);
+      }
+
+      if (ctaBtnSlot) {
+         const btn = await slice.build('Button', {
+            value: 'Explore Components',
+            variant: 'filled',
+            onClick: () => slice.router.navigate('/docs')
+         });
+         ctaBtnSlot.appendChild(btn);
+      }
+   }
+
+   _bindCopyButtons() {
+      const statusSlot = this.querySelector('.vl-cli-status');
+      this.querySelectorAll('[data-cli-copy]').forEach((btn) => {
+         const iconSlot = btn.querySelector('.vl-cli-copy-icon');
+         const labelSlot = btn.querySelector('.vl-cli-copy-label');
+         const cmd = btn.closest('.vl-cli-bar')?.querySelector('.vl-cli-cmd')?.textContent?.trim() || 'npx slicejs-cli get Button Card Input';
+         if (iconSlot) iconSlot.innerHTML = COPY_SVG;
+
+         btn.addEventListener('click', async () => {
+            try {
+               await navigator.clipboard?.writeText(cmd);
+            } catch {
+               // Ignore clipboard permission errors
+            }
+            if (iconSlot) iconSlot.innerHTML = CHECK_SVG;
+            if (labelSlot) labelSlot.textContent = 'Copied';
+            if (statusSlot) statusSlot.textContent = 'Command copied to clipboard.';
+            btn.classList.add('is-copied');
+
+            const prev = this._copyTimers.get(btn);
+            if (prev) clearTimeout(prev);
+            const timer = setTimeout(() => {
+               if (iconSlot) iconSlot.innerHTML = COPY_SVG;
+               if (labelSlot) labelSlot.textContent = 'Copy';
+               if (statusSlot) statusSlot.textContent = '';
+               btn.classList.remove('is-copied');
+               this._copyTimers.delete(btn);
+            }, 1800);
+            this._copyTimers.set(btn, timer);
+         });
+      });
    }
 
    _setupInternalLinks() {

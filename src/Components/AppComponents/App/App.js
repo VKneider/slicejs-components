@@ -21,7 +21,7 @@ export default class App extends HTMLElement {
 
       // Crear el Navbar persistente (fuera del router)
       const currentTheme = () => slice.stylesManager?.themeManager?.currentTheme || 'LIGHT';
-      const logoFor = (theme) => theme === 'DARK' ? '/images/slicejs-mark-dark.svg' : '/images/slicejs-mark-light.svg';
+      const logoFor = (theme) => theme === 'DARK' ? '/images/slicejs-mark-accent.svg' : '/images/slicejs-mark-light.svg';
 
       const themeSelector = await slice.build('ThemeSelector');
       const navbar = await slice.build('Navbar', {
@@ -44,11 +44,18 @@ export default class App extends HTMLElement {
          actions: [themeSelector],
       });
 
-      this._onThemeChanged = (event) => {
+      const syncNavLogo = (themeName) => {
          const img = navbar.querySelector('.slice_nav_brand_img, .logo_container img');
-         if (img) img.src = logoFor(event?.detail?.themeName || currentTheme());
+         if (img) img.src = logoFor(themeName || currentTheme());
+      };
+
+      this._onThemeChanged = (event) => {
+         syncNavLogo(event?.detail?.themeName || event?.theme);
       };
       document.addEventListener('themeChanged', this._onThemeChanged);
+      this._themeSub = slice.events?.subscribe?.('theme:change', (payload) => {
+         syncNavLogo(payload?.theme || payload?.themeName);
+      }, { component: this });
 
       // Insertar el Navbar en el contenedor específico
       const navbarContainer = this.querySelector('.app-navbar');
