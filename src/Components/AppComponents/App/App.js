@@ -20,28 +20,38 @@ export default class App extends HTMLElement {
       ThemeOverride.shared().restore();
 
       // Crear el Navbar persistente (fuera del router)
-      const navbar = await slice.build('Navbar', {
-         position: 'fixed',
-         logo: {
-            src: '/images/Slice.js-logo.png',
-            path: '/',
-         },
-          items: [
-             { text: 'Home', path: '/' },
-             { text: 'Components', path: '/docs' },
-             // Top-level route (parser/lib/routesSync.js): it renders outside
-             // this shell, so without an entry here nothing on the site links
-             // to it and it is effectively unreachable.
-             { text: 'Theme Creator', path: '/theme-creator' }
-         ],
-          buttons: [],
-      });
+      const currentTheme = () => slice.stylesManager?.themeManager?.currentTheme || 'LIGHT';
+      const logoFor = (theme) => theme === 'DARK' ? '/images/slicejs-mark-dark.svg' : '/images/slicejs-mark-light.svg';
 
       const themeSelector = await slice.build('ThemeSelector');
+      const navbar = await slice.build('Navbar', {
+         position: 'fixed',
+         variant: 'surface',
+         brand: {
+            src: logoFor(currentTheme()),
+            text: 'Slice.js Components',
+            path: '/',
+            alt: 'Slice.js',
+         },
+         items: [
+            { text: 'Home', path: '/' },
+            { text: 'Components', path: '/docs' },
+            // Top-level route (parser/lib/routesSync.js): it renders outside
+            // this shell, so without an entry here nothing on the site links
+            // to it and it is effectively unreachable.
+            { text: 'Theme Creator', path: '/theme-creator' }
+         ],
+         actions: [themeSelector],
+      });
+
+      this._onThemeChanged = (event) => {
+         const img = navbar.querySelector('.slice_nav_brand_img, .logo_container img');
+         if (img) img.src = logoFor(event?.detail?.themeName || currentTheme());
+      };
+      document.addEventListener('themeChanged', this._onThemeChanged);
 
       // Insertar el Navbar en el contenedor específico
       const navbarContainer = this.querySelector('.app-navbar');
-      navbar.querySelector('.nav_bar_buttons')?.appendChild(themeSelector);
       navbarContainer.appendChild(navbar);
 
       // Crear el router principal con las vistas
@@ -63,6 +73,13 @@ export default class App extends HTMLElement {
    update() {
      if (this._mainRouter && typeof this._mainRouter.renderIfCurrentRoute === 'function') {
        this._mainRouter.renderIfCurrentRoute();
+     }
+   }
+
+   beforeDestroy() {
+     if (this._onThemeChanged) {
+       document.removeEventListener('themeChanged', this._onThemeChanged);
+       this._onThemeChanged = null;
      }
    }
 }

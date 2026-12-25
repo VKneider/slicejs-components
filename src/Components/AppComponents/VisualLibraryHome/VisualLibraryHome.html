@@ -1,72 +1,128 @@
-<div class="visual-library-home-container">
-  <div class="hero-section">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="hero-content">
-      <span class="hero-eyebrow">Slice.js · Components</span>
-      <h1 class="hero-title">Build your apps one <span class="highlight">Slice</span> at a time</h1>
-      <p class="hero-subtitle">Production-ready Web Components for modern apps</p>
-      <p class="hero-description">
-        A library of interactive, accessible, fully themeable components built on native Web Components. Part of the <strong>Slice.js</strong> framework — zero dependencies, no build step, just <code>slice.build()</code> and ship.
+<main class="vl-root">
+  <!-- Hero + Live Component Workbench -->
+  <section class="vl-hero" aria-labelledby="vl-hero-title">
+    <div class="vl-hero-copy">
+      <div class="vl-brand-row">
+        <img class="vl-brand-mark" src="/images/slicejs-mark-light.svg" alt="" width="24" height="28" />
+        <span class="vl-brand-tag">Slice.js Registry</span>
+        <span class="vl-brand-meta">Copy-and-own</span>
+      </div>
+
+      <h1 id="vl-hero-title" class="vl-hero-title">Own every component you ship.</h1>
+      <p class="vl-hero-tagline">Build your apps one slice at a time.</p>
+
+      <p class="vl-hero-lede">
+        Native Web Components and browser services styled by one 3-tier token system.
+        Install straight into <code>src/Components/</code> with <code>slice get</code>,
+        customize freely, and pull upstream fixes with <code>slice sync</code>.
       </p>
+
       <div class="cta-buttons"></div>
+
+      <div class="vl-cli-bar" role="region" aria-label="Install components command">
+        <code class="vl-cli-cmd">npx slicejs-cli get Button Card Input</code>
+        <button type="button" class="vl-cli-copy" aria-label="Copy install command">
+          <span class="vl-cli-copy-icon" aria-hidden="true"></span>
+          <span class="vl-cli-copy-label">Copy</span>
+        </button>
+      </div>
+      <span class="vl-sr-only vl-cli-status" aria-live="polite"></span>
+
+      <dl class="vl-metrics" aria-label="Registry summary">
+        <div class="vl-metric">
+          <dt class="vl-metric-label">Visual components</dt>
+          <dd class="vl-metric-value vl-count-visual">--</dd>
+        </div>
+        <div class="vl-metric">
+          <dt class="vl-metric-label">Browser services</dt>
+          <dd class="vl-metric-value vl-count-services">--</dd>
+        </div>
+        <div class="vl-metric">
+          <dt class="vl-metric-label">Runtime dependencies</dt>
+          <dd class="vl-metric-value">0</dd>
+        </div>
+      </dl>
     </div>
-  </div>
 
-  <section class="stats-section">
-    <div class="stats-container">
-      <div class="stat-item">
-        <div class="stat-number">20+</div>
-        <div class="stat-label">Components</div>
+    <figure class="vl-hero-visual">
+      <div class="vl-hero-frame">
+        <img
+          class="vl-hero-artwork"
+          src="/images/hero-components-light.jpg"
+          alt="Layered isometric Slice.js interface components including toggles, sliders, buttons, and cards"
+          width="1152"
+          height="864"
+          decoding="async"
+          fetchpriority="high"
+        />
       </div>
-      <div class="stat-item">
-        <div class="stat-number">100%</div>
-        <div class="stat-label">Customizable</div>
+    </figure>
+  </section>
+
+  <!-- Category Directory -->
+  <section class="vl-section vl-categories" aria-labelledby="vl-categories-heading">
+    <div class="vl-section-head">
+      <div>
+        <h2 id="vl-categories-heading" class="vl-section-title">Explore the registry</h2>
+        <p class="vl-section-desc">
+          Every component is self-contained, keyboard accessible, and documented with live prop scenarios.
+        </p>
       </div>
-      <div class="stat-item">
-        <div class="stat-number">0</div>
-        <div class="stat-label">Dependencies</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">A11y</div>
-        <div class="stat-label">Accessible</div>
+      <div class="vl-section-meta vl-total-summary"></div>
+    </div>
+    <div class="vl-categories-grid"></div>
+  </section>
+
+  <!-- Copy-and-Own Workflow -->
+  <section class="vl-section vl-workflow" aria-labelledby="vl-workflow-heading">
+    <div class="vl-section-head">
+      <div>
+        <h2 id="vl-workflow-heading" class="vl-section-title">Copy-and-own, without drift</h2>
+        <p class="vl-section-desc">
+          No black-box npm UI wrapper. Source files live in your repository so you can read, debug, and extend them directly.
+        </p>
       </div>
     </div>
+
+    <ol class="vl-steps">
+      <li class="vl-step">
+        <span class="vl-step-num">01</span>
+        <h3 class="vl-step-title">Inspect live contracts</h3>
+        <p class="vl-step-desc">
+          Browse interactive previews, static props, keyboard behavior, and dark/light token contrast in <code>/docs</code> or via <code>slice browse</code>.
+        </p>
+      </li>
+      <li class="vl-step">
+        <span class="vl-step-num">02</span>
+        <h3 class="vl-step-title">Install into source</h3>
+        <p class="vl-step-desc">
+          Run <code>slice get Card Table</code> to copy HTML, CSS, JS, and required transitive dependencies straight into <code>src/Components/</code>.
+        </p>
+      </li>
+      <li class="vl-step">
+        <span class="vl-step-num">03</span>
+        <h3 class="vl-step-title">Theme once, sync safely</h3>
+        <p class="vl-step-desc">
+          Customize your app theme with 3-tier CSS tokens in Theme Creator, and run <code>slice sync</code> to diff and pull upstream updates cleanly.
+        </p>
+      </li>
+    </ol>
   </section>
 
-  <section class="features-section">
-    <h2 class="section-title">Why Use Slice.js Components?</h2>
-    <div class="feature-grid"></div>
-  </section>
-
-  <section class="categories-section">
-    <h2 class="section-title">Component Categories</h2>
-    <p class="section-description">
-      Organized by function to help you find exactly what you need
-    </p>
-    <div class="categories-grid"></div>
-  </section>
-
-  <section class="showcase-section">
-    <h2 class="section-title">Featured Components</h2>
-    <p class="section-description">
-      Interact with some of our most popular components
-    </p>
-    <div class="showcase-container"></div>
-  </section>
-
-  <section class="getting-started-section">
-    <h2 class="section-title">Quick Start</h2>
-    <div class="getting-started-content">
-      <div class="getting-started-text">
-        <h3>Install a Component</h3>
-        <p>Use the Slice.js CLI to add components to your project</p>
+  <!-- Quiet Ecosystem Footer -->
+  <footer class="vl-footer">
+    <div class="vl-footer-brand">
+      <img class="vl-footer-mark" src="/images/slicejs-mark-light.svg" alt="" width="20" height="24" />
+      <div>
+        <div class="vl-footer-title">Slice.js Components · MIT Open Source</div>
+        <p class="vl-footer-tagline">Build your apps one slice at a time.</p>
       </div>
-      <div class="code-sample"></div>
     </div>
-  </section>
-
-  <footer class="visual-library-footer">
-    <p>Part of the <strong>Slice.js Framework</strong></p>
-    <p class="copyright">© 2026 Slice.js Components</p>
+    <nav class="vl-footer-links" aria-label="Footer navigation">
+      <a href="/docs" class="vl-footer-link" data-internal="/docs">Components</a>
+      <a href="/theme-creator" class="vl-footer-link" data-internal="/theme-creator">Theme Creator</a>
+      <a href="https://slicejs.com" target="_blank" rel="noopener noreferrer" class="vl-footer-link">Slice.js Docs</a>
+      <a href="https://github.com/VKneider/slicejs-components" target="_blank" rel="noopener noreferrer" class="vl-footer-link">GitHub</a>
+    </nav>
   </footer>
-</div>
+</main>

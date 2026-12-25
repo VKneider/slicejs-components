@@ -17,3 +17,8 @@ slice-app .app-content {
 slice-app .app-navbar slice-nav-bar {
    --nav-height: 72px;
 }
+
+slice-app .app-navbar slice-nav-bar .logo_container img {
+   height: 28px;
+   width: auto;
+}

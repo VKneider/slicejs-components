@@ -1,34 +1,34 @@
 :root {
   /* =========================================================================
-     TIER 1 — REQUIRED THEME COLOR TOKENS (15) & SEMANTIC COMPANIONS
+     TIER 1 — DEEP OCEAN & PETROL (DARK MODE — DEFAULT)
      ========================================================================= */
 
-  --font-primary-color: #f1e7ff;
-  --font-secondary-color: #c4b5fd;
+  --font-primary-color: #ecf5f9;
+  --font-secondary-color: #8ba8ba;
 
-  /** Primary - Slice purple on dark surfaces **/
-  --primary-color: #a855f7;
-  --primary-color-rgb: 168, 85, 247;
-  --primary-background-color: #1a1028;
-  --primary-color-contrast: #ffffff;
-  --primary-color-shade: #2e2040;
+  /** Primary - Ocean Signal on Deep Abyss **/
+  --primary-color: #22a6d4;
+  --primary-color-rgb: 34, 166, 212;
+  --primary-background-color: #09141b;
+  --primary-color-contrast: #06151e;
+  --primary-color-shade: #147fa6;
 
-  /** Secondary - Emerald companion **/
-  --secondary-color: #0891b2;
-  --secondary-color-rgb: 52, 211, 153;
-  --secondary-background-color: #1f1432;
-  --secondary-color-contrast: #052e23;
+  /** Secondary - Deep Teal companion **/
+  --secondary-color: #14b8a6;
+  --secondary-color-rgb: 20, 184, 166;
+  --secondary-background-color: #10202b;
+  --secondary-color-contrast: #042422;
 
-  /** Tertiary **/
-  --tertiary-background-color: #26183a;
+  /** Tertiary - Raised Hull **/
+  --tertiary-background-color: #182d3c;
 
   /** Status colors **/
   --success-color: #10b981;
   --success-contrast: #03281f;
 
-  /** Info - Blue. Distinct hue band: success sits at ~160deg, this at ~215deg. */
-  --info-color: #2563eb;
-  --info-contrast: #ffffff;
+  /** Info - Signal Bright **/
+  --info-color: #38c6f4;
+  --info-contrast: #06151e;
 
   --warning-color: #f59e0b;
   --warning-contrast: #2b1800;
@@ -37,39 +37,37 @@
   --danger-contrast: #2d0a0a;
 
   /** Neutral & disabled **/
-  --medium-color: #9ca3af;
-  --medium-contrast: #111827;
-  --disabled-color: #4b5563;
+  --medium-color: #648092;
+  --medium-contrast: #09141b;
+  --disabled-color: #3b5263;
 
-  /**
-   * Readable tones: the version of each status colour that clears 4.5:1 as TEXT
-   * against that colour's own low-alpha tint, on THIS dark surface.
-   * Lightened toward white on dark backgrounds.
-   */
-  --primary-color-readable: color-mix(in srgb, var(--primary-color) 92%, #fff);
+  /** Accent **/
+  --accent-color: #38c6f4;
+
+  /** Readable tones (>= 4.5:1 text on tinted surfaces) **/
+  --primary-color-readable: #38c6f4;
   --success-color-readable: color-mix(in srgb, var(--success-color) 92%, #fff);
   --warning-color-readable: color-mix(in srgb, var(--warning-color) 92%, #fff);
   --danger-color-readable: color-mix(in srgb, var(--danger-color) 92%, #fff);
-  --info-color-readable: color-mix(in srgb, var(--info-color) 80%, #fff);
+  --info-color-readable: #38c6f4;
 
   /* =========================================================================
      TIER 1 — SYSTEM STRUCTURAL TOKENS (--slice-*)
-     See docs/TOKEN-DESIGN-SYSTEM.md and COMPONENT_API_STANDARDS.md §11.
      ========================================================================= */
 
   /** Surfaces **/
   --slice-surface: var(--primary-background-color);
   --slice-surface-raised: var(--tertiary-background-color);
   --slice-surface-subtle: var(--secondary-background-color);
-  --slice-scrim: rgb(0 0 0 / 0.65);
+  --slice-scrim: rgb(4 10 15 / 0.72);
   --slice-surface-blur: none;
 
   /** Borders **/
   --slice-border-width: var(--slice-border, 1px);
-  --slice-border-raised: rgba(var(--primary-color-rgb), 0.28);
+  --slice-border-raised: #244054;
   --slice-border-color: var(--slice-border-raised);
   --slice-border-color-strong: rgba(var(--primary-color-rgb), 0.45);
-  --slice-border-color-subtle: color-mix(in srgb, var(--font-primary-color) 12%, transparent);
+  --slice-border-color-subtle: color-mix(in srgb, var(--font-primary-color) 11%, transparent);
 
   /** Radii (5-step semantic scale + full) **/
   --slice-radius-xs: 4px;
@@ -79,26 +77,21 @@
   --slice-radius-xl: 16px;
   --slice-radius-full: 9999px;
 
-  /**
-   * Elevation scale for dark mode.
-   * Black shadows keep dark-mode depth crisp while palette borders carry hue.
-   */
+  /** Elevation scale **/
   --slice-shadow-xs:
     0 1px 2px rgba(0, 0, 0, 0.32);
   --slice-shadow-sm:
-    0 1px 2px rgba(0, 0, 0, 0.32),
-    0 2px 8px rgba(0, 0, 0, 0.38);
+    0 1px 2px rgba(0, 0, 0, 0.34),
+    0 3px 10px rgba(0, 0, 0, 0.38);
   --slice-shadow-md:
     0 4px 12px rgba(0, 0, 0, 0.42),
     0 12px 28px -8px rgba(0, 0, 0, 0.52);
   --slice-shadow-lg:
     0 8px 24px rgba(0, 0, 0, 0.48),
     0 24px 60px -16px rgba(0, 0, 0, 0.60);
-
-  /** Back-compat alias: Card predates the scale. */
   --card-shadow: var(--slice-shadow-sm);
 
-  /** Responsive control rhythm (desktop / fine pointer baseline: 32 / 40 / 48px) **/
+  /** Responsive control rhythm (desktop baseline: 32 / 40 / 48px) **/
   --slice-density: 1;
   --slice-control-height-sm: calc(2rem * var(--slice-density));
   --slice-control-height-md: calc(2.5rem * var(--slice-density));
@@ -121,10 +114,10 @@
   --slice-surface-pad-md: 1rem;
   --slice-surface-pad-lg: 1.5rem;
 
-  /** Typography **/
-  --slice-font-sans: var(--font-family, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  /** Typography — IBM Plex System **/
+  --slice-font-sans: var(--font-family, "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   --slice-font-display: var(--slice-font-sans);
-  --slice-font-mono: var(--font-family-code, ui-monospace, "Cascadia Code", Consolas, monospace);
+  --slice-font-mono: var(--font-family-code, "IBM Plex Mono", ui-monospace, "Cascadia Code", Consolas, monospace);
   --slice-text-xs: 0.75rem;
   --slice-text-sm: 0.8125rem;
   --slice-text-md: 0.875rem;
@@ -135,7 +128,7 @@
   --slice-font-weight-bold: 700;
 
   /** Focus & states **/
-  --slice-focus-ring-color: var(--primary-color);
+  --slice-focus-ring-color: #38c6f4;
   --slice-focus-ring-width: 2px;
   --slice-focus-ring-offset: 2px;
   --slice-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--slice-focus-ring-color) 28%, transparent);
@@ -157,25 +150,18 @@
 
   /* =========================================================================
      TIER 2 — FAMILY TOKENS (Fields, Actions, Overlays)
-     Pass-through family hooks stay intentionally unset on :root so Tier 1
-     overrides cascade cleanly into subtrees; themes may set any of them
-     explicitly to diverge per family.
      ========================================================================= */
 
-  /** Fields **/
   --slice-field-shadow: none;
-
-  /** Actions **/
   --slice-action-border-color: transparent;
   --slice-action-shadow: none;
   --slice-action-shadow-hover: none;
   --slice-action-shadow-active: none;
   --slice-action-hover-transform: none;
-  --slice-action-active-transform: translateY(2px);
+  --slice-action-active-transform: scale(0.96);
   --slice-action-ripple-display: block;
 }
 
-/* Subtree density scopes (`data-slice-density="compact"|"comfortable"` or custom `--slice-density`) */
 [data-slice-density] {
   --slice-control-height-sm: calc(2rem * var(--slice-density));
   --slice-control-height-md: calc(2.5rem * var(--slice-density));
@@ -190,7 +176,6 @@
   --slice-density: 1.1;
 }
 
-/* Touch / coarse pointer ergonomics (Apple HIG 44pt, WCAG 2.2 AAA, iOS 16px floor) */
 @media (pointer: coarse) {
   :root,
   [data-slice-density] {
@@ -205,7 +190,6 @@
   }
 }
 
-/* Compact viewport surface spacing */
 @media (max-width: 640px) {
   :root {
     --slice-gutter: 0.75rem;
@@ -214,7 +198,6 @@
   }
 }
 
-/* Motion accessibility at the token layer */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --slice-duration-fast: 0.01ms;
