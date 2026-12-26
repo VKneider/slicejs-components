@@ -105,15 +105,15 @@ slice-codevisualizer .copy-button.copied {
 
 /* Syntax highlighting mapped to theme tokens */
 slice-codevisualizer .codevisualizer .code-keyword {
-  color: var(--primary-color, #7c3aed);
+  color: var(--primary-color-readable, var(--primary-color, #7c3aed));
 }
 
 slice-codevisualizer .codevisualizer .code-string {
-  color: var(--success-color, #16a34a);
+  color: var(--success-color-readable, var(--success-color, #16a34a));
 }
 
 slice-codevisualizer .codevisualizer .code-number {
-  color: var(--warning-color, #d97706);
+  color: var(--warning-color-readable, var(--warning-color, #d97706));
 }
 
 slice-codevisualizer .codevisualizer .code-comment {

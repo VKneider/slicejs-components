@@ -271,7 +271,7 @@ const grid = document.createElement('div');
 grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;width:100%;';
 
 const fallbackImg = await slice.build('Image', {
-   src: 'https://invalid.slicejs.local/missing-primary.png',
+   src: 'data:image/png;base64,invalid-primary',
    fallbackSrc: mkArt('#f59e0b', '#ef4444', 'Auto Fallback', 'Recovered from broken URL'),
    alt: 'Fallback recovery showcase',
    preset: 'card',
@@ -280,7 +280,7 @@ const fallbackImg = await slice.build('Image', {
 });
 
 const brokenImg = await slice.build('Image', {
-   src: 'https://invalid.slicejs.local/broken-no-fallback.png',
+   src: 'data:image/png;base64,invalid-broken',
    alt: 'Retryable broken image',
    preset: 'card',
    retryable: true,
@@ -315,7 +315,7 @@ controls.appendChild(await slice.build('Button', {
    size: 'sm',
    variant: 'ghost',
    onClick: () => {
-      brokenImg.src = 'https://invalid.slicejs.local/broken-' + Date.now() + '.png';
+      brokenImg.src = 'data:image/png;base64,invalid-' + Date.now();
    },
 }));
 
