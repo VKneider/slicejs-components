@@ -27,24 +27,26 @@ import { join } from 'node:path';
 
 const STYLES = 'src/public/Styles/sliceStyles.css';
 const INDEX_HTML = 'src/App/index.html';
+const INDEX_JS = 'src/App/index.js';
 const ROOTS = ['src/Components/Visual'];
 
 function readShippedWeights() {
    const sources = [
+      { file: INDEX_JS, text: readFileSync(INDEX_JS, 'utf8') },
       { file: INDEX_HTML, text: readFileSync(INDEX_HTML, 'utf8') },
       { file: STYLES, text: readFileSync(STYLES, 'utf8') }
    ];
    let fontLine = null;
    let sourceFile = STYLES;
    for (const s of sources) {
-      const hit = s.text.split('\n').find((l) => l.includes('fonts.googleapis.com/css') && (l.includes('<link') || l.includes('@import')));
+      const hit = s.text.split('\n').find((l) => l.includes('fonts.googleapis.com/css'));
       if (hit) {
          fontLine = hit;
          sourceFile = s.file;
          break;
       }
    }
-   assert.ok(fontLine, `${INDEX_HTML} or ${STYLES} should carry the Google Fonts link/@import that ships the font`);
+   assert.ok(fontLine, `${INDEX_JS}, ${INDEX_HTML}, or ${STYLES} should carry the Google Fonts URL that ships the font`);
 
    const families = [...fontLine.matchAll(/family=([^&"']+)/g)].map((m) => m[1].split(':')[0].replace(/\+/g, ' '));
    const weights = [...fontLine.matchAll(/wght@([\d;,]+)/g)]
