@@ -399,7 +399,11 @@ const captureRoute = async (page, baseUrl, route) => {
   await settle(page, 100);
 
   // Re-assert the theme: a demo may have toggled it while it settled.
-  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'LIGHT'));
+  await page.evaluate(() => {
+    document.documentElement.setAttribute('data-theme', 'LIGHT');
+    document.documentElement.setAttribute('data-slice-theme', 'LIGHT');
+    document.documentElement.style.colorScheme = 'light';
+  });
 
   // The capture is taken at deviceScaleFactor 2 and the element clip rounds
   // outward, so it picks up ~1 device px of whatever is adjacent: the code
@@ -513,7 +517,7 @@ const generate = async () => {
     // DSF 2: every capture is supersampled so the card can scale it down (or up
     // to 2× of its CSS size) without ever looking soft.
     const captureContext = await browser.newContext({
-      viewport: { width: 1440, height: 960 },
+      viewport: { width: 1200, height: 900 },
       deviceScaleFactor: DEVICE_SCALE,
       colorScheme: 'light',
       reducedMotion: 'reduce',

@@ -897,7 +897,7 @@ export default class ThemeCreator extends HTMLElement {
 
       const navbar = await slice.build('Navbar', {
          position: 'fixed',
-         logo: { src: '/images/Slice.js-logo.png', path: '/' },
+         logo: { src: '/images/Slice.js-logo.svg', path: '/' },
          // Navbar.addItem mutates each entry (`value.type = 'text'`), so hand it
          // fresh objects rather than the caller's array.
          items: items.map((item) => ({ text: item.text, path: item.path })),

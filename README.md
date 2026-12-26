@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="src/images/Slice.js-logo.png" alt="Slice.js logo" width="150" />
+  <img src="src/public/images/Slice.js-logo.svg" alt="Slice.js logo" width="150" />
   <h1>Slice.js Components</h1>
   <p>Official Visual and Service Components Library and Documentation Registry for Slice.js</p>
   <p>
