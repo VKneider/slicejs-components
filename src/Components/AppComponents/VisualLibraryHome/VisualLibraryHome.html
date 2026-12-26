@@ -31,15 +31,29 @@
 
       <figure class="vl-hero-visual">
         <div class="vl-hero-frame">
-          <img
-            class="vl-hero-artwork"
-            src="/images/hero-components-light.jpg"
-            alt="Layered isometric Slice.js interface components including toggles, sliders, buttons, and cards"
-            width="1152"
-            height="864"
-            decoding="async"
-            fetchpriority="high"
-          />
+          <picture class="vl-hero-picture">
+            <source
+              class="vl-hero-source-avif"
+              type="image/avif"
+              srcset="/images/hero-components-light-640.avif 640w, /images/hero-components-light-960.avif 960w, /images/hero-components-light-1152.avif 1152w"
+              sizes="(max-width: 980px) 92vw, 560px"
+            />
+            <source
+              class="vl-hero-source-webp"
+              type="image/webp"
+              srcset="/images/hero-components-light-640.webp 640w, /images/hero-components-light-960.webp 960w, /images/hero-components-light-1152.webp 1152w"
+              sizes="(max-width: 980px) 92vw, 560px"
+            />
+            <img
+              class="vl-hero-artwork"
+              src="/images/hero-components-light.jpg"
+              alt="Layered isometric Slice.js interface components including toggles, sliders, buttons, and cards"
+              width="1152"
+              height="864"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
         </div>
       </figure>
     </div>

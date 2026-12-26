@@ -126,14 +126,13 @@ export default class VisualLibraryHome extends HTMLElement {
       this._copyTimers = new Map();
       this._onThemeChanged = null;
       this._themeSub = null;
+      this._disposed = false;
+      this._sectionObserver = null;
+      this._idleTimers = new Set();
    }
 
    async init() {
       await this._buildHeroCtas();
-      await this._buildSpecimen();
-      await this._buildServicesSection();
-      await this._buildCategoriesAndMarquee();
-      await this._buildWorkflowAndCta();
 
       this._syncArtwork();
       this._onThemeChanged = (event) => {
@@ -146,9 +145,75 @@ export default class VisualLibraryHome extends HTMLElement {
 
       this._bindCopyButtons();
       this._setupInternalLinks();
+
+      this._hydrateBelowFold([
+         ['.vl-specimen', () => this._buildSpecimen()],
+         ['.vl-services', () => this._buildServicesSection()],
+         ['.vl-categories', () => this._buildCategoriesAndMarquee()],
+         ['.vl-workflow', () => this._buildWorkflowAndCta()]
+      ]);
+   }
+
+   _hydrateBelowFold(entries) {
+      const pending = new Map();
+      const runTask = async (key) => {
+         const fn = pending.get(key);
+         if (!fn || this._disposed) return;
+         pending.delete(key);
+         await fn();
+      };
+
+      const targets = [];
+      for (const [selector, fn] of entries) {
+         const el = this.querySelector(selector);
+         if (!el) continue;
+         pending.set(selector, fn);
+         targets.push([selector, el]);
+      }
+
+      if (typeof IntersectionObserver === 'function' && targets.length > 0) {
+         this._sectionObserver = new IntersectionObserver(
+            (observed) => {
+               for (const item of observed) {
+                  if (!item.isIntersecting) continue;
+                  const sel = item.target.dataset.vlSectionKey;
+                  this._sectionObserver?.unobserve(item.target);
+                  if (sel) runTask(sel);
+               }
+            },
+            { rootMargin: '450px 0px' }
+         );
+         for (const [sel, el] of targets) {
+            el.dataset.vlSectionKey = sel;
+            this._sectionObserver.observe(el);
+         }
+      }
+
+      // Yield between sections so below-the-fold work never blocks LCP/TBT,
+      // while still completing automatically for crawlers and deep links.
+      const drainNext = () => {
+         if (this._disposed || pending.size === 0) return;
+         const nextKey = pending.keys().next().value;
+         const timer = setTimeout(async () => {
+            this._idleTimers.delete(timer);
+            await runTask(nextKey);
+            if (!this._disposed && pending.size > 0) drainNext();
+         }, 45);
+         this._idleTimers.add(timer);
+      };
+      drainNext();
    }
 
    beforeDestroy() {
+      this._disposed = true;
+      if (this._sectionObserver) {
+         this._sectionObserver.disconnect();
+         this._sectionObserver = null;
+      }
+      for (const timer of this._idleTimers) {
+         clearTimeout(timer);
+      }
+      this._idleTimers.clear();
       if (this._onThemeChanged) {
          document.removeEventListener('themeChanged', this._onThemeChanged);
          this._onThemeChanged = null;
@@ -172,10 +237,18 @@ export default class VisualLibraryHome extends HTMLElement {
 
    _syncArtwork(themeName) {
       const theme = themeName || this._currentTheme();
-      const heroSrc = theme === 'DARK' ? '/images/hero-components-dark.jpg' : '/images/hero-components-light.jpg';
+      const variant = theme === 'DARK' ? 'dark' : 'light';
+      const avifSource = this.querySelector('.vl-hero-source-avif');
+      const webpSource = this.querySelector('.vl-hero-source-webp');
       const artwork = this.querySelector('.vl-hero-artwork');
+      if (avifSource) {
+         avifSource.srcset = `/images/hero-components-${variant}-640.avif 640w, /images/hero-components-${variant}-960.avif 960w, /images/hero-components-${variant}-1152.avif 1152w`;
+      }
+      if (webpSource) {
+         webpSource.srcset = `/images/hero-components-${variant}-640.webp 640w, /images/hero-components-${variant}-960.webp 960w, /images/hero-components-${variant}-1152.webp 1152w`;
+      }
       if (artwork) {
-         artwork.src = heroSrc;
+         artwork.src = `/images/hero-components-${variant}.jpg`;
       }
    }
 

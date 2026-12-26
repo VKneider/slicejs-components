@@ -1,17 +1,37 @@
 {
   "name": "Slice.js Components",
-  "short_name": "SliceComponents",
+  "short_name": "Slice UI",
+  "description": "Official Slice.js copy-and-own Visual UI components and browser Services registry.",
   "start_url": "/",
-  "display": "fullscreen",
-  "background_color": "#080816",
-  "theme_color": "#080816",
-  "categories": ["games", "utilities"],
-  "orientation": "any",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6fafc",
+  "theme_color": "#0e7490",
+  "categories": ["developer tools", "utilities"],
   "icons": [
     {
-      "src": "/images/favicon.ico",
-      "sizes": "48x48 72x72 96x96 128x128 256x256",
-      "type": "image/x-icon"
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/images/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

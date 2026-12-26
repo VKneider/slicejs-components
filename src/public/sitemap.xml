@@ -120,16 +120,19 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/display/image</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/display/image-compare</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/display/image-cropper</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -207,7 +210,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/feedback/modal</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -231,6 +234,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/guides/design-tokens</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -278,6 +282,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/input/pin-input</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -301,6 +306,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/input/signature-pad</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -402,6 +408,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/layout/swipe-action-item</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -467,18 +474,19 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/routing/multi-route</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/routing/route</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/services/broadcast-service</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -508,6 +516,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/services/gesture-service</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -519,6 +528,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/services/idle-service</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -536,16 +546,19 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/services/media-capture-service</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/services/network-status-service</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/services/pull-to-refresh-service</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -581,6 +594,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/services/task-queue-service</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -604,6 +618,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/services/undo-redo-service</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -615,11 +630,13 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/services/viewport-service</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/services/web-capabilities-service</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

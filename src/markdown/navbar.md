@@ -117,7 +117,7 @@ return stage;
 const nav = await slice.build('Navbar', {
   variant: 'surface',
   align: 'start',
-  brand: { logo: '/images/Slice.js-logo.png', text: 'Slice.js', path: '/' },
+  brand: { logo: '/images/slicejs-mark-light.svg', text: 'Slice.js', path: '/' },
   items: [
     {
       text: 'Products',

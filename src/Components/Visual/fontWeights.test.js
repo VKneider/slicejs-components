@@ -26,20 +26,36 @@ import { join } from 'node:path';
  */
 
 const STYLES = 'src/public/Styles/sliceStyles.css';
+const INDEX_HTML = 'src/App/index.html';
 const ROOTS = ['src/Components/Visual'];
 
 function readShippedWeights() {
-   const css = readFileSync(STYLES, 'utf8');
-   const importLine = css.split('\n').find((l) => l.includes('@import'));
-   assert.ok(importLine, `${STYLES} should carry the @import that ships the font`);
+   const sources = [
+      { file: INDEX_HTML, text: readFileSync(INDEX_HTML, 'utf8') },
+      { file: STYLES, text: readFileSync(STYLES, 'utf8') }
+   ];
+   let fontLine = null;
+   let sourceFile = STYLES;
+   for (const s of sources) {
+      const hit = s.text.split('\n').find((l) => l.includes('fonts.googleapis.com/css') && (l.includes('<link') || l.includes('@import')));
+      if (hit) {
+         fontLine = hit;
+         sourceFile = s.file;
+         break;
+      }
+   }
+   assert.ok(fontLine, `${INDEX_HTML} or ${STYLES} should carry the Google Fonts link/@import that ships the font`);
 
-   const family = importLine.match(/family=([^&]+)/);
-   const weights = importLine.match(/wght@([\d;]+)/);
-   assert.ok(family, 'the @import should name a family');
-   assert.ok(weights, 'the @import should pin an explicit weight range');
+   const families = [...fontLine.matchAll(/family=([^&"']+)/g)].map((m) => m[1].split(':')[0].replace(/\+/g, ' '));
+   const weights = [...fontLine.matchAll(/wght@([\d;,]+)/g)]
+      .flatMap((m) => m[1].split(';'))
+      .map((entry) => Number(entry.includes(',') ? entry.split(',').pop() : entry))
+      .filter((n) => Number.isFinite(n) && n >= 100);
+   assert.ok(families.length > 0, `font declaration in ${sourceFile} should name a family`);
+   assert.ok(weights.length > 0, `font declaration in ${sourceFile} should pin an explicit weight range`);
 
-   const list = weights[1].split(';').map(Number);
-   return { family: family[1].replace(/\+/g, ' '), weights: list, max: Math.max(...list) };
+   const unique = [...new Set(weights)].sort((a, b) => a - b);
+   return { family: families.join(', '), weights: unique, max: Math.max(...unique), sourceFile };
 }
 
 function walk(dir, out = []) {
