@@ -337,4 +337,16 @@ The fix here is a per-call flag flipped inside a `try/finally` around the synchr
 tolerates non-array, numeric and null `ALLOWED_TAGS`); the `String(html)` coercion is what throws,
 so the spec drives it with a Proxy that throws on `Symbol.toPrimitive`.
 
+## Landing page rules (`VisualLibraryHome`)
+- **Never hardcode package versions or component counts in static copy or CTAs.** Do not put
+  framework, CLI, or component library version numbers (e.g., `v2.2`, `v4.5`) or hardcoded totals
+  in headings, badges, or CTA buttons — they drift out of date on every release. Category card
+  counts must always be derived at runtime from `documentationRoutes.generated.js`.
+- **Keep the hero CTA contract intact.** `VisualLibraryHome` must render the 3 expected
+  `slice-button` CTAs inside `.cta-buttons` (including `GitHub`) verified by `App.spec.js`.
+- **Mobile UX for `SplitPane`.** Avoid horizontal `SplitPane` layouts with touch drag handles on
+  narrow viewports (`<= 900px`); stack panels vertically and hide `.slice-split-pane__handle` so
+  page scrolling is never blocked.
+
+
 
