@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "catalog": "slicejs-components",
   "displayName": "Slice.js Components",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "revision": "master",
   "repository": "VKneider/slicejs-components",
   "rawBaseUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components",
@@ -822,6 +822,30 @@
         "customization"
       ],
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/guides/design-tokens.md"
+    },
+    {
+      "id": "guides/theme-presets",
+      "title": "Using and Creating CSS Theme Presets",
+      "kind": "Documentation",
+      "sourcePath": "src/markdown/guides/theme-presets.md",
+      "route": "/docs/guides/theme-presets",
+      "section": "Guides",
+      "group": "Applications",
+      "order": 4,
+      "description": "Practical guide for AI agents and developers on discovering, installing, and switching official Slice.js CSS theme presets, and authoring compliant custom presets using the three-tier token contract.",
+      "tags": [
+        "guide",
+        "presets",
+        "css",
+        "themes",
+        "agents",
+        "skinning",
+        "tokens",
+        "custom-theme",
+        "theme-creator",
+        "design-system"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/guides/theme-presets.md"
     },
     {
       "id": "heatmap",

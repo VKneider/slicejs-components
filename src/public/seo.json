@@ -1119,7 +1119,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-12-23",
+        "lastmod": "2026-12-26",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -2266,6 +2266,64 @@
               "position": 4,
               "name": "design-tokens",
               "item": "https://components.slicejs.com/docs/guides/design-tokens"
+            }
+          ]
+        }
+      ]
+    },
+    "/docs/guides/theme-presets": {
+      "title": "Using and Creating CSS Theme Presets | Slice.js",
+      "description": "Practical guide for AI agents and developers on discovering, installing, and switching official Slice.js CSS theme presets, and authoring compliant custom presets using the three-tier token contract.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "Using and Creating CSS Theme Presets | Slice.js",
+          "description": "Practical guide for AI agents and developers on discovering, installing, and switching official Slice.js CSS theme presets, and authoring compliant custom presets using the three-tier token contract.",
+          "url": "https://components.slicejs.com/docs/guides/theme-presets",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "guides",
+              "item": "https://components.slicejs.com/docs/guides"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "theme-presets",
+              "item": "https://components.slicejs.com/docs/guides/theme-presets"
             }
           ]
         }

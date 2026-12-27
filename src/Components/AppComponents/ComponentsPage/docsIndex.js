@@ -407,6 +407,17 @@ const docsIndex = [
     tags: ['guide', 'tokens', 'themes', 'design-system', 'responsive', 'skinning', 'density', 'customization']
   },
   {
+    title: 'Using and Creating CSS Theme Presets',
+    route: '/docs/guides/theme-presets',
+    description: 'Practical guide for AI agents and developers on discovering, installing, and switching official Slice.js CSS theme presets, and authoring compliant custom presets using the three-tier token contract.',
+    section: 'Guides',
+    group: 'Applications',
+    order: 4,
+    navLabel: 'CSS theme presets',
+    component: 'ThemePresetsDocumentation',
+    tags: ['guide', 'presets', 'css', 'themes', 'agents', 'skinning', 'tokens', 'custom-theme', 'theme-creator', 'design-system']
+  },
+  {
     title: 'Writing a component that loads data',
     route: '/docs/guides/data-components',
     description: 'The standard every Slice component that shows server data follows — three sources with the same names, the states it must show, requests that never block the page and are cancelled when they are not needed, and how changes are saved and taken back. With a complete component to copy.',

@@ -1,0 +1,89 @@
+<div class="documentation-content themepresetsdocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="using-and-creating-css-theme-presets">
+    <span class="doc-title-text">Using and Creating CSS Theme Presets</span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p>Slice.js Components ship a catalog of <strong>standalone, pure-CSS theme presets</strong> under <code>src/public/Themes/presets/</code>. Each preset is a single <code>.css</code> file that defines the full three-tier Slice.js token contract (colors, surfaces, borders, radii, elevation, density, typography, focus rings, motion, z-index layers, family hooks, and responsive touch/a11y media queries).</p>
+<p>Dropping one preset file into a Slice.js app reskins all Visual components automatically — with <strong>zero JavaScript changes</strong> and <strong>zero edits to installed component stylesheets</strong>.</p>
+<p>This guide is written as a direct playbook for both <strong>AI agents</strong> (reading via MCP or <code>slice docs</code>) and <strong>developers</strong>:</p>
+<ol><li><strong>Part 1</strong> explains how to fetch, install, configure, and switch official CSS presets.</li><li><strong>Part 2</strong> explains how to author a compliant custom CSS preset from scratch (or contribute a new preset to <code>slicejs-components</code>).</li></ol>
+<hr>
+<h2 id="part-1-consuming-an-official-css-preset">Part 1 — Consuming an Official CSS Preset</h2>
+<h3 id="step-1-pick-a-preset-from-the-catalog">Step 1: Pick a preset from the catalog</h3>
+<p>Every official preset CSS file is publicly accessible over HTTP from two URLs:</p>
+<div class="code-block" data-block-id="doc-block-1"></div>
+<p>Related public token references for agents:</p>
+<div class="code-block" data-block-id="doc-block-2"></div>
+<p>All presets are self-contained and validated by <code>tokenContract.test.js</code>.</p>
+<h4 id="signature-aesthetics">Signature aesthetics</h4>
+<div class="table-block" data-block-id="doc-block-3"></div>
+<h4 id="production-systems">Production systems</h4>
+<div class="table-block" data-block-id="doc-block-4"></div>
+<h4 id="developer-industry-themes">Developer &amp; industry themes</h4>
+<div class="table-block" data-block-id="doc-block-5"></div>
+<h3 id="step-2-fetch-and-place-the-preset-flat-inside-srcpublicthemes">Step 2: Fetch and place the preset flat inside <code>src/public/Themes/</code></h3>
+<blockquote><p>Note: <code>slice get</code> installs Visual and Service components only — it does not install CSS themes. Fetch the <code>.css</code> file directly over HTTP (or copy it from a local checkout), and if you are in an offline environment without HTTP access, use the complete standalone starter template in Part 2.</p></blockquote>
+<p>Download or copy the chosen <code>.css</code> file <strong>directly</strong> into your application's <code>src/public/Themes/</code> directory (never inside a nested subfolder). You may keep the slug name or rename it to match your app's naming convention:</p>
+<div class="code-block" data-block-id="doc-block-6"></div>
+<div class="code-block" data-block-id="doc-block-7"></div>
+<div class="callout-block" data-block-id="doc-block-8"></div>
+<h3 id="step-3-activate-it-in-srcsliceconfigjson">Step 3: Activate it in <code>src/sliceConfig.json</code></h3>
+<p>Point <code>themeManager.defaultTheme</code> to the filename (without <code>.css</code>) and verify <code>paths.themes</code> is <code>"/Themes"</code>:</p>
+<div class="code-block" data-block-id="doc-block-9"></div>
+<ul><li><code>stylesManager.requestedStyles</code> loads <code>src/public/Styles/sliceStyles.css</code> first; <code>ThemeManager</code> injects the active theme stylesheet after it so theme tokens always win.</li><li>If <code>useBrowserTheme: true</code> is enabled, <code>ThemeManager</code> auto-switches between <code>'Light'</code> and <code>'Dark'</code> when <code>prefers-color-scheme</code> changes (unless the user saved a manual theme in <code>localStorage</code> under <code>sliceTheme</code>). Keep <code>useBrowserTheme: false</code> if your app does not ship <code>Light.css</code> and <code>Dark.css</code>.</li></ul>
+<h3 id="step-4-switch-presets-at-runtime">Step 4: Switch presets at runtime</h3>
+<p>Use <code>slice.setTheme(name)</code> programmatically, or mount <span data-inline-link="0"></span> for a multi-theme control:</p>
+<div class="code-block" data-block-id="doc-block-10"></div>
+<p>When a theme is applied, <code>ThemeManager</code> automatically:</p>
+<ol><li>Sets <code>data-slice-theme="&lt;ThemeName&gt;"</code> on <code>&lt;html&gt;</code> (useful for rare non-variable selectors like <code>[data-slice-theme="LinearEnterprise"] .brand-logo { filter: invert(1); }</code>).</li><li>Syncs <code>&lt;meta name="theme-color"&gt;</code> and <code>&lt;meta name="color-scheme"&gt;</code> from <code>--primary-background-color</code>.</li><li>Emits <code>theme:change</code> on <code>slice.events</code> (<code>{ theme, previous }</code>).</li></ol>
+<blockquote><p>Use <span data-inline-link="1"></span> only when your app uses the exact <code>'LIGHT'</code> / <code>'DARK'</code> pair. For custom or preset theme names, always use <span data-inline-link="2"></span> or call <code>slice.setTheme()</code>.</p></blockquote>
+<h3 id="live-preview-switching-presets-vs-a-custom-brand-override">Live preview: switching presets vs. a custom brand override</h3>
+<div class="script-block" data-block-id="doc-block-11"></div>
+<h3 id="special-cases-glassmorphism-backdrops-google-fonts-subtree-density">Special cases: Glassmorphism backdrops, Google Fonts &amp; subtree density</h3>
+<ul><li><strong>Glassmorphism blur (<code>glassmorphism.css</code>, <code>glassmorphism-dark.css</code>):</strong> Translucent surfaces (<code>--slice-surface-blur</code>, <code>--slice-overlay-blur</code>) only look frosted when there is color or imagery behind them. Both presets ship a subtle <code>body</code> radial-gradient backdrop. If your app overrides <code>body { background: ... }</code>, keep a textured or gradient background behind glass panels.</li><li><strong>External fonts:</strong> Several signature presets include <code>@import url("https://fonts.googleapis.com/...")</code> at the top of the file. If your app enforces a strict CSP (<code>style-src 'self'</code>, <code>font-src 'self'</code>), remove the <code>@import</code> line and either self-host the font files in <code>src/public/</code> or keep the system font stack fallback.</li><li><strong>Per-section density:</strong> You can keep a comfortable global theme while tightening a dense toolbar or data table with <code>data-slice-density</code>:</li></ul>
+<div class="code-block" data-block-id="doc-block-12"></div>
+<hr>
+<h2 id="part-2-creating-your-own-css-theme-preset">Part 2 — Creating Your Own CSS Theme Preset</h2>
+<p>When creating a custom theme for a brand or product, <strong>always declare tokens on <code>:root</code></strong> (never on <code>body</code>), and save the file at <code>src/public/Themes/&lt;YourTheme&gt;.css</code>.</p>
+<h3 id="minimal-override-vs-complete-standalone-preset">Minimal override vs. complete standalone preset</h3>
+<ul><li><strong>App-only minimal theme:</strong> If your app loads <code>src/public/Styles/sliceStyles.css</code>, defining the 15 required color tokens plus the specific <code>--slice-*</code> overrides you want to change is enough — <code>sliceStyles.css</code> supplies the base structural and media-query defaults.</li><li><strong>Complete standalone preset (recommended for agents &amp; reusable themes):</strong> Define the <strong>full canonical token contract</strong> in one <code>.css</code> file so the theme works identically across any Slice.js app, passes <code>tokenContract.test.js</code>, and matches the exact output of <code>/theme-creator</code>.</li></ul>
+<h3 id="the-5-required-sections-of-a-compliant-preset">The 5 required sections of a compliant preset</h3>
+<h4 id="1-the-15-required-colors-recommended-companions">1. The 15 required colors + recommended companions</h4>
+<p>Every theme <strong>must</strong> define these 15 core variables:</p>
+<div class="table-block" data-block-id="doc-block-13"></div>
+<p>Pair them with the <strong>13 recommended companions</strong> so tinted badges, alerts, callouts, and <code>rgba()</code> borders maintain ≥ 4.5:1 readability:</p>
+<ul><li>Raw RGB triplets (comma-separated numbers only, <strong>not</strong> <code>rgb(...)</code>): <code>--primary-color-rgb: 99, 102, 241;</code>, <code>--secondary-color-rgb: 34, 197, 94;</code></li><li>Info &amp; status contrasts: <code>--info-color</code>, <code>--info-contrast</code>, <code>--success-contrast</code>, <code>--warning-contrast</code>, <code>--danger-contrast</code>, <code>--medium-contrast</code></li><li>Readable tones on tinted backgrounds: <code>--primary-color-readable</code>, <code>--success-color-readable</code>, <code>--warning-color-readable</code>, <code>--danger-color-readable</code>, <code>--info-color-readable</code> (use <code>color-mix(in srgb, var(--&lt;tone&gt;-color) 88%, #fff)</code> on dark themes or <code>... 72%, #000</code> on light themes).</li></ul>
+<h4 id="2-tier-1-system-structural-tokens-slice-">2. Tier 1 — System structural tokens (<code>--slice-*</code>)</h4>
+<div class="table-block" data-block-id="doc-block-14"></div>
+<h4 id="3-tier-2-family-tokens-fields-actions-overlays">3. Tier 2 — Family tokens (Fields, Actions, Overlays)</h4>
+<p>Tier 2 separates <strong>non-passthrough defaults</strong> (declared on <code>:root</code> in every theme) from <strong>pass-through overrides</strong> (only declare these when a family should intentionally diverge from Tier 1):</p>
+<div class="table-block" data-block-id="doc-block-15"></div>
+<h4 id="4-5-subtree-density-3-mandatory-responsive-accessibility-media-blocks">4 &amp; 5. Subtree density + 3 mandatory responsive &amp; accessibility media blocks</h4>
+<p>Every standalone preset must end with <code>[data-slice-density]</code> rules plus the three canonical media blocks:</p>
+<ul><li><code>@media (pointer: coarse)</code> — expands controls to <code>40 / 44 / 52px</code>, sets <code>--slice-touch-target: 2.75rem</code>, and locks <code>--slice-field-font-min: 1rem</code> (<code>16px</code>) to prevent iOS Safari input auto-zoom.</li><li><code>@media (max-width: 640px)</code> — tightens <code>--slice-gutter</code>, <code>--slice-surface-pad-md</code>, and <code>--slice-surface-pad-lg</code>.</li><li><code>@media (prefers-reduced-motion: reduce)</code> — sets <code>--slice-duration-fast|base|slow: 0.01ms</code>.</li></ul>
+<h3 id="copy-paste-starter-template-for-a-custom-preset">Copy-paste starter template for a custom preset</h3>
+<div class="details-block" data-block-id="doc-block-16"></div>
+<h3 id="fine-tuning-a-single-component-tier-3-hooks-custom-app-components">Fine-tuning a single component (Tier 3 hooks) &amp; custom app components</h3>
+<p>Avoid editing installed files under <code>src/Components/Visual/</code> — doing so creates local forks that complicate <code>slice sync</code>. Instead, target Tier 3 component hooks on the custom-element host inside your theme or app stylesheet:</p>
+<div class="code-block" data-block-id="doc-block-17"></div>
+<p>When authoring your own app components, consume Tier 1/2 tokens with literal fallbacks so they adapt automatically whenever the active preset changes:</p>
+<div class="code-block" data-block-id="doc-block-18"></div>
+<h3 id="visual-export-contributing-a-preset-to-slicejs-components">Visual export &amp; contributing a preset to <code>slicejs-components</code></h3>
+<div class="callout-block" data-block-id="doc-block-19"></div>
+<p>If you are contributing a new official preset directly inside the <code>slicejs-components</code> repository:</p>
+<ol><li>Register a structural style (if needed) in <code>STYLE_PRESETS</code> and the full palette entry in <code>DESIGN_SYSTEM_PRESETS</code> inside <code>src/Components/AppComponents/ThemeCreator/presets.js</code>.</li><li>Generate the standalone CSS file into <code>src/public/Themes/presets/&lt;id&gt;.css</code>:</li></ol>
+<p>``<code>bash    node scripts/generate-preset-themes.mjs    </code>`<code>    (The script preserves handcrafted preset files unless </code>--all` is passed.)</p>
+<ol><li>Run the automated token-contract test suite to verify every required token, the three media blocks, and typo guards (<code>--foo--bar</code>):</li></ol>
+<p>``<code>bash    pnpm test    </code>``</p>
+<hr>
+<h2 id="agent-checklist-common-pitfalls">Agent Checklist &amp; Common Pitfalls</h2>
+<div class="compare-block" data-block-id="doc-block-20"></div>
+<h3 id="quick-verification-loop-for-agents">Quick verification loop for agents</h3>
+<p>After installing or creating a preset in a Slice.js app:</p>
+<ol><li>Confirm <code>src/public/Themes/&lt;ThemeName&gt;.css</code> exists and matches <code>themeManager.defaultTheme</code> in <code>src/sliceConfig.json</code>.</li><li>Run <code>slice doctor</code> and <code>slice build</code> to confirm there are no config or CSS bundling errors.</li><li>Verify at runtime that <code>document.documentElement.getAttribute('data-slice-theme')</code> equals your theme name and that <code>--primary-color</code>, <code>--slice-surface-raised</code>, and <code>--slice-control-height-md</code> resolve to your expected values.</li></ol>
+<div class="related-block" data-block-id="doc-block-21"></div>
+</div>

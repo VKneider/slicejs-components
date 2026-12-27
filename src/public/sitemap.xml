@@ -120,7 +120,7 @@
   </url>
   <url>
     <loc>https://components.slicejs.com/docs/display/image</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -235,6 +235,11 @@
   <url>
     <loc>https://components.slicejs.com/docs/guides/design-tokens</loc>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://components.slicejs.com/docs/guides/theme-presets</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

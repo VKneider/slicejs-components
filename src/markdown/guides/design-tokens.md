@@ -286,7 +286,11 @@ mount(root);
 
 ## Ready-to-use reskin presets
 
-Nine complete, standalone drop-in theme stylesheets ship under `src/public/Themes/presets/`. Copy any file into your app's `src/public/Themes/` folder to reskin every component with zero CSS forks — or customize colors, density, radii, borders, elevation, and optional glass blur live and export a self-contained CSS file from `/theme-creator`:
+A full catalog of standalone drop-in theme stylesheets (spanning signature aesthetics, production design systems, developer palettes, and industry/high-contrast themes) ships under `src/public/Themes/presets/`. Copy any file flat into your app's `src/public/Themes/` folder to reskin every component with zero CSS forks — or customize colors, density, radii, borders, elevation, and optional glass blur live and export a self-contained CSS file from `/theme-creator`.
+
+For the complete preset catalog, installation rules (`ThemeManager` naming, `sliceConfig.json`, runtime switching), and a step-by-step custom preset starter template for agents and developers, see [Using and Creating CSS Theme Presets](/docs/guides/theme-presets).
+
+Below are the signature archetypes included in the catalog:
 
 | Preset file | Aesthetic archetype | Mode & Density | Signature tokens |
 | --- | --- | --- | --- |

@@ -153,6 +153,10 @@
       "component": "DesignTokensDocumentation"
     },
     {
+      "filePath": "src/markdown/guides/theme-presets.md",
+      "component": "ThemePresetsDocumentation"
+    },
+    {
       "filePath": "src/markdown/heatmap.md",
       "component": "HeatmapDocumentation"
     },

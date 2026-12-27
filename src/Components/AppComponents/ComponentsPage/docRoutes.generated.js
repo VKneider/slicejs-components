@@ -40,6 +40,7 @@ const docRoutes = [
   { path: '/docs/guides/data-components', component: 'DataComponentsDocumentation' },
   { path: '/docs/guides/data-and-loading', component: 'DataAndLoadingDocumentation' },
   { path: '/docs/guides/design-tokens', component: 'DesignTokensDocumentation' },
+  { path: '/docs/guides/theme-presets', component: 'ThemePresetsDocumentation' },
   { path: '/docs/display/heatmap', component: 'HeatmapDocumentation' },
   { path: '/docs/services/html-service', component: 'HtmlServiceDocumentation' },
   { path: '/docs/display/icon', component: 'IconDocumentation' },

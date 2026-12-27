@@ -239,6 +239,11 @@ const documentationRoutes = {
         path: '/docs/guides/design-tokens',
         component: 'DesignTokensDocumentation'
       },
+      {
+        title: 'CSS theme presets',
+        path: '/docs/guides/theme-presets',
+        component: 'ThemePresetsDocumentation'
+      },
     ]
   },
   InputComponents: {

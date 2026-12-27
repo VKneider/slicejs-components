@@ -44,6 +44,7 @@ const routes = [
   { path: '/docs/guides/data-and-loading', component: 'App', metadata: { title: "Data and the first load | Slice.js" } },
   { path: '/docs/guides/data-components', component: 'App', metadata: { title: "Writing a component that loads data | Slice.js" } },
   { path: '/docs/guides/design-tokens', component: 'App', metadata: { title: "Design Tokens and Skinning | Slice.js" } },
+  { path: '/docs/guides/theme-presets', component: 'App', metadata: { title: "Using and Creating CSS Theme Presets | Slice.js" } },
   { path: '/docs/input/button', component: 'App', metadata: { title: "Button | Slice.js" } },
   { path: '/docs/input/checkbox', component: 'App', metadata: { title: "Checkbox | Slice.js" } },
   { path: '/docs/input/color-picker', component: 'App', metadata: { title: "ColorPicker | Slice.js" } },

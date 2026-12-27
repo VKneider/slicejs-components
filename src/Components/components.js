@@ -200,6 +200,7 @@ const components = {
   "Textarea": "Visual",
   "TextareaDocumentation": "DocumentationPages",
   "ThemeCreator": "AppComponents",
+  "ThemePresetsDocumentation": "DocumentationPages",
   "ThemeSelector": "Visual",
   "ThemeSelectorDocumentation": "DocumentationPages",
   "ThemeSwitcher": "Visual",
