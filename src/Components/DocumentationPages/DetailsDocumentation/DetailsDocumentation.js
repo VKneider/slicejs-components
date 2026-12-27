@@ -5,7 +5,207 @@ export default class DetailsDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Help center with search","expected":"an accordion of questions with an icon each; typing in the search keeps only the matching questions and opens the first one; no match shows an empty state","kind":"script","content":"const faqs = [\n  { id: 'ship', icon: 'truck', title: 'How long does shipping take?', text: 'Orders leave our warehouse within one business day and arrive in 2–4 days.' },\n  { id: 'return', icon: 'refresh', title: 'Can I return an order?', text: 'Yes. You have 30 days from delivery to return anything, unused and in its box.' },\n  { id: 'pay', icon: 'credit-card', title: 'Which payment methods do you take?', text: 'Cards, bank transfers and mobile payments. You are only charged when the order ships.' },\n  { id: 'track', icon: 'map-pin', title: 'How do I track my order?', text: 'The shipping email has a tracking link. You can also find it under Orders in your account.' },\n  { id: 'cancel', icon: 'close-circle', title: 'Can I cancel an order?', text: 'Until it ships, from Orders in your account. After that, return it instead.' }\n];\n\nconst help = await slice.build('Details', { items: faqs, variant: 'separated' });\nconst empty = await slice.build('EmptyState', { icon: 'search', title: 'No questions match', description: 'Try another word, or write to us.' });\nempty.hidden = true;\n\nconst search = await slice.build('Input', {\n  label: 'Search the help center',\n  icon: 'search',\n  clearable: true,\n  debounce: 200,\n  onChange: (query) => {\n    const q = query.trim().toLowerCase();\n    const found = q ? faqs.filter((f) => (f.title + ' ' + f.text).toLowerCase().includes(q)) : faqs;\n    // Sections that stay keep their state; only the list changes.\n    help.items = found;\n    help.hidden = found.length === 0;\n    empty.hidden = found.length > 0;\n    if (q && found.length) help.show(found[0].id);\n  }\n});\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:16px;width:100%;max-width:640px';\nbox.append(search, help, empty);\nreturn box;"},{"label":"Order summary in a Card","expected":"a Card with the order total; 'Items' opens a lazily built Table of the order lines and 'How the total is worked out' shows the breakdown","kind":"script","content":"const lines = [\n  { item: 'Notebook A5, dotted', qty: 3, price: 6.5 },\n  { item: 'Gel pens, pack of 10', qty: 1, price: 9 },\n  { item: 'Washi tape set', qty: 2, price: 4.25 }\n];\nconst subtotal = lines.reduce((sum, l) => sum + l.qty * l.price, 0);\nconst shipping = 4;\nconst tax = Math.round(subtotal * 0.16 * 100) / 100;\nconst money = (n) => `$${n.toFixed(2)}`;\n\nconst breakdown = document.createElement('dl');\nbreakdown.style.cssText = 'display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:0;font-size:.9rem';\nfor (const [label, value] of [['Subtotal', subtotal], ['Shipping', shipping], ['VAT (16%)', tax]]) {\n  breakdown.insertAdjacentHTML('beforeend', `<dt>${label}</dt><dd style=\"margin:0;text-align:right\">${money(value)}</dd>`);\n}\n\nconst more = await slice.build('Details', {\n  variant: 'ghost',\n  size: 'sm',\n  multiple: true,\n  items: [\n    {\n      id: 'items', title: 'Items', badge: lines.length,\n      // Built the first time someone opens it.\n      content: () => slice.build('Table', {\n        columns: [\n          { key: 'item', label: 'Item' },\n          { key: 'qty', label: 'Qty' },\n          { key: 'price', label: 'Price', render: (row) => money(row.qty * row.price) }\n        ],\n        rows: lines\n      })\n    },\n    { id: 'total', title: 'How the total is worked out', content: breakdown }\n  ]\n});\n\nconst total = document.createElement('div');\ntotal.style.cssText = 'font-size:1.6rem;font-weight:700';\ntotal.textContent = money(subtotal + shipping + tax);\n\nconst card = await slice.build('Card', {\n  title: 'Order #1042',\n  subtitle: 'Placed today · ships tomorrow',\n  headerIcon: 'shopping-bag',\n  badge: { label: 'Paid', tone: 'success' },\n  content: [total, more],\n  actions: [{ value: 'Track order', variant: 'filled' }, { value: 'Invoice', variant: 'ghost', icon: 'download' }]\n});\ncard.style.maxWidth = '460px';\nreturn card;"},{"label":"Settings, one section at a time","expected":"a settings accordion that always keeps one section open; each section holds a Form built on first open; saving shows a toast and the section's badge","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\n\nconst form = (schema, label) => async () => slice.build('Form', {\n  variant: 'plain',\n  columns: 2,\n  submitText: 'Save',\n  schema,\n  onSubmit: () => {\n    toasts.show(`${label} saved`, { type: 'success' });\n    const items = settings.items.map((i) => (i.title === label ? { ...i, badge: { label: 'Saved', tone: 'success' } } : i));\n    settings.items = items;\n  }\n});\n\nconst settings = await slice.build('Details', {\n  collapsible: false,\n  stateKey: 'docs-settings-demo',\n  items: [\n    { id: 'profile', title: 'Profile', subtitle: 'Name and contact', icon: 'user', content: form([\n      { kind: 'field', name: 'name', label: 'Full name', component: 'Input', required: true, value: 'Ana Pérez' },\n      { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true, value: 'ana@example.com', props: { type: 'email' } }\n    ], 'Profile') },\n    { id: 'notifications', title: 'Notifications', subtitle: 'What we email you about', icon: 'bell', content: form([\n      { kind: 'field', name: 'orders', label: 'Order updates', component: 'Switch', valueProp: 'checked', value: true },\n      { kind: 'field', name: 'news', label: 'Newsletter', component: 'Switch', valueProp: 'checked', value: false }\n    ], 'Notifications') },\n    { id: 'security', title: 'Security', subtitle: 'Password and sessions', icon: 'shield-check', content: form([\n      { kind: 'field', name: 'password', label: 'New password', component: 'Input', required: true, props: { type: 'password', minlength: 8 }, full: true }\n    ], 'Security') },\n    { id: 'billing', title: 'Billing', subtitle: 'Available on paid plans', icon: 'credit-card', disabled: true }\n  ]\n});\nsettings.style.cssText = 'width:100%;max-width:640px';\nreturn settings;"},{"label":"Release notes","expected":"versions as a ghost accordion with a plus marker; several can be open; Expand all and Collapse all work on every version","kind":"script","content":"const releases = [\n  { id: '3.2', title: 'v3.2.0', subtitle: 'October 2026', badge: { label: 'Latest', tone: 'accent' }, open: true, notes: ['DatePicker, with ranges and presets', 'Card rebuilt: actions, selectable, loading', 'Details groups into an accordion'] },\n  { id: '3.1', title: 'v3.1.0', subtitle: 'September 2026', notes: ['Tabs: four variants, lazy panels', 'Modal: drawer and sheet layouts'] },\n  { id: '3.0', title: 'v3.0.0', subtitle: 'August 2026', badge: { label: 'Breaking', tone: 'danger' }, notes: ['Lucide icons replace the icon font', 'Themes moved to CSS variables'] }\n];\nconst list = (notes) => {\n  const ul = document.createElement('ul');\n  ul.style.cssText = 'margin:0;padding-left:20px;line-height:1.8';\n  for (const note of notes) ul.insertAdjacentHTML('beforeend', `<li>${note}</li>`);\n  return ul;\n};\n\nconst notes = await slice.build('Details', {\n  variant: 'ghost',\n  marker: 'plus',\n  multiple: true,\n  items: releases.map((r) => ({ ...r, content: list(r.notes) }))\n});\n\nconst expand = await slice.build('Button', { value: 'Expand all', variant: 'ghost', size: 'sm', onClick: () => notes.showAll() });\nconst collapse = await slice.build('Button', { value: 'Collapse all', variant: 'ghost', size: 'sm', onClick: () => notes.hideAll() });\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:4px;justify-content:flex-end';\nbar.append(expand, collapse);\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:8px;width:100%;max-width:640px';\nbox.append(bar, notes);\nreturn box;"},{"label":"Looks at a glance","expected":"the four variants side by side, a small one with the plus marker, and a single section","kind":"script","content":"const items = [\n  { id: 'a', title: 'First section', icon: 'star', text: 'Some text inside.', open: true },\n  { id: 'b', title: 'Second section', badge: 2, text: 'More text.' },\n  { id: 'c', title: 'Disabled', disabled: true }\n];\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;width:100%';\nfor (const variant of ['outlined', 'separated', 'filled', 'ghost']) {\n  box.appendChild(await slice.build('Details', { items, variant }));\n}\nbox.appendChild(await slice.build('Details', { items, size: 'sm', marker: 'plus' }));\nbox.appendChild(await slice.build('Details', { title: 'A single section', subtitle: 'No items needed', text: 'Just a title and what it hides.' }));\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "Help center with search",
+      expected: "an accordion of questions with an icon each; typing in the search keeps only the matching questions and opens the first one; no match shows an empty state",
+      kind: "script",
+      content: "const faqs = [\n  { id: 'ship', icon: 'truck', title: 'How long does shipping take?', text: 'Orders leave our warehouse within one business day and arrive in 2–4 days.' },\n  { id: 'return', icon: 'refresh', title: 'Can I return an order?', text: 'Yes. You have 30 days from delivery to return anything, unused and in its box.' },\n  { id: 'pay', icon: 'credit-card', title: 'Which payment methods do you take?', text: 'Cards, bank transfers and mobile payments. You are only charged when the order ships.' },\n  { id: 'track', icon: 'map-pin', title: 'How do I track my order?', text: 'The shipping email has a tracking link. You can also find it under Orders in your account.' },\n  { id: 'cancel', icon: 'close-circle', title: 'Can I cancel an order?', text: 'Until it ships, from Orders in your account. After that, return it instead.' }\n];\n\nconst help = await slice.build('Details', { items: faqs, variant: 'separated' });\nconst empty = await slice.build('EmptyState', { icon: 'search', title: 'No questions match', description: 'Try another word, or write to us.' });\nempty.hidden = true;\n\nconst search = await slice.build('Input', {\n  label: 'Search the help center',\n  icon: 'search',\n  clearable: true,\n  debounce: 200,\n  onChange: (query) => {\n    const q = query.trim().toLowerCase();\n    const found = q ? faqs.filter((f) => (f.title + ' ' + f.text).toLowerCase().includes(q)) : faqs;\n    // Sections that stay keep their state; only the list changes.\n    help.items = found;\n    help.hidden = found.length === 0;\n    empty.hidden = found.length > 0;\n    if (q && found.length) help.show(found[0].id);\n  }\n});\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:16px;width:100%;max-width:640px';\nbox.append(search, help, empty);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const faqs = [
+  { id: 'ship', icon: 'truck', title: 'How long does shipping take?', text: 'Orders leave our warehouse within one business day and arrive in 2–4 days.' },
+  { id: 'return', icon: 'refresh', title: 'Can I return an order?', text: 'Yes. You have 30 days from delivery to return anything, unused and in its box.' },
+  { id: 'pay', icon: 'credit-card', title: 'Which payment methods do you take?', text: 'Cards, bank transfers and mobile payments. You are only charged when the order ships.' },
+  { id: 'track', icon: 'map-pin', title: 'How do I track my order?', text: 'The shipping email has a tracking link. You can also find it under Orders in your account.' },
+  { id: 'cancel', icon: 'close-circle', title: 'Can I cancel an order?', text: 'Until it ships, from Orders in your account. After that, return it instead.' }
+];
+
+const help = await slice.build('Details', { items: faqs, variant: 'separated' });
+const empty = await slice.build('EmptyState', { icon: 'search', title: 'No questions match', description: 'Try another word, or write to us.' });
+empty.hidden = true;
+
+const search = await slice.build('Input', {
+  label: 'Search the help center',
+  icon: 'search',
+  clearable: true,
+  debounce: 200,
+  onChange: (query) => {
+    const q = query.trim().toLowerCase();
+    const found = q ? faqs.filter((f) => (f.title + ' ' + f.text).toLowerCase().includes(q)) : faqs;
+    // Sections that stay keep their state; only the list changes.
+    help.items = found;
+    help.hidden = found.length === 0;
+    empty.hidden = found.length > 0;
+    if (q && found.length) help.show(found[0].id);
+  }
+});
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:16px;width:100%;max-width:640px';
+box.append(search, help, empty);
+return box;
+}
+    },
+    {
+      label: "Order summary in a Card",
+      expected: "a Card with the order total; 'Items' opens a lazily built Table of the order lines and 'How the total is worked out' shows the breakdown",
+      kind: "script",
+      content: "const lines = [\n  { item: 'Notebook A5, dotted', qty: 3, price: 6.5 },\n  { item: 'Gel pens, pack of 10', qty: 1, price: 9 },\n  { item: 'Washi tape set', qty: 2, price: 4.25 }\n];\nconst subtotal = lines.reduce((sum, l) => sum + l.qty * l.price, 0);\nconst shipping = 4;\nconst tax = Math.round(subtotal * 0.16 * 100) / 100;\nconst money = (n) => `$${n.toFixed(2)}`;\n\nconst breakdown = document.createElement('dl');\nbreakdown.style.cssText = 'display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:0;font-size:.9rem';\nfor (const [label, value] of [['Subtotal', subtotal], ['Shipping', shipping], ['VAT (16%)', tax]]) {\n  breakdown.insertAdjacentHTML('beforeend', `<dt>${label}</dt><dd style=\"margin:0;text-align:right\">${money(value)}</dd>`);\n}\n\nconst more = await slice.build('Details', {\n  variant: 'ghost',\n  size: 'sm',\n  multiple: true,\n  items: [\n    {\n      id: 'items', title: 'Items', badge: lines.length,\n      // Built the first time someone opens it.\n      content: () => slice.build('Table', {\n        columns: [\n          { key: 'item', label: 'Item' },\n          { key: 'qty', label: 'Qty' },\n          { key: 'price', label: 'Price', render: (row) => money(row.qty * row.price) }\n        ],\n        rows: lines\n      })\n    },\n    { id: 'total', title: 'How the total is worked out', content: breakdown }\n  ]\n});\n\nconst total = document.createElement('div');\ntotal.style.cssText = 'font-size:1.6rem;font-weight:700';\ntotal.textContent = money(subtotal + shipping + tax);\n\nconst card = await slice.build('Card', {\n  title: 'Order #1042',\n  subtitle: 'Placed today · ships tomorrow',\n  headerIcon: 'shopping-bag',\n  badge: { label: 'Paid', tone: 'success' },\n  content: [total, more],\n  actions: [{ value: 'Track order', variant: 'filled' }, { value: 'Invoice', variant: 'ghost', icon: 'download' }]\n});\ncard.style.maxWidth = '460px';\nreturn card;",
+      run: async function (component, slice, document, mount) {
+const lines = [
+  { item: 'Notebook A5, dotted', qty: 3, price: 6.5 },
+  { item: 'Gel pens, pack of 10', qty: 1, price: 9 },
+  { item: 'Washi tape set', qty: 2, price: 4.25 }
+];
+const subtotal = lines.reduce((sum, l) => sum + l.qty * l.price, 0);
+const shipping = 4;
+const tax = Math.round(subtotal * 0.16 * 100) / 100;
+const money = (n) => `$${n.toFixed(2)}`;
+
+const breakdown = document.createElement('dl');
+breakdown.style.cssText = 'display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:0;font-size:.9rem';
+for (const [label, value] of [['Subtotal', subtotal], ['Shipping', shipping], ['VAT (16%)', tax]]) {
+  breakdown.insertAdjacentHTML('beforeend', `<dt>${label}</dt><dd style="margin:0;text-align:right">${money(value)}</dd>`);
+}
+
+const more = await slice.build('Details', {
+  variant: 'ghost',
+  size: 'sm',
+  multiple: true,
+  items: [
+    {
+      id: 'items', title: 'Items', badge: lines.length,
+      // Built the first time someone opens it.
+      content: () => slice.build('Table', {
+        columns: [
+          { key: 'item', label: 'Item' },
+          { key: 'qty', label: 'Qty' },
+          { key: 'price', label: 'Price', render: (row) => money(row.qty * row.price) }
+        ],
+        rows: lines
+      })
+    },
+    { id: 'total', title: 'How the total is worked out', content: breakdown }
+  ]
+});
+
+const total = document.createElement('div');
+total.style.cssText = 'font-size:1.6rem;font-weight:700';
+total.textContent = money(subtotal + shipping + tax);
+
+const card = await slice.build('Card', {
+  title: 'Order #1042',
+  subtitle: 'Placed today · ships tomorrow',
+  headerIcon: 'shopping-bag',
+  badge: { label: 'Paid', tone: 'success' },
+  content: [total, more],
+  actions: [{ value: 'Track order', variant: 'filled' }, { value: 'Invoice', variant: 'ghost', icon: 'download' }]
+});
+card.style.maxWidth = '460px';
+return card;
+}
+    },
+    {
+      label: "Settings, one section at a time",
+      expected: "a settings accordion that always keeps one section open; each section holds a Form built on first open; saving shows a toast and the section's badge",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\n\nconst form = (schema, label) => async () => slice.build('Form', {\n  variant: 'plain',\n  columns: 2,\n  submitText: 'Save',\n  schema,\n  onSubmit: () => {\n    toasts.show(`${label} saved`, { type: 'success' });\n    const items = settings.items.map((i) => (i.title === label ? { ...i, badge: { label: 'Saved', tone: 'success' } } : i));\n    settings.items = items;\n  }\n});\n\nconst settings = await slice.build('Details', {\n  collapsible: false,\n  stateKey: 'docs-settings-demo',\n  items: [\n    { id: 'profile', title: 'Profile', subtitle: 'Name and contact', icon: 'user', content: form([\n      { kind: 'field', name: 'name', label: 'Full name', component: 'Input', required: true, value: 'Ana Pérez' },\n      { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true, value: 'ana@example.com', props: { type: 'email' } }\n    ], 'Profile') },\n    { id: 'notifications', title: 'Notifications', subtitle: 'What we email you about', icon: 'bell', content: form([\n      { kind: 'field', name: 'orders', label: 'Order updates', component: 'Switch', valueProp: 'checked', value: true },\n      { kind: 'field', name: 'news', label: 'Newsletter', component: 'Switch', valueProp: 'checked', value: false }\n    ], 'Notifications') },\n    { id: 'security', title: 'Security', subtitle: 'Password and sessions', icon: 'shield-check', content: form([\n      { kind: 'field', name: 'password', label: 'New password', component: 'Input', required: true, props: { type: 'password', minlength: 8 }, full: true }\n    ], 'Security') },\n    { id: 'billing', title: 'Billing', subtitle: 'Available on paid plans', icon: 'credit-card', disabled: true }\n  ]\n});\nsettings.style.cssText = 'width:100%;max-width:640px';\nreturn settings;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+
+const form = (schema, label) => async () => slice.build('Form', {
+  variant: 'plain',
+  columns: 2,
+  submitText: 'Save',
+  schema,
+  onSubmit: () => {
+    toasts.show(`${label} saved`, { type: 'success' });
+    const items = settings.items.map((i) => (i.title === label ? { ...i, badge: { label: 'Saved', tone: 'success' } } : i));
+    settings.items = items;
+  }
+});
+
+const settings = await slice.build('Details', {
+  collapsible: false,
+  stateKey: 'docs-settings-demo',
+  items: [
+    { id: 'profile', title: 'Profile', subtitle: 'Name and contact', icon: 'user', content: form([
+      { kind: 'field', name: 'name', label: 'Full name', component: 'Input', required: true, value: 'Ana Pérez' },
+      { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true, value: 'ana@example.com', props: { type: 'email' } }
+    ], 'Profile') },
+    { id: 'notifications', title: 'Notifications', subtitle: 'What we email you about', icon: 'bell', content: form([
+      { kind: 'field', name: 'orders', label: 'Order updates', component: 'Switch', valueProp: 'checked', value: true },
+      { kind: 'field', name: 'news', label: 'Newsletter', component: 'Switch', valueProp: 'checked', value: false }
+    ], 'Notifications') },
+    { id: 'security', title: 'Security', subtitle: 'Password and sessions', icon: 'shield-check', content: form([
+      { kind: 'field', name: 'password', label: 'New password', component: 'Input', required: true, props: { type: 'password', minlength: 8 }, full: true }
+    ], 'Security') },
+    { id: 'billing', title: 'Billing', subtitle: 'Available on paid plans', icon: 'credit-card', disabled: true }
+  ]
+});
+settings.style.cssText = 'width:100%;max-width:640px';
+return settings;
+}
+    },
+    {
+      label: "Release notes",
+      expected: "versions as a ghost accordion with a plus marker; several can be open; Expand all and Collapse all work on every version",
+      kind: "script",
+      content: "const releases = [\n  { id: '3.2', title: 'v3.2.0', subtitle: 'October 2026', badge: { label: 'Latest', tone: 'accent' }, open: true, notes: ['DatePicker, with ranges and presets', 'Card rebuilt: actions, selectable, loading', 'Details groups into an accordion'] },\n  { id: '3.1', title: 'v3.1.0', subtitle: 'September 2026', notes: ['Tabs: four variants, lazy panels', 'Modal: drawer and sheet layouts'] },\n  { id: '3.0', title: 'v3.0.0', subtitle: 'August 2026', badge: { label: 'Breaking', tone: 'danger' }, notes: ['Lucide icons replace the icon font', 'Themes moved to CSS variables'] }\n];\nconst list = (notes) => {\n  const ul = document.createElement('ul');\n  ul.style.cssText = 'margin:0;padding-left:20px;line-height:1.8';\n  for (const note of notes) ul.insertAdjacentHTML('beforeend', `<li>${note}</li>`);\n  return ul;\n};\n\nconst notes = await slice.build('Details', {\n  variant: 'ghost',\n  marker: 'plus',\n  multiple: true,\n  items: releases.map((r) => ({ ...r, content: list(r.notes) }))\n});\n\nconst expand = await slice.build('Button', { value: 'Expand all', variant: 'ghost', size: 'sm', onClick: () => notes.showAll() });\nconst collapse = await slice.build('Button', { value: 'Collapse all', variant: 'ghost', size: 'sm', onClick: () => notes.hideAll() });\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:4px;justify-content:flex-end';\nbar.append(expand, collapse);\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:8px;width:100%;max-width:640px';\nbox.append(bar, notes);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const releases = [
+  { id: '3.2', title: 'v3.2.0', subtitle: 'October 2026', badge: { label: 'Latest', tone: 'accent' }, open: true, notes: ['DatePicker, with ranges and presets', 'Card rebuilt: actions, selectable, loading', 'Details groups into an accordion'] },
+  { id: '3.1', title: 'v3.1.0', subtitle: 'September 2026', notes: ['Tabs: four variants, lazy panels', 'Modal: drawer and sheet layouts'] },
+  { id: '3.0', title: 'v3.0.0', subtitle: 'August 2026', badge: { label: 'Breaking', tone: 'danger' }, notes: ['Lucide icons replace the icon font', 'Themes moved to CSS variables'] }
+];
+const list = (notes) => {
+  const ul = document.createElement('ul');
+  ul.style.cssText = 'margin:0;padding-left:20px;line-height:1.8';
+  for (const note of notes) ul.insertAdjacentHTML('beforeend', `<li>${note}</li>`);
+  return ul;
+};
+
+const notes = await slice.build('Details', {
+  variant: 'ghost',
+  marker: 'plus',
+  multiple: true,
+  items: releases.map((r) => ({ ...r, content: list(r.notes) }))
+});
+
+const expand = await slice.build('Button', { value: 'Expand all', variant: 'ghost', size: 'sm', onClick: () => notes.showAll() });
+const collapse = await slice.build('Button', { value: 'Collapse all', variant: 'ghost', size: 'sm', onClick: () => notes.hideAll() });
+const bar = document.createElement('div');
+bar.style.cssText = 'display:flex;gap:4px;justify-content:flex-end';
+bar.append(expand, collapse);
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:8px;width:100%;max-width:640px';
+box.append(bar, notes);
+return box;
+}
+    },
+    {
+      label: "Looks at a glance",
+      expected: "the four variants side by side, a small one with the plus marker, and a single section",
+      kind: "script",
+      content: "const items = [\n  { id: 'a', title: 'First section', icon: 'star', text: 'Some text inside.', open: true },\n  { id: 'b', title: 'Second section', badge: 2, text: 'More text.' },\n  { id: 'c', title: 'Disabled', disabled: true }\n];\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;width:100%';\nfor (const variant of ['outlined', 'separated', 'filled', 'ghost']) {\n  box.appendChild(await slice.build('Details', { items, variant }));\n}\nbox.appendChild(await slice.build('Details', { items, size: 'sm', marker: 'plus' }));\nbox.appendChild(await slice.build('Details', { title: 'A single section', subtitle: 'No items needed', text: 'Just a title and what it hides.' }));\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const items = [
+  { id: 'a', title: 'First section', icon: 'star', text: 'Some text inside.', open: true },
+  { id: 'b', title: 'Second section', badge: 2, text: 'More text.' },
+  { id: 'c', title: 'Disabled', disabled: true }
+];
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;width:100%';
+for (const variant of ['outlined', 'separated', 'filled', 'ghost']) {
+  box.appendChild(await slice.build('Details', { items, variant }));
+}
+box.appendChild(await slice.build('Details', { items, size: 'sm', marker: 'plus' }));
+box.appendChild(await slice.build('Details', { title: 'A single section', subtitle: 'No items needed', text: 'Just a title and what it hides.' }));
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -192,8 +392,6 @@ export default class DetailsDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -285,7 +483,10 @@ export default class DetailsDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -311,8 +512,8 @@ export default class DetailsDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

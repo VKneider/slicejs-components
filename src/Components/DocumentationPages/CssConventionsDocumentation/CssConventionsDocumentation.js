@@ -5,7 +5,43 @@ export default class CssConventionsDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Scoping demo","expected":"two buttons where only the scoped card has styles","kind":"script","content":"const btn = await slice.build('Button', { value: 'Show scoping demo' });\nbtn.onClick = async () => {\n  // Build a component to show how scoping works\n  const card = await slice.build('Card', {\n    title: 'Scoped',\n    value: 'Only <slice-card> styles apply here'\n  });\n  card.style.margin = '0';\n  const container = document.createElement('div');\n  container.style.display = 'flex';\n  container.style.flexDirection = 'column';\n  container.style.gap = '0.75rem';\n  container.style.padding = '1rem';\n  container.style.border = '1px dashed #ccc';\n  container.style.borderRadius = '0.5rem';\n\n  const p = document.createElement('p');\n  p.style.fontSize = '0.8rem';\n  p.style.margin = '0 0 0.5rem';\n  p.textContent = 'The Card below uses scoped selectors — its .slice_card styles cannot leak out or be overridden by global CSS:';\n  container.appendChild(p);\n  container.appendChild(card);\n  document.body.appendChild(container);\n  // Clean up after 5 seconds\n  setTimeout(() => container.remove(), 5000);\n};\nreturn btn;"}];
+     this.scriptScenarios = [
+    {
+      label: "Scoping demo",
+      expected: "two buttons where only the scoped card has styles",
+      kind: "script",
+      content: "const btn = await slice.build('Button', { value: 'Show scoping demo' });\nbtn.onClick = async () => {\n  // Build a component to show how scoping works\n  const card = await slice.build('Card', {\n    title: 'Scoped',\n    value: 'Only <slice-card> styles apply here'\n  });\n  card.style.margin = '0';\n  const container = document.createElement('div');\n  container.style.display = 'flex';\n  container.style.flexDirection = 'column';\n  container.style.gap = '0.75rem';\n  container.style.padding = '1rem';\n  container.style.border = '1px dashed #ccc';\n  container.style.borderRadius = '0.5rem';\n\n  const p = document.createElement('p');\n  p.style.fontSize = '0.8rem';\n  p.style.margin = '0 0 0.5rem';\n  p.textContent = 'The Card below uses scoped selectors — its .slice_card styles cannot leak out or be overridden by global CSS:';\n  container.appendChild(p);\n  container.appendChild(card);\n  document.body.appendChild(container);\n  // Clean up after 5 seconds\n  setTimeout(() => container.remove(), 5000);\n};\nreturn btn;",
+      run: async function (component, slice, document, mount) {
+const btn = await slice.build('Button', { value: 'Show scoping demo' });
+btn.onClick = async () => {
+  // Build a component to show how scoping works
+  const card = await slice.build('Card', {
+    title: 'Scoped',
+    value: 'Only <slice-card> styles apply here'
+  });
+  card.style.margin = '0';
+  const container = document.createElement('div');
+  container.style.display = 'flex';
+  container.style.flexDirection = 'column';
+  container.style.gap = '0.75rem';
+  container.style.padding = '1rem';
+  container.style.border = '1px dashed #ccc';
+  container.style.borderRadius = '0.5rem';
+
+  const p = document.createElement('p');
+  p.style.fontSize = '0.8rem';
+  p.style.margin = '0 0 0.5rem';
+  p.textContent = 'The Card below uses scoped selectors — its .slice_card styles cannot leak out or be overridden by global CSS:';
+  container.appendChild(p);
+  container.appendChild(card);
+  document.body.appendChild(container);
+  // Clean up after 5 seconds
+  setTimeout(() => container.remove(), 5000);
+};
+return btn;
+}
+    }
+  ];
   }
 
   async init() {
@@ -256,8 +292,6 @@ export default class CssConventionsDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -349,7 +383,10 @@ export default class CssConventionsDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -375,8 +412,8 @@ export default class CssConventionsDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

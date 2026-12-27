@@ -5,7 +5,227 @@ export default class PaginationDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Search results from a server","expected":"a search box over a list of results; the pager shows the range and the page size; changing the page or the size waits for the 'server' while the list is dimmed","kind":"script","content":"// A pretend API: 342 articles, filtered by a query, one page at a time.\nconst all = Array.from({ length: 342 }, (_, i) => ({\n  id: i + 1,\n  title: `${['Designing', 'Testing', 'Shipping', 'Scaling', 'Debugging'][i % 5]} ${['components', 'forms', 'tables', 'themes', 'routes', 'services'][i % 6]} #${i + 1}`,\n  minutes: 3 + (i % 9)\n}));\nconst api = async ({ q, page, size }) => {\n  await new Promise((r) => setTimeout(r, 350));\n  const found = all.filter((a) => a.title.toLowerCase().includes(q.toLowerCase()));\n  return { total: found.length, items: found.slice((page - 1) * size, page * size) };\n};\n\nlet query = '';\nlet size = 10;\n\nconst list = document.createElement('ol');\nlist.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;gap:6px;transition:opacity .15s';\n\nconst pager = await slice.build('Pagination', {\n  pageSize: size,\n  totalItems: 0,\n  showInfo: true,\n  pageSizes: [10, 20, 50],\n  align: 'between',\n  // The page changes only once the server has answered.\n  controlled: true,\n  onPageChange: (page) => load(page),\n  onPageSizeChange: (next) => { size = next; }\n});\n\nasync function load(page = 1) {\n  list.style.opacity = '.45';\n  const { total, items } = await api({ q: query, page, size });\n  list.replaceChildren(...items.map((a) => {\n    const li = document.createElement('li');\n    li.style.cssText = 'display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--slice-border-raised);border-radius:10px';\n    li.innerHTML = '<span></span><span style=\"opacity:.6;white-space:nowrap\"></span>';\n    li.children[0].textContent = a.title;\n    li.children[1].textContent = `${a.minutes} min read`;\n    return li;\n  }));\n  pager.totalItems = total;\n  pager.currentPage = page;\n  list.style.opacity = '1';\n}\n\nconst search = await slice.build('Input', {\n  label: 'Search articles', icon: 'search', clearable: true, debounce: 300,\n  onChange: (value) => { query = value; load(1); }\n});\nload(1);\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:14px;width:100%';\nbox.append(search, list, pager);\nreturn box;"},{"label":"Product catalog","expected":"a grid of product Cards with a centred segmented pager with first and last; changing the page scrolls back to the top of the grid","kind":"script","content":"const products = Array.from({ length: 47 }, (_, i) => ({\n  name: `${['Notebook', 'Pen set', 'Sticker pack', 'Washi tape', 'Planner', 'Bookmark'][i % 6]} ${String.fromCharCode(65 + (i % 26))}${i + 1}`,\n  price: (4 + (i * 7) % 30).toFixed(2),\n  icon: ['book-open', 'pen', 'star', 'tag', 'calendar-month', 'bookmark'][i % 6]\n}));\nconst PER_PAGE = 6;\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;scroll-margin-top:90px';\n\nasync function show(page) {\n  // The cards of the page that is leaving are destroyed, not just removed.\n  slice.controller.destroyByContainer(grid);\n  const slice_ = products.slice((page - 1) * PER_PAGE, page * PER_PAGE);\n  const cards = await Promise.all(slice_.map((p) => slice.build('Card', {\n    title: p.name, subtitle: `$${p.price}`, headerIcon: p.icon, size: 'sm', href: '#catalog'\n  })));\n  grid.replaceChildren(...cards);\n}\n\nconst pager = await slice.build('Pagination', {\n  totalItems: products.length,\n  pageSize: PER_PAGE,\n  variant: 'segmented',\n  showFirstLast: true,\n  align: 'center',\n  onPageChange: async (page) => {\n    await show(page);\n    grid.scrollIntoView({ behavior: 'smooth', block: 'start' });\n  }\n});\nawait show(1);\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:16px;width:100%';\nbox.append(grid, pager);\nreturn box;"},{"label":"Blog with page links","expected":"an underline pager whose pages are real links (?page=N, with rel prev/next); a click stays in the page and swaps the posts; Ctrl/⌘-click would open the link","kind":"script","content":"const posts = Array.from({ length: 23 }, (_, i) => `Post ${23 - i}: notes from week ${23 - i}`);\nconst PER_PAGE = 5;\nconst list = document.createElement('ul');\nlist.style.cssText = 'margin:0;padding-left:18px;line-height:2';\n\nconst render = (page) => {\n  list.replaceChildren(...posts.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((t) => {\n    const li = document.createElement('li');\n    li.textContent = t;\n    return li;\n  }));\n};\n\nconst pager = await slice.build('Pagination', {\n  totalItems: posts.length,\n  pageSize: PER_PAGE,\n  variant: 'underline',\n  showLabels: true,\n  hrefTemplate: '?page={page}',\n  onPageChange: (page, { event }) => {\n    // A real app lets the router take the link. Here the docs page stays put.\n    event?.preventDefault();\n    render(page);\n  }\n});\nrender(1);\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%';\nbox.append(list, pager);\nreturn box;"},{"label":"Onboarding with dots","expected":"a step Card with dot pagination under it; Next and the dots move between steps; the last step says Get started","kind":"script","content":"const steps = [\n  { icon: 'sliceJs', title: 'Welcome to Slice', text: 'Components you build once and use everywhere.' },\n  { icon: 'cog', title: 'Make it yours', text: 'Pick a theme, or build one in the Theme Creator.' },\n  { icon: 'users', title: 'Invite your team', text: 'Share projects and review changes together.' },\n  { icon: 'rocket', title: 'Ship it', text: 'Build and deploy with one command.' }\n];\nconst toasts = await slice.build('ToastProvider', { singleton: true });\n\nconst card = await slice.build('Card', { variant: 'filled', size: 'lg' });\ncard.style.cssText = 'max-width:420px;width:100%';\nconst button = await slice.build('Button', { value: 'Next', onClick: () => (dots.currentPage < steps.length ? dots.next() : toasts.show('All set!', { type: 'success' })) });\n\nconst show = (page) => {\n  const step = steps[page - 1];\n  card.headerIcon = step.icon;\n  card.title = step.title;\n  card.text = step.text;\n  button.value = page === steps.length ? 'Get started' : 'Next';\n};\n\nconst dots = await slice.build('Pagination', {\n  mode: 'dots', totalPages: steps.length, variant: 'ghost',\n  texts: { page: 'Step {page}' },\n  onPageChange: (page) => show(page)\n});\nshow(1);\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:420px;width:100%';\nrow.append(dots, button);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:14px;justify-items:start;width:100%';\nbox.append(card, row);\nreturn box;"},{"label":"Looks at a glance","expected":"the five variants, round controls with labels, the compact mode, the three sizes, and a narrow container that turns into 'Page 7 of 30'","kind":"script","content":"const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:18px;width:100%';\nconst row = (label, node) => {\n  const wrap = document.createElement('div');\n  wrap.style.cssText = 'display:grid;gap:6px';\n  const caption = document.createElement('span');\n  caption.style.cssText = 'font-size:.8rem;opacity:.6';\n  caption.textContent = label;\n  wrap.append(caption, node);\n  box.appendChild(wrap);\n};\nfor (const variant of ['outlined', 'soft', 'ghost', 'segmented', 'underline']) {\n  row(`variant: '${variant}'`, await slice.build('Pagination', { variant, currentPage: 5, totalPages: 20, showFirstLast: true }));\n}\nrow(\"shape: 'circle', showLabels\", await slice.build('Pagination', { variant: 'soft', shape: 'circle', showLabels: true, currentPage: 2, totalPages: 8 }));\nrow(\"mode: 'compact'\", await slice.build('Pagination', { mode: 'compact', variant: 'segmented', showLabels: true, currentPage: 3, totalPages: 12 }));\nfor (const size of ['sm', 'lg']) row(`size: '${size}'`, await slice.build('Pagination', { size, currentPage: 2, totalPages: 6 }));\nconst narrow = await slice.build('Pagination', { currentPage: 7, totalPages: 30, showLabels: true });\nnarrow.style.maxWidth = '320px';\nrow('a 320px container', narrow);\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "Search results from a server",
+      expected: "a search box over a list of results; the pager shows the range and the page size; changing the page or the size waits for the 'server' while the list is dimmed",
+      kind: "script",
+      content: "// A pretend API: 342 articles, filtered by a query, one page at a time.\nconst all = Array.from({ length: 342 }, (_, i) => ({\n  id: i + 1,\n  title: `${['Designing', 'Testing', 'Shipping', 'Scaling', 'Debugging'][i % 5]} ${['components', 'forms', 'tables', 'themes', 'routes', 'services'][i % 6]} #${i + 1}`,\n  minutes: 3 + (i % 9)\n}));\nconst api = async ({ q, page, size }) => {\n  await new Promise((r) => setTimeout(r, 350));\n  const found = all.filter((a) => a.title.toLowerCase().includes(q.toLowerCase()));\n  return { total: found.length, items: found.slice((page - 1) * size, page * size) };\n};\n\nlet query = '';\nlet size = 10;\n\nconst list = document.createElement('ol');\nlist.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;gap:6px;transition:opacity .15s';\n\nconst pager = await slice.build('Pagination', {\n  pageSize: size,\n  totalItems: 0,\n  showInfo: true,\n  pageSizes: [10, 20, 50],\n  align: 'between',\n  // The page changes only once the server has answered.\n  controlled: true,\n  onPageChange: (page) => load(page),\n  onPageSizeChange: (next) => { size = next; }\n});\n\nasync function load(page = 1) {\n  list.style.opacity = '.45';\n  const { total, items } = await api({ q: query, page, size });\n  list.replaceChildren(...items.map((a) => {\n    const li = document.createElement('li');\n    li.style.cssText = 'display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--slice-border-raised);border-radius:10px';\n    li.innerHTML = '<span></span><span style=\"opacity:.6;white-space:nowrap\"></span>';\n    li.children[0].textContent = a.title;\n    li.children[1].textContent = `${a.minutes} min read`;\n    return li;\n  }));\n  pager.totalItems = total;\n  pager.currentPage = page;\n  list.style.opacity = '1';\n}\n\nconst search = await slice.build('Input', {\n  label: 'Search articles', icon: 'search', clearable: true, debounce: 300,\n  onChange: (value) => { query = value; load(1); }\n});\nload(1);\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:14px;width:100%';\nbox.append(search, list, pager);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+// A pretend API: 342 articles, filtered by a query, one page at a time.
+const all = Array.from({ length: 342 }, (_, i) => ({
+  id: i + 1,
+  title: `${['Designing', 'Testing', 'Shipping', 'Scaling', 'Debugging'][i % 5]} ${['components', 'forms', 'tables', 'themes', 'routes', 'services'][i % 6]} #${i + 1}`,
+  minutes: 3 + (i % 9)
+}));
+const api = async ({ q, page, size }) => {
+  await new Promise((r) => setTimeout(r, 350));
+  const found = all.filter((a) => a.title.toLowerCase().includes(q.toLowerCase()));
+  return { total: found.length, items: found.slice((page - 1) * size, page * size) };
+};
+
+let query = '';
+let size = 10;
+
+const list = document.createElement('ol');
+list.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;gap:6px;transition:opacity .15s';
+
+const pager = await slice.build('Pagination', {
+  pageSize: size,
+  totalItems: 0,
+  showInfo: true,
+  pageSizes: [10, 20, 50],
+  align: 'between',
+  // The page changes only once the server has answered.
+  controlled: true,
+  onPageChange: (page) => load(page),
+  onPageSizeChange: (next) => { size = next; }
+});
+
+async function load(page = 1) {
+  list.style.opacity = '.45';
+  const { total, items } = await api({ q: query, page, size });
+  list.replaceChildren(...items.map((a) => {
+    const li = document.createElement('li');
+    li.style.cssText = 'display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--slice-border-raised);border-radius:10px';
+    li.innerHTML = '<span></span><span style="opacity:.6;white-space:nowrap"></span>';
+    li.children[0].textContent = a.title;
+    li.children[1].textContent = `${a.minutes} min read`;
+    return li;
+  }));
+  pager.totalItems = total;
+  pager.currentPage = page;
+  list.style.opacity = '1';
+}
+
+const search = await slice.build('Input', {
+  label: 'Search articles', icon: 'search', clearable: true, debounce: 300,
+  onChange: (value) => { query = value; load(1); }
+});
+load(1);
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:14px;width:100%';
+box.append(search, list, pager);
+return box;
+}
+    },
+    {
+      label: "Product catalog",
+      expected: "a grid of product Cards with a centred segmented pager with first and last; changing the page scrolls back to the top of the grid",
+      kind: "script",
+      content: "const products = Array.from({ length: 47 }, (_, i) => ({\n  name: `${['Notebook', 'Pen set', 'Sticker pack', 'Washi tape', 'Planner', 'Bookmark'][i % 6]} ${String.fromCharCode(65 + (i % 26))}${i + 1}`,\n  price: (4 + (i * 7) % 30).toFixed(2),\n  icon: ['book-open', 'pen', 'star', 'tag', 'calendar-month', 'bookmark'][i % 6]\n}));\nconst PER_PAGE = 6;\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;scroll-margin-top:90px';\n\nasync function show(page) {\n  // The cards of the page that is leaving are destroyed, not just removed.\n  slice.controller.destroyByContainer(grid);\n  const slice_ = products.slice((page - 1) * PER_PAGE, page * PER_PAGE);\n  const cards = await Promise.all(slice_.map((p) => slice.build('Card', {\n    title: p.name, subtitle: `$${p.price}`, headerIcon: p.icon, size: 'sm', href: '#catalog'\n  })));\n  grid.replaceChildren(...cards);\n}\n\nconst pager = await slice.build('Pagination', {\n  totalItems: products.length,\n  pageSize: PER_PAGE,\n  variant: 'segmented',\n  showFirstLast: true,\n  align: 'center',\n  onPageChange: async (page) => {\n    await show(page);\n    grid.scrollIntoView({ behavior: 'smooth', block: 'start' });\n  }\n});\nawait show(1);\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:16px;width:100%';\nbox.append(grid, pager);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const products = Array.from({ length: 47 }, (_, i) => ({
+  name: `${['Notebook', 'Pen set', 'Sticker pack', 'Washi tape', 'Planner', 'Bookmark'][i % 6]} ${String.fromCharCode(65 + (i % 26))}${i + 1}`,
+  price: (4 + (i * 7) % 30).toFixed(2),
+  icon: ['book-open', 'pen', 'star', 'tag', 'calendar-month', 'bookmark'][i % 6]
+}));
+const PER_PAGE = 6;
+
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;scroll-margin-top:90px';
+
+async function show(page) {
+  // The cards of the page that is leaving are destroyed, not just removed.
+  slice.controller.destroyByContainer(grid);
+  const slice_ = products.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const cards = await Promise.all(slice_.map((p) => slice.build('Card', {
+    title: p.name, subtitle: `$${p.price}`, headerIcon: p.icon, size: 'sm', href: '#catalog'
+  })));
+  grid.replaceChildren(...cards);
+}
+
+const pager = await slice.build('Pagination', {
+  totalItems: products.length,
+  pageSize: PER_PAGE,
+  variant: 'segmented',
+  showFirstLast: true,
+  align: 'center',
+  onPageChange: async (page) => {
+    await show(page);
+    grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+await show(1);
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:16px;width:100%';
+box.append(grid, pager);
+return box;
+}
+    },
+    {
+      label: "Blog with page links",
+      expected: "an underline pager whose pages are real links (?page=N, with rel prev/next); a click stays in the page and swaps the posts; Ctrl/⌘-click would open the link",
+      kind: "script",
+      content: "const posts = Array.from({ length: 23 }, (_, i) => `Post ${23 - i}: notes from week ${23 - i}`);\nconst PER_PAGE = 5;\nconst list = document.createElement('ul');\nlist.style.cssText = 'margin:0;padding-left:18px;line-height:2';\n\nconst render = (page) => {\n  list.replaceChildren(...posts.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((t) => {\n    const li = document.createElement('li');\n    li.textContent = t;\n    return li;\n  }));\n};\n\nconst pager = await slice.build('Pagination', {\n  totalItems: posts.length,\n  pageSize: PER_PAGE,\n  variant: 'underline',\n  showLabels: true,\n  hrefTemplate: '?page={page}',\n  onPageChange: (page, { event }) => {\n    // A real app lets the router take the link. Here the docs page stays put.\n    event?.preventDefault();\n    render(page);\n  }\n});\nrender(1);\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%';\nbox.append(list, pager);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const posts = Array.from({ length: 23 }, (_, i) => `Post ${23 - i}: notes from week ${23 - i}`);
+const PER_PAGE = 5;
+const list = document.createElement('ul');
+list.style.cssText = 'margin:0;padding-left:18px;line-height:2';
+
+const render = (page) => {
+  list.replaceChildren(...posts.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((t) => {
+    const li = document.createElement('li');
+    li.textContent = t;
+    return li;
+  }));
+};
+
+const pager = await slice.build('Pagination', {
+  totalItems: posts.length,
+  pageSize: PER_PAGE,
+  variant: 'underline',
+  showLabels: true,
+  hrefTemplate: '?page={page}',
+  onPageChange: (page, { event }) => {
+    // A real app lets the router take the link. Here the docs page stays put.
+    event?.preventDefault();
+    render(page);
+  }
+});
+render(1);
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:12px;width:100%';
+box.append(list, pager);
+return box;
+}
+    },
+    {
+      label: "Onboarding with dots",
+      expected: "a step Card with dot pagination under it; Next and the dots move between steps; the last step says Get started",
+      kind: "script",
+      content: "const steps = [\n  { icon: 'sliceJs', title: 'Welcome to Slice', text: 'Components you build once and use everywhere.' },\n  { icon: 'cog', title: 'Make it yours', text: 'Pick a theme, or build one in the Theme Creator.' },\n  { icon: 'users', title: 'Invite your team', text: 'Share projects and review changes together.' },\n  { icon: 'rocket', title: 'Ship it', text: 'Build and deploy with one command.' }\n];\nconst toasts = await slice.build('ToastProvider', { singleton: true });\n\nconst card = await slice.build('Card', { variant: 'filled', size: 'lg' });\ncard.style.cssText = 'max-width:420px;width:100%';\nconst button = await slice.build('Button', { value: 'Next', onClick: () => (dots.currentPage < steps.length ? dots.next() : toasts.show('All set!', { type: 'success' })) });\n\nconst show = (page) => {\n  const step = steps[page - 1];\n  card.headerIcon = step.icon;\n  card.title = step.title;\n  card.text = step.text;\n  button.value = page === steps.length ? 'Get started' : 'Next';\n};\n\nconst dots = await slice.build('Pagination', {\n  mode: 'dots', totalPages: steps.length, variant: 'ghost',\n  texts: { page: 'Step {page}' },\n  onPageChange: (page) => show(page)\n});\nshow(1);\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:420px;width:100%';\nrow.append(dots, button);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:14px;justify-items:start;width:100%';\nbox.append(card, row);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const steps = [
+  { icon: 'sliceJs', title: 'Welcome to Slice', text: 'Components you build once and use everywhere.' },
+  { icon: 'cog', title: 'Make it yours', text: 'Pick a theme, or build one in the Theme Creator.' },
+  { icon: 'users', title: 'Invite your team', text: 'Share projects and review changes together.' },
+  { icon: 'rocket', title: 'Ship it', text: 'Build and deploy with one command.' }
+];
+const toasts = await slice.build('ToastProvider', { singleton: true });
+
+const card = await slice.build('Card', { variant: 'filled', size: 'lg' });
+card.style.cssText = 'max-width:420px;width:100%';
+const button = await slice.build('Button', { value: 'Next', onClick: () => (dots.currentPage < steps.length ? dots.next() : toasts.show('All set!', { type: 'success' })) });
+
+const show = (page) => {
+  const step = steps[page - 1];
+  card.headerIcon = step.icon;
+  card.title = step.title;
+  card.text = step.text;
+  button.value = page === steps.length ? 'Get started' : 'Next';
+};
+
+const dots = await slice.build('Pagination', {
+  mode: 'dots', totalPages: steps.length, variant: 'ghost',
+  texts: { page: 'Step {page}' },
+  onPageChange: (page) => show(page)
+});
+show(1);
+
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:420px;width:100%';
+row.append(dots, button);
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:14px;justify-items:start;width:100%';
+box.append(card, row);
+return box;
+}
+    },
+    {
+      label: "Looks at a glance",
+      expected: "the five variants, round controls with labels, the compact mode, the three sizes, and a narrow container that turns into 'Page 7 of 30'",
+      kind: "script",
+      content: "const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:18px;width:100%';\nconst row = (label, node) => {\n  const wrap = document.createElement('div');\n  wrap.style.cssText = 'display:grid;gap:6px';\n  const caption = document.createElement('span');\n  caption.style.cssText = 'font-size:.8rem;opacity:.6';\n  caption.textContent = label;\n  wrap.append(caption, node);\n  box.appendChild(wrap);\n};\nfor (const variant of ['outlined', 'soft', 'ghost', 'segmented', 'underline']) {\n  row(`variant: '${variant}'`, await slice.build('Pagination', { variant, currentPage: 5, totalPages: 20, showFirstLast: true }));\n}\nrow(\"shape: 'circle', showLabels\", await slice.build('Pagination', { variant: 'soft', shape: 'circle', showLabels: true, currentPage: 2, totalPages: 8 }));\nrow(\"mode: 'compact'\", await slice.build('Pagination', { mode: 'compact', variant: 'segmented', showLabels: true, currentPage: 3, totalPages: 12 }));\nfor (const size of ['sm', 'lg']) row(`size: '${size}'`, await slice.build('Pagination', { size, currentPage: 2, totalPages: 6 }));\nconst narrow = await slice.build('Pagination', { currentPage: 7, totalPages: 30, showLabels: true });\nnarrow.style.maxWidth = '320px';\nrow('a 320px container', narrow);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:18px;width:100%';
+const row = (label, node) => {
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'display:grid;gap:6px';
+  const caption = document.createElement('span');
+  caption.style.cssText = 'font-size:.8rem;opacity:.6';
+  caption.textContent = label;
+  wrap.append(caption, node);
+  box.appendChild(wrap);
+};
+for (const variant of ['outlined', 'soft', 'ghost', 'segmented', 'underline']) {
+  row(`variant: '${variant}'`, await slice.build('Pagination', { variant, currentPage: 5, totalPages: 20, showFirstLast: true }));
+}
+row("shape: 'circle', showLabels", await slice.build('Pagination', { variant: 'soft', shape: 'circle', showLabels: true, currentPage: 2, totalPages: 8 }));
+row("mode: 'compact'", await slice.build('Pagination', { mode: 'compact', variant: 'segmented', showLabels: true, currentPage: 3, totalPages: 12 }));
+for (const size of ['sm', 'lg']) row(`size: '${size}'`, await slice.build('Pagination', { size, currentPage: 2, totalPages: 6 }));
+const narrow = await slice.build('Pagination', { currentPage: 7, totalPages: 30, showLabels: true });
+narrow.style.maxWidth = '320px';
+row('a 320px container', narrow);
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -164,8 +384,6 @@ export default class PaginationDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -257,7 +475,10 @@ export default class PaginationDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -283,8 +504,8 @@ export default class PaginationDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

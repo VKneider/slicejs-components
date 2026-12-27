@@ -5,7 +5,55 @@ export default class BroadcastServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Two-peer channel simulation","expected":"Click any action button to broadcast a message from Tab A to Tab B over a real BroadcastChannel","kind":"script","content":"const tabA = await slice.build('BroadcastService', { sliceId: 'demo-bc-a', channel: 'docs-demo-bus' });\nconst tabB = await slice.build('BroadcastService', { sliceId: 'demo-bc-b', channel: 'docs-demo-bus' });\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;';\n\nconst log = document.createElement('div');\nlog.style.cssText = 'padding:12px 14px;border-radius:12px;border:1px solid var(--medium-color);background:var(--secondary-background-color);font-family:monospace;font-size:.82rem;min-height:76px;display:flex;flex-direction:column;gap:4px;';\nlog.textContent = `Transport: ${tabA.transport} · Waiting for messages…`;\n\nconst lines = [];\ntabB.on('*', (payload, meta) => {\n   lines.unshift(`[Tab B ← ${meta.type}] ${JSON.stringify(payload)}`);\n   log.textContent = lines.slice(0, 4).join('\\n');\n   log.style.whiteSpace = 'pre-line';\n});\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\n\nconst btnTheme = await slice.build('Button', {\n   value: 'Sync Theme',\n   variant: 'outlined',\n   onClick: () => tabA.post('theme:change', { theme: 'DARK' }),\n});\nconst btnCart = await slice.build('Button', {\n   value: 'Update Cart (+1)',\n   variant: 'outlined',\n   onClick: () => tabA.post('cart:updated', { items: Math.floor(Math.random() * 9) + 1 }),\n});\nconst btnLogout = await slice.build('Button', {\n   value: 'Broadcast Logout',\n   variant: 'danger',\n   onClick: () => tabA.post('auth:logout', { reason: 'manual' }),\n});\n\nrow.append(btnTheme, btnCart, btnLogout);\nwrap.append(row, log);\nreturn wrap;"}];
+     this.scriptScenarios = [
+    {
+      label: "Two-peer channel simulation",
+      expected: "Click any action button to broadcast a message from Tab A to Tab B over a real BroadcastChannel",
+      kind: "script",
+      content: "const tabA = await slice.build('BroadcastService', { sliceId: 'demo-bc-a', channel: 'docs-demo-bus' });\nconst tabB = await slice.build('BroadcastService', { sliceId: 'demo-bc-b', channel: 'docs-demo-bus' });\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;';\n\nconst log = document.createElement('div');\nlog.style.cssText = 'padding:12px 14px;border-radius:12px;border:1px solid var(--medium-color);background:var(--secondary-background-color);font-family:monospace;font-size:.82rem;min-height:76px;display:flex;flex-direction:column;gap:4px;';\nlog.textContent = `Transport: ${tabA.transport} · Waiting for messages…`;\n\nconst lines = [];\ntabB.on('*', (payload, meta) => {\n   lines.unshift(`[Tab B ← ${meta.type}] ${JSON.stringify(payload)}`);\n   log.textContent = lines.slice(0, 4).join('\\n');\n   log.style.whiteSpace = 'pre-line';\n});\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\n\nconst btnTheme = await slice.build('Button', {\n   value: 'Sync Theme',\n   variant: 'outlined',\n   onClick: () => tabA.post('theme:change', { theme: 'DARK' }),\n});\nconst btnCart = await slice.build('Button', {\n   value: 'Update Cart (+1)',\n   variant: 'outlined',\n   onClick: () => tabA.post('cart:updated', { items: Math.floor(Math.random() * 9) + 1 }),\n});\nconst btnLogout = await slice.build('Button', {\n   value: 'Broadcast Logout',\n   variant: 'danger',\n   onClick: () => tabA.post('auth:logout', { reason: 'manual' }),\n});\n\nrow.append(btnTheme, btnCart, btnLogout);\nwrap.append(row, log);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const tabA = await slice.build('BroadcastService', { sliceId: 'demo-bc-a', channel: 'docs-demo-bus' });
+const tabB = await slice.build('BroadcastService', { sliceId: 'demo-bc-b', channel: 'docs-demo-bus' });
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;';
+
+const log = document.createElement('div');
+log.style.cssText = 'padding:12px 14px;border-radius:12px;border:1px solid var(--medium-color);background:var(--secondary-background-color);font-family:monospace;font-size:.82rem;min-height:76px;display:flex;flex-direction:column;gap:4px;';
+log.textContent = `Transport: ${tabA.transport} · Waiting for messages…`;
+
+const lines = [];
+tabB.on('*', (payload, meta) => {
+   lines.unshift(`[Tab B ← ${meta.type}] ${JSON.stringify(payload)}`);
+   log.textContent = lines.slice(0, 4).join('\n');
+   log.style.whiteSpace = 'pre-line';
+});
+
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';
+
+const btnTheme = await slice.build('Button', {
+   value: 'Sync Theme',
+   variant: 'outlined',
+   onClick: () => tabA.post('theme:change', { theme: 'DARK' }),
+});
+const btnCart = await slice.build('Button', {
+   value: 'Update Cart (+1)',
+   variant: 'outlined',
+   onClick: () => tabA.post('cart:updated', { items: Math.floor(Math.random() * 9) + 1 }),
+});
+const btnLogout = await slice.build('Button', {
+   value: 'Broadcast Logout',
+   variant: 'danger',
+   onClick: () => tabA.post('auth:logout', { reason: 'manual' }),
+});
+
+row.append(btnTheme, btnCart, btnLogout);
+wrap.append(row, log);
+return wrap;
+}
+    }
+  ];
   }
 
   async init() {
@@ -78,8 +126,6 @@ export default class BroadcastServiceDocumentation extends HTMLElement {
     if (!Array.isArray(this.scriptScenarios) || this.scriptScenarios.length === 0) return;
     const host = this.querySelector('.documentation-content');
     if (!host) return;
-
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
       // Render where the author put the :::script blocks.
       //
@@ -172,7 +218,10 @@ export default class BroadcastServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -198,8 +247,8 @@ export default class BroadcastServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("BroadcastService", props),

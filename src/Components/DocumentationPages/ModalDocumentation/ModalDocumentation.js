@@ -5,7 +5,546 @@ export default class ModalDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Projects: delete with a typed confirmation","expected":"the ⋯ menu of a row opens a danger modal; Delete stays disabled until you type the project name; the row disappears and a toast confirms","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nlet projects = [\n  { id: 1, name: 'website-redesign', owner: 'Ana López', files: 24, updated: '2 hours ago' },\n  { id: 2, name: 'mobile-app', owner: 'José Pérez', files: 112, updated: 'yesterday' },\n  { id: 3, name: 'q4-report', owner: 'Lucas Molina', files: 8, updated: '3 days ago' },\n  { id: 4, name: 'brand-assets', owner: 'Ana López', files: 57, updated: 'last week' }\n];\n\nconst confirmDelete = async (row) => {\n  const hint = document.createElement('p');\n  hint.style.margin = '0 0 10px';\n  const name = document.createElement('strong');\n  name.textContent = row.name;\n  hint.append('Type ', name, ' to confirm.');\n  const input = await slice.build('Input', { placeholder: row.name });\n\n  const modal = await slice.build('Modal', {\n    title: `Delete ${row.name}?`,\n    description: `Its ${row.files} files and the whole history go with it. This cannot be undone.`,\n    tone: 'danger',\n    size: 'sm',\n    content: [hint, input],\n    initialFocus: 'input',\n    destroyOnClose: true,\n    actions: [\n      { value: 'Cancel', variant: 'ghost' },\n      { value: 'Delete project', variant: 'danger', close: 'delete', disabled: true }\n    ]\n  });\n  // The destructive button only wakes up once the name is typed exactly.\n  const matches = () => input.value.trim() === row.name;\n  input.onChange = () => {\n    const btn = modal.footerElement.querySelector('.slice-modal__action:last-child');\n    if (btn) btn.disabled = !matches();\n  };\n  input.addEventListener('keydown', (event) => {\n    if (event.key === 'Enter' && matches()) modal.close('delete');\n  });\n\n  document.body.appendChild(modal);\n  const { returnValue } = await modal.show();\n  if (returnValue !== 'delete') return;\n  projects = projects.filter((p) => p.id !== row.id);\n  table.rows = projects;\n  toasts.show(`${row.name} was deleted`, { type: 'success' });\n};\n\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Project', sortable: true },\n    { key: 'owner', label: 'Owner' },\n    { key: 'files', label: 'Files', sortable: true },\n    { key: 'updated', label: 'Updated' }\n  ],\n  rows: projects,\n  rowKey: 'id',\n  rowActions: [\n    { label: 'Delete', danger: true, onClick: ({ row }) => confirmDelete(row) }\n  ]\n});\ntable.style.width = '100%';\nreturn table;"},{"label":"Contacts: edit in a Form, with an unsaved-changes guard","expected":"clicking a card opens a Form; closing with changes asks first in a second, stacked modal; Save updates the card","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst contacts = [\n  { name: 'Ana López', email: 'ana@example.com', role: 'Owner', notify: true },\n  { name: 'José Pérez', email: 'jose@example.com', role: 'Editor', notify: false },\n  { name: 'Lucas Molina', email: 'lucas@example.com', role: 'Viewer', notify: true }\n];\n\n// A second modal on top of the first: both share the scroll lock and the\n// focus goes back to the form when it closes.\nconst askDiscard = async () => {\n  const ask = await slice.build('Modal', {\n    title: 'Discard your changes?',\n    description: 'What you typed in this form will be lost.',\n    tone: 'warning',\n    size: 'sm',\n    destroyOnClose: true,\n    actions: [\n      { value: 'Keep editing', variant: 'ghost', autofocus: true },\n      { value: 'Discard', variant: 'danger', close: 'discard' }\n    ]\n  });\n  document.body.appendChild(ask);\n  return (await ask.show()).returnValue === 'discard';\n};\n\nconst edit = async (contact, card) => {\n  let modal;\n  const form = await slice.build('Form', {\n    variant: 'plain',\n    columns: 2,\n    submitText: 'Save changes',\n    schema: [\n      { kind: 'field', name: 'name', label: 'Name', component: 'Input', required: true, value: contact.name },\n      { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true, value: contact.email,\n        validate: (v) => (/\\S+@\\S+\\.\\S+/.test(v) ? null : 'Enter a valid email') },\n      { kind: 'field', name: 'role', label: 'Role', component: 'RadioGroup', full: true, value: contact.role,\n        props: { options: ['Owner', 'Editor', 'Viewer'], orientation: 'horizontal' } },\n      { kind: 'field', name: 'notify', label: 'Email them when someone comments', component: 'Switch',\n        valueProp: 'checked', full: true, value: contact.notify }\n    ],\n    onSubmit: (values) => {\n      Object.assign(contact, values);\n      card.title = contact.name;\n      card.text = `${contact.role} · ${contact.email}`;\n      modal.close('saved');   // close() skips the guard: nothing is lost\n      toasts.show(`Saved ${contact.name}`, { type: 'success' });\n    }\n  });\n  const initial = JSON.stringify(form.getValues());\n\n  modal = await slice.build('Modal', {\n    title: `Edit ${contact.name}`,\n    description: 'Changes are visible to the whole team.',\n    size: 'lg',\n    mobileLayout: 'sheet',\n    content: form,\n    destroyOnClose: true,   // also destroys the Form inside\n    onBeforeClose: async () => JSON.stringify(form.getValues()) === initial || askDiscard()\n  });\n  document.body.appendChild(modal);\n  modal.open = true;\n};\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;width:100%';\nfor (const contact of contacts) {\n  const card = await slice.build('Card', {\n    title: contact.name,\n    text: `${contact.role} · ${contact.email}`,\n    variant: 'outlined',\n    interactive: true\n  });\n  card.onClick = () => edit(contact, card);\n  grid.appendChild(card);\n}\nreturn grid;"},{"label":"Orders: a filters drawer","expected":"Filters opens a drawer (a sheet on phones) with a RadioGroup, a Select and a Switch; Apply filters the table and shows removable chips","kind":"script","content":"const names = ['Ana López', 'José Pérez', 'Lucas Molina', 'María Ruiz', 'Carlos Díaz', 'Elena Mora'];\nconst cities = ['Maracaibo', 'Caracas', 'Valencia', 'Mérida'];\nconst statuses = ['Pending', 'Shipped', 'Delivered'];\nconst orders = Array.from({ length: 30 }, (_, i) => ({\n  id: 1001 + i,\n  customer: names[i % names.length],\n  city: cities[(i * 3) % cities.length],\n  status: statuses[i % statuses.length],\n  express: i % 4 === 0,\n  total: ((i * 37) % 180) + 20\n}));\nconst filters = { status: 'All', cities: [], express: false };\n\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'id', label: 'Order', render: (row) => `#${row.id}` },\n    { key: 'customer', label: 'Customer', sortable: true },\n    { key: 'city', label: 'City' },\n    { key: 'status', label: 'Status' },\n    { key: 'total', label: 'Total', align: 'right', sortable: true, render: (row) => `$${row.total}` }\n  ],\n  rows: orders,\n  rowKey: 'id',\n  pageSize: 8\n});\ntable.style.width = '100%';\n\nconst chips = document.createElement('div');\nchips.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:32px';\n\nconst apply = async () => {\n  table.rows = orders.filter((o) =>\n    (filters.status === 'All' || o.status === filters.status) &&\n    (filters.cities.length === 0 || filters.cities.includes(o.city)) &&\n    (!filters.express || o.express));\n  slice.controller.destroyByContainer(chips);\n  chips.replaceChildren();\n  const add = async (label, clear) => {\n    chips.appendChild(await slice.build('Chip', {\n      label, size: 'sm', variant: 'accent', removable: true,\n      onRemove: () => { clear(); apply(); }\n    }));\n  };\n  if (filters.status !== 'All') await add(filters.status, () => { filters.status = 'All'; });\n  for (const city of filters.cities) await add(city, () => { filters.cities = filters.cities.filter((c) => c !== city); });\n  if (filters.express) await add('Express only', () => { filters.express = false; });\n};\n\nconst openFilters = async () => {\n  const status = await slice.build('RadioGroup', {\n    label: 'Status', options: ['All', ...statuses], value: filters.status\n  });\n  const city = await slice.build('Select', {\n    label: 'City', options: cities, multiple: true, selected: filters.cities\n  });\n  const express = await slice.build('Switch', {\n    label: 'Express shipping only', checked: filters.express, labelPlacement: 'left'\n  });\n  const body = document.createElement('div');\n  body.style.cssText = 'display:flex;flex-direction:column;gap:20px';\n  body.append(status, city, express);\n\n  const modal = await slice.build('Modal', {\n    title: 'Filters',\n    description: `${orders.length} orders`,\n    layout: 'drawer',\n    size: 'sm',\n    mobileLayout: 'sheet',\n    content: body,\n    destroyOnClose: true,\n    actionsAlign: 'stretch',\n    actions: [\n      { value: 'Reset', variant: 'outlined', onClick: () => { status.value = 'All'; city.selected = []; express.checked = false; } },\n      {\n        value: 'Apply', close: true,\n        onClick: () => {\n          filters.status = status.value;\n          filters.cities = [...(city.selected || [])];\n          filters.express = express.checked;\n          apply();\n        }\n      }\n    ]\n  });\n  document.body.appendChild(modal);\n  modal.open = true;\n};\n\nconst button = await slice.build('Button', { value: 'Filters', icon: 'filter', variant: 'outlined', onClick: openFilters });\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px';\nbar.append(button, chips);\nconst wrap = document.createElement('div');\nwrap.style.width = '100%';\nwrap.append(bar, table);\nreturn wrap;"},{"label":"Upload files with progress","expected":"pick or drop files; Upload sends them with progress per file, and the modal cannot be dismissed until it finishes","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst summary = document.createElement('p');\nsummary.textContent = 'No files uploaded yet.';\n\n// A pretend server: reports progress, takes longer for bigger files.\nconst send = async (file, { signal, onProgress }) => {\n  for (let p = 0.2; p <= 1; p += 0.2) {\n    if (signal.aborted) throw new Error('aborted');\n    await new Promise((r) => setTimeout(r, 80 + Math.min(200, file.size / 5000)));\n    onProgress(p);\n  }\n  return { name: file.name };\n};\n\nconst openUpload = async () => {\n  let modal;\n  const uploadButton = () => modal.footerElement.querySelector('.slice-modal__action:last-child');\n\n  // The list, the progress bars and cancel come with FileUpload.\n  const zone = await slice.build('FileUpload', {\n    multiple: true,\n    maxFiles: 10,\n    maxSize: '20 MB',\n    upload: send,\n    autoUpload: false,\n    onChange: (files) => { uploadButton().disabled = files.length === 0; }\n  });\n\n  modal = await slice.build('Modal', {\n    title: 'Upload files',\n    icon: 'upload',\n    content: zone,\n    mobileLayout: 'sheet',\n    destroyOnClose: true,\n    actions: [\n      { value: 'Cancel', variant: 'ghost' },\n      {\n        value: 'Upload',\n        disabled: true,\n        close: 'done',\n        onClick: async () => {\n          // While uploading nothing may close it: no ✕, no Escape, no backdrop.\n          modal.dismissable = false;\n          modal.footerElement.querySelectorAll('slice-button').forEach((b) => { b.disabled = true; });\n          const items = await zone.uploadAll();\n          modal.dismissable = true;\n          if (items.some((i) => i.status === 'error')) {\n            modal.footerElement.querySelectorAll('slice-button').forEach((b) => { b.disabled = false; });\n            return false;   // stay open, so the failed ones can be retried\n          }\n        }\n      }\n    ]\n  });\n  document.body.appendChild(modal);\n  const { returnValue } = await modal.show();\n  if (returnValue === 'done') {\n    summary.textContent = `Uploaded ${zone.results.length} file${zone.results.length === 1 ? '' : 's'}.`;\n    toasts.show(summary.textContent, { type: 'success' });\n  }\n};\n\nconst btn = await slice.build('Button', { value: 'Upload files', icon: 'upload', onClick: openUpload });\nconst box = document.createElement('div');\nbox.append(btn, summary);\nreturn box;"},{"label":"Account settings with Tabs","expected":"a large modal with Profile, Notifications and Danger zone tabs (fullscreen on phones); Delete account opens a second modal on top","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\n\nconst open = async () => {\n  const profile = await slice.build('Form', {\n    variant: 'plain',\n    columns: 2,\n    submitText: 'Save profile',\n    schema: [\n      { kind: 'field', name: 'first', label: 'First name', component: 'Input', value: 'Ana' },\n      { kind: 'field', name: 'last', label: 'Last name', component: 'Input', value: 'López' },\n      { kind: 'field', name: 'bio', label: 'Bio', component: 'Textarea', full: true, value: 'Designer at Northwind.', props: { rows: 3 } }\n    ],\n    onSubmit: () => toasts.show('Profile saved', { type: 'success' })\n  });\n\n  const notifications = document.createElement('div');\n  notifications.style.cssText = 'display:flex;flex-direction:column;gap:12px;padding-top:4px';\n  for (const [label, checked] of [['Comments on my work', true], ['Mentions', true], ['Weekly digest', false], ['Product news', false]]) {\n    notifications.appendChild(await slice.build('Switch', {\n      label, checked, labelPlacement: 'left',\n      onChange: (on) => toasts.show(`${label}: ${on ? 'on' : 'off'}`, { type: 'info' })\n    }));\n  }\n\n  const danger = document.createElement('div');\n  danger.style.cssText = 'display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding-top:4px';\n  const warning = document.createElement('p');\n  warning.style.margin = '0';\n  warning.textContent = 'Deleting your account removes your projects, comments and files for good.';\n  const deleteBtn = await slice.build('Button', {\n    value: 'Delete account',\n    variant: 'danger',\n    onClick: async () => {\n      const confirm = await slice.build('Modal', {\n        title: 'Delete your account?',\n        description: 'You will be signed out everywhere.',\n        tone: 'danger',\n        size: 'sm',\n        destroyOnClose: true,\n        actions: [{ value: 'Keep my account', variant: 'ghost', autofocus: true }, { value: 'Delete', variant: 'danger', close: 'delete' }]\n      });\n      document.body.appendChild(confirm);\n      const { returnValue } = await confirm.show();\n      if (returnValue === 'delete') {\n        settings.close();\n        toasts.show('Account scheduled for deletion', { type: 'warning' });\n      }\n    }\n  });\n  danger.append(warning, deleteBtn);\n\n  const tabs = await slice.build('Tabs', {\n    items: [\n      { id: 'profile', label: 'Profile', panel: profile },\n      { id: 'notifications', label: 'Notifications', panel: notifications },\n      { id: 'danger', label: 'Danger zone', panel: danger }\n    ],\n    activeTab: 'profile'\n  });\n\n  const settings = await slice.build('Modal', {\n    title: 'Settings',\n    icon: 'cog',\n    size: 'lg',\n    mobileLayout: 'fullscreen',\n    content: tabs,\n    destroyOnClose: true,\n    actions: [{ value: 'Done' }]\n  });\n  document.body.appendChild(settings);\n  settings.open = true;\n};\n\nreturn await slice.build('Button', { value: 'Open settings', icon: 'cog', variant: 'outlined', onClick: open });"},{"label":"Command palette","expected":"a search box near the top; type to filter, ↑ ↓ to move, Enter or a click to run","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst commands = [\n  { label: 'New project', icon: 'plus' },\n  { label: 'Invite people', icon: 'user-add' },\n  { label: 'Search files', icon: 'search' },\n  { label: 'Notifications', icon: 'bell' },\n  { label: 'Open settings', icon: 'cog' },\n  { label: 'Upload files', icon: 'upload' },\n  { label: 'Go home', icon: 'home' }\n];\n\nconst open = async () => {\n  const input = document.createElement('input');\n  input.placeholder = 'Type a command…';\n  input.setAttribute('aria-label', 'Command');\n  input.style.cssText = 'width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:10px;background:transparent;color:inherit;outline-color:var(--primary-color)';\n  const list = document.createElement('ul');\n  list.setAttribute('role', 'listbox');\n  list.style.cssText = 'list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:2px';\n\n  // Build every row (and its Icon) once; filtering only hides rows.\n  const rows = [];\n  for (const command of commands) {\n    const li = document.createElement('li');\n    li.setAttribute('role', 'option');\n    li.style.cssText = 'display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer';\n    li.appendChild(await slice.build('Icon', { name: command.icon, size: 'small' }));\n    li.append(command.label);\n    li.addEventListener('click', () => run(command));\n    li.addEventListener('pointermove', () => { active = visible().indexOf(li); paint(); });\n    list.appendChild(li);\n    rows.push({ li, command });\n  }\n  let active = 0;\n  const visible = () => rows.filter((r) => r.li.style.display !== 'none').map((r) => r.li);\n  const paint = () => rows.forEach(({ li }) => { li.style.background = ''; li.removeAttribute('aria-selected'); }) || visible().forEach((li, i) => {\n    li.style.background = i === active ? 'color-mix(in srgb, var(--primary-color) 14%, transparent)' : '';\n    li.setAttribute('aria-selected', String(i === active));\n  });\n  input.addEventListener('input', () => {\n    const q = input.value.toLowerCase();\n    for (const r of rows) r.li.style.display = r.command.label.toLowerCase().includes(q) ? 'flex' : 'none';\n    active = 0;\n    paint();\n  });\n  input.addEventListener('keydown', (event) => {\n    const shown = visible();\n    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n      event.preventDefault();\n      active = (active + (event.key === 'ArrowDown' ? 1 : -1) + shown.length) % Math.max(1, shown.length);\n      paint();\n    } else if (event.key === 'Enter' && shown[active]) {\n      run(rows.find((r) => r.li === shown[active]).command);\n    }\n  });\n  paint();\n\n  const modal = await slice.build('Modal', {\n    ariaLabel: 'Command palette',\n    layout: 'top',\n    accent: false,\n    content: [input, list],\n    initialFocus: 'input',\n    destroyOnClose: true   // destroys the Icons too\n  });\n  const run = (command) => {\n    modal.close(command.label);\n    toasts.show(`Ran “${command.label}”`, { type: 'info' });\n  };\n  document.body.appendChild(modal);\n  modal.open = true;\n};\n\nreturn await slice.build('Button', { value: 'Search commands', icon: 'search', variant: 'soft', onClick: open });"},{"label":"Live log viewer","expected":"a draggable, resizable window streaming log lines; Follow keeps the newest line in view; closing it stops the stream","kind":"script","content":"const open = async () => {\n  const pre = document.createElement('pre');\n  pre.style.cssText = 'margin:0;font-size:12.5px;line-height:1.55;white-space:pre-wrap';\n  const follow = await slice.build('Switch', { label: 'Follow', checked: true, labelPlacement: 'left' });\n  let count = 0;\n  const levels = ['INFO ', 'INFO ', 'INFO ', 'WARN ', 'DEBUG'];\n  const timer = setInterval(() => {\n    count += 1;\n    const time = new Date().toLocaleTimeString();\n    pre.append(`[${time}] ${levels[count % levels.length]} request ${1000 + count} served in ${(count * 13) % 240}ms\\n`);\n    if (follow.checked) modal.bodyElement.scrollTop = modal.bodyElement.scrollHeight;\n  }, 400);\n\n  const modal = await slice.build('Modal', {\n    title: 'api-gateway · logs',\n    description: 'Streaming from production',\n    size: 'lg',\n    draggable: true,\n    resizable: true,\n    content: pre,\n    destroyOnClose: true,\n    // A modal that starts something stops it when it closes.\n    onClose: () => clearInterval(timer),\n    actionsAlign: 'between',\n    actions: [\n      follow,\n      { value: 'Clear', variant: 'outlined', onClick: () => { pre.textContent = ''; } }\n    ]\n  });\n  document.body.appendChild(modal);\n  modal.open = true;\n};\n\nreturn await slice.build('Button', { value: 'View logs', icon: 'file-lines', onClick: open });"}];
+     this.scriptScenarios = [
+    {
+      label: "Projects: delete with a typed confirmation",
+      expected: "the ⋯ menu of a row opens a danger modal; Delete stays disabled until you type the project name; the row disappears and a toast confirms",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nlet projects = [\n  { id: 1, name: 'website-redesign', owner: 'Ana López', files: 24, updated: '2 hours ago' },\n  { id: 2, name: 'mobile-app', owner: 'José Pérez', files: 112, updated: 'yesterday' },\n  { id: 3, name: 'q4-report', owner: 'Lucas Molina', files: 8, updated: '3 days ago' },\n  { id: 4, name: 'brand-assets', owner: 'Ana López', files: 57, updated: 'last week' }\n];\n\nconst confirmDelete = async (row) => {\n  const hint = document.createElement('p');\n  hint.style.margin = '0 0 10px';\n  const name = document.createElement('strong');\n  name.textContent = row.name;\n  hint.append('Type ', name, ' to confirm.');\n  const input = await slice.build('Input', { placeholder: row.name });\n\n  const modal = await slice.build('Modal', {\n    title: `Delete ${row.name}?`,\n    description: `Its ${row.files} files and the whole history go with it. This cannot be undone.`,\n    tone: 'danger',\n    size: 'sm',\n    content: [hint, input],\n    initialFocus: 'input',\n    destroyOnClose: true,\n    actions: [\n      { value: 'Cancel', variant: 'ghost' },\n      { value: 'Delete project', variant: 'danger', close: 'delete', disabled: true }\n    ]\n  });\n  // The destructive button only wakes up once the name is typed exactly.\n  const matches = () => input.value.trim() === row.name;\n  input.onChange = () => {\n    const btn = modal.footerElement.querySelector('.slice-modal__action:last-child');\n    if (btn) btn.disabled = !matches();\n  };\n  input.addEventListener('keydown', (event) => {\n    if (event.key === 'Enter' && matches()) modal.close('delete');\n  });\n\n  document.body.appendChild(modal);\n  const { returnValue } = await modal.show();\n  if (returnValue !== 'delete') return;\n  projects = projects.filter((p) => p.id !== row.id);\n  table.rows = projects;\n  toasts.show(`${row.name} was deleted`, { type: 'success' });\n};\n\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Project', sortable: true },\n    { key: 'owner', label: 'Owner' },\n    { key: 'files', label: 'Files', sortable: true },\n    { key: 'updated', label: 'Updated' }\n  ],\n  rows: projects,\n  rowKey: 'id',\n  rowActions: [\n    { label: 'Delete', danger: true, onClick: ({ row }) => confirmDelete(row) }\n  ]\n});\ntable.style.width = '100%';\nreturn table;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+let projects = [
+  { id: 1, name: 'website-redesign', owner: 'Ana López', files: 24, updated: '2 hours ago' },
+  { id: 2, name: 'mobile-app', owner: 'José Pérez', files: 112, updated: 'yesterday' },
+  { id: 3, name: 'q4-report', owner: 'Lucas Molina', files: 8, updated: '3 days ago' },
+  { id: 4, name: 'brand-assets', owner: 'Ana López', files: 57, updated: 'last week' }
+];
+
+const confirmDelete = async (row) => {
+  const hint = document.createElement('p');
+  hint.style.margin = '0 0 10px';
+  const name = document.createElement('strong');
+  name.textContent = row.name;
+  hint.append('Type ', name, ' to confirm.');
+  const input = await slice.build('Input', { placeholder: row.name });
+
+  const modal = await slice.build('Modal', {
+    title: `Delete ${row.name}?`,
+    description: `Its ${row.files} files and the whole history go with it. This cannot be undone.`,
+    tone: 'danger',
+    size: 'sm',
+    content: [hint, input],
+    initialFocus: 'input',
+    destroyOnClose: true,
+    actions: [
+      { value: 'Cancel', variant: 'ghost' },
+      { value: 'Delete project', variant: 'danger', close: 'delete', disabled: true }
+    ]
+  });
+  // The destructive button only wakes up once the name is typed exactly.
+  const matches = () => input.value.trim() === row.name;
+  input.onChange = () => {
+    const btn = modal.footerElement.querySelector('.slice-modal__action:last-child');
+    if (btn) btn.disabled = !matches();
+  };
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && matches()) modal.close('delete');
+  });
+
+  document.body.appendChild(modal);
+  const { returnValue } = await modal.show();
+  if (returnValue !== 'delete') return;
+  projects = projects.filter((p) => p.id !== row.id);
+  table.rows = projects;
+  toasts.show(`${row.name} was deleted`, { type: 'success' });
+};
+
+const table = await slice.build('Table', {
+  columns: [
+    { key: 'name', label: 'Project', sortable: true },
+    { key: 'owner', label: 'Owner' },
+    { key: 'files', label: 'Files', sortable: true },
+    { key: 'updated', label: 'Updated' }
+  ],
+  rows: projects,
+  rowKey: 'id',
+  rowActions: [
+    { label: 'Delete', danger: true, onClick: ({ row }) => confirmDelete(row) }
+  ]
+});
+table.style.width = '100%';
+return table;
+}
+    },
+    {
+      label: "Contacts: edit in a Form, with an unsaved-changes guard",
+      expected: "clicking a card opens a Form; closing with changes asks first in a second, stacked modal; Save updates the card",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst contacts = [\n  { name: 'Ana López', email: 'ana@example.com', role: 'Owner', notify: true },\n  { name: 'José Pérez', email: 'jose@example.com', role: 'Editor', notify: false },\n  { name: 'Lucas Molina', email: 'lucas@example.com', role: 'Viewer', notify: true }\n];\n\n// A second modal on top of the first: both share the scroll lock and the\n// focus goes back to the form when it closes.\nconst askDiscard = async () => {\n  const ask = await slice.build('Modal', {\n    title: 'Discard your changes?',\n    description: 'What you typed in this form will be lost.',\n    tone: 'warning',\n    size: 'sm',\n    destroyOnClose: true,\n    actions: [\n      { value: 'Keep editing', variant: 'ghost', autofocus: true },\n      { value: 'Discard', variant: 'danger', close: 'discard' }\n    ]\n  });\n  document.body.appendChild(ask);\n  return (await ask.show()).returnValue === 'discard';\n};\n\nconst edit = async (contact, card) => {\n  let modal;\n  const form = await slice.build('Form', {\n    variant: 'plain',\n    columns: 2,\n    submitText: 'Save changes',\n    schema: [\n      { kind: 'field', name: 'name', label: 'Name', component: 'Input', required: true, value: contact.name },\n      { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true, value: contact.email,\n        validate: (v) => (/\\S+@\\S+\\.\\S+/.test(v) ? null : 'Enter a valid email') },\n      { kind: 'field', name: 'role', label: 'Role', component: 'RadioGroup', full: true, value: contact.role,\n        props: { options: ['Owner', 'Editor', 'Viewer'], orientation: 'horizontal' } },\n      { kind: 'field', name: 'notify', label: 'Email them when someone comments', component: 'Switch',\n        valueProp: 'checked', full: true, value: contact.notify }\n    ],\n    onSubmit: (values) => {\n      Object.assign(contact, values);\n      card.title = contact.name;\n      card.text = `${contact.role} · ${contact.email}`;\n      modal.close('saved');   // close() skips the guard: nothing is lost\n      toasts.show(`Saved ${contact.name}`, { type: 'success' });\n    }\n  });\n  const initial = JSON.stringify(form.getValues());\n\n  modal = await slice.build('Modal', {\n    title: `Edit ${contact.name}`,\n    description: 'Changes are visible to the whole team.',\n    size: 'lg',\n    mobileLayout: 'sheet',\n    content: form,\n    destroyOnClose: true,   // also destroys the Form inside\n    onBeforeClose: async () => JSON.stringify(form.getValues()) === initial || askDiscard()\n  });\n  document.body.appendChild(modal);\n  modal.open = true;\n};\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;width:100%';\nfor (const contact of contacts) {\n  const card = await slice.build('Card', {\n    title: contact.name,\n    text: `${contact.role} · ${contact.email}`,\n    variant: 'outlined',\n    interactive: true\n  });\n  card.onClick = () => edit(contact, card);\n  grid.appendChild(card);\n}\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const contacts = [
+  { name: 'Ana López', email: 'ana@example.com', role: 'Owner', notify: true },
+  { name: 'José Pérez', email: 'jose@example.com', role: 'Editor', notify: false },
+  { name: 'Lucas Molina', email: 'lucas@example.com', role: 'Viewer', notify: true }
+];
+
+// A second modal on top of the first: both share the scroll lock and the
+// focus goes back to the form when it closes.
+const askDiscard = async () => {
+  const ask = await slice.build('Modal', {
+    title: 'Discard your changes?',
+    description: 'What you typed in this form will be lost.',
+    tone: 'warning',
+    size: 'sm',
+    destroyOnClose: true,
+    actions: [
+      { value: 'Keep editing', variant: 'ghost', autofocus: true },
+      { value: 'Discard', variant: 'danger', close: 'discard' }
+    ]
+  });
+  document.body.appendChild(ask);
+  return (await ask.show()).returnValue === 'discard';
+};
+
+const edit = async (contact, card) => {
+  let modal;
+  const form = await slice.build('Form', {
+    variant: 'plain',
+    columns: 2,
+    submitText: 'Save changes',
+    schema: [
+      { kind: 'field', name: 'name', label: 'Name', component: 'Input', required: true, value: contact.name },
+      { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true, value: contact.email,
+        validate: (v) => (/\S+@\S+\.\S+/.test(v) ? null : 'Enter a valid email') },
+      { kind: 'field', name: 'role', label: 'Role', component: 'RadioGroup', full: true, value: contact.role,
+        props: { options: ['Owner', 'Editor', 'Viewer'], orientation: 'horizontal' } },
+      { kind: 'field', name: 'notify', label: 'Email them when someone comments', component: 'Switch',
+        valueProp: 'checked', full: true, value: contact.notify }
+    ],
+    onSubmit: (values) => {
+      Object.assign(contact, values);
+      card.title = contact.name;
+      card.text = `${contact.role} · ${contact.email}`;
+      modal.close('saved');   // close() skips the guard: nothing is lost
+      toasts.show(`Saved ${contact.name}`, { type: 'success' });
+    }
+  });
+  const initial = JSON.stringify(form.getValues());
+
+  modal = await slice.build('Modal', {
+    title: `Edit ${contact.name}`,
+    description: 'Changes are visible to the whole team.',
+    size: 'lg',
+    mobileLayout: 'sheet',
+    content: form,
+    destroyOnClose: true,   // also destroys the Form inside
+    onBeforeClose: async () => JSON.stringify(form.getValues()) === initial || askDiscard()
+  });
+  document.body.appendChild(modal);
+  modal.open = true;
+};
+
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;width:100%';
+for (const contact of contacts) {
+  const card = await slice.build('Card', {
+    title: contact.name,
+    text: `${contact.role} · ${contact.email}`,
+    variant: 'outlined',
+    interactive: true
+  });
+  card.onClick = () => edit(contact, card);
+  grid.appendChild(card);
+}
+return grid;
+}
+    },
+    {
+      label: "Orders: a filters drawer",
+      expected: "Filters opens a drawer (a sheet on phones) with a RadioGroup, a Select and a Switch; Apply filters the table and shows removable chips",
+      kind: "script",
+      content: "const names = ['Ana López', 'José Pérez', 'Lucas Molina', 'María Ruiz', 'Carlos Díaz', 'Elena Mora'];\nconst cities = ['Maracaibo', 'Caracas', 'Valencia', 'Mérida'];\nconst statuses = ['Pending', 'Shipped', 'Delivered'];\nconst orders = Array.from({ length: 30 }, (_, i) => ({\n  id: 1001 + i,\n  customer: names[i % names.length],\n  city: cities[(i * 3) % cities.length],\n  status: statuses[i % statuses.length],\n  express: i % 4 === 0,\n  total: ((i * 37) % 180) + 20\n}));\nconst filters = { status: 'All', cities: [], express: false };\n\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'id', label: 'Order', render: (row) => `#${row.id}` },\n    { key: 'customer', label: 'Customer', sortable: true },\n    { key: 'city', label: 'City' },\n    { key: 'status', label: 'Status' },\n    { key: 'total', label: 'Total', align: 'right', sortable: true, render: (row) => `$${row.total}` }\n  ],\n  rows: orders,\n  rowKey: 'id',\n  pageSize: 8\n});\ntable.style.width = '100%';\n\nconst chips = document.createElement('div');\nchips.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:32px';\n\nconst apply = async () => {\n  table.rows = orders.filter((o) =>\n    (filters.status === 'All' || o.status === filters.status) &&\n    (filters.cities.length === 0 || filters.cities.includes(o.city)) &&\n    (!filters.express || o.express));\n  slice.controller.destroyByContainer(chips);\n  chips.replaceChildren();\n  const add = async (label, clear) => {\n    chips.appendChild(await slice.build('Chip', {\n      label, size: 'sm', variant: 'accent', removable: true,\n      onRemove: () => { clear(); apply(); }\n    }));\n  };\n  if (filters.status !== 'All') await add(filters.status, () => { filters.status = 'All'; });\n  for (const city of filters.cities) await add(city, () => { filters.cities = filters.cities.filter((c) => c !== city); });\n  if (filters.express) await add('Express only', () => { filters.express = false; });\n};\n\nconst openFilters = async () => {\n  const status = await slice.build('RadioGroup', {\n    label: 'Status', options: ['All', ...statuses], value: filters.status\n  });\n  const city = await slice.build('Select', {\n    label: 'City', options: cities, multiple: true, selected: filters.cities\n  });\n  const express = await slice.build('Switch', {\n    label: 'Express shipping only', checked: filters.express, labelPlacement: 'left'\n  });\n  const body = document.createElement('div');\n  body.style.cssText = 'display:flex;flex-direction:column;gap:20px';\n  body.append(status, city, express);\n\n  const modal = await slice.build('Modal', {\n    title: 'Filters',\n    description: `${orders.length} orders`,\n    layout: 'drawer',\n    size: 'sm',\n    mobileLayout: 'sheet',\n    content: body,\n    destroyOnClose: true,\n    actionsAlign: 'stretch',\n    actions: [\n      { value: 'Reset', variant: 'outlined', onClick: () => { status.value = 'All'; city.selected = []; express.checked = false; } },\n      {\n        value: 'Apply', close: true,\n        onClick: () => {\n          filters.status = status.value;\n          filters.cities = [...(city.selected || [])];\n          filters.express = express.checked;\n          apply();\n        }\n      }\n    ]\n  });\n  document.body.appendChild(modal);\n  modal.open = true;\n};\n\nconst button = await slice.build('Button', { value: 'Filters', icon: 'filter', variant: 'outlined', onClick: openFilters });\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px';\nbar.append(button, chips);\nconst wrap = document.createElement('div');\nwrap.style.width = '100%';\nwrap.append(bar, table);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const names = ['Ana López', 'José Pérez', 'Lucas Molina', 'María Ruiz', 'Carlos Díaz', 'Elena Mora'];
+const cities = ['Maracaibo', 'Caracas', 'Valencia', 'Mérida'];
+const statuses = ['Pending', 'Shipped', 'Delivered'];
+const orders = Array.from({ length: 30 }, (_, i) => ({
+  id: 1001 + i,
+  customer: names[i % names.length],
+  city: cities[(i * 3) % cities.length],
+  status: statuses[i % statuses.length],
+  express: i % 4 === 0,
+  total: ((i * 37) % 180) + 20
+}));
+const filters = { status: 'All', cities: [], express: false };
+
+const table = await slice.build('Table', {
+  columns: [
+    { key: 'id', label: 'Order', render: (row) => `#${row.id}` },
+    { key: 'customer', label: 'Customer', sortable: true },
+    { key: 'city', label: 'City' },
+    { key: 'status', label: 'Status' },
+    { key: 'total', label: 'Total', align: 'right', sortable: true, render: (row) => `$${row.total}` }
+  ],
+  rows: orders,
+  rowKey: 'id',
+  pageSize: 8
+});
+table.style.width = '100%';
+
+const chips = document.createElement('div');
+chips.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:32px';
+
+const apply = async () => {
+  table.rows = orders.filter((o) =>
+    (filters.status === 'All' || o.status === filters.status) &&
+    (filters.cities.length === 0 || filters.cities.includes(o.city)) &&
+    (!filters.express || o.express));
+  slice.controller.destroyByContainer(chips);
+  chips.replaceChildren();
+  const add = async (label, clear) => {
+    chips.appendChild(await slice.build('Chip', {
+      label, size: 'sm', variant: 'accent', removable: true,
+      onRemove: () => { clear(); apply(); }
+    }));
+  };
+  if (filters.status !== 'All') await add(filters.status, () => { filters.status = 'All'; });
+  for (const city of filters.cities) await add(city, () => { filters.cities = filters.cities.filter((c) => c !== city); });
+  if (filters.express) await add('Express only', () => { filters.express = false; });
+};
+
+const openFilters = async () => {
+  const status = await slice.build('RadioGroup', {
+    label: 'Status', options: ['All', ...statuses], value: filters.status
+  });
+  const city = await slice.build('Select', {
+    label: 'City', options: cities, multiple: true, selected: filters.cities
+  });
+  const express = await slice.build('Switch', {
+    label: 'Express shipping only', checked: filters.express, labelPlacement: 'left'
+  });
+  const body = document.createElement('div');
+  body.style.cssText = 'display:flex;flex-direction:column;gap:20px';
+  body.append(status, city, express);
+
+  const modal = await slice.build('Modal', {
+    title: 'Filters',
+    description: `${orders.length} orders`,
+    layout: 'drawer',
+    size: 'sm',
+    mobileLayout: 'sheet',
+    content: body,
+    destroyOnClose: true,
+    actionsAlign: 'stretch',
+    actions: [
+      { value: 'Reset', variant: 'outlined', onClick: () => { status.value = 'All'; city.selected = []; express.checked = false; } },
+      {
+        value: 'Apply', close: true,
+        onClick: () => {
+          filters.status = status.value;
+          filters.cities = [...(city.selected || [])];
+          filters.express = express.checked;
+          apply();
+        }
+      }
+    ]
+  });
+  document.body.appendChild(modal);
+  modal.open = true;
+};
+
+const button = await slice.build('Button', { value: 'Filters', icon: 'filter', variant: 'outlined', onClick: openFilters });
+const bar = document.createElement('div');
+bar.style.cssText = 'display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px';
+bar.append(button, chips);
+const wrap = document.createElement('div');
+wrap.style.width = '100%';
+wrap.append(bar, table);
+return wrap;
+}
+    },
+    {
+      label: "Upload files with progress",
+      expected: "pick or drop files; Upload sends them with progress per file, and the modal cannot be dismissed until it finishes",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst summary = document.createElement('p');\nsummary.textContent = 'No files uploaded yet.';\n\n// A pretend server: reports progress, takes longer for bigger files.\nconst send = async (file, { signal, onProgress }) => {\n  for (let p = 0.2; p <= 1; p += 0.2) {\n    if (signal.aborted) throw new Error('aborted');\n    await new Promise((r) => setTimeout(r, 80 + Math.min(200, file.size / 5000)));\n    onProgress(p);\n  }\n  return { name: file.name };\n};\n\nconst openUpload = async () => {\n  let modal;\n  const uploadButton = () => modal.footerElement.querySelector('.slice-modal__action:last-child');\n\n  // The list, the progress bars and cancel come with FileUpload.\n  const zone = await slice.build('FileUpload', {\n    multiple: true,\n    maxFiles: 10,\n    maxSize: '20 MB',\n    upload: send,\n    autoUpload: false,\n    onChange: (files) => { uploadButton().disabled = files.length === 0; }\n  });\n\n  modal = await slice.build('Modal', {\n    title: 'Upload files',\n    icon: 'upload',\n    content: zone,\n    mobileLayout: 'sheet',\n    destroyOnClose: true,\n    actions: [\n      { value: 'Cancel', variant: 'ghost' },\n      {\n        value: 'Upload',\n        disabled: true,\n        close: 'done',\n        onClick: async () => {\n          // While uploading nothing may close it: no ✕, no Escape, no backdrop.\n          modal.dismissable = false;\n          modal.footerElement.querySelectorAll('slice-button').forEach((b) => { b.disabled = true; });\n          const items = await zone.uploadAll();\n          modal.dismissable = true;\n          if (items.some((i) => i.status === 'error')) {\n            modal.footerElement.querySelectorAll('slice-button').forEach((b) => { b.disabled = false; });\n            return false;   // stay open, so the failed ones can be retried\n          }\n        }\n      }\n    ]\n  });\n  document.body.appendChild(modal);\n  const { returnValue } = await modal.show();\n  if (returnValue === 'done') {\n    summary.textContent = `Uploaded ${zone.results.length} file${zone.results.length === 1 ? '' : 's'}.`;\n    toasts.show(summary.textContent, { type: 'success' });\n  }\n};\n\nconst btn = await slice.build('Button', { value: 'Upload files', icon: 'upload', onClick: openUpload });\nconst box = document.createElement('div');\nbox.append(btn, summary);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const summary = document.createElement('p');
+summary.textContent = 'No files uploaded yet.';
+
+// A pretend server: reports progress, takes longer for bigger files.
+const send = async (file, { signal, onProgress }) => {
+  for (let p = 0.2; p <= 1; p += 0.2) {
+    if (signal.aborted) throw new Error('aborted');
+    await new Promise((r) => setTimeout(r, 80 + Math.min(200, file.size / 5000)));
+    onProgress(p);
+  }
+  return { name: file.name };
+};
+
+const openUpload = async () => {
+  let modal;
+  const uploadButton = () => modal.footerElement.querySelector('.slice-modal__action:last-child');
+
+  // The list, the progress bars and cancel come with FileUpload.
+  const zone = await slice.build('FileUpload', {
+    multiple: true,
+    maxFiles: 10,
+    maxSize: '20 MB',
+    upload: send,
+    autoUpload: false,
+    onChange: (files) => { uploadButton().disabled = files.length === 0; }
+  });
+
+  modal = await slice.build('Modal', {
+    title: 'Upload files',
+    icon: 'upload',
+    content: zone,
+    mobileLayout: 'sheet',
+    destroyOnClose: true,
+    actions: [
+      { value: 'Cancel', variant: 'ghost' },
+      {
+        value: 'Upload',
+        disabled: true,
+        close: 'done',
+        onClick: async () => {
+          // While uploading nothing may close it: no ✕, no Escape, no backdrop.
+          modal.dismissable = false;
+          modal.footerElement.querySelectorAll('slice-button').forEach((b) => { b.disabled = true; });
+          const items = await zone.uploadAll();
+          modal.dismissable = true;
+          if (items.some((i) => i.status === 'error')) {
+            modal.footerElement.querySelectorAll('slice-button').forEach((b) => { b.disabled = false; });
+            return false;   // stay open, so the failed ones can be retried
+          }
+        }
+      }
+    ]
+  });
+  document.body.appendChild(modal);
+  const { returnValue } = await modal.show();
+  if (returnValue === 'done') {
+    summary.textContent = `Uploaded ${zone.results.length} file${zone.results.length === 1 ? '' : 's'}.`;
+    toasts.show(summary.textContent, { type: 'success' });
+  }
+};
+
+const btn = await slice.build('Button', { value: 'Upload files', icon: 'upload', onClick: openUpload });
+const box = document.createElement('div');
+box.append(btn, summary);
+return box;
+}
+    },
+    {
+      label: "Account settings with Tabs",
+      expected: "a large modal with Profile, Notifications and Danger zone tabs (fullscreen on phones); Delete account opens a second modal on top",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\n\nconst open = async () => {\n  const profile = await slice.build('Form', {\n    variant: 'plain',\n    columns: 2,\n    submitText: 'Save profile',\n    schema: [\n      { kind: 'field', name: 'first', label: 'First name', component: 'Input', value: 'Ana' },\n      { kind: 'field', name: 'last', label: 'Last name', component: 'Input', value: 'López' },\n      { kind: 'field', name: 'bio', label: 'Bio', component: 'Textarea', full: true, value: 'Designer at Northwind.', props: { rows: 3 } }\n    ],\n    onSubmit: () => toasts.show('Profile saved', { type: 'success' })\n  });\n\n  const notifications = document.createElement('div');\n  notifications.style.cssText = 'display:flex;flex-direction:column;gap:12px;padding-top:4px';\n  for (const [label, checked] of [['Comments on my work', true], ['Mentions', true], ['Weekly digest', false], ['Product news', false]]) {\n    notifications.appendChild(await slice.build('Switch', {\n      label, checked, labelPlacement: 'left',\n      onChange: (on) => toasts.show(`${label}: ${on ? 'on' : 'off'}`, { type: 'info' })\n    }));\n  }\n\n  const danger = document.createElement('div');\n  danger.style.cssText = 'display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding-top:4px';\n  const warning = document.createElement('p');\n  warning.style.margin = '0';\n  warning.textContent = 'Deleting your account removes your projects, comments and files for good.';\n  const deleteBtn = await slice.build('Button', {\n    value: 'Delete account',\n    variant: 'danger',\n    onClick: async () => {\n      const confirm = await slice.build('Modal', {\n        title: 'Delete your account?',\n        description: 'You will be signed out everywhere.',\n        tone: 'danger',\n        size: 'sm',\n        destroyOnClose: true,\n        actions: [{ value: 'Keep my account', variant: 'ghost', autofocus: true }, { value: 'Delete', variant: 'danger', close: 'delete' }]\n      });\n      document.body.appendChild(confirm);\n      const { returnValue } = await confirm.show();\n      if (returnValue === 'delete') {\n        settings.close();\n        toasts.show('Account scheduled for deletion', { type: 'warning' });\n      }\n    }\n  });\n  danger.append(warning, deleteBtn);\n\n  const tabs = await slice.build('Tabs', {\n    items: [\n      { id: 'profile', label: 'Profile', panel: profile },\n      { id: 'notifications', label: 'Notifications', panel: notifications },\n      { id: 'danger', label: 'Danger zone', panel: danger }\n    ],\n    activeTab: 'profile'\n  });\n\n  const settings = await slice.build('Modal', {\n    title: 'Settings',\n    icon: 'cog',\n    size: 'lg',\n    mobileLayout: 'fullscreen',\n    content: tabs,\n    destroyOnClose: true,\n    actions: [{ value: 'Done' }]\n  });\n  document.body.appendChild(settings);\n  settings.open = true;\n};\n\nreturn await slice.build('Button', { value: 'Open settings', icon: 'cog', variant: 'outlined', onClick: open });",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+
+const open = async () => {
+  const profile = await slice.build('Form', {
+    variant: 'plain',
+    columns: 2,
+    submitText: 'Save profile',
+    schema: [
+      { kind: 'field', name: 'first', label: 'First name', component: 'Input', value: 'Ana' },
+      { kind: 'field', name: 'last', label: 'Last name', component: 'Input', value: 'López' },
+      { kind: 'field', name: 'bio', label: 'Bio', component: 'Textarea', full: true, value: 'Designer at Northwind.', props: { rows: 3 } }
+    ],
+    onSubmit: () => toasts.show('Profile saved', { type: 'success' })
+  });
+
+  const notifications = document.createElement('div');
+  notifications.style.cssText = 'display:flex;flex-direction:column;gap:12px;padding-top:4px';
+  for (const [label, checked] of [['Comments on my work', true], ['Mentions', true], ['Weekly digest', false], ['Product news', false]]) {
+    notifications.appendChild(await slice.build('Switch', {
+      label, checked, labelPlacement: 'left',
+      onChange: (on) => toasts.show(`${label}: ${on ? 'on' : 'off'}`, { type: 'info' })
+    }));
+  }
+
+  const danger = document.createElement('div');
+  danger.style.cssText = 'display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding-top:4px';
+  const warning = document.createElement('p');
+  warning.style.margin = '0';
+  warning.textContent = 'Deleting your account removes your projects, comments and files for good.';
+  const deleteBtn = await slice.build('Button', {
+    value: 'Delete account',
+    variant: 'danger',
+    onClick: async () => {
+      const confirm = await slice.build('Modal', {
+        title: 'Delete your account?',
+        description: 'You will be signed out everywhere.',
+        tone: 'danger',
+        size: 'sm',
+        destroyOnClose: true,
+        actions: [{ value: 'Keep my account', variant: 'ghost', autofocus: true }, { value: 'Delete', variant: 'danger', close: 'delete' }]
+      });
+      document.body.appendChild(confirm);
+      const { returnValue } = await confirm.show();
+      if (returnValue === 'delete') {
+        settings.close();
+        toasts.show('Account scheduled for deletion', { type: 'warning' });
+      }
+    }
+  });
+  danger.append(warning, deleteBtn);
+
+  const tabs = await slice.build('Tabs', {
+    items: [
+      { id: 'profile', label: 'Profile', panel: profile },
+      { id: 'notifications', label: 'Notifications', panel: notifications },
+      { id: 'danger', label: 'Danger zone', panel: danger }
+    ],
+    activeTab: 'profile'
+  });
+
+  const settings = await slice.build('Modal', {
+    title: 'Settings',
+    icon: 'cog',
+    size: 'lg',
+    mobileLayout: 'fullscreen',
+    content: tabs,
+    destroyOnClose: true,
+    actions: [{ value: 'Done' }]
+  });
+  document.body.appendChild(settings);
+  settings.open = true;
+};
+
+return await slice.build('Button', { value: 'Open settings', icon: 'cog', variant: 'outlined', onClick: open });
+}
+    },
+    {
+      label: "Command palette",
+      expected: "a search box near the top; type to filter, ↑ ↓ to move, Enter or a click to run",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst commands = [\n  { label: 'New project', icon: 'plus' },\n  { label: 'Invite people', icon: 'user-add' },\n  { label: 'Search files', icon: 'search' },\n  { label: 'Notifications', icon: 'bell' },\n  { label: 'Open settings', icon: 'cog' },\n  { label: 'Upload files', icon: 'upload' },\n  { label: 'Go home', icon: 'home' }\n];\n\nconst open = async () => {\n  const input = document.createElement('input');\n  input.placeholder = 'Type a command…';\n  input.setAttribute('aria-label', 'Command');\n  input.style.cssText = 'width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:10px;background:transparent;color:inherit;outline-color:var(--primary-color)';\n  const list = document.createElement('ul');\n  list.setAttribute('role', 'listbox');\n  list.style.cssText = 'list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:2px';\n\n  // Build every row (and its Icon) once; filtering only hides rows.\n  const rows = [];\n  for (const command of commands) {\n    const li = document.createElement('li');\n    li.setAttribute('role', 'option');\n    li.style.cssText = 'display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer';\n    li.appendChild(await slice.build('Icon', { name: command.icon, size: 'small' }));\n    li.append(command.label);\n    li.addEventListener('click', () => run(command));\n    li.addEventListener('pointermove', () => { active = visible().indexOf(li); paint(); });\n    list.appendChild(li);\n    rows.push({ li, command });\n  }\n  let active = 0;\n  const visible = () => rows.filter((r) => r.li.style.display !== 'none').map((r) => r.li);\n  const paint = () => rows.forEach(({ li }) => { li.style.background = ''; li.removeAttribute('aria-selected'); }) || visible().forEach((li, i) => {\n    li.style.background = i === active ? 'color-mix(in srgb, var(--primary-color) 14%, transparent)' : '';\n    li.setAttribute('aria-selected', String(i === active));\n  });\n  input.addEventListener('input', () => {\n    const q = input.value.toLowerCase();\n    for (const r of rows) r.li.style.display = r.command.label.toLowerCase().includes(q) ? 'flex' : 'none';\n    active = 0;\n    paint();\n  });\n  input.addEventListener('keydown', (event) => {\n    const shown = visible();\n    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n      event.preventDefault();\n      active = (active + (event.key === 'ArrowDown' ? 1 : -1) + shown.length) % Math.max(1, shown.length);\n      paint();\n    } else if (event.key === 'Enter' && shown[active]) {\n      run(rows.find((r) => r.li === shown[active]).command);\n    }\n  });\n  paint();\n\n  const modal = await slice.build('Modal', {\n    ariaLabel: 'Command palette',\n    layout: 'top',\n    accent: false,\n    content: [input, list],\n    initialFocus: 'input',\n    destroyOnClose: true   // destroys the Icons too\n  });\n  const run = (command) => {\n    modal.close(command.label);\n    toasts.show(`Ran “${command.label}”`, { type: 'info' });\n  };\n  document.body.appendChild(modal);\n  modal.open = true;\n};\n\nreturn await slice.build('Button', { value: 'Search commands', icon: 'search', variant: 'soft', onClick: open });",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const commands = [
+  { label: 'New project', icon: 'plus' },
+  { label: 'Invite people', icon: 'user-add' },
+  { label: 'Search files', icon: 'search' },
+  { label: 'Notifications', icon: 'bell' },
+  { label: 'Open settings', icon: 'cog' },
+  { label: 'Upload files', icon: 'upload' },
+  { label: 'Go home', icon: 'home' }
+];
+
+const open = async () => {
+  const input = document.createElement('input');
+  input.placeholder = 'Type a command…';
+  input.setAttribute('aria-label', 'Command');
+  input.style.cssText = 'width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:10px;background:transparent;color:inherit;outline-color:var(--primary-color)';
+  const list = document.createElement('ul');
+  list.setAttribute('role', 'listbox');
+  list.style.cssText = 'list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:2px';
+
+  // Build every row (and its Icon) once; filtering only hides rows.
+  const rows = [];
+  for (const command of commands) {
+    const li = document.createElement('li');
+    li.setAttribute('role', 'option');
+    li.style.cssText = 'display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer';
+    li.appendChild(await slice.build('Icon', { name: command.icon, size: 'small' }));
+    li.append(command.label);
+    li.addEventListener('click', () => run(command));
+    li.addEventListener('pointermove', () => { active = visible().indexOf(li); paint(); });
+    list.appendChild(li);
+    rows.push({ li, command });
+  }
+  let active = 0;
+  const visible = () => rows.filter((r) => r.li.style.display !== 'none').map((r) => r.li);
+  const paint = () => rows.forEach(({ li }) => { li.style.background = ''; li.removeAttribute('aria-selected'); }) || visible().forEach((li, i) => {
+    li.style.background = i === active ? 'color-mix(in srgb, var(--primary-color) 14%, transparent)' : '';
+    li.setAttribute('aria-selected', String(i === active));
+  });
+  input.addEventListener('input', () => {
+    const q = input.value.toLowerCase();
+    for (const r of rows) r.li.style.display = r.command.label.toLowerCase().includes(q) ? 'flex' : 'none';
+    active = 0;
+    paint();
+  });
+  input.addEventListener('keydown', (event) => {
+    const shown = visible();
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      active = (active + (event.key === 'ArrowDown' ? 1 : -1) + shown.length) % Math.max(1, shown.length);
+      paint();
+    } else if (event.key === 'Enter' && shown[active]) {
+      run(rows.find((r) => r.li === shown[active]).command);
+    }
+  });
+  paint();
+
+  const modal = await slice.build('Modal', {
+    ariaLabel: 'Command palette',
+    layout: 'top',
+    accent: false,
+    content: [input, list],
+    initialFocus: 'input',
+    destroyOnClose: true   // destroys the Icons too
+  });
+  const run = (command) => {
+    modal.close(command.label);
+    toasts.show(`Ran “${command.label}”`, { type: 'info' });
+  };
+  document.body.appendChild(modal);
+  modal.open = true;
+};
+
+return await slice.build('Button', { value: 'Search commands', icon: 'search', variant: 'soft', onClick: open });
+}
+    },
+    {
+      label: "Live log viewer",
+      expected: "a draggable, resizable window streaming log lines; Follow keeps the newest line in view; closing it stops the stream",
+      kind: "script",
+      content: "const open = async () => {\n  const pre = document.createElement('pre');\n  pre.style.cssText = 'margin:0;font-size:12.5px;line-height:1.55;white-space:pre-wrap';\n  const follow = await slice.build('Switch', { label: 'Follow', checked: true, labelPlacement: 'left' });\n  let count = 0;\n  const levels = ['INFO ', 'INFO ', 'INFO ', 'WARN ', 'DEBUG'];\n  const timer = setInterval(() => {\n    count += 1;\n    const time = new Date().toLocaleTimeString();\n    pre.append(`[${time}] ${levels[count % levels.length]} request ${1000 + count} served in ${(count * 13) % 240}ms\\n`);\n    if (follow.checked) modal.bodyElement.scrollTop = modal.bodyElement.scrollHeight;\n  }, 400);\n\n  const modal = await slice.build('Modal', {\n    title: 'api-gateway · logs',\n    description: 'Streaming from production',\n    size: 'lg',\n    draggable: true,\n    resizable: true,\n    content: pre,\n    destroyOnClose: true,\n    // A modal that starts something stops it when it closes.\n    onClose: () => clearInterval(timer),\n    actionsAlign: 'between',\n    actions: [\n      follow,\n      { value: 'Clear', variant: 'outlined', onClick: () => { pre.textContent = ''; } }\n    ]\n  });\n  document.body.appendChild(modal);\n  modal.open = true;\n};\n\nreturn await slice.build('Button', { value: 'View logs', icon: 'file-lines', onClick: open });",
+      run: async function (component, slice, document, mount) {
+const open = async () => {
+  const pre = document.createElement('pre');
+  pre.style.cssText = 'margin:0;font-size:12.5px;line-height:1.55;white-space:pre-wrap';
+  const follow = await slice.build('Switch', { label: 'Follow', checked: true, labelPlacement: 'left' });
+  let count = 0;
+  const levels = ['INFO ', 'INFO ', 'INFO ', 'WARN ', 'DEBUG'];
+  const timer = setInterval(() => {
+    count += 1;
+    const time = new Date().toLocaleTimeString();
+    pre.append(`[${time}] ${levels[count % levels.length]} request ${1000 + count} served in ${(count * 13) % 240}ms\n`);
+    if (follow.checked) modal.bodyElement.scrollTop = modal.bodyElement.scrollHeight;
+  }, 400);
+
+  const modal = await slice.build('Modal', {
+    title: 'api-gateway · logs',
+    description: 'Streaming from production',
+    size: 'lg',
+    draggable: true,
+    resizable: true,
+    content: pre,
+    destroyOnClose: true,
+    // A modal that starts something stops it when it closes.
+    onClose: () => clearInterval(timer),
+    actionsAlign: 'between',
+    actions: [
+      follow,
+      { value: 'Clear', variant: 'outlined', onClick: () => { pre.textContent = ''; } }
+    ]
+  });
+  document.body.appendChild(modal);
+  modal.open = true;
+};
+
+return await slice.build('Button', { value: 'View logs', icon: 'file-lines', onClick: open });
+}
+    }
+  ];
   }
 
   async init() {
@@ -180,8 +719,6 @@ export default class ModalDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -273,7 +810,10 @@ export default class ModalDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -299,8 +839,8 @@ export default class ModalDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

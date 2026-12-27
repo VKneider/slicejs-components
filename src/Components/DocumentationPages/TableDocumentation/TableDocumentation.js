@@ -5,7 +5,551 @@ export default class TableDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Stock you edit like a spreadsheet","expected":"a stock table with Product, Category (a list), Stock, Price and Active (a checkbox); click a cell and use the arrows; type to replace a value, Enter saves and goes down, Tab goes on; a price over 1,000 is refused by the pretend server and the cell turns red; the line below shows the stock value, updated after each save; New product adds a row at the top, Delete selected removes the checked rows with Undo","kind":"script","content":"const products = [\n  { id: 1, name: 'Cat6 cable 3 m', category: 'cables', stock: 120, price: 4.5, active: true },\n  { id: 2, name: 'USB-C hub', category: 'adapters', stock: 34, price: 39, active: true },\n  { id: 3, name: '24-port switch', category: 'network', stock: 6, price: 389, active: true },\n  { id: 4, name: 'HDMI cable 2 m', category: 'cables', stock: 0, price: 7.9, active: false },\n  { id: 5, name: 'Rack shelf 1U', category: 'racks', stock: 12, price: 54, active: true }\n];\nif (!slice.context.has('docsStock')) slice.context.create('docsStock', { items: products });\nconst money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });\n\nconst summary = document.createElement('p');\nsummary.style.cssText = 'margin:0;font-variant-numeric:tabular-nums;opacity:.8';\nconst paint = (items) => {\n  const value = items.reduce((sum, p) => sum + p.stock * p.price, 0);\n  summary.textContent = `${items.length} products · stock value ${money.format(value)}`;\n};\npaint(slice.context.getState('docsStock').items);\n\nconst stock = await slice.build('Table', {\n  context: 'docsStock',\n  rowKey: 'id',\n  selection: 'multiple',\n  sortable: true,\n  columns: [\n    { key: 'name', label: 'Product', edit: { required: true } },\n    { key: 'category', label: 'Category', edit: { options: [\n      { value: 'cables', label: 'Cables' }, { value: 'adapters', label: 'Adapters' },\n      { value: 'network', label: 'Network' }, { value: 'racks', label: 'Racks' }\n    ] } },\n    { key: 'stock', label: 'Stock', edit: { min: 0, step: 1 } },\n    { key: 'price', label: 'Price', edit: { min: 0, step: 0.01 } },\n    { key: 'active', label: 'Active', edit: true }\n  ],\n  // A pretend server: a short wait, and no price over 1,000.\n  commit: async ({ key, value }) => {\n    await new Promise((r) => setTimeout(r, 300));\n    if (key === 'price' && value > 1000) throw new Error('Prices over 1,000 need approval.');\n  },\n  onCellChange: () => paint(slice.context.getState('docsStock').items)\n});\n\nlet next = 100;\nconst add = await slice.build('Button', {\n  value: 'New product', icon: 'plus', variant: 'filled', size: 'sm',\n  onClick: async () => {\n    await stock.addRow({ id: next++, name: 'New product', category: 'cables', stock: 0, price: 0, active: false });\n    stock.editCell(next - 1, 'name');\n  }\n});\nconst remove = await slice.build('Button', {\n  value: 'Delete selected', icon: 'trash-bin', variant: 'outlined', size: 'sm',\n  onClick: () => {\n    const keys = stock.getSelectedRows().map((p) => p.id);\n    if (keys.length) stock.removeRow(keys, { undo: true });\n  }\n});\nslice.context.watch('docsStock', stock, (items) => paint(items), (state) => state.items);\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';\nbar.append(add, remove);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%';\nbox.append(bar, stock, summary);\nreturn box;"},{"label":"Orders from a server with load","expected":"orders loaded from a pretend server ten at a time, with the loading overlay each time; sorting, searching and changing the page ask the server again; the 'Fail next request' button makes the next load fail and shows Try again","kind":"script","content":"const statuses = ['Paid', 'Pending', 'Shipped', 'Refunded'];\nconst all = Array.from({ length: 64 }, (_, i) => ({\n  id: 1000 + i,\n  customer: ['Ana López', 'Lucas Molina', 'María Ruiz', 'Andrés Bello', 'Sofía Rey'][i % 5],\n  status: statuses[i % 4],\n  total: Math.round((20 + ((i * 37) % 900)) * 100) / 100\n}));\nlet failNext = false;\n\nconst orders = await slice.build('Table', {\n  rowKey: 'id',\n  searchable: true,\n  sortable: true,\n  pagination: { pageSize: 10 },\n  columns: [\n    { key: 'id', label: 'Order' },\n    { key: 'customer', label: 'Customer' },\n    { key: 'status', label: 'Status' },\n    { key: 'total', label: 'Total' }\n  ],\n  load: async ({ page, pageSize, search, sort, signal }) => {\n    await new Promise((r) => setTimeout(r, 500));\n    if (signal.aborted) return [];\n    if (failNext) { failNext = false; throw new Error('Server unavailable'); }\n    const q = search.toLowerCase();\n    let list = all.filter((o) => !q || `${o.id} ${o.customer} ${o.status}`.toLowerCase().includes(q));\n    if (sort) list = [...list].sort((a, b) => (a[sort.key] > b[sort.key] ? 1 : -1) * (sort.direction === 'asc' ? 1 : -1));\n    return { items: list.slice((page - 1) * pageSize, page * pageSize), total: list.length };\n  }\n});\nconst fail = await slice.build('Button', {\n  value: 'Fail next request', variant: 'outlined', size: 'sm',\n  onClick: () => { failNext = true; orders.reload(); }\n});\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%';\nbox.append(fail, orders);\nreturn box;"},{"label":"Table with data","expected":"renders table with headers and three rows","kind":"script","content":"const table = await slice.build('Table', {\n  headers: ['Feature', 'Version', 'Release'],\n  rows: [\n    ['Card component', '1.0.0', '2026-01-15'],\n    ['Route sync', '1.0.1', '2026-02-01'],\n    ['Tabs component', '1.1.0', '2026-03-10']\n  ]\n});\n\nreturn table;"},{"label":"Rich cells (DOM nodes + trusted HTML)","expected":"cells hold real components and opt-in HTML; plain strings stay escaped","kind":"script","content":"const viewBtn = await slice.build('Button', { value: 'View' });\nconst installBtn = await slice.build('Button', { value: 'Install' });\n\nconst table = await slice.build('Table', {\n  headers: ['Package', 'Status', 'Action'],\n  rows: [\n    // { html } is an explicit opt-in for TRUSTED markup; plain strings are escaped.\n    ['slice.js',  { html: '<span style=\"color:var(--success-color)\">Published</span>' }, viewBtn],\n    ['slice-cli', { html: '<span style=\"color:var(--primary-color)\">Beta</span>' }, installBtn]\n  ]\n});\n\nreturn table;"},{"label":"Sortable + paginated","expected":"sortable columns, 5 rows per page, with a pager","kind":"script","content":"const people = Array.from({ length: 23 }, (_, i) => ({\n  name: 'Person ' + String(i + 1).padStart(2, '0'),\n  age: 20 + ((i * 7) % 40)\n}));\n\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Name', sortable: true },\n    { key: 'age',  label: 'Age',  sortable: true, align: 'right' }\n  ],\n  rows: people,\n  pagination: { pageSize: 5 },\n  defaultSort: { key: 'name', direction: 'asc' }\n});\n\nreturn table;"},{"label":"Header variants","expected":"three tables; solid reproduces the legacy look","kind":"script","content":"const solid = await slice.build('Table', {\n  headers: ['Name', 'Role'],\n  rows: [['Ada', 'Engineer'], ['Linus', 'Maintainer']],\n  headerVariant: 'solid'\n});\n\nconst plain = await slice.build('Table', {\n  headers: ['Name', 'Role'],\n  rows: [['Ada', 'Engineer'], ['Linus', 'Maintainer']],\n  headerVariant: 'none'\n});\n\nconst wrapper = document.createElement('div');\nwrapper.append(solid, plain);\nreturn wrapper;"},{"label":"Numbers align themselves","expected":"the Score column is right-aligned with tabular digits","kind":"script","content":"const table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Player' },\n    { key: 'score', label: 'Score' }\n  ],\n  rows: [\n    { name: 'Ada', score: 1280 },\n    { name: 'Linus', score: 9953 },\n    { name: 'Grace', score: 340 }\n  ]\n});\n\nreturn table;"},{"label":"Search + filters + chips + export","expected":"a toolbar with search, Filters and Export; the panel edits each column by type","kind":"script","content":"const rows = [\n  { id: 1, name: 'José Pérez', city: 'Maracaibo', age: 34, active: true, joined: '2024-03-10', role: 'admin' },\n  { id: 2, name: 'Ana López', city: 'Caracas', age: 28, active: false, joined: '2023-11-02', role: 'editor' },\n  { id: 3, name: 'Lucas Molina', city: 'Maracaibo', age: 41, active: true, joined: '2025-01-20', role: 'viewer' },\n  { id: 4, name: 'María Ruiz', city: 'Valencia', age: 52, active: true, joined: '2022-06-15', role: 'editor' },\n  { id: 5, name: 'Pedro Díaz', city: 'Mérida', age: 19, active: false, joined: '2024-12-31', role: 'viewer' },\n  { id: 6, name: 'Carla Soto', city: 'Caracas', age: 37, active: true, joined: '2024-07-01', role: 'admin' }\n];\n\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Name', sortable: true },\n    { key: 'city', label: 'City', filter: 'select' },\n    { key: 'age', label: 'Age', sortable: true },\n    { key: 'active', label: 'Active', render: (row) => (row.active ? 'Yes' : 'No') },\n    { key: 'joined', label: 'Joined', sortable: true },\n    { key: 'role', label: 'Role' }\n  ],\n  rows,\n  rowKey: 'id',\n  searchable: true,\n  filterable: true,\n  exportable: true,\n  exportFilename: 'people',\n  selection: 'multiple',\n  filters: [{ key: 'age', type: 'number', op: 'gte', value: 30 }]\n});\n\nreturn table;"},{"label":"Spanish labels and onFilterChange","expected":"the UI is in Spanish and the line below shows the filter state","kind":"script","content":"const state = document.createElement('pre');\n\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'producto', label: 'Producto' },\n    { key: 'precio', label: 'Precio' },\n    { key: 'stock', label: 'Stock' }\n  ],\n  rows: [\n    { producto: 'Cuaderno', precio: 4.5, stock: true },\n    { producto: 'Agenda 2027', precio: 12, stock: true },\n    { producto: 'Stickers', precio: 2, stock: false },\n    { producto: 'Libreta kraft', precio: 6, stock: true }\n  ],\n  searchable: true,\n  filterable: true,\n  labels: {\n    searchPlaceholder: 'Buscar…',\n    searchLabel: 'Buscar en la tabla',\n    filters: 'Filtros',\n    clearAll: 'Limpiar todo',\n    clearFilters: 'Limpiar filtros',\n    showing: '{shown} de {total} filas',\n    noResults: 'Ninguna fila coincide con los filtros.',\n    searchChip: 'Búsqueda',\n    removeFilter: 'Quitar filtro',\n    any: 'Cualquiera', yes: 'Sí', no: 'No', from: 'Desde', to: 'Hasta', value: 'Valor', operator: 'Condición',\n    operators: { contains: 'contiene', eq: 'igual a', gt: 'mayor que', lt: 'menor que', between: 'entre', is: 'es' }\n  },\n  onFilterChange: (value) => { state.textContent = JSON.stringify(value); }\n});\n\nconst host = document.createElement('div');\nhost.style.width = '100%';\nhost.append(table, state);\nreturn host;"},{"label":"Selection and row clicks","expected":"checkboxes with select-all; clicking a row shows it below","kind":"script","content":"const out = document.createElement('p');\nout.textContent = 'Click a row or select some.';\n\nconst table = await slice.build('Table', {\n  columns: [{ key: 'name', label: 'Name' }, { key: 'role', label: 'Role' }],\n  rows: [\n    { id: 'u1', name: 'Ana', role: 'admin' },\n    { id: 'u2', name: 'Luis', role: 'editor' },\n    { id: 'u3', name: 'María', role: 'viewer' },\n    { id: 'u4', name: 'Pedro', role: 'editor' }\n  ],\n  rowKey: 'id',\n  selection: 'multiple',\n  selected: ['u2'],\n  onSelectionChange: (keys, rows) => { out.textContent = `Selected: ${rows.map((r) => r.name).join(', ') || 'none'}`; },\n  onRowClick: (row) => { out.textContent = `Clicked: ${row.name}`; }\n});\n\nconst host = document.createElement('div');\nhost.style.width = '100%';\nhost.append(table, out);\nreturn host;"},{"label":"20,000 rows, virtual + sticky column","expected":"smooth scrolling through 20,000 rows; the Device column stays pinned","kind":"script","content":"const sites = ['North plant', 'South plant', 'Datacenter'];\nconst rows = Array.from({ length: 20000 }, (_, i) => ({\n  id: i + 1,\n  device: `PLC-${String(i + 1).padStart(5, '0')}`,\n  site: sites[i % 3],\n  temp: 20 + ((i * 13) % 60),\n  load: (i * 7) % 100,\n  online: i % 7 !== 0\n}));\n\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'device', label: 'Device', sticky: true, sortable: true, width: 130 },\n    { key: 'site', label: 'Site', width: 150, filter: 'select' },\n    { key: 'temp', label: 'Temp °C', sortable: true, width: 110 },\n    { key: 'load', label: 'Load %', sortable: true, width: 110 },\n    { key: 'online', label: 'Online', width: 100, render: (row) => (row.online ? 'Yes' : 'No') }\n  ],\n  rows,\n  rowKey: 'id',\n  virtual: true,\n  maxHeight: '420px',\n  rowHeight: 40,\n  searchable: true,\n  filterable: true,\n  selection: 'multiple'\n});\n\nreturn table;"},{"label":"Mobile cards with a sort bar","expected":"on a phone: cards with a title line; above them, Sort by and Select all (on desktop, a normal table)","kind":"script","content":"const table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Name', sortable: true },\n    { key: 'city', label: 'City' },\n    { key: 'age', label: 'Age', sortable: true },\n    { key: 'role', label: 'Role' }\n  ],\n  rows: [\n    { id: 1, name: 'José Pérez', city: 'Maracaibo', age: 34, role: 'admin' },\n    { id: 2, name: 'Ana López', city: 'Caracas', age: 28, role: 'editor' },\n    { id: 3, name: 'Lucas Molina', city: 'Valencia', age: 41, role: 'viewer' }\n  ],\n  rowKey: 'id',\n  selection: 'multiple',\n  mobileLayout: 'cards'\n});\n\nreturn table;"},{"label":"View menu, totals and remembered state","expected":"View menu with density and columns; a Total row; reload the page and the choices are kept","kind":"script","content":"const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Name', sortable: true, hideable: false, aggregate: 'count', aggregateFormat: (n) => `${n} people` },\n    { key: 'city', label: 'City' },\n    { key: 'age', label: 'Age', sortable: true, aggregate: 'avg' },\n    { key: 'salary', label: 'Salary', sortable: true, aggregate: 'sum', aggregateFormat: (v) => money.format(v), render: (row) => money.format(row.salary), filterValue: 'salary' },\n    { key: 'role', label: 'Role', hidden: true }\n  ],\n  rows: [\n    { id: 1, name: 'José Pérez', city: 'Maracaibo', age: 34, salary: 1200, role: 'admin' },\n    { id: 2, name: 'Ana López', city: 'Caracas', age: 28, salary: 950, role: 'editor' },\n    { id: 3, name: 'Lucas Molina', city: 'Valencia', age: 41, salary: 1800, role: 'viewer' },\n    { id: 4, name: 'María Ruiz', city: 'Mérida', age: 52, salary: 2100, role: 'editor' }\n  ],\n  rowKey: 'id',\n  searchable: true,\n  columnToggle: true,\n  densityToggle: true,\n  stateKey: 'docs-table-view'\n});\ntable.style.width = '100%';\nreturn table;"},{"label":"Row detail and a custom row menu","expected":"click a row for the detail modal; the ⋯ menu has Edit, Copy row and a red Delete, disabled for admins","kind":"script","content":"const log = document.createElement('p');\nlog.textContent = 'Pick an action from a ⋯ menu.';\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Name', sortable: true },\n    { key: 'city', label: 'City' },\n    { key: 'role', label: 'Role' },\n    { key: 'email', label: 'Email', hidden: true }\n  ],\n  rows: [\n    { id: 1, name: 'José Pérez', city: 'Maracaibo', role: 'admin', email: 'jose@example.com' },\n    { id: 2, name: 'Ana López', city: 'Caracas', role: 'editor', email: 'ana@example.com' },\n    { id: 3, name: 'Lucas Molina', city: 'Valencia', role: 'viewer', email: 'lucas@example.com' }\n  ],\n  rowKey: 'id',\n  rowDetail: 'modal',\n  rowActions: [\n    { label: 'Edit', icon: '✎', onClick: ({ row }) => { log.textContent = `Edit ${row.name}`; } },\n    'copy',\n    'separator',\n    {\n      label: 'Delete',\n      danger: true,\n      disabled: (row) => row.role === 'admin',\n      onClick: ({ row }) => { log.textContent = `Delete ${row.name}`; }\n    }\n  ]\n});\ntable.style.width = '100%';\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(table, log);\nreturn box;"},{"label":"Your own row menu with onRowMenu","expected":"the ⋯ button opens a popover drawn by the page, not by the table","kind":"script","content":"const table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Name' },\n    { key: 'city', label: 'City' }\n  ],\n  rows: [\n    { id: 1, name: 'José Pérez', city: 'Maracaibo' },\n    { id: 2, name: 'Ana López', city: 'Caracas' }\n  ],\n  rowKey: 'id',\n  onRowMenu: ({ row, anchor, close }) => {\n    const pop = document.createElement('div');\n    pop.style.cssText = 'position:fixed;z-index:1000;padding:12px;border-radius:10px;background:var(--secondary-background-color);box-shadow:0 8px 24px rgb(0 0 0 / .2)';\n    const box = anchor.getBoundingClientRect();\n    pop.style.top = `${box.bottom + 4}px`;\n    pop.style.left = `${Math.max(8, box.right - 200)}px`;\n    pop.style.width = '200px';\n    const title = document.createElement('strong');\n    title.textContent = row.name;\n    const ok = document.createElement('button');\n    ok.textContent = 'Close';\n    ok.style.marginTop = '8px';\n    ok.addEventListener('click', () => close());\n    pop.append(title, document.createElement('br'), ok);\n    document.body.appendChild(pop);\n    ok.focus();\n    return () => pop.remove();\n  }\n});\ntable.style.width = '100%';\nreturn table;"},{"label":"Expand rows with a custom detail","expected":"a chevron opens a custom panel under each row","kind":"script","content":"const table = await slice.build('Table', {\n  columns: [\n    { key: 'order', label: 'Order' },\n    { key: 'customer', label: 'Customer' },\n    { key: 'total', label: 'Total', aggregate: 'sum' }\n  ],\n  rows: [\n    { order: 'A-101', customer: 'José Pérez', total: 120, items: ['Keyboard', 'Mouse'] },\n    { order: 'A-102', customer: 'Ana López', total: 75, items: ['Headphones'] }\n  ],\n  rowKey: 'order',\n  rowDetail: 'expand',\n  renderDetail: (row) => {\n    const list = document.createElement('ul');\n    for (const item of row.items) {\n      const li = document.createElement('li');\n      li.textContent = item;\n      list.appendChild(li);\n    }\n    return list;\n  }\n});\ntable.style.width = '100%';\nreturn table;"}];
+     this.scriptScenarios = [
+    {
+      label: "Stock you edit like a spreadsheet",
+      expected: "a stock table with Product, Category (a list), Stock, Price and Active (a checkbox); click a cell and use the arrows; type to replace a value, Enter saves and goes down, Tab goes on; a price over 1,000 is refused by the pretend server and the cell turns red; the line below shows the stock value, updated after each save; New product adds a row at the top, Delete selected removes the checked rows with Undo",
+      kind: "script",
+      content: "const products = [\n  { id: 1, name: 'Cat6 cable 3 m', category: 'cables', stock: 120, price: 4.5, active: true },\n  { id: 2, name: 'USB-C hub', category: 'adapters', stock: 34, price: 39, active: true },\n  { id: 3, name: '24-port switch', category: 'network', stock: 6, price: 389, active: true },\n  { id: 4, name: 'HDMI cable 2 m', category: 'cables', stock: 0, price: 7.9, active: false },\n  { id: 5, name: 'Rack shelf 1U', category: 'racks', stock: 12, price: 54, active: true }\n];\nif (!slice.context.has('docsStock')) slice.context.create('docsStock', { items: products });\nconst money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });\n\nconst summary = document.createElement('p');\nsummary.style.cssText = 'margin:0;font-variant-numeric:tabular-nums;opacity:.8';\nconst paint = (items) => {\n  const value = items.reduce((sum, p) => sum + p.stock * p.price, 0);\n  summary.textContent = `${items.length} products · stock value ${money.format(value)}`;\n};\npaint(slice.context.getState('docsStock').items);\n\nconst stock = await slice.build('Table', {\n  context: 'docsStock',\n  rowKey: 'id',\n  selection: 'multiple',\n  sortable: true,\n  columns: [\n    { key: 'name', label: 'Product', edit: { required: true } },\n    { key: 'category', label: 'Category', edit: { options: [\n      { value: 'cables', label: 'Cables' }, { value: 'adapters', label: 'Adapters' },\n      { value: 'network', label: 'Network' }, { value: 'racks', label: 'Racks' }\n    ] } },\n    { key: 'stock', label: 'Stock', edit: { min: 0, step: 1 } },\n    { key: 'price', label: 'Price', edit: { min: 0, step: 0.01 } },\n    { key: 'active', label: 'Active', edit: true }\n  ],\n  // A pretend server: a short wait, and no price over 1,000.\n  commit: async ({ key, value }) => {\n    await new Promise((r) => setTimeout(r, 300));\n    if (key === 'price' && value > 1000) throw new Error('Prices over 1,000 need approval.');\n  },\n  onCellChange: () => paint(slice.context.getState('docsStock').items)\n});\n\nlet next = 100;\nconst add = await slice.build('Button', {\n  value: 'New product', icon: 'plus', variant: 'filled', size: 'sm',\n  onClick: async () => {\n    await stock.addRow({ id: next++, name: 'New product', category: 'cables', stock: 0, price: 0, active: false });\n    stock.editCell(next - 1, 'name');\n  }\n});\nconst remove = await slice.build('Button', {\n  value: 'Delete selected', icon: 'trash-bin', variant: 'outlined', size: 'sm',\n  onClick: () => {\n    const keys = stock.getSelectedRows().map((p) => p.id);\n    if (keys.length) stock.removeRow(keys, { undo: true });\n  }\n});\nslice.context.watch('docsStock', stock, (items) => paint(items), (state) => state.items);\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';\nbar.append(add, remove);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%';\nbox.append(bar, stock, summary);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const products = [
+  { id: 1, name: 'Cat6 cable 3 m', category: 'cables', stock: 120, price: 4.5, active: true },
+  { id: 2, name: 'USB-C hub', category: 'adapters', stock: 34, price: 39, active: true },
+  { id: 3, name: '24-port switch', category: 'network', stock: 6, price: 389, active: true },
+  { id: 4, name: 'HDMI cable 2 m', category: 'cables', stock: 0, price: 7.9, active: false },
+  { id: 5, name: 'Rack shelf 1U', category: 'racks', stock: 12, price: 54, active: true }
+];
+if (!slice.context.has('docsStock')) slice.context.create('docsStock', { items: products });
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+const summary = document.createElement('p');
+summary.style.cssText = 'margin:0;font-variant-numeric:tabular-nums;opacity:.8';
+const paint = (items) => {
+  const value = items.reduce((sum, p) => sum + p.stock * p.price, 0);
+  summary.textContent = `${items.length} products · stock value ${money.format(value)}`;
+};
+paint(slice.context.getState('docsStock').items);
+
+const stock = await slice.build('Table', {
+  context: 'docsStock',
+  rowKey: 'id',
+  selection: 'multiple',
+  sortable: true,
+  columns: [
+    { key: 'name', label: 'Product', edit: { required: true } },
+    { key: 'category', label: 'Category', edit: { options: [
+      { value: 'cables', label: 'Cables' }, { value: 'adapters', label: 'Adapters' },
+      { value: 'network', label: 'Network' }, { value: 'racks', label: 'Racks' }
+    ] } },
+    { key: 'stock', label: 'Stock', edit: { min: 0, step: 1 } },
+    { key: 'price', label: 'Price', edit: { min: 0, step: 0.01 } },
+    { key: 'active', label: 'Active', edit: true }
+  ],
+  // A pretend server: a short wait, and no price over 1,000.
+  commit: async ({ key, value }) => {
+    await new Promise((r) => setTimeout(r, 300));
+    if (key === 'price' && value > 1000) throw new Error('Prices over 1,000 need approval.');
+  },
+  onCellChange: () => paint(slice.context.getState('docsStock').items)
+});
+
+let next = 100;
+const add = await slice.build('Button', {
+  value: 'New product', icon: 'plus', variant: 'filled', size: 'sm',
+  onClick: async () => {
+    await stock.addRow({ id: next++, name: 'New product', category: 'cables', stock: 0, price: 0, active: false });
+    stock.editCell(next - 1, 'name');
+  }
+});
+const remove = await slice.build('Button', {
+  value: 'Delete selected', icon: 'trash-bin', variant: 'outlined', size: 'sm',
+  onClick: () => {
+    const keys = stock.getSelectedRows().map((p) => p.id);
+    if (keys.length) stock.removeRow(keys, { undo: true });
+  }
+});
+slice.context.watch('docsStock', stock, (items) => paint(items), (state) => state.items);
+
+const bar = document.createElement('div');
+bar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+bar.append(add, remove);
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:10px;width:100%';
+box.append(bar, stock, summary);
+return box;
+}
+    },
+    {
+      label: "Orders from a server with load",
+      expected: "orders loaded from a pretend server ten at a time, with the loading overlay each time; sorting, searching and changing the page ask the server again; the 'Fail next request' button makes the next load fail and shows Try again",
+      kind: "script",
+      content: "const statuses = ['Paid', 'Pending', 'Shipped', 'Refunded'];\nconst all = Array.from({ length: 64 }, (_, i) => ({\n  id: 1000 + i,\n  customer: ['Ana López', 'Lucas Molina', 'María Ruiz', 'Andrés Bello', 'Sofía Rey'][i % 5],\n  status: statuses[i % 4],\n  total: Math.round((20 + ((i * 37) % 900)) * 100) / 100\n}));\nlet failNext = false;\n\nconst orders = await slice.build('Table', {\n  rowKey: 'id',\n  searchable: true,\n  sortable: true,\n  pagination: { pageSize: 10 },\n  columns: [\n    { key: 'id', label: 'Order' },\n    { key: 'customer', label: 'Customer' },\n    { key: 'status', label: 'Status' },\n    { key: 'total', label: 'Total' }\n  ],\n  load: async ({ page, pageSize, search, sort, signal }) => {\n    await new Promise((r) => setTimeout(r, 500));\n    if (signal.aborted) return [];\n    if (failNext) { failNext = false; throw new Error('Server unavailable'); }\n    const q = search.toLowerCase();\n    let list = all.filter((o) => !q || `${o.id} ${o.customer} ${o.status}`.toLowerCase().includes(q));\n    if (sort) list = [...list].sort((a, b) => (a[sort.key] > b[sort.key] ? 1 : -1) * (sort.direction === 'asc' ? 1 : -1));\n    return { items: list.slice((page - 1) * pageSize, page * pageSize), total: list.length };\n  }\n});\nconst fail = await slice.build('Button', {\n  value: 'Fail next request', variant: 'outlined', size: 'sm',\n  onClick: () => { failNext = true; orders.reload(); }\n});\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%';\nbox.append(fail, orders);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const statuses = ['Paid', 'Pending', 'Shipped', 'Refunded'];
+const all = Array.from({ length: 64 }, (_, i) => ({
+  id: 1000 + i,
+  customer: ['Ana López', 'Lucas Molina', 'María Ruiz', 'Andrés Bello', 'Sofía Rey'][i % 5],
+  status: statuses[i % 4],
+  total: Math.round((20 + ((i * 37) % 900)) * 100) / 100
+}));
+let failNext = false;
+
+const orders = await slice.build('Table', {
+  rowKey: 'id',
+  searchable: true,
+  sortable: true,
+  pagination: { pageSize: 10 },
+  columns: [
+    { key: 'id', label: 'Order' },
+    { key: 'customer', label: 'Customer' },
+    { key: 'status', label: 'Status' },
+    { key: 'total', label: 'Total' }
+  ],
+  load: async ({ page, pageSize, search, sort, signal }) => {
+    await new Promise((r) => setTimeout(r, 500));
+    if (signal.aborted) return [];
+    if (failNext) { failNext = false; throw new Error('Server unavailable'); }
+    const q = search.toLowerCase();
+    let list = all.filter((o) => !q || `${o.id} ${o.customer} ${o.status}`.toLowerCase().includes(q));
+    if (sort) list = [...list].sort((a, b) => (a[sort.key] > b[sort.key] ? 1 : -1) * (sort.direction === 'asc' ? 1 : -1));
+    return { items: list.slice((page - 1) * pageSize, page * pageSize), total: list.length };
+  }
+});
+const fail = await slice.build('Button', {
+  value: 'Fail next request', variant: 'outlined', size: 'sm',
+  onClick: () => { failNext = true; orders.reload(); }
+});
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:10px;width:100%';
+box.append(fail, orders);
+return box;
+}
+    },
+    {
+      label: "Table with data",
+      expected: "renders table with headers and three rows",
+      kind: "script",
+      content: "const table = await slice.build('Table', {\n  headers: ['Feature', 'Version', 'Release'],\n  rows: [\n    ['Card component', '1.0.0', '2026-01-15'],\n    ['Route sync', '1.0.1', '2026-02-01'],\n    ['Tabs component', '1.1.0', '2026-03-10']\n  ]\n});\n\nreturn table;",
+      run: async function (component, slice, document, mount) {
+const table = await slice.build('Table', {
+  headers: ['Feature', 'Version', 'Release'],
+  rows: [
+    ['Card component', '1.0.0', '2026-01-15'],
+    ['Route sync', '1.0.1', '2026-02-01'],
+    ['Tabs component', '1.1.0', '2026-03-10']
+  ]
+});
+
+return table;
+}
+    },
+    {
+      label: "Rich cells (DOM nodes + trusted HTML)",
+      expected: "cells hold real components and opt-in HTML; plain strings stay escaped",
+      kind: "script",
+      content: "const viewBtn = await slice.build('Button', { value: 'View' });\nconst installBtn = await slice.build('Button', { value: 'Install' });\n\nconst table = await slice.build('Table', {\n  headers: ['Package', 'Status', 'Action'],\n  rows: [\n    // { html } is an explicit opt-in for TRUSTED markup; plain strings are escaped.\n    ['slice.js',  { html: '<span style=\"color:var(--success-color)\">Published</span>' }, viewBtn],\n    ['slice-cli', { html: '<span style=\"color:var(--primary-color)\">Beta</span>' }, installBtn]\n  ]\n});\n\nreturn table;",
+      run: async function (component, slice, document, mount) {
+const viewBtn = await slice.build('Button', { value: 'View' });
+const installBtn = await slice.build('Button', { value: 'Install' });
+
+const table = await slice.build('Table', {
+  headers: ['Package', 'Status', 'Action'],
+  rows: [
+    // { html } is an explicit opt-in for TRUSTED markup; plain strings are escaped.
+    ['slice.js',  { html: '<span style="color:var(--success-color)">Published</span>' }, viewBtn],
+    ['slice-cli', { html: '<span style="color:var(--primary-color)">Beta</span>' }, installBtn]
+  ]
+});
+
+return table;
+}
+    },
+    {
+      label: "Sortable + paginated",
+      expected: "sortable columns, 5 rows per page, with a pager",
+      kind: "script",
+      content: "const people = Array.from({ length: 23 }, (_, i) => ({\n  name: 'Person ' + String(i + 1).padStart(2, '0'),\n  age: 20 + ((i * 7) % 40)\n}));\n\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Name', sortable: true },\n    { key: 'age',  label: 'Age',  sortable: true, align: 'right' }\n  ],\n  rows: people,\n  pagination: { pageSize: 5 },\n  defaultSort: { key: 'name', direction: 'asc' }\n});\n\nreturn table;",
+      run: async function (component, slice, document, mount) {
+const people = Array.from({ length: 23 }, (_, i) => ({
+  name: 'Person ' + String(i + 1).padStart(2, '0'),
+  age: 20 + ((i * 7) % 40)
+}));
+
+const table = await slice.build('Table', {
+  columns: [
+    { key: 'name', label: 'Name', sortable: true },
+    { key: 'age',  label: 'Age',  sortable: true, align: 'right' }
+  ],
+  rows: people,
+  pagination: { pageSize: 5 },
+  defaultSort: { key: 'name', direction: 'asc' }
+});
+
+return table;
+}
+    },
+    {
+      label: "Header variants",
+      expected: "three tables; solid reproduces the legacy look",
+      kind: "script",
+      content: "const solid = await slice.build('Table', {\n  headers: ['Name', 'Role'],\n  rows: [['Ada', 'Engineer'], ['Linus', 'Maintainer']],\n  headerVariant: 'solid'\n});\n\nconst plain = await slice.build('Table', {\n  headers: ['Name', 'Role'],\n  rows: [['Ada', 'Engineer'], ['Linus', 'Maintainer']],\n  headerVariant: 'none'\n});\n\nconst wrapper = document.createElement('div');\nwrapper.append(solid, plain);\nreturn wrapper;",
+      run: async function (component, slice, document, mount) {
+const solid = await slice.build('Table', {
+  headers: ['Name', 'Role'],
+  rows: [['Ada', 'Engineer'], ['Linus', 'Maintainer']],
+  headerVariant: 'solid'
+});
+
+const plain = await slice.build('Table', {
+  headers: ['Name', 'Role'],
+  rows: [['Ada', 'Engineer'], ['Linus', 'Maintainer']],
+  headerVariant: 'none'
+});
+
+const wrapper = document.createElement('div');
+wrapper.append(solid, plain);
+return wrapper;
+}
+    },
+    {
+      label: "Numbers align themselves",
+      expected: "the Score column is right-aligned with tabular digits",
+      kind: "script",
+      content: "const table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Player' },\n    { key: 'score', label: 'Score' }\n  ],\n  rows: [\n    { name: 'Ada', score: 1280 },\n    { name: 'Linus', score: 9953 },\n    { name: 'Grace', score: 340 }\n  ]\n});\n\nreturn table;",
+      run: async function (component, slice, document, mount) {
+const table = await slice.build('Table', {
+  columns: [
+    { key: 'name', label: 'Player' },
+    { key: 'score', label: 'Score' }
+  ],
+  rows: [
+    { name: 'Ada', score: 1280 },
+    { name: 'Linus', score: 9953 },
+    { name: 'Grace', score: 340 }
+  ]
+});
+
+return table;
+}
+    },
+    {
+      label: "Search + filters + chips + export",
+      expected: "a toolbar with search, Filters and Export; the panel edits each column by type",
+      kind: "script",
+      content: "const rows = [\n  { id: 1, name: 'José Pérez', city: 'Maracaibo', age: 34, active: true, joined: '2024-03-10', role: 'admin' },\n  { id: 2, name: 'Ana López', city: 'Caracas', age: 28, active: false, joined: '2023-11-02', role: 'editor' },\n  { id: 3, name: 'Lucas Molina', city: 'Maracaibo', age: 41, active: true, joined: '2025-01-20', role: 'viewer' },\n  { id: 4, name: 'María Ruiz', city: 'Valencia', age: 52, active: true, joined: '2022-06-15', role: 'editor' },\n  { id: 5, name: 'Pedro Díaz', city: 'Mérida', age: 19, active: false, joined: '2024-12-31', role: 'viewer' },\n  { id: 6, name: 'Carla Soto', city: 'Caracas', age: 37, active: true, joined: '2024-07-01', role: 'admin' }\n];\n\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Name', sortable: true },\n    { key: 'city', label: 'City', filter: 'select' },\n    { key: 'age', label: 'Age', sortable: true },\n    { key: 'active', label: 'Active', render: (row) => (row.active ? 'Yes' : 'No') },\n    { key: 'joined', label: 'Joined', sortable: true },\n    { key: 'role', label: 'Role' }\n  ],\n  rows,\n  rowKey: 'id',\n  searchable: true,\n  filterable: true,\n  exportable: true,\n  exportFilename: 'people',\n  selection: 'multiple',\n  filters: [{ key: 'age', type: 'number', op: 'gte', value: 30 }]\n});\n\nreturn table;",
+      run: async function (component, slice, document, mount) {
+const rows = [
+  { id: 1, name: 'José Pérez', city: 'Maracaibo', age: 34, active: true, joined: '2024-03-10', role: 'admin' },
+  { id: 2, name: 'Ana López', city: 'Caracas', age: 28, active: false, joined: '2023-11-02', role: 'editor' },
+  { id: 3, name: 'Lucas Molina', city: 'Maracaibo', age: 41, active: true, joined: '2025-01-20', role: 'viewer' },
+  { id: 4, name: 'María Ruiz', city: 'Valencia', age: 52, active: true, joined: '2022-06-15', role: 'editor' },
+  { id: 5, name: 'Pedro Díaz', city: 'Mérida', age: 19, active: false, joined: '2024-12-31', role: 'viewer' },
+  { id: 6, name: 'Carla Soto', city: 'Caracas', age: 37, active: true, joined: '2024-07-01', role: 'admin' }
+];
+
+const table = await slice.build('Table', {
+  columns: [
+    { key: 'name', label: 'Name', sortable: true },
+    { key: 'city', label: 'City', filter: 'select' },
+    { key: 'age', label: 'Age', sortable: true },
+    { key: 'active', label: 'Active', render: (row) => (row.active ? 'Yes' : 'No') },
+    { key: 'joined', label: 'Joined', sortable: true },
+    { key: 'role', label: 'Role' }
+  ],
+  rows,
+  rowKey: 'id',
+  searchable: true,
+  filterable: true,
+  exportable: true,
+  exportFilename: 'people',
+  selection: 'multiple',
+  filters: [{ key: 'age', type: 'number', op: 'gte', value: 30 }]
+});
+
+return table;
+}
+    },
+    {
+      label: "Spanish labels and onFilterChange",
+      expected: "the UI is in Spanish and the line below shows the filter state",
+      kind: "script",
+      content: "const state = document.createElement('pre');\n\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'producto', label: 'Producto' },\n    { key: 'precio', label: 'Precio' },\n    { key: 'stock', label: 'Stock' }\n  ],\n  rows: [\n    { producto: 'Cuaderno', precio: 4.5, stock: true },\n    { producto: 'Agenda 2027', precio: 12, stock: true },\n    { producto: 'Stickers', precio: 2, stock: false },\n    { producto: 'Libreta kraft', precio: 6, stock: true }\n  ],\n  searchable: true,\n  filterable: true,\n  labels: {\n    searchPlaceholder: 'Buscar…',\n    searchLabel: 'Buscar en la tabla',\n    filters: 'Filtros',\n    clearAll: 'Limpiar todo',\n    clearFilters: 'Limpiar filtros',\n    showing: '{shown} de {total} filas',\n    noResults: 'Ninguna fila coincide con los filtros.',\n    searchChip: 'Búsqueda',\n    removeFilter: 'Quitar filtro',\n    any: 'Cualquiera', yes: 'Sí', no: 'No', from: 'Desde', to: 'Hasta', value: 'Valor', operator: 'Condición',\n    operators: { contains: 'contiene', eq: 'igual a', gt: 'mayor que', lt: 'menor que', between: 'entre', is: 'es' }\n  },\n  onFilterChange: (value) => { state.textContent = JSON.stringify(value); }\n});\n\nconst host = document.createElement('div');\nhost.style.width = '100%';\nhost.append(table, state);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const state = document.createElement('pre');
+
+const table = await slice.build('Table', {
+  columns: [
+    { key: 'producto', label: 'Producto' },
+    { key: 'precio', label: 'Precio' },
+    { key: 'stock', label: 'Stock' }
+  ],
+  rows: [
+    { producto: 'Cuaderno', precio: 4.5, stock: true },
+    { producto: 'Agenda 2027', precio: 12, stock: true },
+    { producto: 'Stickers', precio: 2, stock: false },
+    { producto: 'Libreta kraft', precio: 6, stock: true }
+  ],
+  searchable: true,
+  filterable: true,
+  labels: {
+    searchPlaceholder: 'Buscar…',
+    searchLabel: 'Buscar en la tabla',
+    filters: 'Filtros',
+    clearAll: 'Limpiar todo',
+    clearFilters: 'Limpiar filtros',
+    showing: '{shown} de {total} filas',
+    noResults: 'Ninguna fila coincide con los filtros.',
+    searchChip: 'Búsqueda',
+    removeFilter: 'Quitar filtro',
+    any: 'Cualquiera', yes: 'Sí', no: 'No', from: 'Desde', to: 'Hasta', value: 'Valor', operator: 'Condición',
+    operators: { contains: 'contiene', eq: 'igual a', gt: 'mayor que', lt: 'menor que', between: 'entre', is: 'es' }
+  },
+  onFilterChange: (value) => { state.textContent = JSON.stringify(value); }
+});
+
+const host = document.createElement('div');
+host.style.width = '100%';
+host.append(table, state);
+return host;
+}
+    },
+    {
+      label: "Selection and row clicks",
+      expected: "checkboxes with select-all; clicking a row shows it below",
+      kind: "script",
+      content: "const out = document.createElement('p');\nout.textContent = 'Click a row or select some.';\n\nconst table = await slice.build('Table', {\n  columns: [{ key: 'name', label: 'Name' }, { key: 'role', label: 'Role' }],\n  rows: [\n    { id: 'u1', name: 'Ana', role: 'admin' },\n    { id: 'u2', name: 'Luis', role: 'editor' },\n    { id: 'u3', name: 'María', role: 'viewer' },\n    { id: 'u4', name: 'Pedro', role: 'editor' }\n  ],\n  rowKey: 'id',\n  selection: 'multiple',\n  selected: ['u2'],\n  onSelectionChange: (keys, rows) => { out.textContent = `Selected: ${rows.map((r) => r.name).join(', ') || 'none'}`; },\n  onRowClick: (row) => { out.textContent = `Clicked: ${row.name}`; }\n});\n\nconst host = document.createElement('div');\nhost.style.width = '100%';\nhost.append(table, out);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const out = document.createElement('p');
+out.textContent = 'Click a row or select some.';
+
+const table = await slice.build('Table', {
+  columns: [{ key: 'name', label: 'Name' }, { key: 'role', label: 'Role' }],
+  rows: [
+    { id: 'u1', name: 'Ana', role: 'admin' },
+    { id: 'u2', name: 'Luis', role: 'editor' },
+    { id: 'u3', name: 'María', role: 'viewer' },
+    { id: 'u4', name: 'Pedro', role: 'editor' }
+  ],
+  rowKey: 'id',
+  selection: 'multiple',
+  selected: ['u2'],
+  onSelectionChange: (keys, rows) => { out.textContent = `Selected: ${rows.map((r) => r.name).join(', ') || 'none'}`; },
+  onRowClick: (row) => { out.textContent = `Clicked: ${row.name}`; }
+});
+
+const host = document.createElement('div');
+host.style.width = '100%';
+host.append(table, out);
+return host;
+}
+    },
+    {
+      label: "20,000 rows, virtual + sticky column",
+      expected: "smooth scrolling through 20,000 rows; the Device column stays pinned",
+      kind: "script",
+      content: "const sites = ['North plant', 'South plant', 'Datacenter'];\nconst rows = Array.from({ length: 20000 }, (_, i) => ({\n  id: i + 1,\n  device: `PLC-${String(i + 1).padStart(5, '0')}`,\n  site: sites[i % 3],\n  temp: 20 + ((i * 13) % 60),\n  load: (i * 7) % 100,\n  online: i % 7 !== 0\n}));\n\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'device', label: 'Device', sticky: true, sortable: true, width: 130 },\n    { key: 'site', label: 'Site', width: 150, filter: 'select' },\n    { key: 'temp', label: 'Temp °C', sortable: true, width: 110 },\n    { key: 'load', label: 'Load %', sortable: true, width: 110 },\n    { key: 'online', label: 'Online', width: 100, render: (row) => (row.online ? 'Yes' : 'No') }\n  ],\n  rows,\n  rowKey: 'id',\n  virtual: true,\n  maxHeight: '420px',\n  rowHeight: 40,\n  searchable: true,\n  filterable: true,\n  selection: 'multiple'\n});\n\nreturn table;",
+      run: async function (component, slice, document, mount) {
+const sites = ['North plant', 'South plant', 'Datacenter'];
+const rows = Array.from({ length: 20000 }, (_, i) => ({
+  id: i + 1,
+  device: `PLC-${String(i + 1).padStart(5, '0')}`,
+  site: sites[i % 3],
+  temp: 20 + ((i * 13) % 60),
+  load: (i * 7) % 100,
+  online: i % 7 !== 0
+}));
+
+const table = await slice.build('Table', {
+  columns: [
+    { key: 'device', label: 'Device', sticky: true, sortable: true, width: 130 },
+    { key: 'site', label: 'Site', width: 150, filter: 'select' },
+    { key: 'temp', label: 'Temp °C', sortable: true, width: 110 },
+    { key: 'load', label: 'Load %', sortable: true, width: 110 },
+    { key: 'online', label: 'Online', width: 100, render: (row) => (row.online ? 'Yes' : 'No') }
+  ],
+  rows,
+  rowKey: 'id',
+  virtual: true,
+  maxHeight: '420px',
+  rowHeight: 40,
+  searchable: true,
+  filterable: true,
+  selection: 'multiple'
+});
+
+return table;
+}
+    },
+    {
+      label: "Mobile cards with a sort bar",
+      expected: "on a phone: cards with a title line; above them, Sort by and Select all (on desktop, a normal table)",
+      kind: "script",
+      content: "const table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Name', sortable: true },\n    { key: 'city', label: 'City' },\n    { key: 'age', label: 'Age', sortable: true },\n    { key: 'role', label: 'Role' }\n  ],\n  rows: [\n    { id: 1, name: 'José Pérez', city: 'Maracaibo', age: 34, role: 'admin' },\n    { id: 2, name: 'Ana López', city: 'Caracas', age: 28, role: 'editor' },\n    { id: 3, name: 'Lucas Molina', city: 'Valencia', age: 41, role: 'viewer' }\n  ],\n  rowKey: 'id',\n  selection: 'multiple',\n  mobileLayout: 'cards'\n});\n\nreturn table;",
+      run: async function (component, slice, document, mount) {
+const table = await slice.build('Table', {
+  columns: [
+    { key: 'name', label: 'Name', sortable: true },
+    { key: 'city', label: 'City' },
+    { key: 'age', label: 'Age', sortable: true },
+    { key: 'role', label: 'Role' }
+  ],
+  rows: [
+    { id: 1, name: 'José Pérez', city: 'Maracaibo', age: 34, role: 'admin' },
+    { id: 2, name: 'Ana López', city: 'Caracas', age: 28, role: 'editor' },
+    { id: 3, name: 'Lucas Molina', city: 'Valencia', age: 41, role: 'viewer' }
+  ],
+  rowKey: 'id',
+  selection: 'multiple',
+  mobileLayout: 'cards'
+});
+
+return table;
+}
+    },
+    {
+      label: "View menu, totals and remembered state",
+      expected: "View menu with density and columns; a Total row; reload the page and the choices are kept",
+      kind: "script",
+      content: "const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Name', sortable: true, hideable: false, aggregate: 'count', aggregateFormat: (n) => `${n} people` },\n    { key: 'city', label: 'City' },\n    { key: 'age', label: 'Age', sortable: true, aggregate: 'avg' },\n    { key: 'salary', label: 'Salary', sortable: true, aggregate: 'sum', aggregateFormat: (v) => money.format(v), render: (row) => money.format(row.salary), filterValue: 'salary' },\n    { key: 'role', label: 'Role', hidden: true }\n  ],\n  rows: [\n    { id: 1, name: 'José Pérez', city: 'Maracaibo', age: 34, salary: 1200, role: 'admin' },\n    { id: 2, name: 'Ana López', city: 'Caracas', age: 28, salary: 950, role: 'editor' },\n    { id: 3, name: 'Lucas Molina', city: 'Valencia', age: 41, salary: 1800, role: 'viewer' },\n    { id: 4, name: 'María Ruiz', city: 'Mérida', age: 52, salary: 2100, role: 'editor' }\n  ],\n  rowKey: 'id',\n  searchable: true,\n  columnToggle: true,\n  densityToggle: true,\n  stateKey: 'docs-table-view'\n});\ntable.style.width = '100%';\nreturn table;",
+      run: async function (component, slice, document, mount) {
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const table = await slice.build('Table', {
+  columns: [
+    { key: 'name', label: 'Name', sortable: true, hideable: false, aggregate: 'count', aggregateFormat: (n) => `${n} people` },
+    { key: 'city', label: 'City' },
+    { key: 'age', label: 'Age', sortable: true, aggregate: 'avg' },
+    { key: 'salary', label: 'Salary', sortable: true, aggregate: 'sum', aggregateFormat: (v) => money.format(v), render: (row) => money.format(row.salary), filterValue: 'salary' },
+    { key: 'role', label: 'Role', hidden: true }
+  ],
+  rows: [
+    { id: 1, name: 'José Pérez', city: 'Maracaibo', age: 34, salary: 1200, role: 'admin' },
+    { id: 2, name: 'Ana López', city: 'Caracas', age: 28, salary: 950, role: 'editor' },
+    { id: 3, name: 'Lucas Molina', city: 'Valencia', age: 41, salary: 1800, role: 'viewer' },
+    { id: 4, name: 'María Ruiz', city: 'Mérida', age: 52, salary: 2100, role: 'editor' }
+  ],
+  rowKey: 'id',
+  searchable: true,
+  columnToggle: true,
+  densityToggle: true,
+  stateKey: 'docs-table-view'
+});
+table.style.width = '100%';
+return table;
+}
+    },
+    {
+      label: "Row detail and a custom row menu",
+      expected: "click a row for the detail modal; the ⋯ menu has Edit, Copy row and a red Delete, disabled for admins",
+      kind: "script",
+      content: "const log = document.createElement('p');\nlog.textContent = 'Pick an action from a ⋯ menu.';\nconst table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Name', sortable: true },\n    { key: 'city', label: 'City' },\n    { key: 'role', label: 'Role' },\n    { key: 'email', label: 'Email', hidden: true }\n  ],\n  rows: [\n    { id: 1, name: 'José Pérez', city: 'Maracaibo', role: 'admin', email: 'jose@example.com' },\n    { id: 2, name: 'Ana López', city: 'Caracas', role: 'editor', email: 'ana@example.com' },\n    { id: 3, name: 'Lucas Molina', city: 'Valencia', role: 'viewer', email: 'lucas@example.com' }\n  ],\n  rowKey: 'id',\n  rowDetail: 'modal',\n  rowActions: [\n    { label: 'Edit', icon: '✎', onClick: ({ row }) => { log.textContent = `Edit ${row.name}`; } },\n    'copy',\n    'separator',\n    {\n      label: 'Delete',\n      danger: true,\n      disabled: (row) => row.role === 'admin',\n      onClick: ({ row }) => { log.textContent = `Delete ${row.name}`; }\n    }\n  ]\n});\ntable.style.width = '100%';\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(table, log);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const log = document.createElement('p');
+log.textContent = 'Pick an action from a ⋯ menu.';
+const table = await slice.build('Table', {
+  columns: [
+    { key: 'name', label: 'Name', sortable: true },
+    { key: 'city', label: 'City' },
+    { key: 'role', label: 'Role' },
+    { key: 'email', label: 'Email', hidden: true }
+  ],
+  rows: [
+    { id: 1, name: 'José Pérez', city: 'Maracaibo', role: 'admin', email: 'jose@example.com' },
+    { id: 2, name: 'Ana López', city: 'Caracas', role: 'editor', email: 'ana@example.com' },
+    { id: 3, name: 'Lucas Molina', city: 'Valencia', role: 'viewer', email: 'lucas@example.com' }
+  ],
+  rowKey: 'id',
+  rowDetail: 'modal',
+  rowActions: [
+    { label: 'Edit', icon: '✎', onClick: ({ row }) => { log.textContent = `Edit ${row.name}`; } },
+    'copy',
+    'separator',
+    {
+      label: 'Delete',
+      danger: true,
+      disabled: (row) => row.role === 'admin',
+      onClick: ({ row }) => { log.textContent = `Delete ${row.name}`; }
+    }
+  ]
+});
+table.style.width = '100%';
+const box = document.createElement('div');
+box.style.width = '100%';
+box.append(table, log);
+return box;
+}
+    },
+    {
+      label: "Your own row menu with onRowMenu",
+      expected: "the ⋯ button opens a popover drawn by the page, not by the table",
+      kind: "script",
+      content: "const table = await slice.build('Table', {\n  columns: [\n    { key: 'name', label: 'Name' },\n    { key: 'city', label: 'City' }\n  ],\n  rows: [\n    { id: 1, name: 'José Pérez', city: 'Maracaibo' },\n    { id: 2, name: 'Ana López', city: 'Caracas' }\n  ],\n  rowKey: 'id',\n  onRowMenu: ({ row, anchor, close }) => {\n    const pop = document.createElement('div');\n    pop.style.cssText = 'position:fixed;z-index:1000;padding:12px;border-radius:10px;background:var(--secondary-background-color);box-shadow:0 8px 24px rgb(0 0 0 / .2)';\n    const box = anchor.getBoundingClientRect();\n    pop.style.top = `${box.bottom + 4}px`;\n    pop.style.left = `${Math.max(8, box.right - 200)}px`;\n    pop.style.width = '200px';\n    const title = document.createElement('strong');\n    title.textContent = row.name;\n    const ok = document.createElement('button');\n    ok.textContent = 'Close';\n    ok.style.marginTop = '8px';\n    ok.addEventListener('click', () => close());\n    pop.append(title, document.createElement('br'), ok);\n    document.body.appendChild(pop);\n    ok.focus();\n    return () => pop.remove();\n  }\n});\ntable.style.width = '100%';\nreturn table;",
+      run: async function (component, slice, document, mount) {
+const table = await slice.build('Table', {
+  columns: [
+    { key: 'name', label: 'Name' },
+    { key: 'city', label: 'City' }
+  ],
+  rows: [
+    { id: 1, name: 'José Pérez', city: 'Maracaibo' },
+    { id: 2, name: 'Ana López', city: 'Caracas' }
+  ],
+  rowKey: 'id',
+  onRowMenu: ({ row, anchor, close }) => {
+    const pop = document.createElement('div');
+    pop.style.cssText = 'position:fixed;z-index:1000;padding:12px;border-radius:10px;background:var(--secondary-background-color);box-shadow:0 8px 24px rgb(0 0 0 / .2)';
+    const box = anchor.getBoundingClientRect();
+    pop.style.top = `${box.bottom + 4}px`;
+    pop.style.left = `${Math.max(8, box.right - 200)}px`;
+    pop.style.width = '200px';
+    const title = document.createElement('strong');
+    title.textContent = row.name;
+    const ok = document.createElement('button');
+    ok.textContent = 'Close';
+    ok.style.marginTop = '8px';
+    ok.addEventListener('click', () => close());
+    pop.append(title, document.createElement('br'), ok);
+    document.body.appendChild(pop);
+    ok.focus();
+    return () => pop.remove();
+  }
+});
+table.style.width = '100%';
+return table;
+}
+    },
+    {
+      label: "Expand rows with a custom detail",
+      expected: "a chevron opens a custom panel under each row",
+      kind: "script",
+      content: "const table = await slice.build('Table', {\n  columns: [\n    { key: 'order', label: 'Order' },\n    { key: 'customer', label: 'Customer' },\n    { key: 'total', label: 'Total', aggregate: 'sum' }\n  ],\n  rows: [\n    { order: 'A-101', customer: 'José Pérez', total: 120, items: ['Keyboard', 'Mouse'] },\n    { order: 'A-102', customer: 'Ana López', total: 75, items: ['Headphones'] }\n  ],\n  rowKey: 'order',\n  rowDetail: 'expand',\n  renderDetail: (row) => {\n    const list = document.createElement('ul');\n    for (const item of row.items) {\n      const li = document.createElement('li');\n      li.textContent = item;\n      list.appendChild(li);\n    }\n    return list;\n  }\n});\ntable.style.width = '100%';\nreturn table;",
+      run: async function (component, slice, document, mount) {
+const table = await slice.build('Table', {
+  columns: [
+    { key: 'order', label: 'Order' },
+    { key: 'customer', label: 'Customer' },
+    { key: 'total', label: 'Total', aggregate: 'sum' }
+  ],
+  rows: [
+    { order: 'A-101', customer: 'José Pérez', total: 120, items: ['Keyboard', 'Mouse'] },
+    { order: 'A-102', customer: 'Ana López', total: 75, items: ['Headphones'] }
+  ],
+  rowKey: 'order',
+  rowDetail: 'expand',
+  renderDetail: (row) => {
+    const list = document.createElement('ul');
+    for (const item of row.items) {
+      const li = document.createElement('li');
+      li.textContent = item;
+      list.appendChild(li);
+    }
+    return list;
+  }
+});
+table.style.width = '100%';
+return table;
+}
+    }
+  ];
   }
 
   async init() {
@@ -360,8 +904,6 @@ export default class TableDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -453,7 +995,10 @@ export default class TableDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -479,8 +1024,8 @@ export default class TableDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

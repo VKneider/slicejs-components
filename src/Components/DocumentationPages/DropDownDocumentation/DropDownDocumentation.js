@@ -5,7 +5,196 @@ export default class DropDownDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Same-panel nested navigation on desktop","expected":"Each click advances within the panel; Back restores the previous page and opener focus","kind":"script","content":"return await slice.build('DropDown', {\n  label: 'Browse', submenuMode: 'drilldown', placement: 'bottom-start',\n  items: [\n    { label: 'Technology', items: [\n      { label: 'Computers', items: [{ label: 'Laptops', path: '/catalog/laptops' }, { label: 'Desktops', path: '/catalog/desktops' }] },\n      { label: 'Accessories', items: [{ label: 'Keyboards', path: '/catalog/keyboards' }, { label: 'Mice', path: '/catalog/mice' }] },\n    ] },\n    { label: 'Home', items: [{ label: 'Furniture', path: '/catalog/furniture' }] },\n  ],\n});"},{"label":"Nested menu with icons, toggles and a danger zone","expected":"a menu with sections; Settings opens a submenu, which opens another","kind":"script","content":"const result = document.createElement('p');\nresult.textContent = 'Pick something.';\n\nconst menu = await slice.build('DropDown', {\n  label: 'Account',\n  icon: 'user',\n  variant: 'soft',\n  placement: 'bottom-start',\n  onSelect: (item) => { result.textContent = `Picked: ${item.label}`; },\n  items: [\n    { type: 'label', label: 'Signed in as José' },\n    { label: 'Profile', icon: 'user', shortcut: '⌘P' },\n    { label: 'Billing', icon: 'credit-card', description: 'Plans, invoices and payment', badge: 3 },\n    {\n      label: 'Settings', icon: 'cog', items: [\n        { label: 'General' },\n        {\n          label: 'Appearance', items: [\n            { type: 'radio', group: 'theme', label: 'Light', checked: true },\n            { type: 'radio', group: 'theme', label: 'Dark' },\n            'separator',\n            { label: 'Accent colour', items: [{ label: 'Purple' }, { label: 'Orange' }, { label: 'Teal' }] }\n          ]\n        },\n        { label: 'Email notifications', checked: true }\n      ]\n    },\n    'separator',\n    { label: 'Sign out', icon: 'arrow-right-to-bracket' },\n    { label: 'Delete account', icon: 'trash-bin', danger: true }\n  ]\n});\n\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(menu, result);\nreturn box;"},{"label":"Trigger variants and sizes","expected":"five trigger styles, three sizes and an icon-only button","kind":"script","content":"const items = [{ label: 'Edit' }, { label: 'Duplicate' }, 'separator', { label: 'Delete', danger: true }];\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:100%';\nfor (const variant of ['outlined', 'filled', 'soft', 'ghost', 'plain']) {\n  row.appendChild(await slice.build('DropDown', { label: variant, variant, items }));\n}\nfor (const size of ['sm', 'md', 'lg']) {\n  row.appendChild(await slice.build('DropDown', { label: `Size ${size}`, size, items }));\n}\nrow.appendChild(await slice.build('DropDown', { icon: 'dots-vertical', ariaLabel: 'More actions', variant: 'ghost', items }));\nreturn row;"},{"label":"Submenu loaded on demand","expected":"Recent projects shows a loading row, then the list","kind":"script","content":"const menu = await slice.build('DropDown', {\n  label: 'Open',\n  placement: 'bottom-start',\n  items: [\n    { label: 'New project', shortcut: '⌘N' },\n    {\n      label: 'Recent projects',\n      items: async () => {\n        await new Promise((resolve) => setTimeout(resolve, 600));\n        return ['Inventory', 'Website', 'Mobile app'].map((name) => ({ label: name, onClick: () => console.log('open', name) }));\n      }\n    }\n  ]\n});\nreturn menu;"},{"label":"Custom content inside the menu","expected":"a search box filters nothing yet, but you can type in it; Escape closes","kind":"script","content":"const menu = await slice.build('DropDown', {\n  label: 'Jump to',\n  placement: 'bottom-start',\n  items: [\n    {\n      render: ({ close }) => {\n        const input = document.createElement('input');\n        input.type = 'search';\n        input.placeholder = 'Type a page and press Enter';\n        input.style.cssText = 'width:100%;box-sizing:border-box;padding:6px 8px';\n        input.addEventListener('keydown', (event) => {\n          if (event.key === 'Enter') close();\n        });\n        return input;\n      }\n    },\n    'separator',\n    { label: 'Dashboard', path: '/docs' },\n    { label: 'Settings', path: '/docs/input/switch' }\n  ]\n});\nreturn menu;"},{"label":"Action menu (legacy options)","expected":"picking an item runs the action and shows the result","kind":"script","content":"const result = document.createElement('p');\nresult.textContent = 'No action yet';\n\nconst menu = await slice.build('DropDown', {\n  label: 'Export',\n  options: [\n    { text: 'Download JSON', callback: () => { result.textContent = 'Downloaded'; } },\n    { text: 'Print view', callback: () => { result.textContent = 'Print dialog opened'; } },\n    { text: 'Back to docs', path: '/docs' }\n  ]\n});\n\nconst host = document.createElement('div');\nhost.appendChild(menu);\nhost.appendChild(result);\nreturn host;"},{"label":"Navbar with nested menus","expected":"Products opens on hover; Automation and Integrations open submenus","kind":"script","content":"const nav = await slice.build('Navbar', {\n  items: [\n    { text: 'Home', path: '/docs' },\n    {\n      text: 'Products',\n      items: [\n        { label: 'Analytics', icon: 'chart', description: 'Dashboards and reports' },\n        {\n          label: 'Automation', icon: 'rocket', items: [\n            { label: 'Workflows' },\n            { label: 'Integrations', items: [{ label: 'Slack' }, { label: 'GitHub' }, { label: 'Jira' }] }\n          ]\n        },\n        { label: 'Security', icon: 'shield-check' }\n      ]\n    },\n    { text: 'Docs', items: [{ label: 'Guides', path: '/docs' }, { label: 'API', path: '/docs/data/table' }] }\n  ]\n});\nnav.style.width = '100%';\nreturn nav;"}];
+     this.scriptScenarios = [
+    {
+      label: "Same-panel nested navigation on desktop",
+      expected: "Each click advances within the panel; Back restores the previous page and opener focus",
+      kind: "script",
+      content: "return await slice.build('DropDown', {\n  label: 'Browse', submenuMode: 'drilldown', placement: 'bottom-start',\n  items: [\n    { label: 'Technology', items: [\n      { label: 'Computers', items: [{ label: 'Laptops', path: '/catalog/laptops' }, { label: 'Desktops', path: '/catalog/desktops' }] },\n      { label: 'Accessories', items: [{ label: 'Keyboards', path: '/catalog/keyboards' }, { label: 'Mice', path: '/catalog/mice' }] },\n    ] },\n    { label: 'Home', items: [{ label: 'Furniture', path: '/catalog/furniture' }] },\n  ],\n});",
+      run: async function (component, slice, document, mount) {
+return await slice.build('DropDown', {
+  label: 'Browse', submenuMode: 'drilldown', placement: 'bottom-start',
+  items: [
+    { label: 'Technology', items: [
+      { label: 'Computers', items: [{ label: 'Laptops', path: '/catalog/laptops' }, { label: 'Desktops', path: '/catalog/desktops' }] },
+      { label: 'Accessories', items: [{ label: 'Keyboards', path: '/catalog/keyboards' }, { label: 'Mice', path: '/catalog/mice' }] },
+    ] },
+    { label: 'Home', items: [{ label: 'Furniture', path: '/catalog/furniture' }] },
+  ],
+});
+}
+    },
+    {
+      label: "Nested menu with icons, toggles and a danger zone",
+      expected: "a menu with sections; Settings opens a submenu, which opens another",
+      kind: "script",
+      content: "const result = document.createElement('p');\nresult.textContent = 'Pick something.';\n\nconst menu = await slice.build('DropDown', {\n  label: 'Account',\n  icon: 'user',\n  variant: 'soft',\n  placement: 'bottom-start',\n  onSelect: (item) => { result.textContent = `Picked: ${item.label}`; },\n  items: [\n    { type: 'label', label: 'Signed in as José' },\n    { label: 'Profile', icon: 'user', shortcut: '⌘P' },\n    { label: 'Billing', icon: 'credit-card', description: 'Plans, invoices and payment', badge: 3 },\n    {\n      label: 'Settings', icon: 'cog', items: [\n        { label: 'General' },\n        {\n          label: 'Appearance', items: [\n            { type: 'radio', group: 'theme', label: 'Light', checked: true },\n            { type: 'radio', group: 'theme', label: 'Dark' },\n            'separator',\n            { label: 'Accent colour', items: [{ label: 'Purple' }, { label: 'Orange' }, { label: 'Teal' }] }\n          ]\n        },\n        { label: 'Email notifications', checked: true }\n      ]\n    },\n    'separator',\n    { label: 'Sign out', icon: 'arrow-right-to-bracket' },\n    { label: 'Delete account', icon: 'trash-bin', danger: true }\n  ]\n});\n\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(menu, result);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const result = document.createElement('p');
+result.textContent = 'Pick something.';
+
+const menu = await slice.build('DropDown', {
+  label: 'Account',
+  icon: 'user',
+  variant: 'soft',
+  placement: 'bottom-start',
+  onSelect: (item) => { result.textContent = `Picked: ${item.label}`; },
+  items: [
+    { type: 'label', label: 'Signed in as José' },
+    { label: 'Profile', icon: 'user', shortcut: '⌘P' },
+    { label: 'Billing', icon: 'credit-card', description: 'Plans, invoices and payment', badge: 3 },
+    {
+      label: 'Settings', icon: 'cog', items: [
+        { label: 'General' },
+        {
+          label: 'Appearance', items: [
+            { type: 'radio', group: 'theme', label: 'Light', checked: true },
+            { type: 'radio', group: 'theme', label: 'Dark' },
+            'separator',
+            { label: 'Accent colour', items: [{ label: 'Purple' }, { label: 'Orange' }, { label: 'Teal' }] }
+          ]
+        },
+        { label: 'Email notifications', checked: true }
+      ]
+    },
+    'separator',
+    { label: 'Sign out', icon: 'arrow-right-to-bracket' },
+    { label: 'Delete account', icon: 'trash-bin', danger: true }
+  ]
+});
+
+const box = document.createElement('div');
+box.style.width = '100%';
+box.append(menu, result);
+return box;
+}
+    },
+    {
+      label: "Trigger variants and sizes",
+      expected: "five trigger styles, three sizes and an icon-only button",
+      kind: "script",
+      content: "const items = [{ label: 'Edit' }, { label: 'Duplicate' }, 'separator', { label: 'Delete', danger: true }];\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:100%';\nfor (const variant of ['outlined', 'filled', 'soft', 'ghost', 'plain']) {\n  row.appendChild(await slice.build('DropDown', { label: variant, variant, items }));\n}\nfor (const size of ['sm', 'md', 'lg']) {\n  row.appendChild(await slice.build('DropDown', { label: `Size ${size}`, size, items }));\n}\nrow.appendChild(await slice.build('DropDown', { icon: 'dots-vertical', ariaLabel: 'More actions', variant: 'ghost', items }));\nreturn row;",
+      run: async function (component, slice, document, mount) {
+const items = [{ label: 'Edit' }, { label: 'Duplicate' }, 'separator', { label: 'Delete', danger: true }];
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:100%';
+for (const variant of ['outlined', 'filled', 'soft', 'ghost', 'plain']) {
+  row.appendChild(await slice.build('DropDown', { label: variant, variant, items }));
+}
+for (const size of ['sm', 'md', 'lg']) {
+  row.appendChild(await slice.build('DropDown', { label: `Size ${size}`, size, items }));
+}
+row.appendChild(await slice.build('DropDown', { icon: 'dots-vertical', ariaLabel: 'More actions', variant: 'ghost', items }));
+return row;
+}
+    },
+    {
+      label: "Submenu loaded on demand",
+      expected: "Recent projects shows a loading row, then the list",
+      kind: "script",
+      content: "const menu = await slice.build('DropDown', {\n  label: 'Open',\n  placement: 'bottom-start',\n  items: [\n    { label: 'New project', shortcut: '⌘N' },\n    {\n      label: 'Recent projects',\n      items: async () => {\n        await new Promise((resolve) => setTimeout(resolve, 600));\n        return ['Inventory', 'Website', 'Mobile app'].map((name) => ({ label: name, onClick: () => console.log('open', name) }));\n      }\n    }\n  ]\n});\nreturn menu;",
+      run: async function (component, slice, document, mount) {
+const menu = await slice.build('DropDown', {
+  label: 'Open',
+  placement: 'bottom-start',
+  items: [
+    { label: 'New project', shortcut: '⌘N' },
+    {
+      label: 'Recent projects',
+      items: async () => {
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        return ['Inventory', 'Website', 'Mobile app'].map((name) => ({ label: name, onClick: () => console.log('open', name) }));
+      }
+    }
+  ]
+});
+return menu;
+}
+    },
+    {
+      label: "Custom content inside the menu",
+      expected: "a search box filters nothing yet, but you can type in it; Escape closes",
+      kind: "script",
+      content: "const menu = await slice.build('DropDown', {\n  label: 'Jump to',\n  placement: 'bottom-start',\n  items: [\n    {\n      render: ({ close }) => {\n        const input = document.createElement('input');\n        input.type = 'search';\n        input.placeholder = 'Type a page and press Enter';\n        input.style.cssText = 'width:100%;box-sizing:border-box;padding:6px 8px';\n        input.addEventListener('keydown', (event) => {\n          if (event.key === 'Enter') close();\n        });\n        return input;\n      }\n    },\n    'separator',\n    { label: 'Dashboard', path: '/docs' },\n    { label: 'Settings', path: '/docs/input/switch' }\n  ]\n});\nreturn menu;",
+      run: async function (component, slice, document, mount) {
+const menu = await slice.build('DropDown', {
+  label: 'Jump to',
+  placement: 'bottom-start',
+  items: [
+    {
+      render: ({ close }) => {
+        const input = document.createElement('input');
+        input.type = 'search';
+        input.placeholder = 'Type a page and press Enter';
+        input.style.cssText = 'width:100%;box-sizing:border-box;padding:6px 8px';
+        input.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter') close();
+        });
+        return input;
+      }
+    },
+    'separator',
+    { label: 'Dashboard', path: '/docs' },
+    { label: 'Settings', path: '/docs/input/switch' }
+  ]
+});
+return menu;
+}
+    },
+    {
+      label: "Action menu (legacy options)",
+      expected: "picking an item runs the action and shows the result",
+      kind: "script",
+      content: "const result = document.createElement('p');\nresult.textContent = 'No action yet';\n\nconst menu = await slice.build('DropDown', {\n  label: 'Export',\n  options: [\n    { text: 'Download JSON', callback: () => { result.textContent = 'Downloaded'; } },\n    { text: 'Print view', callback: () => { result.textContent = 'Print dialog opened'; } },\n    { text: 'Back to docs', path: '/docs' }\n  ]\n});\n\nconst host = document.createElement('div');\nhost.appendChild(menu);\nhost.appendChild(result);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const result = document.createElement('p');
+result.textContent = 'No action yet';
+
+const menu = await slice.build('DropDown', {
+  label: 'Export',
+  options: [
+    { text: 'Download JSON', callback: () => { result.textContent = 'Downloaded'; } },
+    { text: 'Print view', callback: () => { result.textContent = 'Print dialog opened'; } },
+    { text: 'Back to docs', path: '/docs' }
+  ]
+});
+
+const host = document.createElement('div');
+host.appendChild(menu);
+host.appendChild(result);
+return host;
+}
+    },
+    {
+      label: "Navbar with nested menus",
+      expected: "Products opens on hover; Automation and Integrations open submenus",
+      kind: "script",
+      content: "const nav = await slice.build('Navbar', {\n  items: [\n    { text: 'Home', path: '/docs' },\n    {\n      text: 'Products',\n      items: [\n        { label: 'Analytics', icon: 'chart', description: 'Dashboards and reports' },\n        {\n          label: 'Automation', icon: 'rocket', items: [\n            { label: 'Workflows' },\n            { label: 'Integrations', items: [{ label: 'Slack' }, { label: 'GitHub' }, { label: 'Jira' }] }\n          ]\n        },\n        { label: 'Security', icon: 'shield-check' }\n      ]\n    },\n    { text: 'Docs', items: [{ label: 'Guides', path: '/docs' }, { label: 'API', path: '/docs/data/table' }] }\n  ]\n});\nnav.style.width = '100%';\nreturn nav;",
+      run: async function (component, slice, document, mount) {
+const nav = await slice.build('Navbar', {
+  items: [
+    { text: 'Home', path: '/docs' },
+    {
+      text: 'Products',
+      items: [
+        { label: 'Analytics', icon: 'chart', description: 'Dashboards and reports' },
+        {
+          label: 'Automation', icon: 'rocket', items: [
+            { label: 'Workflows' },
+            { label: 'Integrations', items: [{ label: 'Slack' }, { label: 'GitHub' }, { label: 'Jira' }] }
+          ]
+        },
+        { label: 'Security', icon: 'shield-check' }
+      ]
+    },
+    { text: 'Docs', items: [{ label: 'Guides', path: '/docs' }, { label: 'API', path: '/docs/data/table' }] }
+  ]
+});
+nav.style.width = '100%';
+return nav;
+}
+    }
+  ];
   }
 
   async init() {
@@ -154,8 +343,6 @@ export default class DropDownDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -247,7 +434,10 @@ export default class DropDownDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -273,8 +463,8 @@ export default class DropDownDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("DropDown", props),

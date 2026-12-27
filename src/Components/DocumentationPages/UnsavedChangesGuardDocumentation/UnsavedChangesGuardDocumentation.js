@@ -5,7 +5,62 @@ export default class UnsavedChangesGuardDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Try to leave with pending work","expected":"arm the guard, then use the back button, a link, or reload — each one asks","kind":"script","content":"const guard = await slice.build('UnsavedChangesGuard', { singleton: true });\nguard.setDialog((message, done) => {\n   done(window.confirm(message));\n});\n\nconst log = document.createElement('p');\nlog.style.cssText = 'font-family:system-ui,sans-serif;font-size:.85rem;color:var(--font-secondary-color);margin:0 0 10px;';\n\nconst draft = document.createElement('textarea');\ndraft.placeholder = 'Type something, then try to leave the page…';\ndraft.style.cssText = 'width:100%;min-height:80px;padding:8px;font-family:system-ui,sans-serif;font-size:.85rem;border:1px solid var(--medium-color);border-radius:6px;box-sizing:border-box;';\n\nconst setLog = () => {\n   const pending = draft.value.trim().length > 0;\n   log.textContent = pending\n      ? 'Armed — the browser will warn you before you leave.'\n      : 'Not armed — nothing to lose.';\n};\n\ndraft.addEventListener('input', () => {\n   // A form component would do this around its own state.\n   if (draft.value.trim()) guard.arm('demo', { message: 'Your draft has not been saved.' });\n   else guard.disarm('demo');\n   setLog();\n});\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;';\n\nrow.appendChild(await slice.build('Button', {\n   value: 'Save (disarms)',\n   onClick: () => { draft.value = ''; guard.disarm('demo'); setLog(); draft.blur(); },\n}));\nrow.appendChild(await slice.build('Button', {\n   value: 'Go to the Button docs',\n   variant: 'outlined',\n   onClick: () => slice.router.navigate('/docs/input/button'),\n}));\n\nconst wrap = document.createElement('div');\nwrap.appendChild(log);\nwrap.appendChild(row);\nwrap.appendChild(draft);\n\nsetLog();\nmount(wrap);"}];
+     this.scriptScenarios = [
+    {
+      label: "Try to leave with pending work",
+      expected: "arm the guard, then use the back button, a link, or reload — each one asks",
+      kind: "script",
+      content: "const guard = await slice.build('UnsavedChangesGuard', { singleton: true });\nguard.setDialog((message, done) => {\n   done(window.confirm(message));\n});\n\nconst log = document.createElement('p');\nlog.style.cssText = 'font-family:system-ui,sans-serif;font-size:.85rem;color:var(--font-secondary-color);margin:0 0 10px;';\n\nconst draft = document.createElement('textarea');\ndraft.placeholder = 'Type something, then try to leave the page…';\ndraft.style.cssText = 'width:100%;min-height:80px;padding:8px;font-family:system-ui,sans-serif;font-size:.85rem;border:1px solid var(--medium-color);border-radius:6px;box-sizing:border-box;';\n\nconst setLog = () => {\n   const pending = draft.value.trim().length > 0;\n   log.textContent = pending\n      ? 'Armed — the browser will warn you before you leave.'\n      : 'Not armed — nothing to lose.';\n};\n\ndraft.addEventListener('input', () => {\n   // A form component would do this around its own state.\n   if (draft.value.trim()) guard.arm('demo', { message: 'Your draft has not been saved.' });\n   else guard.disarm('demo');\n   setLog();\n});\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;';\n\nrow.appendChild(await slice.build('Button', {\n   value: 'Save (disarms)',\n   onClick: () => { draft.value = ''; guard.disarm('demo'); setLog(); draft.blur(); },\n}));\nrow.appendChild(await slice.build('Button', {\n   value: 'Go to the Button docs',\n   variant: 'outlined',\n   onClick: () => slice.router.navigate('/docs/input/button'),\n}));\n\nconst wrap = document.createElement('div');\nwrap.appendChild(log);\nwrap.appendChild(row);\nwrap.appendChild(draft);\n\nsetLog();\nmount(wrap);",
+      run: async function (component, slice, document, mount) {
+const guard = await slice.build('UnsavedChangesGuard', { singleton: true });
+guard.setDialog((message, done) => {
+   done(window.confirm(message));
+});
+
+const log = document.createElement('p');
+log.style.cssText = 'font-family:system-ui,sans-serif;font-size:.85rem;color:var(--font-secondary-color);margin:0 0 10px;';
+
+const draft = document.createElement('textarea');
+draft.placeholder = 'Type something, then try to leave the page…';
+draft.style.cssText = 'width:100%;min-height:80px;padding:8px;font-family:system-ui,sans-serif;font-size:.85rem;border:1px solid var(--medium-color);border-radius:6px;box-sizing:border-box;';
+
+const setLog = () => {
+   const pending = draft.value.trim().length > 0;
+   log.textContent = pending
+      ? 'Armed — the browser will warn you before you leave.'
+      : 'Not armed — nothing to lose.';
+};
+
+draft.addEventListener('input', () => {
+   // A form component would do this around its own state.
+   if (draft.value.trim()) guard.arm('demo', { message: 'Your draft has not been saved.' });
+   else guard.disarm('demo');
+   setLog();
+});
+
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;';
+
+row.appendChild(await slice.build('Button', {
+   value: 'Save (disarms)',
+   onClick: () => { draft.value = ''; guard.disarm('demo'); setLog(); draft.blur(); },
+}));
+row.appendChild(await slice.build('Button', {
+   value: 'Go to the Button docs',
+   variant: 'outlined',
+   onClick: () => slice.router.navigate('/docs/input/button'),
+}));
+
+const wrap = document.createElement('div');
+wrap.appendChild(log);
+wrap.appendChild(row);
+wrap.appendChild(draft);
+
+setLog();
+mount(wrap);
+}
+    }
+  ];
   }
 
   async init() {
@@ -269,8 +324,6 @@ export default class UnsavedChangesGuardDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -362,7 +415,10 @@ export default class UnsavedChangesGuardDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -388,8 +444,8 @@ export default class UnsavedChangesGuardDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

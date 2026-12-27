@@ -5,7 +5,135 @@ export default class BottomNavDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Variants and indicators","expected":"a filled capsule with a pill, a surface one with a line, and a glass one showing only the current label","kind":"script","content":"const items = [\n  { text: 'Home', path: '/docs', icon: 'home' },\n  { text: 'Search', path: '/search', icon: 'search' },\n  { text: 'Inbox', path: '/inbox', icon: 'inbox', badge: 3 },\n  { text: 'Profile', path: '/profile', icon: 'user', badge: true }\n];\nconst stage = document.createElement('div');\nstage.style.cssText = 'display:flex;flex-direction:column;gap:18px;width:100%;padding:16px 0';\nfor (const extra of [{ variant: 'filled' }, { variant: 'surface', indicator: 'line' }, { variant: 'glass', labels: 'active' }]) {\n  const nav = await slice.build('BottomNav', { items, position: 'static', layout: 'floating', ...extra });\n  nav.setActivePath('/search');\n  stage.appendChild(nav);\n}\nreturn stage;"},{"label":"Raised centre action","expected":"a round + in the middle of the tabs","kind":"script","content":"const result = document.createElement('p');\nresult.style.textAlign = 'center';\nconst nav = await slice.build('BottomNav', {\n  position: 'static',\n  layout: 'floating',\n  labels: 'none',\n  items: [\n    { text: 'Home', path: '/docs', icon: 'home' },\n    { text: 'Search', path: '/search', icon: 'search' },\n    { text: 'Inbox', path: '/inbox', icon: 'inbox', badge: 12 },\n    { text: 'Profile', path: '/profile', icon: 'user' }\n  ],\n  fab: { icon: 'plus', label: 'New post', onClick: () => { result.textContent = 'Compose a new post'; } }\n});\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(nav, result);\nreturn box;"},{"label":"Docked, as on a phone","expected":"a full-width bar on its bottom edge, with the centre action rising out of it","kind":"script","content":"const frame = document.createElement('div');\nframe.style.cssText = 'width:100%;max-width:390px;margin:0 auto;border:1px solid var(--slice-border-raised, #ddd);border-radius:24px;overflow:hidden;padding-top:120px;background:var(--secondary-background-color)';\nconst nav = await slice.build('BottomNav', {\n  position: 'static',\n  layout: 'docked',\n  variant: 'surface',\n  indicator: 'line',\n  items: [\n    { text: 'Home', path: '/docs', icon: 'home' },\n    { text: 'Search', path: '/search', icon: 'search' },\n    { text: 'Inbox', path: '/inbox', icon: 'inbox', badge: 2 },\n    { text: 'Me', path: '/me', icon: 'user' }\n  ],\n  fab: { icon: 'plus', label: 'New' }\n});\nnav.setActivePath('/docs');\nframe.appendChild(nav);\nreturn frame;"},{"label":"Live badges","expected":"the Inbox badge counts up every second; Clear removes it","kind":"script","content":"const nav = await slice.build('BottomNav', {\n  position: 'static',\n  layout: 'floating',\n  variant: 'surface',\n  items: [\n    { text: 'Home', path: '/docs', icon: 'home' },\n    { text: 'Inbox', path: '/inbox', icon: 'inbox', badge: 1 }\n  ]\n});\nlet count = 1;\nconst timer = setInterval(() => {\n  if (!nav.isConnected) return clearInterval(timer);\n  count += 1;\n  nav.setBadge('/inbox', count);\n}, 1000);\nconst clear = await slice.build('Button', {\n  value: 'Clear',\n  variant: 'outlined',\n  size: 'sm',\n  onClick: () => { count = 0; nav.setBadge('/inbox', null); }\n});\nconst box = document.createElement('div');\nbox.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:12px;width:100%';\nbox.append(nav, clear);\nreturn box;"},{"label":"Brand, tabs and actions","expected":"a brand, centred tabs and a Sign in button","kind":"script","content":"const nav = await slice.build('BottomNav', {\n  position: 'static',\n  layout: 'floating',\n  brand: { text: 'Northwind', path: '/docs' },\n  items: [\n    { text: 'Home', path: '/docs', icon: 'home' },\n    { text: 'Guides', path: '/guides', icon: 'book' },\n    { text: 'More', items: [{ label: 'Changelog' }, { label: 'Roadmap' }] }\n  ],\n  buttons: [{ value: 'Sign in' }]\n});\nreturn nav;"}];
+     this.scriptScenarios = [
+    {
+      label: "Variants and indicators",
+      expected: "a filled capsule with a pill, a surface one with a line, and a glass one showing only the current label",
+      kind: "script",
+      content: "const items = [\n  { text: 'Home', path: '/docs', icon: 'home' },\n  { text: 'Search', path: '/search', icon: 'search' },\n  { text: 'Inbox', path: '/inbox', icon: 'inbox', badge: 3 },\n  { text: 'Profile', path: '/profile', icon: 'user', badge: true }\n];\nconst stage = document.createElement('div');\nstage.style.cssText = 'display:flex;flex-direction:column;gap:18px;width:100%;padding:16px 0';\nfor (const extra of [{ variant: 'filled' }, { variant: 'surface', indicator: 'line' }, { variant: 'glass', labels: 'active' }]) {\n  const nav = await slice.build('BottomNav', { items, position: 'static', layout: 'floating', ...extra });\n  nav.setActivePath('/search');\n  stage.appendChild(nav);\n}\nreturn stage;",
+      run: async function (component, slice, document, mount) {
+const items = [
+  { text: 'Home', path: '/docs', icon: 'home' },
+  { text: 'Search', path: '/search', icon: 'search' },
+  { text: 'Inbox', path: '/inbox', icon: 'inbox', badge: 3 },
+  { text: 'Profile', path: '/profile', icon: 'user', badge: true }
+];
+const stage = document.createElement('div');
+stage.style.cssText = 'display:flex;flex-direction:column;gap:18px;width:100%;padding:16px 0';
+for (const extra of [{ variant: 'filled' }, { variant: 'surface', indicator: 'line' }, { variant: 'glass', labels: 'active' }]) {
+  const nav = await slice.build('BottomNav', { items, position: 'static', layout: 'floating', ...extra });
+  nav.setActivePath('/search');
+  stage.appendChild(nav);
+}
+return stage;
+}
+    },
+    {
+      label: "Raised centre action",
+      expected: "a round + in the middle of the tabs",
+      kind: "script",
+      content: "const result = document.createElement('p');\nresult.style.textAlign = 'center';\nconst nav = await slice.build('BottomNav', {\n  position: 'static',\n  layout: 'floating',\n  labels: 'none',\n  items: [\n    { text: 'Home', path: '/docs', icon: 'home' },\n    { text: 'Search', path: '/search', icon: 'search' },\n    { text: 'Inbox', path: '/inbox', icon: 'inbox', badge: 12 },\n    { text: 'Profile', path: '/profile', icon: 'user' }\n  ],\n  fab: { icon: 'plus', label: 'New post', onClick: () => { result.textContent = 'Compose a new post'; } }\n});\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(nav, result);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const result = document.createElement('p');
+result.style.textAlign = 'center';
+const nav = await slice.build('BottomNav', {
+  position: 'static',
+  layout: 'floating',
+  labels: 'none',
+  items: [
+    { text: 'Home', path: '/docs', icon: 'home' },
+    { text: 'Search', path: '/search', icon: 'search' },
+    { text: 'Inbox', path: '/inbox', icon: 'inbox', badge: 12 },
+    { text: 'Profile', path: '/profile', icon: 'user' }
+  ],
+  fab: { icon: 'plus', label: 'New post', onClick: () => { result.textContent = 'Compose a new post'; } }
+});
+const box = document.createElement('div');
+box.style.width = '100%';
+box.append(nav, result);
+return box;
+}
+    },
+    {
+      label: "Docked, as on a phone",
+      expected: "a full-width bar on its bottom edge, with the centre action rising out of it",
+      kind: "script",
+      content: "const frame = document.createElement('div');\nframe.style.cssText = 'width:100%;max-width:390px;margin:0 auto;border:1px solid var(--slice-border-raised, #ddd);border-radius:24px;overflow:hidden;padding-top:120px;background:var(--secondary-background-color)';\nconst nav = await slice.build('BottomNav', {\n  position: 'static',\n  layout: 'docked',\n  variant: 'surface',\n  indicator: 'line',\n  items: [\n    { text: 'Home', path: '/docs', icon: 'home' },\n    { text: 'Search', path: '/search', icon: 'search' },\n    { text: 'Inbox', path: '/inbox', icon: 'inbox', badge: 2 },\n    { text: 'Me', path: '/me', icon: 'user' }\n  ],\n  fab: { icon: 'plus', label: 'New' }\n});\nnav.setActivePath('/docs');\nframe.appendChild(nav);\nreturn frame;",
+      run: async function (component, slice, document, mount) {
+const frame = document.createElement('div');
+frame.style.cssText = 'width:100%;max-width:390px;margin:0 auto;border:1px solid var(--slice-border-raised, #ddd);border-radius:24px;overflow:hidden;padding-top:120px;background:var(--secondary-background-color)';
+const nav = await slice.build('BottomNav', {
+  position: 'static',
+  layout: 'docked',
+  variant: 'surface',
+  indicator: 'line',
+  items: [
+    { text: 'Home', path: '/docs', icon: 'home' },
+    { text: 'Search', path: '/search', icon: 'search' },
+    { text: 'Inbox', path: '/inbox', icon: 'inbox', badge: 2 },
+    { text: 'Me', path: '/me', icon: 'user' }
+  ],
+  fab: { icon: 'plus', label: 'New' }
+});
+nav.setActivePath('/docs');
+frame.appendChild(nav);
+return frame;
+}
+    },
+    {
+      label: "Live badges",
+      expected: "the Inbox badge counts up every second; Clear removes it",
+      kind: "script",
+      content: "const nav = await slice.build('BottomNav', {\n  position: 'static',\n  layout: 'floating',\n  variant: 'surface',\n  items: [\n    { text: 'Home', path: '/docs', icon: 'home' },\n    { text: 'Inbox', path: '/inbox', icon: 'inbox', badge: 1 }\n  ]\n});\nlet count = 1;\nconst timer = setInterval(() => {\n  if (!nav.isConnected) return clearInterval(timer);\n  count += 1;\n  nav.setBadge('/inbox', count);\n}, 1000);\nconst clear = await slice.build('Button', {\n  value: 'Clear',\n  variant: 'outlined',\n  size: 'sm',\n  onClick: () => { count = 0; nav.setBadge('/inbox', null); }\n});\nconst box = document.createElement('div');\nbox.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:12px;width:100%';\nbox.append(nav, clear);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const nav = await slice.build('BottomNav', {
+  position: 'static',
+  layout: 'floating',
+  variant: 'surface',
+  items: [
+    { text: 'Home', path: '/docs', icon: 'home' },
+    { text: 'Inbox', path: '/inbox', icon: 'inbox', badge: 1 }
+  ]
+});
+let count = 1;
+const timer = setInterval(() => {
+  if (!nav.isConnected) return clearInterval(timer);
+  count += 1;
+  nav.setBadge('/inbox', count);
+}, 1000);
+const clear = await slice.build('Button', {
+  value: 'Clear',
+  variant: 'outlined',
+  size: 'sm',
+  onClick: () => { count = 0; nav.setBadge('/inbox', null); }
+});
+const box = document.createElement('div');
+box.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:12px;width:100%';
+box.append(nav, clear);
+return box;
+}
+    },
+    {
+      label: "Brand, tabs and actions",
+      expected: "a brand, centred tabs and a Sign in button",
+      kind: "script",
+      content: "const nav = await slice.build('BottomNav', {\n  position: 'static',\n  layout: 'floating',\n  brand: { text: 'Northwind', path: '/docs' },\n  items: [\n    { text: 'Home', path: '/docs', icon: 'home' },\n    { text: 'Guides', path: '/guides', icon: 'book' },\n    { text: 'More', items: [{ label: 'Changelog' }, { label: 'Roadmap' }] }\n  ],\n  buttons: [{ value: 'Sign in' }]\n});\nreturn nav;",
+      run: async function (component, slice, document, mount) {
+const nav = await slice.build('BottomNav', {
+  position: 'static',
+  layout: 'floating',
+  brand: { text: 'Northwind', path: '/docs' },
+  items: [
+    { text: 'Home', path: '/docs', icon: 'home' },
+    { text: 'Guides', path: '/guides', icon: 'book' },
+    { text: 'More', items: [{ label: 'Changelog' }, { label: 'Roadmap' }] }
+  ],
+  buttons: [{ value: 'Sign in' }]
+});
+return nav;
+}
+    }
+  ];
   }
 
   async init() {
@@ -177,8 +305,6 @@ export default class BottomNavDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -270,7 +396,10 @@ export default class BottomNavDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -296,8 +425,8 @@ export default class BottomNavDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("BottomNav", props),

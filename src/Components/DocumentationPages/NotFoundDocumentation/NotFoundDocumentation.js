@@ -5,7 +5,39 @@ export default class NotFoundDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Default 404 view","expected":"renders not found message","kind":"script","content":"const notFound = await slice.build('NotFound', {});\nreturn notFound;"},{"label":"Route fallback usage","expected":"renders not found inside route container","kind":"script","content":"const notFound = await slice.build('NotFound', {});\n\nconst route = await slice.build('Route', {\n  path: '/does-not-exist',\n  view: notFound\n});\n\nconst host = document.createElement('div');\nconst label = document.createElement('p');\nlabel.textContent = 'Route /does-not-exist mapped to NotFound:';\nhost.appendChild(label);\nhost.appendChild(route);\nreturn host;"}];
+     this.scriptScenarios = [
+    {
+      label: "Default 404 view",
+      expected: "renders not found message",
+      kind: "script",
+      content: "const notFound = await slice.build('NotFound', {});\nreturn notFound;",
+      run: async function (component, slice, document, mount) {
+const notFound = await slice.build('NotFound', {});
+return notFound;
+}
+    },
+    {
+      label: "Route fallback usage",
+      expected: "renders not found inside route container",
+      kind: "script",
+      content: "const notFound = await slice.build('NotFound', {});\n\nconst route = await slice.build('Route', {\n  path: '/does-not-exist',\n  view: notFound\n});\n\nconst host = document.createElement('div');\nconst label = document.createElement('p');\nlabel.textContent = 'Route /does-not-exist mapped to NotFound:';\nhost.appendChild(label);\nhost.appendChild(route);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const notFound = await slice.build('NotFound', {});
+
+const route = await slice.build('Route', {
+  path: '/does-not-exist',
+  view: notFound
+});
+
+const host = document.createElement('div');
+const label = document.createElement('p');
+label.textContent = 'Route /does-not-exist mapped to NotFound:';
+host.appendChild(label);
+host.appendChild(route);
+return host;
+}
+    }
+  ];
   }
 
   async init() {
@@ -208,8 +240,6 @@ export default class NotFoundDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -301,7 +331,10 @@ export default class NotFoundDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -327,8 +360,8 @@ export default class NotFoundDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("NotFound", props),

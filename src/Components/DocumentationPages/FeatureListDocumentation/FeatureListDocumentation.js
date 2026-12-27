@@ -5,7 +5,109 @@ export default class FeatureListDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A section with a FeatureList and a SectionHeader","expected":"a section with the eyebrow 'Section', the title 'Section title' and an 'Action' button; below, six items in three columns with an icon each; 'Item 1' has a 'New' badge","kind":"script","content":"const section = document.createElement('section');\nsection.style.cssText = 'display:grid;gap:28px;width:100%';\nconst toasts = await slice.build('ToastProvider', { singleton: true });\nsection.append(\n  await slice.build('SectionHeader', {\n    eyebrow: 'Section',\n    title: 'Section title',\n    description: 'A short description for this section.',\n    actions: [{ label: 'Action', onClick: () => toasts.show('Action selected.') }]\n  }),\n  await slice.build('FeatureList', {\n    columns: 3,\n    items: [\n      { icon: 'layers', title: 'Item 1', badge: 'New', text: 'A short description of the first item.' },\n      { icon: 'code-branch', title: 'Item 2', text: 'A short description of the second item.' },\n      { icon: 'users-group', title: 'Item 3', text: 'A short description of the third item.' },\n      { icon: 'rocket', title: 'Item 4', text: 'A short description of the fourth item.' },\n      { icon: 'chart-line-up', title: 'Item 5', text: 'A short description of the fifth item.' },\n      { icon: 'life-saver', title: 'Item 6', text: 'A short description of the sixth item.' }\n    ]\n  })\n);\nreturn section;"},{"label":"What a plan includes (compact checklist)","expected":"a pricing box for the 'Plan' plan: price and a short description, then a compact list in two columns of nine included features, each with a small green check","kind":"script","content":"const plan = document.createElement('div');\nplan.style.cssText = 'display:grid;gap:16px;box-sizing:border-box;width:100%;max-width:620px;padding:24px;border-radius:16px;border:1px solid color-mix(in srgb, currentColor 14%, transparent)';\nconst head = document.createElement('div');\nconst name = document.createElement('h3');\nname.textContent = 'Plan — $0 / month';\nname.style.margin = '0';\nconst desc = document.createElement('p');\ndesc.textContent = 'A short description of the plan.';\ndesc.style.cssText = 'margin:4px 0 0;opacity:.75';\nhead.append(name, desc);\nconst included = ['Included feature 1', 'Included feature 2', 'Included feature 3', 'Included feature 4', 'Included feature 5', 'Included feature 6', 'Included feature 7', 'Included feature 8', 'Included feature 9'];\nplan.append(head, await slice.build('FeatureList', {\n  layout: 'compact', tone: 'success', minItemWidth: '230px', headingLevel: 4,\n  ariaLabel: 'Included in Plan',\n  items: included.map((title) => ({ icon: 'check', title }))\n}));\nreturn plan;"},{"label":"Links to the parts of a site","expected":"three outlined items 'Page 1', 'Page 2' and 'Page 3' with an icon and a sentence; the whole item is clickable and opens the page through the router; 'Page 3' opens an external page in a new tab","kind":"script","content":"return await slice.build('FeatureList', {\n  variant: 'outlined',\n  layout: 'list',\n  columns: 3,\n  minItemWidth: '220px',\n  items: [\n    { icon: 'book-open', title: 'Page 1', text: 'A short description of the first page.', href: '/docs' },\n    { icon: 'lightbulb', title: 'Page 2', text: 'A short description of the second page.', href: '/docs/guides/data-and-loading' },\n    { icon: 'github', title: 'Page 3', text: 'A short description of the third page.', href: 'https://github.com/VKneider/slicejs-components/releases', target: '_blank' }\n  ]\n});"},{"label":"Centred items, with something more per item","expected":"four centred items with soft surfaces; each has a small line with its number of lessons below the text","kind":"script","content":"const lessons = (n) => {\n  const p = document.createElement('p');\n  p.textContent = `${n} lessons`;\n  p.style.cssText = 'margin:0;font-size:.8rem;font-weight:600;opacity:.7';\n  return p;\n};\nreturn await slice.build('FeatureList', {\n  align: 'center',\n  variant: 'soft',\n  columns: 4,\n  minItemWidth: '160px',\n  items: [\n    { icon: 'globe', title: 'Topic 1', text: 'A short description of the first topic.', content: lessons(4) },\n    { icon: 'html', title: 'Topic 2', text: 'A short description of the second topic.', content: lessons(6) },\n    { icon: 'css', title: 'Topic 3', text: 'A short description of the third topic.', content: lessons(7) },\n    { icon: 'javascript', title: 'Topic 4', text: 'A short description of the fourth topic.', content: lessons(9) }\n  ]\n});"}];
+     this.scriptScenarios = [
+    {
+      label: "A section with a FeatureList and a SectionHeader",
+      expected: "a section with the eyebrow 'Section', the title 'Section title' and an 'Action' button; below, six items in three columns with an icon each; 'Item 1' has a 'New' badge",
+      kind: "script",
+      content: "const section = document.createElement('section');\nsection.style.cssText = 'display:grid;gap:28px;width:100%';\nconst toasts = await slice.build('ToastProvider', { singleton: true });\nsection.append(\n  await slice.build('SectionHeader', {\n    eyebrow: 'Section',\n    title: 'Section title',\n    description: 'A short description for this section.',\n    actions: [{ label: 'Action', onClick: () => toasts.show('Action selected.') }]\n  }),\n  await slice.build('FeatureList', {\n    columns: 3,\n    items: [\n      { icon: 'layers', title: 'Item 1', badge: 'New', text: 'A short description of the first item.' },\n      { icon: 'code-branch', title: 'Item 2', text: 'A short description of the second item.' },\n      { icon: 'users-group', title: 'Item 3', text: 'A short description of the third item.' },\n      { icon: 'rocket', title: 'Item 4', text: 'A short description of the fourth item.' },\n      { icon: 'chart-line-up', title: 'Item 5', text: 'A short description of the fifth item.' },\n      { icon: 'life-saver', title: 'Item 6', text: 'A short description of the sixth item.' }\n    ]\n  })\n);\nreturn section;",
+      run: async function (component, slice, document, mount) {
+const section = document.createElement('section');
+section.style.cssText = 'display:grid;gap:28px;width:100%';
+const toasts = await slice.build('ToastProvider', { singleton: true });
+section.append(
+  await slice.build('SectionHeader', {
+    eyebrow: 'Section',
+    title: 'Section title',
+    description: 'A short description for this section.',
+    actions: [{ label: 'Action', onClick: () => toasts.show('Action selected.') }]
+  }),
+  await slice.build('FeatureList', {
+    columns: 3,
+    items: [
+      { icon: 'layers', title: 'Item 1', badge: 'New', text: 'A short description of the first item.' },
+      { icon: 'code-branch', title: 'Item 2', text: 'A short description of the second item.' },
+      { icon: 'users-group', title: 'Item 3', text: 'A short description of the third item.' },
+      { icon: 'rocket', title: 'Item 4', text: 'A short description of the fourth item.' },
+      { icon: 'chart-line-up', title: 'Item 5', text: 'A short description of the fifth item.' },
+      { icon: 'life-saver', title: 'Item 6', text: 'A short description of the sixth item.' }
+    ]
+  })
+);
+return section;
+}
+    },
+    {
+      label: "What a plan includes (compact checklist)",
+      expected: "a pricing box for the 'Plan' plan: price and a short description, then a compact list in two columns of nine included features, each with a small green check",
+      kind: "script",
+      content: "const plan = document.createElement('div');\nplan.style.cssText = 'display:grid;gap:16px;box-sizing:border-box;width:100%;max-width:620px;padding:24px;border-radius:16px;border:1px solid color-mix(in srgb, currentColor 14%, transparent)';\nconst head = document.createElement('div');\nconst name = document.createElement('h3');\nname.textContent = 'Plan — $0 / month';\nname.style.margin = '0';\nconst desc = document.createElement('p');\ndesc.textContent = 'A short description of the plan.';\ndesc.style.cssText = 'margin:4px 0 0;opacity:.75';\nhead.append(name, desc);\nconst included = ['Included feature 1', 'Included feature 2', 'Included feature 3', 'Included feature 4', 'Included feature 5', 'Included feature 6', 'Included feature 7', 'Included feature 8', 'Included feature 9'];\nplan.append(head, await slice.build('FeatureList', {\n  layout: 'compact', tone: 'success', minItemWidth: '230px', headingLevel: 4,\n  ariaLabel: 'Included in Plan',\n  items: included.map((title) => ({ icon: 'check', title }))\n}));\nreturn plan;",
+      run: async function (component, slice, document, mount) {
+const plan = document.createElement('div');
+plan.style.cssText = 'display:grid;gap:16px;box-sizing:border-box;width:100%;max-width:620px;padding:24px;border-radius:16px;border:1px solid color-mix(in srgb, currentColor 14%, transparent)';
+const head = document.createElement('div');
+const name = document.createElement('h3');
+name.textContent = 'Plan — $0 / month';
+name.style.margin = '0';
+const desc = document.createElement('p');
+desc.textContent = 'A short description of the plan.';
+desc.style.cssText = 'margin:4px 0 0;opacity:.75';
+head.append(name, desc);
+const included = ['Included feature 1', 'Included feature 2', 'Included feature 3', 'Included feature 4', 'Included feature 5', 'Included feature 6', 'Included feature 7', 'Included feature 8', 'Included feature 9'];
+plan.append(head, await slice.build('FeatureList', {
+  layout: 'compact', tone: 'success', minItemWidth: '230px', headingLevel: 4,
+  ariaLabel: 'Included in Plan',
+  items: included.map((title) => ({ icon: 'check', title }))
+}));
+return plan;
+}
+    },
+    {
+      label: "Links to the parts of a site",
+      expected: "three outlined items 'Page 1', 'Page 2' and 'Page 3' with an icon and a sentence; the whole item is clickable and opens the page through the router; 'Page 3' opens an external page in a new tab",
+      kind: "script",
+      content: "return await slice.build('FeatureList', {\n  variant: 'outlined',\n  layout: 'list',\n  columns: 3,\n  minItemWidth: '220px',\n  items: [\n    { icon: 'book-open', title: 'Page 1', text: 'A short description of the first page.', href: '/docs' },\n    { icon: 'lightbulb', title: 'Page 2', text: 'A short description of the second page.', href: '/docs/guides/data-and-loading' },\n    { icon: 'github', title: 'Page 3', text: 'A short description of the third page.', href: 'https://github.com/VKneider/slicejs-components/releases', target: '_blank' }\n  ]\n});",
+      run: async function (component, slice, document, mount) {
+return await slice.build('FeatureList', {
+  variant: 'outlined',
+  layout: 'list',
+  columns: 3,
+  minItemWidth: '220px',
+  items: [
+    { icon: 'book-open', title: 'Page 1', text: 'A short description of the first page.', href: '/docs' },
+    { icon: 'lightbulb', title: 'Page 2', text: 'A short description of the second page.', href: '/docs/guides/data-and-loading' },
+    { icon: 'github', title: 'Page 3', text: 'A short description of the third page.', href: 'https://github.com/VKneider/slicejs-components/releases', target: '_blank' }
+  ]
+});
+}
+    },
+    {
+      label: "Centred items, with something more per item",
+      expected: "four centred items with soft surfaces; each has a small line with its number of lessons below the text",
+      kind: "script",
+      content: "const lessons = (n) => {\n  const p = document.createElement('p');\n  p.textContent = `${n} lessons`;\n  p.style.cssText = 'margin:0;font-size:.8rem;font-weight:600;opacity:.7';\n  return p;\n};\nreturn await slice.build('FeatureList', {\n  align: 'center',\n  variant: 'soft',\n  columns: 4,\n  minItemWidth: '160px',\n  items: [\n    { icon: 'globe', title: 'Topic 1', text: 'A short description of the first topic.', content: lessons(4) },\n    { icon: 'html', title: 'Topic 2', text: 'A short description of the second topic.', content: lessons(6) },\n    { icon: 'css', title: 'Topic 3', text: 'A short description of the third topic.', content: lessons(7) },\n    { icon: 'javascript', title: 'Topic 4', text: 'A short description of the fourth topic.', content: lessons(9) }\n  ]\n});",
+      run: async function (component, slice, document, mount) {
+const lessons = (n) => {
+  const p = document.createElement('p');
+  p.textContent = `${n} lessons`;
+  p.style.cssText = 'margin:0;font-size:.8rem;font-weight:600;opacity:.7';
+  return p;
+};
+return await slice.build('FeatureList', {
+  align: 'center',
+  variant: 'soft',
+  columns: 4,
+  minItemWidth: '160px',
+  items: [
+    { icon: 'globe', title: 'Topic 1', text: 'A short description of the first topic.', content: lessons(4) },
+    { icon: 'html', title: 'Topic 2', text: 'A short description of the second topic.', content: lessons(6) },
+    { icon: 'css', title: 'Topic 3', text: 'A short description of the third topic.', content: lessons(7) },
+    { icon: 'javascript', title: 'Topic 4', text: 'A short description of the fourth topic.', content: lessons(9) }
+  ]
+});
+}
+    }
+  ];
   }
 
   async init() {
@@ -164,8 +266,6 @@ export default class FeatureListDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -257,7 +357,10 @@ export default class FeatureListDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -283,8 +386,8 @@ export default class FeatureListDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("FeatureList", props),

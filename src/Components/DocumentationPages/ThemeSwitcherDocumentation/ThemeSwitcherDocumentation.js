@@ -5,7 +5,91 @@ export default class ThemeSwitcherDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"default button variant","expected":"compact pill showing the active theme name","kind":"script","content":"const switcher = await slice.build('ThemeSwitcher', {\n  label: 'Theme'\n});\nreturn switcher;"},{"label":"menu-item variant","expected":"full-width row with caption on the left and value on the right","kind":"script","content":"const switcher = await slice.build('ThemeSwitcher', {\n  label: 'Appearance',\n  variant: 'menu-item'\n});\n\nconst host = document.createElement('div');\nhost.style.maxWidth = '240px';\nhost.appendChild(switcher);\nreturn host;"},{"label":"custom theme list","expected":"cycles through the provided themes in order","kind":"script","content":"const switcher = await slice.build('ThemeSwitcher', {\n  label: 'Theme',\n  themes: ['LIGHT', 'DARK']\n});\nreturn switcher;"},{"label":"onChange callback","expected":"status text updates each time the theme is switched","kind":"script","content":"const status = document.createElement('p');\nstatus.textContent = 'Click the switcher to change the theme';\n\nconst switcher = await slice.build('ThemeSwitcher', {\n  label: 'Theme',\n  onChange: (name) => {\n    status.textContent = `Active theme: ${name}`;\n  }\n});\n\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.flexDirection = 'column';\nhost.style.gap = '10px';\nhost.appendChild(switcher);\nhost.appendChild(status);\nreturn host;"},{"label":"display map","expected":"the pill reads 'Light' with a sun icon instead of 'LIGHT'","kind":"script","content":"const switcher = await slice.build('ThemeSwitcher', {\n  label: 'Theme',\n  display: {\n    LIGHT: { label: 'Light', icon: 'sun' },\n    DARK: { label: 'Dark', icon: 'moon' }\n  }\n});\nreturn switcher;"}];
+     this.scriptScenarios = [
+    {
+      label: "default button variant",
+      expected: "compact pill showing the active theme name",
+      kind: "script",
+      content: "const switcher = await slice.build('ThemeSwitcher', {\n  label: 'Theme'\n});\nreturn switcher;",
+      run: async function (component, slice, document, mount) {
+const switcher = await slice.build('ThemeSwitcher', {
+  label: 'Theme'
+});
+return switcher;
+}
+    },
+    {
+      label: "menu-item variant",
+      expected: "full-width row with caption on the left and value on the right",
+      kind: "script",
+      content: "const switcher = await slice.build('ThemeSwitcher', {\n  label: 'Appearance',\n  variant: 'menu-item'\n});\n\nconst host = document.createElement('div');\nhost.style.maxWidth = '240px';\nhost.appendChild(switcher);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const switcher = await slice.build('ThemeSwitcher', {
+  label: 'Appearance',
+  variant: 'menu-item'
+});
+
+const host = document.createElement('div');
+host.style.maxWidth = '240px';
+host.appendChild(switcher);
+return host;
+}
+    },
+    {
+      label: "custom theme list",
+      expected: "cycles through the provided themes in order",
+      kind: "script",
+      content: "const switcher = await slice.build('ThemeSwitcher', {\n  label: 'Theme',\n  themes: ['LIGHT', 'DARK']\n});\nreturn switcher;",
+      run: async function (component, slice, document, mount) {
+const switcher = await slice.build('ThemeSwitcher', {
+  label: 'Theme',
+  themes: ['LIGHT', 'DARK']
+});
+return switcher;
+}
+    },
+    {
+      label: "onChange callback",
+      expected: "status text updates each time the theme is switched",
+      kind: "script",
+      content: "const status = document.createElement('p');\nstatus.textContent = 'Click the switcher to change the theme';\n\nconst switcher = await slice.build('ThemeSwitcher', {\n  label: 'Theme',\n  onChange: (name) => {\n    status.textContent = `Active theme: ${name}`;\n  }\n});\n\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.flexDirection = 'column';\nhost.style.gap = '10px';\nhost.appendChild(switcher);\nhost.appendChild(status);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const status = document.createElement('p');
+status.textContent = 'Click the switcher to change the theme';
+
+const switcher = await slice.build('ThemeSwitcher', {
+  label: 'Theme',
+  onChange: (name) => {
+    status.textContent = `Active theme: ${name}`;
+  }
+});
+
+const host = document.createElement('div');
+host.style.display = 'flex';
+host.style.flexDirection = 'column';
+host.style.gap = '10px';
+host.appendChild(switcher);
+host.appendChild(status);
+return host;
+}
+    },
+    {
+      label: "display map",
+      expected: "the pill reads 'Light' with a sun icon instead of 'LIGHT'",
+      kind: "script",
+      content: "const switcher = await slice.build('ThemeSwitcher', {\n  label: 'Theme',\n  display: {\n    LIGHT: { label: 'Light', icon: 'sun' },\n    DARK: { label: 'Dark', icon: 'moon' }\n  }\n});\nreturn switcher;",
+      run: async function (component, slice, document, mount) {
+const switcher = await slice.build('ThemeSwitcher', {
+  label: 'Theme',
+  display: {
+    LIGHT: { label: 'Light', icon: 'sun' },
+    DARK: { label: 'Dark', icon: 'moon' }
+  }
+});
+return switcher;
+}
+    }
+  ];
   }
 
   async init() {
@@ -165,8 +249,6 @@ export default class ThemeSwitcherDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -258,7 +340,10 @@ export default class ThemeSwitcherDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -284,8 +369,8 @@ export default class ThemeSwitcherDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("ThemeSwitcher", props)

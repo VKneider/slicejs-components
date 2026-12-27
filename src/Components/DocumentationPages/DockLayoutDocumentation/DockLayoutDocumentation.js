@@ -5,7 +5,96 @@ export default class DockLayoutDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Release workspace: edit, preview and rearrange","expected":"Editable release notes and a preview group. Drag tabs between strips or to panel edges; use the destination selector and Move button as an alternative. The draft and its selection remain intact after moving.","kind":"script","content":"const initial = '# Next release\\n\\n- Resizable panels\\n- Dockable tabs\\n- Masonry collections\\n\\nWrite a release note here…';\nconst editor = await slice.build('Textarea', { label: 'release-notes.md', labelPlacement: 'above', rows: 11, value: initial, help: 'Moving this tab keeps the same editor instance.' });\nconst editorBox = document.createElement('div'); editorBox.style.cssText = 'padding:14px;box-sizing:border-box'; editorBox.append(editor);\nconst checklist = await slice.build('TreeView', { items: [{ id: 'review', label: 'Review checklist', expanded: true, items: [\n  { id: 'keyboard', label: 'Keyboard and focus' }, { id: 'resize', label: 'Resize and split' }, { id: 'restore', label: 'Restore saved distribution' }\n] }] });\nconst preview = await slice.build('Card', {\n  title: 'Slice workspace', subtitle: 'Release preview', variant: 'ghost',\n  text: 'Arrange your workspace around the task. Keep the editor wide, move the checklist below it, or bring the preview alongside the draft.',\n  content: await slice.build('ProgressBar', { label: 'Release review', value: 3, max: 5, showValue: true })\n});\nconst status = document.createElement('p'); status.setAttribute('role', 'status'); status.style.fontSize = '.85rem';\nlet savedDraft = initial;\nconst dock = await slice.build('DockLayout', {\n  items: [\n    { id: 'editor', label: 'Release notes', panel: editorBox },\n    { id: 'checklist', label: 'Checklist', panel: checklist },\n    { id: 'preview', label: 'Preview', panel: preview },\n    { id: 'guide', label: 'Workspace guide', panel: async () => await slice.build('Card', { title: 'Make room for your work', text: 'Drag near an edge to split. Drag onto a tab strip to merge. Use the Move controls or keyboard shortcuts if you prefer.', variant: 'ghost' }) }\n  ],\n  layout: { type: 'split', id: 'workspace', orientation: 'horizontal', sizes: [58, 42], children: [\n    { type: 'group', id: 'writing', label: 'Writing', tabs: ['editor', 'checklist'], activeTab: 'editor' },\n    { type: 'group', id: 'review', label: 'Review', tabs: ['preview', 'guide'], activeTab: 'preview' }\n  ] },\n  onBeforeClose: id => {\n    if (id === 'editor' && editor.value !== savedDraft) { status.textContent = 'Save the draft before closing this tab.'; return false; }\n    return true;\n  },\n  onChange: (layout, detail) => { status.textContent = `${detail.reason}: ${detail.tabId || 'panel sizes'}`; }\n});\ndock.style.height = '460px';\nconst tools = document.createElement('div'); tools.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px';\ntools.append(\n  await slice.build('Button', { value: 'Save draft', size: 'sm', onClick: () => { savedDraft = editor.value; status.textContent = 'Draft marked as saved for this demo.'; } }),\n  await slice.build('Button', { value: 'Preview below writing', size: 'sm', variant: 'outlined', onClick: async () => { await dock.moveTab('preview', 'writing', { position: 'bottom' }); } })\n);\nconst box = document.createElement('div'); box.style.width = '100%'; box.append(tools, dock, status); return box;"},{"label":"Save a personal research workspace","expected":"Three research tabs. Save their arrangement, change it, then restore the saved tree. The notes field remains the same live instance. Locking layout edits still lets you use the content.","kind":"script","content":"const notes = await slice.build('Textarea', { label: 'Research notes', labelPlacement: 'above', rows: 9, value: 'Questions to explore:\\n\\n1. Which panels need to be visible together?\\n2. What should be remembered between sessions?' });\nconst dock = await slice.build('DockLayout', { items: [\n  { id: 'notes', label: 'Notes', panel: notes },\n  { id: 'sources', label: 'Sources', panel: await slice.build('Card', { title: 'Component sources', text: 'Tabs owns a group; SplitPane owns its available space; DockLayout coordinates the arrangement.', variant: 'ghost' }) },\n  { id: 'summary', label: 'Summary', panel: await slice.build('Card', { title: 'Working findings', text: 'Keep the content stable while changing the view around it.', variant: 'outlined' }) }\n] });\ndock.style.height = '360px';\nconst key = 'slice-research-workspace-v1';\nconst status = document.createElement('p'); status.setAttribute('role', 'status');\nconst bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px';\nbar.append(\n  await slice.build('Button', { value: 'Save layout', size: 'sm', onClick: () => {\n    try { localStorage.setItem(key, JSON.stringify(dock.getLayout())); status.textContent = 'Layout saved.'; }\n    catch { status.textContent = 'Storage is unavailable.'; }\n  } }),\n  await slice.build('Button', { value: 'Restore layout', size: 'sm', variant: 'outlined', onClick: async () => {\n    try {\n      const stored = localStorage.getItem(key);\n      if (!stored) { status.textContent = 'Save a layout first.'; return; }\n      status.textContent = await dock.restoreLayout(JSON.parse(stored)) ? 'Layout restored. Notes are unchanged.' : 'Unlock layout editing first.';\n    } catch { status.textContent = 'The saved layout is invalid for the current tabs.'; }\n  } }),\n  await slice.build('Button', { value: 'Lock / unlock layout', size: 'sm', variant: 'ghost', onClick: () => { dock.disabled = !dock.disabled; status.textContent = dock.disabled ? 'Layout editing locked.' : 'Layout editing unlocked.'; } })\n);\nconst box = document.createElement('div'); box.style.width = '100%'; box.append(bar, dock, status); return box;"},{"label":"A code editor workspace","expected":"A full editor shell with an explorer, editable file tabs, a dockable live preview, a terminal and a status bar. Drag a tab to another strip or split the preview to the right; edits and notes survive the move.","kind":"script","content":"const demo = await slice.build('CodeEditorDemo', { height: '620px' });\nreturn demo;"}];
+     this.scriptScenarios = [
+    {
+      label: "Release workspace: edit, preview and rearrange",
+      expected: "Editable release notes and a preview group. Drag tabs between strips or to panel edges; use the destination selector and Move button as an alternative. The draft and its selection remain intact after moving.",
+      kind: "script",
+      content: "const initial = '# Next release\\n\\n- Resizable panels\\n- Dockable tabs\\n- Masonry collections\\n\\nWrite a release note here…';\nconst editor = await slice.build('Textarea', { label: 'release-notes.md', labelPlacement: 'above', rows: 11, value: initial, help: 'Moving this tab keeps the same editor instance.' });\nconst editorBox = document.createElement('div'); editorBox.style.cssText = 'padding:14px;box-sizing:border-box'; editorBox.append(editor);\nconst checklist = await slice.build('TreeView', { items: [{ id: 'review', label: 'Review checklist', expanded: true, items: [\n  { id: 'keyboard', label: 'Keyboard and focus' }, { id: 'resize', label: 'Resize and split' }, { id: 'restore', label: 'Restore saved distribution' }\n] }] });\nconst preview = await slice.build('Card', {\n  title: 'Slice workspace', subtitle: 'Release preview', variant: 'ghost',\n  text: 'Arrange your workspace around the task. Keep the editor wide, move the checklist below it, or bring the preview alongside the draft.',\n  content: await slice.build('ProgressBar', { label: 'Release review', value: 3, max: 5, showValue: true })\n});\nconst status = document.createElement('p'); status.setAttribute('role', 'status'); status.style.fontSize = '.85rem';\nlet savedDraft = initial;\nconst dock = await slice.build('DockLayout', {\n  items: [\n    { id: 'editor', label: 'Release notes', panel: editorBox },\n    { id: 'checklist', label: 'Checklist', panel: checklist },\n    { id: 'preview', label: 'Preview', panel: preview },\n    { id: 'guide', label: 'Workspace guide', panel: async () => await slice.build('Card', { title: 'Make room for your work', text: 'Drag near an edge to split. Drag onto a tab strip to merge. Use the Move controls or keyboard shortcuts if you prefer.', variant: 'ghost' }) }\n  ],\n  layout: { type: 'split', id: 'workspace', orientation: 'horizontal', sizes: [58, 42], children: [\n    { type: 'group', id: 'writing', label: 'Writing', tabs: ['editor', 'checklist'], activeTab: 'editor' },\n    { type: 'group', id: 'review', label: 'Review', tabs: ['preview', 'guide'], activeTab: 'preview' }\n  ] },\n  onBeforeClose: id => {\n    if (id === 'editor' && editor.value !== savedDraft) { status.textContent = 'Save the draft before closing this tab.'; return false; }\n    return true;\n  },\n  onChange: (layout, detail) => { status.textContent = `${detail.reason}: ${detail.tabId || 'panel sizes'}`; }\n});\ndock.style.height = '460px';\nconst tools = document.createElement('div'); tools.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px';\ntools.append(\n  await slice.build('Button', { value: 'Save draft', size: 'sm', onClick: () => { savedDraft = editor.value; status.textContent = 'Draft marked as saved for this demo.'; } }),\n  await slice.build('Button', { value: 'Preview below writing', size: 'sm', variant: 'outlined', onClick: async () => { await dock.moveTab('preview', 'writing', { position: 'bottom' }); } })\n);\nconst box = document.createElement('div'); box.style.width = '100%'; box.append(tools, dock, status); return box;",
+      run: async function (component, slice, document, mount) {
+const initial = '# Next release\n\n- Resizable panels\n- Dockable tabs\n- Masonry collections\n\nWrite a release note here…';
+const editor = await slice.build('Textarea', { label: 'release-notes.md', labelPlacement: 'above', rows: 11, value: initial, help: 'Moving this tab keeps the same editor instance.' });
+const editorBox = document.createElement('div'); editorBox.style.cssText = 'padding:14px;box-sizing:border-box'; editorBox.append(editor);
+const checklist = await slice.build('TreeView', { items: [{ id: 'review', label: 'Review checklist', expanded: true, items: [
+  { id: 'keyboard', label: 'Keyboard and focus' }, { id: 'resize', label: 'Resize and split' }, { id: 'restore', label: 'Restore saved distribution' }
+] }] });
+const preview = await slice.build('Card', {
+  title: 'Slice workspace', subtitle: 'Release preview', variant: 'ghost',
+  text: 'Arrange your workspace around the task. Keep the editor wide, move the checklist below it, or bring the preview alongside the draft.',
+  content: await slice.build('ProgressBar', { label: 'Release review', value: 3, max: 5, showValue: true })
+});
+const status = document.createElement('p'); status.setAttribute('role', 'status'); status.style.fontSize = '.85rem';
+let savedDraft = initial;
+const dock = await slice.build('DockLayout', {
+  items: [
+    { id: 'editor', label: 'Release notes', panel: editorBox },
+    { id: 'checklist', label: 'Checklist', panel: checklist },
+    { id: 'preview', label: 'Preview', panel: preview },
+    { id: 'guide', label: 'Workspace guide', panel: async () => await slice.build('Card', { title: 'Make room for your work', text: 'Drag near an edge to split. Drag onto a tab strip to merge. Use the Move controls or keyboard shortcuts if you prefer.', variant: 'ghost' }) }
+  ],
+  layout: { type: 'split', id: 'workspace', orientation: 'horizontal', sizes: [58, 42], children: [
+    { type: 'group', id: 'writing', label: 'Writing', tabs: ['editor', 'checklist'], activeTab: 'editor' },
+    { type: 'group', id: 'review', label: 'Review', tabs: ['preview', 'guide'], activeTab: 'preview' }
+  ] },
+  onBeforeClose: id => {
+    if (id === 'editor' && editor.value !== savedDraft) { status.textContent = 'Save the draft before closing this tab.'; return false; }
+    return true;
+  },
+  onChange: (layout, detail) => { status.textContent = `${detail.reason}: ${detail.tabId || 'panel sizes'}`; }
+});
+dock.style.height = '460px';
+const tools = document.createElement('div'); tools.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px';
+tools.append(
+  await slice.build('Button', { value: 'Save draft', size: 'sm', onClick: () => { savedDraft = editor.value; status.textContent = 'Draft marked as saved for this demo.'; } }),
+  await slice.build('Button', { value: 'Preview below writing', size: 'sm', variant: 'outlined', onClick: async () => { await dock.moveTab('preview', 'writing', { position: 'bottom' }); } })
+);
+const box = document.createElement('div'); box.style.width = '100%'; box.append(tools, dock, status); return box;
+}
+    },
+    {
+      label: "Save a personal research workspace",
+      expected: "Three research tabs. Save their arrangement, change it, then restore the saved tree. The notes field remains the same live instance. Locking layout edits still lets you use the content.",
+      kind: "script",
+      content: "const notes = await slice.build('Textarea', { label: 'Research notes', labelPlacement: 'above', rows: 9, value: 'Questions to explore:\\n\\n1. Which panels need to be visible together?\\n2. What should be remembered between sessions?' });\nconst dock = await slice.build('DockLayout', { items: [\n  { id: 'notes', label: 'Notes', panel: notes },\n  { id: 'sources', label: 'Sources', panel: await slice.build('Card', { title: 'Component sources', text: 'Tabs owns a group; SplitPane owns its available space; DockLayout coordinates the arrangement.', variant: 'ghost' }) },\n  { id: 'summary', label: 'Summary', panel: await slice.build('Card', { title: 'Working findings', text: 'Keep the content stable while changing the view around it.', variant: 'outlined' }) }\n] });\ndock.style.height = '360px';\nconst key = 'slice-research-workspace-v1';\nconst status = document.createElement('p'); status.setAttribute('role', 'status');\nconst bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px';\nbar.append(\n  await slice.build('Button', { value: 'Save layout', size: 'sm', onClick: () => {\n    try { localStorage.setItem(key, JSON.stringify(dock.getLayout())); status.textContent = 'Layout saved.'; }\n    catch { status.textContent = 'Storage is unavailable.'; }\n  } }),\n  await slice.build('Button', { value: 'Restore layout', size: 'sm', variant: 'outlined', onClick: async () => {\n    try {\n      const stored = localStorage.getItem(key);\n      if (!stored) { status.textContent = 'Save a layout first.'; return; }\n      status.textContent = await dock.restoreLayout(JSON.parse(stored)) ? 'Layout restored. Notes are unchanged.' : 'Unlock layout editing first.';\n    } catch { status.textContent = 'The saved layout is invalid for the current tabs.'; }\n  } }),\n  await slice.build('Button', { value: 'Lock / unlock layout', size: 'sm', variant: 'ghost', onClick: () => { dock.disabled = !dock.disabled; status.textContent = dock.disabled ? 'Layout editing locked.' : 'Layout editing unlocked.'; } })\n);\nconst box = document.createElement('div'); box.style.width = '100%'; box.append(bar, dock, status); return box;",
+      run: async function (component, slice, document, mount) {
+const notes = await slice.build('Textarea', { label: 'Research notes', labelPlacement: 'above', rows: 9, value: 'Questions to explore:\n\n1. Which panels need to be visible together?\n2. What should be remembered between sessions?' });
+const dock = await slice.build('DockLayout', { items: [
+  { id: 'notes', label: 'Notes', panel: notes },
+  { id: 'sources', label: 'Sources', panel: await slice.build('Card', { title: 'Component sources', text: 'Tabs owns a group; SplitPane owns its available space; DockLayout coordinates the arrangement.', variant: 'ghost' }) },
+  { id: 'summary', label: 'Summary', panel: await slice.build('Card', { title: 'Working findings', text: 'Keep the content stable while changing the view around it.', variant: 'outlined' }) }
+] });
+dock.style.height = '360px';
+const key = 'slice-research-workspace-v1';
+const status = document.createElement('p'); status.setAttribute('role', 'status');
+const bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px';
+bar.append(
+  await slice.build('Button', { value: 'Save layout', size: 'sm', onClick: () => {
+    try { localStorage.setItem(key, JSON.stringify(dock.getLayout())); status.textContent = 'Layout saved.'; }
+    catch { status.textContent = 'Storage is unavailable.'; }
+  } }),
+  await slice.build('Button', { value: 'Restore layout', size: 'sm', variant: 'outlined', onClick: async () => {
+    try {
+      const stored = localStorage.getItem(key);
+      if (!stored) { status.textContent = 'Save a layout first.'; return; }
+      status.textContent = await dock.restoreLayout(JSON.parse(stored)) ? 'Layout restored. Notes are unchanged.' : 'Unlock layout editing first.';
+    } catch { status.textContent = 'The saved layout is invalid for the current tabs.'; }
+  } }),
+  await slice.build('Button', { value: 'Lock / unlock layout', size: 'sm', variant: 'ghost', onClick: () => { dock.disabled = !dock.disabled; status.textContent = dock.disabled ? 'Layout editing locked.' : 'Layout editing unlocked.'; } })
+);
+const box = document.createElement('div'); box.style.width = '100%'; box.append(bar, dock, status); return box;
+}
+    },
+    {
+      label: "A code editor workspace",
+      expected: "A full editor shell with an explorer, editable file tabs, a dockable live preview, a terminal and a status bar. Drag a tab to another strip or split the preview to the right; edits and notes survive the move.",
+      kind: "script",
+      content: "const demo = await slice.build('CodeEditorDemo', { height: '620px' });\nreturn demo;",
+      run: async function (component, slice, document, mount) {
+const demo = await slice.build('CodeEditorDemo', { height: '620px' });
+return demo;
+}
+    }
+  ];
   }
 
   async init() {
@@ -288,8 +377,6 @@ export default class DockLayoutDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -381,7 +468,10 @@ export default class DockLayoutDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -407,8 +497,8 @@ export default class DockLayoutDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

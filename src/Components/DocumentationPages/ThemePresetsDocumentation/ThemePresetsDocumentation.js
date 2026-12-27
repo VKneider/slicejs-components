@@ -5,7 +5,152 @@ export default class ThemePresetsDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Preset and custom brand token sandbox","expected":"three buttons (Linear Dark, Soft SaaS, Custom Coral Brand) that reskin the same Button, Input, Select, Badge, and Card in place via CSS custom properties with zero component CSS edits","kind":"script","content":"const THEMES = {\n  linear: {\n    label: 'Linear Dark',\n    density: 'compact',\n    vars: {\n      '--font-primary-color': '#f8fafc',\n      '--font-secondary-color': '#94a3b8',\n      '--primary-color': '#6366f1',\n      '--primary-color-rgb': '99, 102, 241',\n      '--primary-background-color': '#0b1120',\n      '--primary-color-contrast': '#ffffff',\n      '--primary-color-readable': '#a5b4fc',\n      '--secondary-background-color': '#162032',\n      '--slice-surface': '#0b1120',\n      '--slice-surface-raised': '#111827',\n      '--slice-surface-subtle': '#162032',\n      '--slice-border-width': '1px',\n      '--slice-border-color': 'rgb(148 163 184 / 0.22)',\n      '--slice-radius-sm': '4px',\n      '--slice-radius-md': '6px',\n      '--slice-radius-lg': '8px',\n      '--slice-shadow-sm': '0 2px 6px rgb(0 0 0 / 0.45)',\n      '--slice-action-radius': '6px',\n      '--slice-action-border-color': 'rgb(255 255 255 / 0.12)',\n      '--slice-action-shadow': 'none',\n      '--slice-action-ripple-display': 'none',\n    },\n  },\n  soft: {\n    label: 'Soft SaaS',\n    density: 'comfortable',\n    vars: {\n      '--font-primary-color': '#0f172a',\n      '--font-secondary-color': '#475569',\n      '--primary-color': '#2563eb',\n      '--primary-color-rgb': '37, 99, 235',\n      '--primary-background-color': '#f4f7fb',\n      '--primary-color-contrast': '#ffffff',\n      '--primary-color-readable': '#1d4ed8',\n      '--secondary-background-color': '#e9f1fb',\n      '--slice-surface': '#f4f7fb',\n      '--slice-surface-raised': '#ffffff',\n      '--slice-surface-subtle': '#edf2f8',\n      '--slice-border-width': '1px',\n      '--slice-border-color': 'rgb(15 23 42 / 0.10)',\n      '--slice-radius-sm': '10px',\n      '--slice-radius-md': '14px',\n      '--slice-radius-lg': '18px',\n      '--slice-shadow-sm': '0 6px 20px rgb(15 23 42 / 0.08)',\n      '--slice-action-radius': '9999px',\n      '--slice-action-border-color': 'transparent',\n      '--slice-action-shadow': '0 3px 10px -2px rgb(37 99 235 / 0.35)',\n      '--slice-action-ripple-display': 'block',\n    },\n  },\n  custom: {\n    label: 'Custom Coral Brand',\n    density: null,\n    vars: {\n      '--font-primary-color': '#1f1613',\n      '--font-secondary-color': '#6b534a',\n      '--primary-color': '#e14d2a',\n      '--primary-color-rgb': '225, 77, 42',\n      '--primary-background-color': '#fffaf5',\n      '--primary-color-contrast': '#ffffff',\n      '--primary-color-readable': '#b93815',\n      '--secondary-background-color': '#fceee3',\n      '--slice-surface': '#fffaf5',\n      '--slice-surface-raised': '#ffffff',\n      '--slice-surface-subtle': '#fceee3',\n      '--slice-border-width': '2px',\n      '--slice-border-color': '#1f1613',\n      '--slice-radius-sm': '6px',\n      '--slice-radius-md': '10px',\n      '--slice-radius-lg': '14px',\n      '--slice-shadow-sm': '3px 3px 0 #1f1613',\n      '--slice-action-radius': '10px',\n      '--slice-action-border-color': '#1f1613',\n      '--slice-action-shadow': '3px 3px 0 #1f1613',\n      '--slice-action-ripple-display': 'none',\n    },\n  },\n};\n\nconst ALL_KEYS = [...new Set(Object.values(THEMES).flatMap((t) => Object.keys(t.vars)))];\nconst root = document.createElement('div');\nroot.style.cssText = 'display:flex;flex-direction:column;gap:12px;';\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;';\n\nconst stage = document.createElement('div');\nstage.style.cssText = 'display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:var(--slice-radius-lg,12px);background:var(--slice-surface,var(--primary-background-color));color:var(--font-primary-color);border:var(--slice-border-width,1px) solid var(--slice-border-color,rgba(0,0,0,0.12));';\n\nconst buttons = new Map();\nconst apply = (id) => {\n  const theme = THEMES[id];\n  for (const k of ALL_KEYS) stage.style.removeProperty(k);\n  for (const [k, v] of Object.entries(theme.vars)) stage.style.setProperty(k, v);\n  if (theme.density) stage.setAttribute('data-slice-density', theme.density);\n  else stage.removeAttribute('data-slice-density');\n  for (const [k, b] of buttons) b.variant = k === id ? 'filled' : 'outlined';\n};\n\nfor (const [id, theme] of Object.entries(THEMES)) {\n  const btn = await slice.build('Button', {\n    value: theme.label,\n    size: 'sm',\n    variant: id === 'linear' ? 'filled' : 'outlined',\n    onClick: () => apply(id),\n  });\n  buttons.set(id, btn);\n  bar.appendChild(btn);\n}\n\nconst controls = document.createElement('div');\ncontrols.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:10px;';\nconst cta = await slice.build('Button', { value: 'Deploy theme' });\nconst field = await slice.build('Input', { value: 'MyBrand.css' });\nconst select = await slice.build('Select', {\n  options: [{ label: 'Light mode', value: 'light' }, { label: 'Dark mode', value: 'dark' }],\n  selected: 'dark',\n});\nconst badge = await slice.build('Badge', { value: 'Token-driven', tone: 'primary', variant: 'subtle' });\ncontrols.append(cta, field, select, badge);\n\nconst card = await slice.build('Card', {\n  title: 'Pure CSS preset contract',\n  text: 'Swap colors, borders, radii, shadows, and density from one theme file without touching component stylesheets.',\n  variant: 'elevated',\n});\n\nstage.append(controls, card);\nroot.append(bar, stage);\napply('linear');\nreturn root;"}];
+     this.scriptScenarios = [
+    {
+      label: "Preset and custom brand token sandbox",
+      expected: "three buttons (Linear Dark, Soft SaaS, Custom Coral Brand) that reskin the same Button, Input, Select, Badge, and Card in place via CSS custom properties with zero component CSS edits",
+      kind: "script",
+      content: "const THEMES = {\n  linear: {\n    label: 'Linear Dark',\n    density: 'compact',\n    vars: {\n      '--font-primary-color': '#f8fafc',\n      '--font-secondary-color': '#94a3b8',\n      '--primary-color': '#6366f1',\n      '--primary-color-rgb': '99, 102, 241',\n      '--primary-background-color': '#0b1120',\n      '--primary-color-contrast': '#ffffff',\n      '--primary-color-readable': '#a5b4fc',\n      '--secondary-background-color': '#162032',\n      '--slice-surface': '#0b1120',\n      '--slice-surface-raised': '#111827',\n      '--slice-surface-subtle': '#162032',\n      '--slice-border-width': '1px',\n      '--slice-border-color': 'rgb(148 163 184 / 0.22)',\n      '--slice-radius-sm': '4px',\n      '--slice-radius-md': '6px',\n      '--slice-radius-lg': '8px',\n      '--slice-shadow-sm': '0 2px 6px rgb(0 0 0 / 0.45)',\n      '--slice-action-radius': '6px',\n      '--slice-action-border-color': 'rgb(255 255 255 / 0.12)',\n      '--slice-action-shadow': 'none',\n      '--slice-action-ripple-display': 'none',\n    },\n  },\n  soft: {\n    label: 'Soft SaaS',\n    density: 'comfortable',\n    vars: {\n      '--font-primary-color': '#0f172a',\n      '--font-secondary-color': '#475569',\n      '--primary-color': '#2563eb',\n      '--primary-color-rgb': '37, 99, 235',\n      '--primary-background-color': '#f4f7fb',\n      '--primary-color-contrast': '#ffffff',\n      '--primary-color-readable': '#1d4ed8',\n      '--secondary-background-color': '#e9f1fb',\n      '--slice-surface': '#f4f7fb',\n      '--slice-surface-raised': '#ffffff',\n      '--slice-surface-subtle': '#edf2f8',\n      '--slice-border-width': '1px',\n      '--slice-border-color': 'rgb(15 23 42 / 0.10)',\n      '--slice-radius-sm': '10px',\n      '--slice-radius-md': '14px',\n      '--slice-radius-lg': '18px',\n      '--slice-shadow-sm': '0 6px 20px rgb(15 23 42 / 0.08)',\n      '--slice-action-radius': '9999px',\n      '--slice-action-border-color': 'transparent',\n      '--slice-action-shadow': '0 3px 10px -2px rgb(37 99 235 / 0.35)',\n      '--slice-action-ripple-display': 'block',\n    },\n  },\n  custom: {\n    label: 'Custom Coral Brand',\n    density: null,\n    vars: {\n      '--font-primary-color': '#1f1613',\n      '--font-secondary-color': '#6b534a',\n      '--primary-color': '#e14d2a',\n      '--primary-color-rgb': '225, 77, 42',\n      '--primary-background-color': '#fffaf5',\n      '--primary-color-contrast': '#ffffff',\n      '--primary-color-readable': '#b93815',\n      '--secondary-background-color': '#fceee3',\n      '--slice-surface': '#fffaf5',\n      '--slice-surface-raised': '#ffffff',\n      '--slice-surface-subtle': '#fceee3',\n      '--slice-border-width': '2px',\n      '--slice-border-color': '#1f1613',\n      '--slice-radius-sm': '6px',\n      '--slice-radius-md': '10px',\n      '--slice-radius-lg': '14px',\n      '--slice-shadow-sm': '3px 3px 0 #1f1613',\n      '--slice-action-radius': '10px',\n      '--slice-action-border-color': '#1f1613',\n      '--slice-action-shadow': '3px 3px 0 #1f1613',\n      '--slice-action-ripple-display': 'none',\n    },\n  },\n};\n\nconst ALL_KEYS = [...new Set(Object.values(THEMES).flatMap((t) => Object.keys(t.vars)))];\nconst root = document.createElement('div');\nroot.style.cssText = 'display:flex;flex-direction:column;gap:12px;';\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;';\n\nconst stage = document.createElement('div');\nstage.style.cssText = 'display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:var(--slice-radius-lg,12px);background:var(--slice-surface,var(--primary-background-color));color:var(--font-primary-color);border:var(--slice-border-width,1px) solid var(--slice-border-color,rgba(0,0,0,0.12));';\n\nconst buttons = new Map();\nconst apply = (id) => {\n  const theme = THEMES[id];\n  for (const k of ALL_KEYS) stage.style.removeProperty(k);\n  for (const [k, v] of Object.entries(theme.vars)) stage.style.setProperty(k, v);\n  if (theme.density) stage.setAttribute('data-slice-density', theme.density);\n  else stage.removeAttribute('data-slice-density');\n  for (const [k, b] of buttons) b.variant = k === id ? 'filled' : 'outlined';\n};\n\nfor (const [id, theme] of Object.entries(THEMES)) {\n  const btn = await slice.build('Button', {\n    value: theme.label,\n    size: 'sm',\n    variant: id === 'linear' ? 'filled' : 'outlined',\n    onClick: () => apply(id),\n  });\n  buttons.set(id, btn);\n  bar.appendChild(btn);\n}\n\nconst controls = document.createElement('div');\ncontrols.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:10px;';\nconst cta = await slice.build('Button', { value: 'Deploy theme' });\nconst field = await slice.build('Input', { value: 'MyBrand.css' });\nconst select = await slice.build('Select', {\n  options: [{ label: 'Light mode', value: 'light' }, { label: 'Dark mode', value: 'dark' }],\n  selected: 'dark',\n});\nconst badge = await slice.build('Badge', { value: 'Token-driven', tone: 'primary', variant: 'subtle' });\ncontrols.append(cta, field, select, badge);\n\nconst card = await slice.build('Card', {\n  title: 'Pure CSS preset contract',\n  text: 'Swap colors, borders, radii, shadows, and density from one theme file without touching component stylesheets.',\n  variant: 'elevated',\n});\n\nstage.append(controls, card);\nroot.append(bar, stage);\napply('linear');\nreturn root;",
+      run: async function (component, slice, document, mount) {
+const THEMES = {
+  linear: {
+    label: 'Linear Dark',
+    density: 'compact',
+    vars: {
+      '--font-primary-color': '#f8fafc',
+      '--font-secondary-color': '#94a3b8',
+      '--primary-color': '#6366f1',
+      '--primary-color-rgb': '99, 102, 241',
+      '--primary-background-color': '#0b1120',
+      '--primary-color-contrast': '#ffffff',
+      '--primary-color-readable': '#a5b4fc',
+      '--secondary-background-color': '#162032',
+      '--slice-surface': '#0b1120',
+      '--slice-surface-raised': '#111827',
+      '--slice-surface-subtle': '#162032',
+      '--slice-border-width': '1px',
+      '--slice-border-color': 'rgb(148 163 184 / 0.22)',
+      '--slice-radius-sm': '4px',
+      '--slice-radius-md': '6px',
+      '--slice-radius-lg': '8px',
+      '--slice-shadow-sm': '0 2px 6px rgb(0 0 0 / 0.45)',
+      '--slice-action-radius': '6px',
+      '--slice-action-border-color': 'rgb(255 255 255 / 0.12)',
+      '--slice-action-shadow': 'none',
+      '--slice-action-ripple-display': 'none',
+    },
+  },
+  soft: {
+    label: 'Soft SaaS',
+    density: 'comfortable',
+    vars: {
+      '--font-primary-color': '#0f172a',
+      '--font-secondary-color': '#475569',
+      '--primary-color': '#2563eb',
+      '--primary-color-rgb': '37, 99, 235',
+      '--primary-background-color': '#f4f7fb',
+      '--primary-color-contrast': '#ffffff',
+      '--primary-color-readable': '#1d4ed8',
+      '--secondary-background-color': '#e9f1fb',
+      '--slice-surface': '#f4f7fb',
+      '--slice-surface-raised': '#ffffff',
+      '--slice-surface-subtle': '#edf2f8',
+      '--slice-border-width': '1px',
+      '--slice-border-color': 'rgb(15 23 42 / 0.10)',
+      '--slice-radius-sm': '10px',
+      '--slice-radius-md': '14px',
+      '--slice-radius-lg': '18px',
+      '--slice-shadow-sm': '0 6px 20px rgb(15 23 42 / 0.08)',
+      '--slice-action-radius': '9999px',
+      '--slice-action-border-color': 'transparent',
+      '--slice-action-shadow': '0 3px 10px -2px rgb(37 99 235 / 0.35)',
+      '--slice-action-ripple-display': 'block',
+    },
+  },
+  custom: {
+    label: 'Custom Coral Brand',
+    density: null,
+    vars: {
+      '--font-primary-color': '#1f1613',
+      '--font-secondary-color': '#6b534a',
+      '--primary-color': '#e14d2a',
+      '--primary-color-rgb': '225, 77, 42',
+      '--primary-background-color': '#fffaf5',
+      '--primary-color-contrast': '#ffffff',
+      '--primary-color-readable': '#b93815',
+      '--secondary-background-color': '#fceee3',
+      '--slice-surface': '#fffaf5',
+      '--slice-surface-raised': '#ffffff',
+      '--slice-surface-subtle': '#fceee3',
+      '--slice-border-width': '2px',
+      '--slice-border-color': '#1f1613',
+      '--slice-radius-sm': '6px',
+      '--slice-radius-md': '10px',
+      '--slice-radius-lg': '14px',
+      '--slice-shadow-sm': '3px 3px 0 #1f1613',
+      '--slice-action-radius': '10px',
+      '--slice-action-border-color': '#1f1613',
+      '--slice-action-shadow': '3px 3px 0 #1f1613',
+      '--slice-action-ripple-display': 'none',
+    },
+  },
+};
+
+const ALL_KEYS = [...new Set(Object.values(THEMES).flatMap((t) => Object.keys(t.vars)))];
+const root = document.createElement('div');
+root.style.cssText = 'display:flex;flex-direction:column;gap:12px;';
+
+const bar = document.createElement('div');
+bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;';
+
+const stage = document.createElement('div');
+stage.style.cssText = 'display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:var(--slice-radius-lg,12px);background:var(--slice-surface,var(--primary-background-color));color:var(--font-primary-color);border:var(--slice-border-width,1px) solid var(--slice-border-color,rgba(0,0,0,0.12));';
+
+const buttons = new Map();
+const apply = (id) => {
+  const theme = THEMES[id];
+  for (const k of ALL_KEYS) stage.style.removeProperty(k);
+  for (const [k, v] of Object.entries(theme.vars)) stage.style.setProperty(k, v);
+  if (theme.density) stage.setAttribute('data-slice-density', theme.density);
+  else stage.removeAttribute('data-slice-density');
+  for (const [k, b] of buttons) b.variant = k === id ? 'filled' : 'outlined';
+};
+
+for (const [id, theme] of Object.entries(THEMES)) {
+  const btn = await slice.build('Button', {
+    value: theme.label,
+    size: 'sm',
+    variant: id === 'linear' ? 'filled' : 'outlined',
+    onClick: () => apply(id),
+  });
+  buttons.set(id, btn);
+  bar.appendChild(btn);
+}
+
+const controls = document.createElement('div');
+controls.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:10px;';
+const cta = await slice.build('Button', { value: 'Deploy theme' });
+const field = await slice.build('Input', { value: 'MyBrand.css' });
+const select = await slice.build('Select', {
+  options: [{ label: 'Light mode', value: 'light' }, { label: 'Dark mode', value: 'dark' }],
+  selected: 'dark',
+});
+const badge = await slice.build('Badge', { value: 'Token-driven', tone: 'primary', variant: 'subtle' });
+controls.append(cta, field, select, badge);
+
+const card = await slice.build('Card', {
+  title: 'Pure CSS preset contract',
+  text: 'Swap colors, borders, radii, shadows, and density from one theme file without touching component stylesheets.',
+  variant: 'elevated',
+});
+
+stage.append(controls, card);
+root.append(bar, stage);
+apply('linear');
+return root;
+}
+    }
+  ];
   }
 
   async init() {
@@ -808,8 +953,6 @@ export default class ThemePresetsDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -901,7 +1044,10 @@ export default class ThemePresetsDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -927,8 +1073,8 @@ export default class ThemePresetsDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Badge", props),

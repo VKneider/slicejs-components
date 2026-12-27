@@ -5,7 +5,97 @@ export default class TransferListDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Assign a project editor's permissions","expected":"Grouped permissions with explanations, a locked audit permission, a sensitive-access badge and one unavailable catalog key. Assign or remove permissions individually or with checked-visible bulk actions.","kind":"script","content":"const sensitive = await slice.build('Badge', { label: 'Sensitive access', tone: 'warning', variant: 'soft' });\nconst catalog = [\n  { value: 'projects.read', label: 'Read projects', description: 'View projects, milestones and published reports.', group: 'Projects' },\n  { value: 'projects.edit', label: 'Edit projects', description: 'Change project details and milestones.', group: 'Projects' },\n  { value: 'projects.archive', label: 'Archive projects', description: 'Archive completed projects without deleting their history.', group: 'Projects' },\n  { value: 'team.invite', label: 'Invite team members', description: 'Invite collaborators to assigned projects.', group: 'Team' },\n  { value: 'billing.read', label: 'Read billing', description: 'View invoices and billing contacts.', group: 'Administration', content: sensitive },\n  { value: 'audit.read', label: 'Read audit history', description: 'Required by the organization policy.', group: 'Administration', locked: true },\n  { value: 'billing.edit', label: 'Change billing', description: 'Managed by the account owner.', group: 'Administration', disabled: true }\n];\nconst summary = await slice.build('Badge', { label: '3 assigned keys', tone: 'accent' });\nconst role = await slice.build('Card', { title: 'Project editor', subtitle: 'Role permissions', text: 'Choose the permissions for this role. Required permissions stay assigned.', variant: 'ghost', content: summary });\nconst output = document.createElement('pre'); output.style.cssText = 'white-space:pre-wrap;font-size:.8rem;padding:12px;background:var(--secondary-background-color);border-radius:8px'; output.textContent = 'Use Save to inspect the assigned keys.';\nconst transfer = await slice.build('TransferList', {\n  ariaLabel: 'Project editor permissions', items: catalog, value: ['projects.read', 'audit.read', 'legacy.export'],\n  texts: { available: 'Available permissions', assigned: 'Assigned permissions' },\n  onChange: value => { summary.label = `${value.length} assigned keys`; }\n});\nconst save = await slice.build('Button', { value: 'Save role', size: 'sm', onClick: () => { output.textContent = JSON.stringify({ role: 'project-editor', permissions: transfer.value }, null, 2); } });\nconst box = document.createElement('div'); box.style.cssText = 'display:grid;gap:14px;width:100%'; box.append(role, transfer, save, output); return box;"},{"label":"Default and compact, one after the other","expected":"Two full-width TransferLists over the same four-item catalog. Default uses roomier rows and a 340px list; Compact uses 4px rows and a 260px list. Both keep the Available and Assigned panels side by side, so the height difference is obvious.","kind":"script","content":"const catalog = [\n  { value: 'view', label: 'View reports', description: 'Read dashboards, exports and saved views.', group: 'Reports' },\n  { value: 'edit', label: 'Edit reports', description: 'Change filters, columns and layout.', group: 'Reports' },\n  { value: 'invite', label: 'Invite viewers', description: 'Add people to this workspace.', group: 'Team' },\n  { value: 'audit', label: 'Audit history', description: 'Required by the organization policy.', group: 'Security', locked: true }\n];\nconst makePanel = async (variant) => {\n  const list = await slice.build('TransferList', {\n    items: catalog, value: ['view', 'audit'], variant,\n    ariaLabel: variant === 'compact' ? 'Compact assignment' : 'Default assignment'\n  });\n  const panel = document.createElement('section');\n  panel.style.cssText = 'display:grid;gap:8px;width:100%';\n  const title = document.createElement('strong'); title.textContent = variant === 'compact' ? 'Compact' : 'Default';\n  const note = document.createElement('span');\n  note.style.cssText = 'font-size:.78rem;color:var(--font-secondary-color)';\n  note.textContent = variant === 'compact' ? 'variant=\"compact\" - 260px list, 4px rows' : 'variant=\"default\" - 340px list, 8px rows';\n  panel.append(title, note, list);\n  return panel;\n};\nconst stack = document.createElement('div');\nstack.style.cssText = 'display:grid;gap:20px;width:100%';\nstack.append(await makePanel('default'), await makePanel('compact'));\nreturn stack;"},{"label":"Build a project team from an app-owned catalog","expected":"Start with a loading skeleton, load a team catalog, simulate a catalog error and retry. The right side is named Project team. Missing assigned keys remain intact while loading.","kind":"script","content":"const team = [\n  { value: 'ana', label: 'Ana Torres', description: 'Frontend engineer · Slice components', group: 'Engineering' },\n  { value: 'carlos', label: 'Carlos Rivas', description: 'Backend engineer · APIs and storage', group: 'Engineering' },\n  { value: 'maria', label: 'María Silva', description: 'Product designer · Interaction and accessibility', group: 'Design' },\n  { value: 'luis', label: 'Luis Pérez', description: 'Researcher · Customer interviews', group: 'Design' },\n  { value: 'sofia', label: 'Sofía Díaz', description: 'Support lead · Existing project owner', group: 'Operations', locked: true }\n];\nconst status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'The application is loading its team catalog.';\nconst transfer = await slice.build('TransferList', { loading: true, value: ['maria', 'sofia'], texts: {\n  available: 'Team members', assigned: 'Project team', assign: 'Add', assignSelected: 'Add to project', removeSelected: 'Remove from project'\n} });\nconst load = () => { transfer.items = team; transfer.error = ''; transfer.loading = false; status.textContent = 'Team catalog loaded.'; };\ntransfer.onRetry = load;\ntransfer.onChange = value => { status.textContent = `${value.length} members in the project team.`; };\nconst controls = document.createElement('div'); controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';\ncontrols.append(\n  await slice.build('Button', { value: 'Load team', size: 'sm', onClick: load }),\n  await slice.build('Button', { value: 'Simulate catalog error', size: 'sm', variant: 'outlined', onClick: () => { transfer.loading = false; transfer.error = 'The team catalog could not be loaded. Try again.'; status.textContent = 'Assignment is paused until the catalog is available.'; } }),\n  await slice.build('Button', { value: 'Lock / unlock assignment', size: 'sm', variant: 'ghost', onClick: () => { transfer.disabled = !transfer.disabled; } })\n);\nconst box = document.createElement('div'); box.style.cssText = 'display:grid;gap:12px;width:100%'; box.append(controls, transfer, status); return box;"}];
+     this.scriptScenarios = [
+    {
+      label: "Assign a project editor's permissions",
+      expected: "Grouped permissions with explanations, a locked audit permission, a sensitive-access badge and one unavailable catalog key. Assign or remove permissions individually or with checked-visible bulk actions.",
+      kind: "script",
+      content: "const sensitive = await slice.build('Badge', { label: 'Sensitive access', tone: 'warning', variant: 'soft' });\nconst catalog = [\n  { value: 'projects.read', label: 'Read projects', description: 'View projects, milestones and published reports.', group: 'Projects' },\n  { value: 'projects.edit', label: 'Edit projects', description: 'Change project details and milestones.', group: 'Projects' },\n  { value: 'projects.archive', label: 'Archive projects', description: 'Archive completed projects without deleting their history.', group: 'Projects' },\n  { value: 'team.invite', label: 'Invite team members', description: 'Invite collaborators to assigned projects.', group: 'Team' },\n  { value: 'billing.read', label: 'Read billing', description: 'View invoices and billing contacts.', group: 'Administration', content: sensitive },\n  { value: 'audit.read', label: 'Read audit history', description: 'Required by the organization policy.', group: 'Administration', locked: true },\n  { value: 'billing.edit', label: 'Change billing', description: 'Managed by the account owner.', group: 'Administration', disabled: true }\n];\nconst summary = await slice.build('Badge', { label: '3 assigned keys', tone: 'accent' });\nconst role = await slice.build('Card', { title: 'Project editor', subtitle: 'Role permissions', text: 'Choose the permissions for this role. Required permissions stay assigned.', variant: 'ghost', content: summary });\nconst output = document.createElement('pre'); output.style.cssText = 'white-space:pre-wrap;font-size:.8rem;padding:12px;background:var(--secondary-background-color);border-radius:8px'; output.textContent = 'Use Save to inspect the assigned keys.';\nconst transfer = await slice.build('TransferList', {\n  ariaLabel: 'Project editor permissions', items: catalog, value: ['projects.read', 'audit.read', 'legacy.export'],\n  texts: { available: 'Available permissions', assigned: 'Assigned permissions' },\n  onChange: value => { summary.label = `${value.length} assigned keys`; }\n});\nconst save = await slice.build('Button', { value: 'Save role', size: 'sm', onClick: () => { output.textContent = JSON.stringify({ role: 'project-editor', permissions: transfer.value }, null, 2); } });\nconst box = document.createElement('div'); box.style.cssText = 'display:grid;gap:14px;width:100%'; box.append(role, transfer, save, output); return box;",
+      run: async function (component, slice, document, mount) {
+const sensitive = await slice.build('Badge', { label: 'Sensitive access', tone: 'warning', variant: 'soft' });
+const catalog = [
+  { value: 'projects.read', label: 'Read projects', description: 'View projects, milestones and published reports.', group: 'Projects' },
+  { value: 'projects.edit', label: 'Edit projects', description: 'Change project details and milestones.', group: 'Projects' },
+  { value: 'projects.archive', label: 'Archive projects', description: 'Archive completed projects without deleting their history.', group: 'Projects' },
+  { value: 'team.invite', label: 'Invite team members', description: 'Invite collaborators to assigned projects.', group: 'Team' },
+  { value: 'billing.read', label: 'Read billing', description: 'View invoices and billing contacts.', group: 'Administration', content: sensitive },
+  { value: 'audit.read', label: 'Read audit history', description: 'Required by the organization policy.', group: 'Administration', locked: true },
+  { value: 'billing.edit', label: 'Change billing', description: 'Managed by the account owner.', group: 'Administration', disabled: true }
+];
+const summary = await slice.build('Badge', { label: '3 assigned keys', tone: 'accent' });
+const role = await slice.build('Card', { title: 'Project editor', subtitle: 'Role permissions', text: 'Choose the permissions for this role. Required permissions stay assigned.', variant: 'ghost', content: summary });
+const output = document.createElement('pre'); output.style.cssText = 'white-space:pre-wrap;font-size:.8rem;padding:12px;background:var(--secondary-background-color);border-radius:8px'; output.textContent = 'Use Save to inspect the assigned keys.';
+const transfer = await slice.build('TransferList', {
+  ariaLabel: 'Project editor permissions', items: catalog, value: ['projects.read', 'audit.read', 'legacy.export'],
+  texts: { available: 'Available permissions', assigned: 'Assigned permissions' },
+  onChange: value => { summary.label = `${value.length} assigned keys`; }
+});
+const save = await slice.build('Button', { value: 'Save role', size: 'sm', onClick: () => { output.textContent = JSON.stringify({ role: 'project-editor', permissions: transfer.value }, null, 2); } });
+const box = document.createElement('div'); box.style.cssText = 'display:grid;gap:14px;width:100%'; box.append(role, transfer, save, output); return box;
+}
+    },
+    {
+      label: "Default and compact, one after the other",
+      expected: "Two full-width TransferLists over the same four-item catalog. Default uses roomier rows and a 340px list; Compact uses 4px rows and a 260px list. Both keep the Available and Assigned panels side by side, so the height difference is obvious.",
+      kind: "script",
+      content: "const catalog = [\n  { value: 'view', label: 'View reports', description: 'Read dashboards, exports and saved views.', group: 'Reports' },\n  { value: 'edit', label: 'Edit reports', description: 'Change filters, columns and layout.', group: 'Reports' },\n  { value: 'invite', label: 'Invite viewers', description: 'Add people to this workspace.', group: 'Team' },\n  { value: 'audit', label: 'Audit history', description: 'Required by the organization policy.', group: 'Security', locked: true }\n];\nconst makePanel = async (variant) => {\n  const list = await slice.build('TransferList', {\n    items: catalog, value: ['view', 'audit'], variant,\n    ariaLabel: variant === 'compact' ? 'Compact assignment' : 'Default assignment'\n  });\n  const panel = document.createElement('section');\n  panel.style.cssText = 'display:grid;gap:8px;width:100%';\n  const title = document.createElement('strong'); title.textContent = variant === 'compact' ? 'Compact' : 'Default';\n  const note = document.createElement('span');\n  note.style.cssText = 'font-size:.78rem;color:var(--font-secondary-color)';\n  note.textContent = variant === 'compact' ? 'variant=\"compact\" - 260px list, 4px rows' : 'variant=\"default\" - 340px list, 8px rows';\n  panel.append(title, note, list);\n  return panel;\n};\nconst stack = document.createElement('div');\nstack.style.cssText = 'display:grid;gap:20px;width:100%';\nstack.append(await makePanel('default'), await makePanel('compact'));\nreturn stack;",
+      run: async function (component, slice, document, mount) {
+const catalog = [
+  { value: 'view', label: 'View reports', description: 'Read dashboards, exports and saved views.', group: 'Reports' },
+  { value: 'edit', label: 'Edit reports', description: 'Change filters, columns and layout.', group: 'Reports' },
+  { value: 'invite', label: 'Invite viewers', description: 'Add people to this workspace.', group: 'Team' },
+  { value: 'audit', label: 'Audit history', description: 'Required by the organization policy.', group: 'Security', locked: true }
+];
+const makePanel = async (variant) => {
+  const list = await slice.build('TransferList', {
+    items: catalog, value: ['view', 'audit'], variant,
+    ariaLabel: variant === 'compact' ? 'Compact assignment' : 'Default assignment'
+  });
+  const panel = document.createElement('section');
+  panel.style.cssText = 'display:grid;gap:8px;width:100%';
+  const title = document.createElement('strong'); title.textContent = variant === 'compact' ? 'Compact' : 'Default';
+  const note = document.createElement('span');
+  note.style.cssText = 'font-size:.78rem;color:var(--font-secondary-color)';
+  note.textContent = variant === 'compact' ? 'variant="compact" - 260px list, 4px rows' : 'variant="default" - 340px list, 8px rows';
+  panel.append(title, note, list);
+  return panel;
+};
+const stack = document.createElement('div');
+stack.style.cssText = 'display:grid;gap:20px;width:100%';
+stack.append(await makePanel('default'), await makePanel('compact'));
+return stack;
+}
+    },
+    {
+      label: "Build a project team from an app-owned catalog",
+      expected: "Start with a loading skeleton, load a team catalog, simulate a catalog error and retry. The right side is named Project team. Missing assigned keys remain intact while loading.",
+      kind: "script",
+      content: "const team = [\n  { value: 'ana', label: 'Ana Torres', description: 'Frontend engineer · Slice components', group: 'Engineering' },\n  { value: 'carlos', label: 'Carlos Rivas', description: 'Backend engineer · APIs and storage', group: 'Engineering' },\n  { value: 'maria', label: 'María Silva', description: 'Product designer · Interaction and accessibility', group: 'Design' },\n  { value: 'luis', label: 'Luis Pérez', description: 'Researcher · Customer interviews', group: 'Design' },\n  { value: 'sofia', label: 'Sofía Díaz', description: 'Support lead · Existing project owner', group: 'Operations', locked: true }\n];\nconst status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'The application is loading its team catalog.';\nconst transfer = await slice.build('TransferList', { loading: true, value: ['maria', 'sofia'], texts: {\n  available: 'Team members', assigned: 'Project team', assign: 'Add', assignSelected: 'Add to project', removeSelected: 'Remove from project'\n} });\nconst load = () => { transfer.items = team; transfer.error = ''; transfer.loading = false; status.textContent = 'Team catalog loaded.'; };\ntransfer.onRetry = load;\ntransfer.onChange = value => { status.textContent = `${value.length} members in the project team.`; };\nconst controls = document.createElement('div'); controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';\ncontrols.append(\n  await slice.build('Button', { value: 'Load team', size: 'sm', onClick: load }),\n  await slice.build('Button', { value: 'Simulate catalog error', size: 'sm', variant: 'outlined', onClick: () => { transfer.loading = false; transfer.error = 'The team catalog could not be loaded. Try again.'; status.textContent = 'Assignment is paused until the catalog is available.'; } }),\n  await slice.build('Button', { value: 'Lock / unlock assignment', size: 'sm', variant: 'ghost', onClick: () => { transfer.disabled = !transfer.disabled; } })\n);\nconst box = document.createElement('div'); box.style.cssText = 'display:grid;gap:12px;width:100%'; box.append(controls, transfer, status); return box;",
+      run: async function (component, slice, document, mount) {
+const team = [
+  { value: 'ana', label: 'Ana Torres', description: 'Frontend engineer · Slice components', group: 'Engineering' },
+  { value: 'carlos', label: 'Carlos Rivas', description: 'Backend engineer · APIs and storage', group: 'Engineering' },
+  { value: 'maria', label: 'María Silva', description: 'Product designer · Interaction and accessibility', group: 'Design' },
+  { value: 'luis', label: 'Luis Pérez', description: 'Researcher · Customer interviews', group: 'Design' },
+  { value: 'sofia', label: 'Sofía Díaz', description: 'Support lead · Existing project owner', group: 'Operations', locked: true }
+];
+const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'The application is loading its team catalog.';
+const transfer = await slice.build('TransferList', { loading: true, value: ['maria', 'sofia'], texts: {
+  available: 'Team members', assigned: 'Project team', assign: 'Add', assignSelected: 'Add to project', removeSelected: 'Remove from project'
+} });
+const load = () => { transfer.items = team; transfer.error = ''; transfer.loading = false; status.textContent = 'Team catalog loaded.'; };
+transfer.onRetry = load;
+transfer.onChange = value => { status.textContent = `${value.length} members in the project team.`; };
+const controls = document.createElement('div'); controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+controls.append(
+  await slice.build('Button', { value: 'Load team', size: 'sm', onClick: load }),
+  await slice.build('Button', { value: 'Simulate catalog error', size: 'sm', variant: 'outlined', onClick: () => { transfer.loading = false; transfer.error = 'The team catalog could not be loaded. Try again.'; status.textContent = 'Assignment is paused until the catalog is available.'; } }),
+  await slice.build('Button', { value: 'Lock / unlock assignment', size: 'sm', variant: 'ghost', onClick: () => { transfer.disabled = !transfer.disabled; } })
+);
+const box = document.createElement('div'); box.style.cssText = 'display:grid;gap:12px;width:100%'; box.append(controls, transfer, status); return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -178,8 +268,6 @@ export default class TransferListDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -271,7 +359,10 @@ export default class TransferListDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -297,8 +388,8 @@ export default class TransferListDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Badge", props),

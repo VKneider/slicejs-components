@@ -5,7 +5,110 @@ export default class ToolTipProviderDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A toolbar from data attributes","expected":"a toolbar of icon buttons described only by data attributes, sharing one bubble; most buttons show a shortcut; moving along shows each label at once after the first","kind":"script","content":"const tips = await slice.build('ToolTipProvider', { singleton: true });\nconst tools = [\n  ['letter-bold', 'Bold', '⌘B'], ['letter-italic', 'Italic', '⌘I'], ['letter-underline', 'Underline', '⌘U'], null,\n  ['list', 'Bulleted list', '⇧⌘8'], ['align-center', 'Centre', '⇧⌘E'], null,\n  ['link', 'Insert link', '⌘K'], ['image', 'Insert image', ''], ['table-row', 'Insert a row', '']\n];\nconst bar = document.createElement('div');\nbar.setAttribute('role', 'toolbar');\nbar.setAttribute('aria-label', 'Formatting');\nbar.style.cssText = 'display:inline-flex;flex-wrap:wrap;gap:4px;padding:6px;border:1px solid var(--slice-border-raised);border-radius:12px';\nfor (const tool of tools) {\n  if (!tool) {\n    const sep = document.createElement('span');\n    sep.style.cssText = 'width:1px;margin:4px 4px;background:var(--slice-border-raised)';\n    bar.appendChild(sep);\n    continue;\n  }\n  const [icon, label, shortcut] = tool;\n  const button = await slice.build('Button', { value: '', ariaLabel: label, icon, variant: 'ghost', size: 'sm' });\n  // The tooltip lives in attributes: no ToolTip component per button.\n  button.dataset.tooltip = label;\n  if (shortcut) button.dataset.tooltipShortcut = shortcut;\n  button.dataset.tooltipPlacement = 'bottom';\n  bar.appendChild(button);\n}\ntips.scope(bar);\nreturn bar;"},{"label":"Truncated cells in a growing list","expected":"a list of files whose long names are cut with an ellipsis; hovering or tabbing to a name shows it in full; Add file adds rows that get tooltips without any extra call","kind":"script","content":"const tips = await slice.build('ToolTipProvider', { singleton: true });\nconst list = document.createElement('ul');\nlist.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:min(320px,100%)';\n\nconst names = [\n  'Quarterly financial report – final version (approved by the board).pdf',\n  'Team offsite photos, Mérida, October 2026.zip',\n  'contract-renewal-2027-signed.docx'\n];\nlet n = 0;\nconst addRow = (name) => {\n  const li = document.createElement('li');\n  li.style.cssText = 'display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--slice-border-raised);border-radius:10px';\n  const label = document.createElement('span');\n  label.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0';\n  label.textContent = name;\n  // The full name, for when it does not fit.\n  label.dataset.tooltip = name;\n  label.dataset.tooltipPlacement = 'top-start';\n  label.tabIndex = 0;\n  li.appendChild(label);\n  list.appendChild(li);\n};\nnames.forEach(addRow);\n// One call for the list: rows added later are covered too.\ntips.scope(list);\n\nconst add = await slice.build('Button', {\n  value: 'Add file', icon: 'plus', variant: 'outlined', size: 'sm',\n  onClick: () => addRow(`Scanned receipt ${++n} – supermarket, pharmacy and fuel for the month.pdf`)\n});\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;justify-items:start';\nbox.append(list, add);\nreturn box;"},{"label":"Attach from code, with a toggletip","expected":"three Buttons get rich tooltips through attach(); an ⓘ gets a toggletip that opens on click and holds a link","kind":"script","content":"const tips = await slice.build('ToolTipProvider', { singleton: true });\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap';\n\nconst save = await slice.build('Button', { value: 'Save', icon: 'download' });\nconst share = await slice.build('Button', { value: 'Share', icon: 'share-nodes', variant: 'outlined' });\nconst archive = await slice.build('Button', { value: 'Archive', icon: 'archive', variant: 'ghost' });\ntips.attach(save, { text: 'Save the draft', shortcut: '⌘S' });\ntips.attach(share, { title: 'Share', text: 'Anyone with the link can view it.', variant: 'light', placement: 'bottom' });\ntips.attach(archive, { text: 'Move it out of the list. You can restore it later.', variant: 'accent', placement: 'right' });\n\nconst info = await slice.build('Button', { value: '', ariaLabel: 'About sharing', icon: 'info-circle', variant: 'ghost', size: 'sm' });\ntips.attach(info, { mode: 'toggletip', title: 'About sharing', text: 'Links expire after 30 days. Manage them in Settings → Sharing.', variant: 'light' });\n\nrow.append(save, share, archive, info);\nreturn row;"}];
+     this.scriptScenarios = [
+    {
+      label: "A toolbar from data attributes",
+      expected: "a toolbar of icon buttons described only by data attributes, sharing one bubble; most buttons show a shortcut; moving along shows each label at once after the first",
+      kind: "script",
+      content: "const tips = await slice.build('ToolTipProvider', { singleton: true });\nconst tools = [\n  ['letter-bold', 'Bold', '⌘B'], ['letter-italic', 'Italic', '⌘I'], ['letter-underline', 'Underline', '⌘U'], null,\n  ['list', 'Bulleted list', '⇧⌘8'], ['align-center', 'Centre', '⇧⌘E'], null,\n  ['link', 'Insert link', '⌘K'], ['image', 'Insert image', ''], ['table-row', 'Insert a row', '']\n];\nconst bar = document.createElement('div');\nbar.setAttribute('role', 'toolbar');\nbar.setAttribute('aria-label', 'Formatting');\nbar.style.cssText = 'display:inline-flex;flex-wrap:wrap;gap:4px;padding:6px;border:1px solid var(--slice-border-raised);border-radius:12px';\nfor (const tool of tools) {\n  if (!tool) {\n    const sep = document.createElement('span');\n    sep.style.cssText = 'width:1px;margin:4px 4px;background:var(--slice-border-raised)';\n    bar.appendChild(sep);\n    continue;\n  }\n  const [icon, label, shortcut] = tool;\n  const button = await slice.build('Button', { value: '', ariaLabel: label, icon, variant: 'ghost', size: 'sm' });\n  // The tooltip lives in attributes: no ToolTip component per button.\n  button.dataset.tooltip = label;\n  if (shortcut) button.dataset.tooltipShortcut = shortcut;\n  button.dataset.tooltipPlacement = 'bottom';\n  bar.appendChild(button);\n}\ntips.scope(bar);\nreturn bar;",
+      run: async function (component, slice, document, mount) {
+const tips = await slice.build('ToolTipProvider', { singleton: true });
+const tools = [
+  ['letter-bold', 'Bold', '⌘B'], ['letter-italic', 'Italic', '⌘I'], ['letter-underline', 'Underline', '⌘U'], null,
+  ['list', 'Bulleted list', '⇧⌘8'], ['align-center', 'Centre', '⇧⌘E'], null,
+  ['link', 'Insert link', '⌘K'], ['image', 'Insert image', ''], ['table-row', 'Insert a row', '']
+];
+const bar = document.createElement('div');
+bar.setAttribute('role', 'toolbar');
+bar.setAttribute('aria-label', 'Formatting');
+bar.style.cssText = 'display:inline-flex;flex-wrap:wrap;gap:4px;padding:6px;border:1px solid var(--slice-border-raised);border-radius:12px';
+for (const tool of tools) {
+  if (!tool) {
+    const sep = document.createElement('span');
+    sep.style.cssText = 'width:1px;margin:4px 4px;background:var(--slice-border-raised)';
+    bar.appendChild(sep);
+    continue;
+  }
+  const [icon, label, shortcut] = tool;
+  const button = await slice.build('Button', { value: '', ariaLabel: label, icon, variant: 'ghost', size: 'sm' });
+  // The tooltip lives in attributes: no ToolTip component per button.
+  button.dataset.tooltip = label;
+  if (shortcut) button.dataset.tooltipShortcut = shortcut;
+  button.dataset.tooltipPlacement = 'bottom';
+  bar.appendChild(button);
+}
+tips.scope(bar);
+return bar;
+}
+    },
+    {
+      label: "Truncated cells in a growing list",
+      expected: "a list of files whose long names are cut with an ellipsis; hovering or tabbing to a name shows it in full; Add file adds rows that get tooltips without any extra call",
+      kind: "script",
+      content: "const tips = await slice.build('ToolTipProvider', { singleton: true });\nconst list = document.createElement('ul');\nlist.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:min(320px,100%)';\n\nconst names = [\n  'Quarterly financial report – final version (approved by the board).pdf',\n  'Team offsite photos, Mérida, October 2026.zip',\n  'contract-renewal-2027-signed.docx'\n];\nlet n = 0;\nconst addRow = (name) => {\n  const li = document.createElement('li');\n  li.style.cssText = 'display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--slice-border-raised);border-radius:10px';\n  const label = document.createElement('span');\n  label.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0';\n  label.textContent = name;\n  // The full name, for when it does not fit.\n  label.dataset.tooltip = name;\n  label.dataset.tooltipPlacement = 'top-start';\n  label.tabIndex = 0;\n  li.appendChild(label);\n  list.appendChild(li);\n};\nnames.forEach(addRow);\n// One call for the list: rows added later are covered too.\ntips.scope(list);\n\nconst add = await slice.build('Button', {\n  value: 'Add file', icon: 'plus', variant: 'outlined', size: 'sm',\n  onClick: () => addRow(`Scanned receipt ${++n} – supermarket, pharmacy and fuel for the month.pdf`)\n});\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;justify-items:start';\nbox.append(list, add);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const tips = await slice.build('ToolTipProvider', { singleton: true });
+const list = document.createElement('ul');
+list.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:min(320px,100%)';
+
+const names = [
+  'Quarterly financial report – final version (approved by the board).pdf',
+  'Team offsite photos, Mérida, October 2026.zip',
+  'contract-renewal-2027-signed.docx'
+];
+let n = 0;
+const addRow = (name) => {
+  const li = document.createElement('li');
+  li.style.cssText = 'display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--slice-border-raised);border-radius:10px';
+  const label = document.createElement('span');
+  label.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0';
+  label.textContent = name;
+  // The full name, for when it does not fit.
+  label.dataset.tooltip = name;
+  label.dataset.tooltipPlacement = 'top-start';
+  label.tabIndex = 0;
+  li.appendChild(label);
+  list.appendChild(li);
+};
+names.forEach(addRow);
+// One call for the list: rows added later are covered too.
+tips.scope(list);
+
+const add = await slice.build('Button', {
+  value: 'Add file', icon: 'plus', variant: 'outlined', size: 'sm',
+  onClick: () => addRow(`Scanned receipt ${++n} – supermarket, pharmacy and fuel for the month.pdf`)
+});
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:12px;justify-items:start';
+box.append(list, add);
+return box;
+}
+    },
+    {
+      label: "Attach from code, with a toggletip",
+      expected: "three Buttons get rich tooltips through attach(); an ⓘ gets a toggletip that opens on click and holds a link",
+      kind: "script",
+      content: "const tips = await slice.build('ToolTipProvider', { singleton: true });\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap';\n\nconst save = await slice.build('Button', { value: 'Save', icon: 'download' });\nconst share = await slice.build('Button', { value: 'Share', icon: 'share-nodes', variant: 'outlined' });\nconst archive = await slice.build('Button', { value: 'Archive', icon: 'archive', variant: 'ghost' });\ntips.attach(save, { text: 'Save the draft', shortcut: '⌘S' });\ntips.attach(share, { title: 'Share', text: 'Anyone with the link can view it.', variant: 'light', placement: 'bottom' });\ntips.attach(archive, { text: 'Move it out of the list. You can restore it later.', variant: 'accent', placement: 'right' });\n\nconst info = await slice.build('Button', { value: '', ariaLabel: 'About sharing', icon: 'info-circle', variant: 'ghost', size: 'sm' });\ntips.attach(info, { mode: 'toggletip', title: 'About sharing', text: 'Links expire after 30 days. Manage them in Settings → Sharing.', variant: 'light' });\n\nrow.append(save, share, archive, info);\nreturn row;",
+      run: async function (component, slice, document, mount) {
+const tips = await slice.build('ToolTipProvider', { singleton: true });
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+
+const save = await slice.build('Button', { value: 'Save', icon: 'download' });
+const share = await slice.build('Button', { value: 'Share', icon: 'share-nodes', variant: 'outlined' });
+const archive = await slice.build('Button', { value: 'Archive', icon: 'archive', variant: 'ghost' });
+tips.attach(save, { text: 'Save the draft', shortcut: '⌘S' });
+tips.attach(share, { title: 'Share', text: 'Anyone with the link can view it.', variant: 'light', placement: 'bottom' });
+tips.attach(archive, { text: 'Move it out of the list. You can restore it later.', variant: 'accent', placement: 'right' });
+
+const info = await slice.build('Button', { value: '', ariaLabel: 'About sharing', icon: 'info-circle', variant: 'ghost', size: 'sm' });
+tips.attach(info, { mode: 'toggletip', title: 'About sharing', text: 'Links expire after 30 days. Manage them in Settings → Sharing.', variant: 'light' });
+
+row.append(save, share, archive, info);
+return row;
+}
+    }
+  ];
   }
 
   async init() {
@@ -331,8 +434,6 @@ export default class ToolTipProviderDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -424,7 +525,10 @@ export default class ToolTipProviderDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -450,8 +554,8 @@ export default class ToolTipProviderDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

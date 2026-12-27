@@ -5,7 +5,181 @@ export default class TextareaDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Comments","expected":"the box grows as you type (up to 6 lines); Ctrl+Enter or Comment posts it to the list; the button wakes up once there is text","kind":"script","content":"const list = document.createElement('div');\nlist.style.cssText = 'display:flex;flex-direction:column;gap:12px';\n\nconst addComment = async (text) => {\n  const item = document.createElement('div');\n  item.style.cssText = 'display:flex;gap:10px;align-items:flex-start';\n  const avatar = document.createElement('span');\n  avatar.textContent = 'AL';\n  avatar.style.cssText = 'flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--primary-color);color:var(--primary-color-contrast);font-size:12px;font-weight:700';\n  const body = document.createElement('div');\n  const who = document.createElement('div');\n  who.style.cssText = 'font-size:.8rem;font-weight:600';\n  who.textContent = 'Ana López · just now';\n  const p = document.createElement('p');\n  p.style.cssText = 'margin:2px 0 0;white-space:pre-wrap;font-size:.9rem;line-height:1.5';\n  p.textContent = text;\n  body.append(who, p);\n  item.append(avatar, body);\n  list.prepend(item);\n};\n\nconst post = () => {\n  const text = box.value.trim();\n  if (!text) return;\n  addComment(text);\n  box.clear();\n  sync();\n  box.focus();\n};\nconst box = await slice.build('Textarea', {\n  label: 'Add a comment',\n  placeholder: 'Ctrl+Enter to post',\n  rows: 2,\n  autoGrow: true,\n  maxRows: 6,\n  maxlength: 280,\n  showCount: true,\n  onSubmit: post\n});\nconst button = await slice.build('Button', { value: 'Comment', size: 'sm', onClick: post });\nconst sync = () => { button.$button.disabled = box.value.trim() === ''; };\nbox.onChange = sync;\nsync();\n\nconst actions = document.createElement('div');\nactions.style.cssText = 'display:flex;justify-content:flex-end';\nactions.append(button);\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;width:100%;max-width:560px';\nwrap.append(box, actions, list);\nreturn wrap;"},{"label":"Feedback in a Modal","expected":"a rating and a required comment of at least 20 characters; Send stays in the modal until both are valid","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst open = async () => {\n  const rating = await slice.build('RadioGroup', {\n    label: 'How was it?',\n    orientation: 'horizontal',\n    options: ['Bad', 'Okay', 'Good', 'Great']\n  });\n  const comment = await slice.build('Textarea', {\n    label: 'Tell us more',\n    required: true,\n    minlength: 20,\n    rows: 4,\n    showCount: true,\n    messages: { minlength: 'A few more words, please ({minlength} characters at least)' }\n  });\n  const body = document.createElement('div');\n  body.style.cssText = 'display:flex;flex-direction:column;gap:20px';\n  body.append(rating, comment);\n\n  const modal = await slice.build('Modal', {\n    title: 'Send feedback',\n    icon: 'bell',\n    content: body,\n    destroyOnClose: true,\n    mobileLayout: 'sheet',\n    actions: [\n      { value: 'Cancel', variant: 'ghost' },\n      {\n        value: 'Send',\n        onClick: () => {\n          if (!rating.value) { toasts.show('Pick a rating first', { type: 'warning' }); return false; }\n          if (!comment.validate()) { comment.focus(); return false; }\n          toasts.show(`Thanks! (${rating.value})`, { type: 'success' });\n        },\n        close: true\n      }\n    ]\n  });\n  document.body.appendChild(modal);\n  modal.open = true;\n};\nreturn await slice.build('Button', { value: 'Give feedback', icon: 'bell', variant: 'outlined', onClick: open });"},{"label":"Generated output, read-only","expected":"editing the fields rewrites the JSON below; the read-only box can be selected and copied but not edited","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst name = await slice.build('Input', { label: 'Project name', value: 'website-redesign' });\nconst owner = await slice.build('Input', { label: 'Owner', type: 'email', value: 'ana@example.com' });\nconst isPublic = await slice.build('Switch', { label: 'Public', checked: false, labelPlacement: 'left' });\nconst output = await slice.build('Textarea', {\n  label: 'project.json',\n  readonly: true,\n  autoGrow: true,\n  resize: 'none'\n});\nconst render = () => {\n  output.value = JSON.stringify({ name: name.value, owner: owner.value, public: isPublic.checked }, null, 2);\n};\nname.onChange = render;\nowner.onChange = render;\nisPublic.onChange = render;\nrender();\nconst copy = await slice.build('Button', {\n  value: 'Copy JSON', size: 'sm', variant: 'outlined',\n  onClick: async () => {\n    try { await navigator.clipboard.writeText(output.value); toasts.show('Copied', { type: 'success' }); }\n    catch { output.select(); toasts.show('Press Ctrl+C to copy', { type: 'info' }); }\n  }\n});\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;align-items:end;width:100%';\ngrid.append(name, owner, isPublic);\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:18px;width:100%';\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;justify-content:flex-end';\nrow.append(copy);\nwrap.append(grid, output, row);\nreturn wrap;"},{"label":"Looks at a glance","expected":"variants, sizes, the label above, an error and a disabled field","kind":"script","content":"const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px 18px;width:100%';\nconst specs = [\n  { label: 'Outlined', value: 'Default look' },\n  { label: 'Filled', variant: 'filled', value: 'Tinted, no border' },\n  { label: 'Ghost', variant: 'ghost', placeholder: 'Shows on hover' },\n  { label: 'Small', size: 'sm' },\n  { label: 'Large', size: 'lg' },\n  { label: 'Label above', labelPlacement: 'above', placeholder: 'Static label' },\n  { label: 'With an error', error: 'Please describe the problem' },\n  { label: 'Disabled', disabled: true, value: 'Not editable' }\n];\nfor (const props of specs) grid.appendChild(await slice.build('Textarea', { rows: 2, ...props }));\nreturn grid;"}];
+     this.scriptScenarios = [
+    {
+      label: "Comments",
+      expected: "the box grows as you type (up to 6 lines); Ctrl+Enter or Comment posts it to the list; the button wakes up once there is text",
+      kind: "script",
+      content: "const list = document.createElement('div');\nlist.style.cssText = 'display:flex;flex-direction:column;gap:12px';\n\nconst addComment = async (text) => {\n  const item = document.createElement('div');\n  item.style.cssText = 'display:flex;gap:10px;align-items:flex-start';\n  const avatar = document.createElement('span');\n  avatar.textContent = 'AL';\n  avatar.style.cssText = 'flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--primary-color);color:var(--primary-color-contrast);font-size:12px;font-weight:700';\n  const body = document.createElement('div');\n  const who = document.createElement('div');\n  who.style.cssText = 'font-size:.8rem;font-weight:600';\n  who.textContent = 'Ana López · just now';\n  const p = document.createElement('p');\n  p.style.cssText = 'margin:2px 0 0;white-space:pre-wrap;font-size:.9rem;line-height:1.5';\n  p.textContent = text;\n  body.append(who, p);\n  item.append(avatar, body);\n  list.prepend(item);\n};\n\nconst post = () => {\n  const text = box.value.trim();\n  if (!text) return;\n  addComment(text);\n  box.clear();\n  sync();\n  box.focus();\n};\nconst box = await slice.build('Textarea', {\n  label: 'Add a comment',\n  placeholder: 'Ctrl+Enter to post',\n  rows: 2,\n  autoGrow: true,\n  maxRows: 6,\n  maxlength: 280,\n  showCount: true,\n  onSubmit: post\n});\nconst button = await slice.build('Button', { value: 'Comment', size: 'sm', onClick: post });\nconst sync = () => { button.$button.disabled = box.value.trim() === ''; };\nbox.onChange = sync;\nsync();\n\nconst actions = document.createElement('div');\nactions.style.cssText = 'display:flex;justify-content:flex-end';\nactions.append(button);\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;width:100%;max-width:560px';\nwrap.append(box, actions, list);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const list = document.createElement('div');
+list.style.cssText = 'display:flex;flex-direction:column;gap:12px';
+
+const addComment = async (text) => {
+  const item = document.createElement('div');
+  item.style.cssText = 'display:flex;gap:10px;align-items:flex-start';
+  const avatar = document.createElement('span');
+  avatar.textContent = 'AL';
+  avatar.style.cssText = 'flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--primary-color);color:var(--primary-color-contrast);font-size:12px;font-weight:700';
+  const body = document.createElement('div');
+  const who = document.createElement('div');
+  who.style.cssText = 'font-size:.8rem;font-weight:600';
+  who.textContent = 'Ana López · just now';
+  const p = document.createElement('p');
+  p.style.cssText = 'margin:2px 0 0;white-space:pre-wrap;font-size:.9rem;line-height:1.5';
+  p.textContent = text;
+  body.append(who, p);
+  item.append(avatar, body);
+  list.prepend(item);
+};
+
+const post = () => {
+  const text = box.value.trim();
+  if (!text) return;
+  addComment(text);
+  box.clear();
+  sync();
+  box.focus();
+};
+const box = await slice.build('Textarea', {
+  label: 'Add a comment',
+  placeholder: 'Ctrl+Enter to post',
+  rows: 2,
+  autoGrow: true,
+  maxRows: 6,
+  maxlength: 280,
+  showCount: true,
+  onSubmit: post
+});
+const button = await slice.build('Button', { value: 'Comment', size: 'sm', onClick: post });
+const sync = () => { button.$button.disabled = box.value.trim() === ''; };
+box.onChange = sync;
+sync();
+
+const actions = document.createElement('div');
+actions.style.cssText = 'display:flex;justify-content:flex-end';
+actions.append(button);
+const wrap = document.createElement('div');
+wrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;width:100%;max-width:560px';
+wrap.append(box, actions, list);
+return wrap;
+}
+    },
+    {
+      label: "Feedback in a Modal",
+      expected: "a rating and a required comment of at least 20 characters; Send stays in the modal until both are valid",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst open = async () => {\n  const rating = await slice.build('RadioGroup', {\n    label: 'How was it?',\n    orientation: 'horizontal',\n    options: ['Bad', 'Okay', 'Good', 'Great']\n  });\n  const comment = await slice.build('Textarea', {\n    label: 'Tell us more',\n    required: true,\n    minlength: 20,\n    rows: 4,\n    showCount: true,\n    messages: { minlength: 'A few more words, please ({minlength} characters at least)' }\n  });\n  const body = document.createElement('div');\n  body.style.cssText = 'display:flex;flex-direction:column;gap:20px';\n  body.append(rating, comment);\n\n  const modal = await slice.build('Modal', {\n    title: 'Send feedback',\n    icon: 'bell',\n    content: body,\n    destroyOnClose: true,\n    mobileLayout: 'sheet',\n    actions: [\n      { value: 'Cancel', variant: 'ghost' },\n      {\n        value: 'Send',\n        onClick: () => {\n          if (!rating.value) { toasts.show('Pick a rating first', { type: 'warning' }); return false; }\n          if (!comment.validate()) { comment.focus(); return false; }\n          toasts.show(`Thanks! (${rating.value})`, { type: 'success' });\n        },\n        close: true\n      }\n    ]\n  });\n  document.body.appendChild(modal);\n  modal.open = true;\n};\nreturn await slice.build('Button', { value: 'Give feedback', icon: 'bell', variant: 'outlined', onClick: open });",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const open = async () => {
+  const rating = await slice.build('RadioGroup', {
+    label: 'How was it?',
+    orientation: 'horizontal',
+    options: ['Bad', 'Okay', 'Good', 'Great']
+  });
+  const comment = await slice.build('Textarea', {
+    label: 'Tell us more',
+    required: true,
+    minlength: 20,
+    rows: 4,
+    showCount: true,
+    messages: { minlength: 'A few more words, please ({minlength} characters at least)' }
+  });
+  const body = document.createElement('div');
+  body.style.cssText = 'display:flex;flex-direction:column;gap:20px';
+  body.append(rating, comment);
+
+  const modal = await slice.build('Modal', {
+    title: 'Send feedback',
+    icon: 'bell',
+    content: body,
+    destroyOnClose: true,
+    mobileLayout: 'sheet',
+    actions: [
+      { value: 'Cancel', variant: 'ghost' },
+      {
+        value: 'Send',
+        onClick: () => {
+          if (!rating.value) { toasts.show('Pick a rating first', { type: 'warning' }); return false; }
+          if (!comment.validate()) { comment.focus(); return false; }
+          toasts.show(`Thanks! (${rating.value})`, { type: 'success' });
+        },
+        close: true
+      }
+    ]
+  });
+  document.body.appendChild(modal);
+  modal.open = true;
+};
+return await slice.build('Button', { value: 'Give feedback', icon: 'bell', variant: 'outlined', onClick: open });
+}
+    },
+    {
+      label: "Generated output, read-only",
+      expected: "editing the fields rewrites the JSON below; the read-only box can be selected and copied but not edited",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst name = await slice.build('Input', { label: 'Project name', value: 'website-redesign' });\nconst owner = await slice.build('Input', { label: 'Owner', type: 'email', value: 'ana@example.com' });\nconst isPublic = await slice.build('Switch', { label: 'Public', checked: false, labelPlacement: 'left' });\nconst output = await slice.build('Textarea', {\n  label: 'project.json',\n  readonly: true,\n  autoGrow: true,\n  resize: 'none'\n});\nconst render = () => {\n  output.value = JSON.stringify({ name: name.value, owner: owner.value, public: isPublic.checked }, null, 2);\n};\nname.onChange = render;\nowner.onChange = render;\nisPublic.onChange = render;\nrender();\nconst copy = await slice.build('Button', {\n  value: 'Copy JSON', size: 'sm', variant: 'outlined',\n  onClick: async () => {\n    try { await navigator.clipboard.writeText(output.value); toasts.show('Copied', { type: 'success' }); }\n    catch { output.select(); toasts.show('Press Ctrl+C to copy', { type: 'info' }); }\n  }\n});\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;align-items:end;width:100%';\ngrid.append(name, owner, isPublic);\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:18px;width:100%';\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;justify-content:flex-end';\nrow.append(copy);\nwrap.append(grid, output, row);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const name = await slice.build('Input', { label: 'Project name', value: 'website-redesign' });
+const owner = await slice.build('Input', { label: 'Owner', type: 'email', value: 'ana@example.com' });
+const isPublic = await slice.build('Switch', { label: 'Public', checked: false, labelPlacement: 'left' });
+const output = await slice.build('Textarea', {
+  label: 'project.json',
+  readonly: true,
+  autoGrow: true,
+  resize: 'none'
+});
+const render = () => {
+  output.value = JSON.stringify({ name: name.value, owner: owner.value, public: isPublic.checked }, null, 2);
+};
+name.onChange = render;
+owner.onChange = render;
+isPublic.onChange = render;
+render();
+const copy = await slice.build('Button', {
+  value: 'Copy JSON', size: 'sm', variant: 'outlined',
+  onClick: async () => {
+    try { await navigator.clipboard.writeText(output.value); toasts.show('Copied', { type: 'success' }); }
+    catch { output.select(); toasts.show('Press Ctrl+C to copy', { type: 'info' }); }
+  }
+});
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;align-items:end;width:100%';
+grid.append(name, owner, isPublic);
+const wrap = document.createElement('div');
+wrap.style.cssText = 'display:flex;flex-direction:column;gap:18px;width:100%';
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;justify-content:flex-end';
+row.append(copy);
+wrap.append(grid, output, row);
+return wrap;
+}
+    },
+    {
+      label: "Looks at a glance",
+      expected: "variants, sizes, the label above, an error and a disabled field",
+      kind: "script",
+      content: "const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px 18px;width:100%';\nconst specs = [\n  { label: 'Outlined', value: 'Default look' },\n  { label: 'Filled', variant: 'filled', value: 'Tinted, no border' },\n  { label: 'Ghost', variant: 'ghost', placeholder: 'Shows on hover' },\n  { label: 'Small', size: 'sm' },\n  { label: 'Large', size: 'lg' },\n  { label: 'Label above', labelPlacement: 'above', placeholder: 'Static label' },\n  { label: 'With an error', error: 'Please describe the problem' },\n  { label: 'Disabled', disabled: true, value: 'Not editable' }\n];\nfor (const props of specs) grid.appendChild(await slice.build('Textarea', { rows: 2, ...props }));\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px 18px;width:100%';
+const specs = [
+  { label: 'Outlined', value: 'Default look' },
+  { label: 'Filled', variant: 'filled', value: 'Tinted, no border' },
+  { label: 'Ghost', variant: 'ghost', placeholder: 'Shows on hover' },
+  { label: 'Small', size: 'sm' },
+  { label: 'Large', size: 'lg' },
+  { label: 'Label above', labelPlacement: 'above', placeholder: 'Static label' },
+  { label: 'With an error', error: 'Please describe the problem' },
+  { label: 'Disabled', disabled: true, value: 'Not editable' }
+];
+for (const props of specs) grid.appendChild(await slice.build('Textarea', { rows: 2, ...props }));
+return grid;
+}
+    }
+  ];
   }
 
   async init() {
@@ -134,8 +308,6 @@ export default class TextareaDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -227,7 +399,10 @@ export default class TextareaDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -253,8 +428,8 @@ export default class TextareaDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

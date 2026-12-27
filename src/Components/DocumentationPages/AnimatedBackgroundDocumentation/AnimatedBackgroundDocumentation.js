@@ -5,7 +5,69 @@ export default class AnimatedBackgroundDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"All seven animated backgrounds","expected":"A carousel presents aurora, mesh, orbs, beams, grid, waves and spotlight without foreground content","kind":"script","content":"const effects = [\n  ['aurora', 'Aurora', ['#55c2ff', '#7ce6c7', '#f4bd61'], '#0f294d'],\n  ['mesh', 'Mesh', ['#5d7cff', '#e66eb2', '#7bd9d0'], '#211d4c'],\n  ['orbs', 'Orbs', ['#ff9b67', '#8d76e8', '#5ed2bd'], '#251b45'],\n  ['beams', 'Beams', ['#79c8ff', '#4ff0c6', '#f9d66d'], '#0b2439'],\n  ['grid', 'Grid', ['#55c5ff', '#8b6cff', '#5ee6a8'], '#111827'],\n  ['waves', 'Waves', ['#4da4ff', '#8e6bff', '#4ee0c1'], '#102d45'],\n  ['spotlight', 'Spotlight', ['#f3b45d', '#ed6d9f', '#79d4ff'], '#241b2f'],\n];\nconst slides = [];\nfor (const [effect, label, colors, background] of effects) {\n  const surface = await slice.build('AnimatedBackground', {\n    effect, minHeight: '340px', controls: true, colors,\n    customColor: { background, text: '#ffffff', accent: '#ffffff' },\n  });\n  surface.style.borderRadius = '12px';\n  const figure = document.createElement('figure');\n  figure.style.cssText = 'margin:0;display:grid;gap:12px';\n  const caption = document.createElement('figcaption');\n  caption.textContent = label;\n  caption.style.cssText = 'font-size:.9rem;font-weight:600';\n  figure.append(surface, caption);\n  slides.push(figure);\n}\nreturn slice.build('ElementCarrousel', {\n  label: 'Animated background styles', elements: slides,\n  perView: 1, arrows: 'outside', indicators: 'count', peek: 0,\n});"},{"label":"Light and dark background palettes","expected":"Six unobstructed surfaces compare aurora, beams, grid and waves palettes","kind":"script","content":"const variants = [];\nfor (const [effect, colors, background, text] of [\n  ['aurora', ['#55b8ff', '#8fe1c1', '#f5cb79'], '#dceefb', '#142c4b'],\n  ['aurora', ['#7c9dff', '#d17ce5', '#5bd6c4'], '#171b3a', '#ffffff'],\n  ['beams', ['#4e9eff', '#55dfb7', '#f6ce72'], '#e7f0f8', '#17324d'],\n  ['beams', ['#6b8cff', '#48dcb7', '#ef8eaf'], '#121b35', '#ffffff'],\n  ['grid', ['#3b82f6', '#14b8a6', '#a78bfa'], '#eef5ff', '#14213d'],\n  ['waves', ['#4f8fff', '#8b5cf6', '#2dd4bf'], '#15233f', '#ffffff'],\n]) {\n  variants.push(await slice.build('AnimatedBackground', {\n    effect, colors, minHeight: '220px', controls: true,\n    customColor: { background, text, accent: text },\n  }));\n}\nreturn slice.build('Grid', {\n  columns: { 0: 1, 700: 2, 1100: 3 }, gap: 16, items: variants,\n});"}];
+     this.scriptScenarios = [
+    {
+      label: "All seven animated backgrounds",
+      expected: "A carousel presents aurora, mesh, orbs, beams, grid, waves and spotlight without foreground content",
+      kind: "script",
+      content: "const effects = [\n  ['aurora', 'Aurora', ['#55c2ff', '#7ce6c7', '#f4bd61'], '#0f294d'],\n  ['mesh', 'Mesh', ['#5d7cff', '#e66eb2', '#7bd9d0'], '#211d4c'],\n  ['orbs', 'Orbs', ['#ff9b67', '#8d76e8', '#5ed2bd'], '#251b45'],\n  ['beams', 'Beams', ['#79c8ff', '#4ff0c6', '#f9d66d'], '#0b2439'],\n  ['grid', 'Grid', ['#55c5ff', '#8b6cff', '#5ee6a8'], '#111827'],\n  ['waves', 'Waves', ['#4da4ff', '#8e6bff', '#4ee0c1'], '#102d45'],\n  ['spotlight', 'Spotlight', ['#f3b45d', '#ed6d9f', '#79d4ff'], '#241b2f'],\n];\nconst slides = [];\nfor (const [effect, label, colors, background] of effects) {\n  const surface = await slice.build('AnimatedBackground', {\n    effect, minHeight: '340px', controls: true, colors,\n    customColor: { background, text: '#ffffff', accent: '#ffffff' },\n  });\n  surface.style.borderRadius = '12px';\n  const figure = document.createElement('figure');\n  figure.style.cssText = 'margin:0;display:grid;gap:12px';\n  const caption = document.createElement('figcaption');\n  caption.textContent = label;\n  caption.style.cssText = 'font-size:.9rem;font-weight:600';\n  figure.append(surface, caption);\n  slides.push(figure);\n}\nreturn slice.build('ElementCarrousel', {\n  label: 'Animated background styles', elements: slides,\n  perView: 1, arrows: 'outside', indicators: 'count', peek: 0,\n});",
+      run: async function (component, slice, document, mount) {
+const effects = [
+  ['aurora', 'Aurora', ['#55c2ff', '#7ce6c7', '#f4bd61'], '#0f294d'],
+  ['mesh', 'Mesh', ['#5d7cff', '#e66eb2', '#7bd9d0'], '#211d4c'],
+  ['orbs', 'Orbs', ['#ff9b67', '#8d76e8', '#5ed2bd'], '#251b45'],
+  ['beams', 'Beams', ['#79c8ff', '#4ff0c6', '#f9d66d'], '#0b2439'],
+  ['grid', 'Grid', ['#55c5ff', '#8b6cff', '#5ee6a8'], '#111827'],
+  ['waves', 'Waves', ['#4da4ff', '#8e6bff', '#4ee0c1'], '#102d45'],
+  ['spotlight', 'Spotlight', ['#f3b45d', '#ed6d9f', '#79d4ff'], '#241b2f'],
+];
+const slides = [];
+for (const [effect, label, colors, background] of effects) {
+  const surface = await slice.build('AnimatedBackground', {
+    effect, minHeight: '340px', controls: true, colors,
+    customColor: { background, text: '#ffffff', accent: '#ffffff' },
+  });
+  surface.style.borderRadius = '12px';
+  const figure = document.createElement('figure');
+  figure.style.cssText = 'margin:0;display:grid;gap:12px';
+  const caption = document.createElement('figcaption');
+  caption.textContent = label;
+  caption.style.cssText = 'font-size:.9rem;font-weight:600';
+  figure.append(surface, caption);
+  slides.push(figure);
+}
+return slice.build('ElementCarrousel', {
+  label: 'Animated background styles', elements: slides,
+  perView: 1, arrows: 'outside', indicators: 'count', peek: 0,
+});
+}
+    },
+    {
+      label: "Light and dark background palettes",
+      expected: "Six unobstructed surfaces compare aurora, beams, grid and waves palettes",
+      kind: "script",
+      content: "const variants = [];\nfor (const [effect, colors, background, text] of [\n  ['aurora', ['#55b8ff', '#8fe1c1', '#f5cb79'], '#dceefb', '#142c4b'],\n  ['aurora', ['#7c9dff', '#d17ce5', '#5bd6c4'], '#171b3a', '#ffffff'],\n  ['beams', ['#4e9eff', '#55dfb7', '#f6ce72'], '#e7f0f8', '#17324d'],\n  ['beams', ['#6b8cff', '#48dcb7', '#ef8eaf'], '#121b35', '#ffffff'],\n  ['grid', ['#3b82f6', '#14b8a6', '#a78bfa'], '#eef5ff', '#14213d'],\n  ['waves', ['#4f8fff', '#8b5cf6', '#2dd4bf'], '#15233f', '#ffffff'],\n]) {\n  variants.push(await slice.build('AnimatedBackground', {\n    effect, colors, minHeight: '220px', controls: true,\n    customColor: { background, text, accent: text },\n  }));\n}\nreturn slice.build('Grid', {\n  columns: { 0: 1, 700: 2, 1100: 3 }, gap: 16, items: variants,\n});",
+      run: async function (component, slice, document, mount) {
+const variants = [];
+for (const [effect, colors, background, text] of [
+  ['aurora', ['#55b8ff', '#8fe1c1', '#f5cb79'], '#dceefb', '#142c4b'],
+  ['aurora', ['#7c9dff', '#d17ce5', '#5bd6c4'], '#171b3a', '#ffffff'],
+  ['beams', ['#4e9eff', '#55dfb7', '#f6ce72'], '#e7f0f8', '#17324d'],
+  ['beams', ['#6b8cff', '#48dcb7', '#ef8eaf'], '#121b35', '#ffffff'],
+  ['grid', ['#3b82f6', '#14b8a6', '#a78bfa'], '#eef5ff', '#14213d'],
+  ['waves', ['#4f8fff', '#8b5cf6', '#2dd4bf'], '#15233f', '#ffffff'],
+]) {
+  variants.push(await slice.build('AnimatedBackground', {
+    effect, colors, minHeight: '220px', controls: true,
+    customColor: { background, text, accent: text },
+  }));
+}
+return slice.build('Grid', {
+  columns: { 0: 1, 700: 2, 1100: 3 }, gap: 16, items: variants,
+});
+}
+    }
+  ];
   }
 
   async init() {
@@ -162,8 +224,6 @@ export default class AnimatedBackgroundDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -255,7 +315,10 @@ export default class AnimatedBackgroundDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -281,8 +344,8 @@ export default class AnimatedBackgroundDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("AnimatedBackground", props),

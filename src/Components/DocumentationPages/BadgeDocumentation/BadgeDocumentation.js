@@ -5,7 +5,144 @@ export default class BadgeDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Orders: one status per row","expected":"a list of orders, each with the customer, the total and a status badge on the right: Paid in green, Pending in amber, Shipped in blue with a truck icon, Refunded in grey and Overdue in red filled","kind":"script","content":"const STATUS = {\n  paid: { label: 'Paid', tone: 'success', icon: 'check' },\n  pending: { label: 'Pending', tone: 'warning', icon: 'clock' },\n  shipped: { label: 'Shipped', tone: 'info', icon: 'truck' },\n  refunded: { label: 'Refunded', tone: 'neutral' },\n  overdue: { label: 'Overdue', tone: 'danger', variant: 'filled' }\n};\nconst orders = [\n  { id: 1042, customer: 'Ana López', total: '$129.00', status: 'paid' },\n  { id: 1041, customer: 'Lucas Molina', total: '$54.50', status: 'pending' },\n  { id: 1040, customer: 'María Ruiz', total: '$310.00', status: 'shipped' },\n  { id: 1039, customer: 'Andrés Bello', total: '$18.90', status: 'refunded' },\n  { id: 1038, customer: 'Sofía Rey', total: '$740.00', status: 'overdue' }\n];\n\nconst list = await slice.build('DataList', {\n  items: orders,\n  title: (o) => `#${o.id} · ${o.customer}`,\n  description: 'total',\n  badge: (o) => STATUS[o.status],\n  searchable: true\n});\nlist.style.width = '100%';\nreturn list;"},{"label":"Counts on navigation","expected":"a row of three ghost buttons: Inbox with a red 12, Reviews with a soft 3, Archive with nothing because its count is 0; clicking Inbox clears its count","kind":"script","content":"const bar = document.createElement('nav');\nbar.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap';\n\nconst tabs = [\n  { label: 'Inbox', count: 12, tone: 'danger', variant: 'filled' },\n  { label: 'Reviews', count: 3, tone: 'accent' },\n  { label: 'Archive', count: 0 }\n];\nfor (const tab of tabs) {\n  const counter = await slice.build('Badge', { value: tab.count, tone: tab.tone || 'neutral', variant: tab.variant || 'soft', size: 'sm' });\n  const button = await slice.build('Button', {\n    value: tab.label,\n    variant: 'ghost',\n    onClick: () => { counter.value = 0; }\n  });\n  button.querySelector('button')?.append(' ', counter);\n  bar.append(button);\n}\nreturn bar;"},{"label":"Live status","expected":"a service status panel: API with a pulsing green Operational, Database with an amber Degraded, Webhooks with a red Down; a Live badge in the header; a Simulate button that cycles the API status","kind":"script","content":"const panel = document.createElement('section');\npanel.style.cssText = 'display:grid;gap:10px;width:100%;max-width:420px;padding:16px;border-radius:12px;border:1px solid var(--primary-color-shade, #ddd)';\nconst head = document.createElement('header');\nhead.style.cssText = 'display:flex;justify-content:space-between;align-items:center';\nhead.innerHTML = '<strong>System status</strong>';\nhead.append(await slice.build('Badge', { label: 'Live', tone: 'danger', variant: 'filled', indicator: true, pulse: true, size: 'sm' }));\npanel.append(head);\n\nconst STATES = [\n  { label: 'Operational', tone: 'success', pulse: true },\n  { label: 'Degraded', tone: 'warning', pulse: false },\n  { label: 'Down', tone: 'danger', pulse: false }\n];\nconst services = [['API', 0], ['Database', 1], ['Webhooks', 2]];\nconst badges = [];\nfor (const [name, state] of services) {\n  const row = document.createElement('div');\n  row.style.cssText = 'display:flex;justify-content:space-between;align-items:center';\n  row.textContent = name;\n  const badge = await slice.build('Badge', { ...STATES[state], indicator: true });\n  badges.push(badge);\n  row.append(badge);\n  panel.append(row);\n}\n\nlet api = 0;\nconst simulate = await slice.build('Button', {\n  value: 'Simulate API change',\n  variant: 'outlined',\n  onClick: () => {\n    api = (api + 1) % STATES.length;\n    Object.assign(badges[0], STATES[api]);\n  }\n});\npanel.append(simulate);\nreturn panel;"},{"label":"Tones, variants and sizes","expected":"a grid: six tones in rows, each in soft, filled and outlined; then the three sizes; then a dot, a rounded version tag and two custom colours","kind":"script","content":"const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:auto repeat(3, auto);gap:10px 16px;align-items:center;justify-items:start';\ngrid.innerHTML = '<span></span><small>soft</small><small>filled</small><small>outlined</small>';\nfor (const tone of ['neutral', 'accent', 'success', 'warning', 'danger', 'info']) {\n  const name = document.createElement('small');\n  name.textContent = tone;\n  grid.append(name);\n  for (const variant of ['soft', 'filled', 'outlined']) {\n    grid.append(await slice.build('Badge', { label: tone[0].toUpperCase() + tone.slice(1), tone, variant }));\n  }\n}\n\nconst more = document.createElement('div');\nmore.style.cssText = 'display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px';\nfor (const size of ['sm', 'md', 'lg']) more.append(await slice.build('Badge', { label: size, tone: 'accent', size }));\nmore.append(\n  await slice.build('Badge', { dot: true, tone: 'danger', label: 'Unread' }),\n  await slice.build('Badge', { label: 'v3.4.1', shape: 'rounded' }),\n  await slice.build('Badge', { label: 'Design', color: '#db2777' }),\n  await slice.build('Badge', { label: 'Platform', color: '#0d9488', icon: 'tag' })\n);\n\nconst box = document.createElement('div');\nbox.append(grid, more);\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "Orders: one status per row",
+      expected: "a list of orders, each with the customer, the total and a status badge on the right: Paid in green, Pending in amber, Shipped in blue with a truck icon, Refunded in grey and Overdue in red filled",
+      kind: "script",
+      content: "const STATUS = {\n  paid: { label: 'Paid', tone: 'success', icon: 'check' },\n  pending: { label: 'Pending', tone: 'warning', icon: 'clock' },\n  shipped: { label: 'Shipped', tone: 'info', icon: 'truck' },\n  refunded: { label: 'Refunded', tone: 'neutral' },\n  overdue: { label: 'Overdue', tone: 'danger', variant: 'filled' }\n};\nconst orders = [\n  { id: 1042, customer: 'Ana López', total: '$129.00', status: 'paid' },\n  { id: 1041, customer: 'Lucas Molina', total: '$54.50', status: 'pending' },\n  { id: 1040, customer: 'María Ruiz', total: '$310.00', status: 'shipped' },\n  { id: 1039, customer: 'Andrés Bello', total: '$18.90', status: 'refunded' },\n  { id: 1038, customer: 'Sofía Rey', total: '$740.00', status: 'overdue' }\n];\n\nconst list = await slice.build('DataList', {\n  items: orders,\n  title: (o) => `#${o.id} · ${o.customer}`,\n  description: 'total',\n  badge: (o) => STATUS[o.status],\n  searchable: true\n});\nlist.style.width = '100%';\nreturn list;",
+      run: async function (component, slice, document, mount) {
+const STATUS = {
+  paid: { label: 'Paid', tone: 'success', icon: 'check' },
+  pending: { label: 'Pending', tone: 'warning', icon: 'clock' },
+  shipped: { label: 'Shipped', tone: 'info', icon: 'truck' },
+  refunded: { label: 'Refunded', tone: 'neutral' },
+  overdue: { label: 'Overdue', tone: 'danger', variant: 'filled' }
+};
+const orders = [
+  { id: 1042, customer: 'Ana López', total: '$129.00', status: 'paid' },
+  { id: 1041, customer: 'Lucas Molina', total: '$54.50', status: 'pending' },
+  { id: 1040, customer: 'María Ruiz', total: '$310.00', status: 'shipped' },
+  { id: 1039, customer: 'Andrés Bello', total: '$18.90', status: 'refunded' },
+  { id: 1038, customer: 'Sofía Rey', total: '$740.00', status: 'overdue' }
+];
+
+const list = await slice.build('DataList', {
+  items: orders,
+  title: (o) => `#${o.id} · ${o.customer}`,
+  description: 'total',
+  badge: (o) => STATUS[o.status],
+  searchable: true
+});
+list.style.width = '100%';
+return list;
+}
+    },
+    {
+      label: "Counts on navigation",
+      expected: "a row of three ghost buttons: Inbox with a red 12, Reviews with a soft 3, Archive with nothing because its count is 0; clicking Inbox clears its count",
+      kind: "script",
+      content: "const bar = document.createElement('nav');\nbar.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap';\n\nconst tabs = [\n  { label: 'Inbox', count: 12, tone: 'danger', variant: 'filled' },\n  { label: 'Reviews', count: 3, tone: 'accent' },\n  { label: 'Archive', count: 0 }\n];\nfor (const tab of tabs) {\n  const counter = await slice.build('Badge', { value: tab.count, tone: tab.tone || 'neutral', variant: tab.variant || 'soft', size: 'sm' });\n  const button = await slice.build('Button', {\n    value: tab.label,\n    variant: 'ghost',\n    onClick: () => { counter.value = 0; }\n  });\n  button.querySelector('button')?.append(' ', counter);\n  bar.append(button);\n}\nreturn bar;",
+      run: async function (component, slice, document, mount) {
+const bar = document.createElement('nav');
+bar.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap';
+
+const tabs = [
+  { label: 'Inbox', count: 12, tone: 'danger', variant: 'filled' },
+  { label: 'Reviews', count: 3, tone: 'accent' },
+  { label: 'Archive', count: 0 }
+];
+for (const tab of tabs) {
+  const counter = await slice.build('Badge', { value: tab.count, tone: tab.tone || 'neutral', variant: tab.variant || 'soft', size: 'sm' });
+  const button = await slice.build('Button', {
+    value: tab.label,
+    variant: 'ghost',
+    onClick: () => { counter.value = 0; }
+  });
+  button.querySelector('button')?.append(' ', counter);
+  bar.append(button);
+}
+return bar;
+}
+    },
+    {
+      label: "Live status",
+      expected: "a service status panel: API with a pulsing green Operational, Database with an amber Degraded, Webhooks with a red Down; a Live badge in the header; a Simulate button that cycles the API status",
+      kind: "script",
+      content: "const panel = document.createElement('section');\npanel.style.cssText = 'display:grid;gap:10px;width:100%;max-width:420px;padding:16px;border-radius:12px;border:1px solid var(--primary-color-shade, #ddd)';\nconst head = document.createElement('header');\nhead.style.cssText = 'display:flex;justify-content:space-between;align-items:center';\nhead.innerHTML = '<strong>System status</strong>';\nhead.append(await slice.build('Badge', { label: 'Live', tone: 'danger', variant: 'filled', indicator: true, pulse: true, size: 'sm' }));\npanel.append(head);\n\nconst STATES = [\n  { label: 'Operational', tone: 'success', pulse: true },\n  { label: 'Degraded', tone: 'warning', pulse: false },\n  { label: 'Down', tone: 'danger', pulse: false }\n];\nconst services = [['API', 0], ['Database', 1], ['Webhooks', 2]];\nconst badges = [];\nfor (const [name, state] of services) {\n  const row = document.createElement('div');\n  row.style.cssText = 'display:flex;justify-content:space-between;align-items:center';\n  row.textContent = name;\n  const badge = await slice.build('Badge', { ...STATES[state], indicator: true });\n  badges.push(badge);\n  row.append(badge);\n  panel.append(row);\n}\n\nlet api = 0;\nconst simulate = await slice.build('Button', {\n  value: 'Simulate API change',\n  variant: 'outlined',\n  onClick: () => {\n    api = (api + 1) % STATES.length;\n    Object.assign(badges[0], STATES[api]);\n  }\n});\npanel.append(simulate);\nreturn panel;",
+      run: async function (component, slice, document, mount) {
+const panel = document.createElement('section');
+panel.style.cssText = 'display:grid;gap:10px;width:100%;max-width:420px;padding:16px;border-radius:12px;border:1px solid var(--primary-color-shade, #ddd)';
+const head = document.createElement('header');
+head.style.cssText = 'display:flex;justify-content:space-between;align-items:center';
+head.innerHTML = '<strong>System status</strong>';
+head.append(await slice.build('Badge', { label: 'Live', tone: 'danger', variant: 'filled', indicator: true, pulse: true, size: 'sm' }));
+panel.append(head);
+
+const STATES = [
+  { label: 'Operational', tone: 'success', pulse: true },
+  { label: 'Degraded', tone: 'warning', pulse: false },
+  { label: 'Down', tone: 'danger', pulse: false }
+];
+const services = [['API', 0], ['Database', 1], ['Webhooks', 2]];
+const badges = [];
+for (const [name, state] of services) {
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;justify-content:space-between;align-items:center';
+  row.textContent = name;
+  const badge = await slice.build('Badge', { ...STATES[state], indicator: true });
+  badges.push(badge);
+  row.append(badge);
+  panel.append(row);
+}
+
+let api = 0;
+const simulate = await slice.build('Button', {
+  value: 'Simulate API change',
+  variant: 'outlined',
+  onClick: () => {
+    api = (api + 1) % STATES.length;
+    Object.assign(badges[0], STATES[api]);
+  }
+});
+panel.append(simulate);
+return panel;
+}
+    },
+    {
+      label: "Tones, variants and sizes",
+      expected: "a grid: six tones in rows, each in soft, filled and outlined; then the three sizes; then a dot, a rounded version tag and two custom colours",
+      kind: "script",
+      content: "const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:auto repeat(3, auto);gap:10px 16px;align-items:center;justify-items:start';\ngrid.innerHTML = '<span></span><small>soft</small><small>filled</small><small>outlined</small>';\nfor (const tone of ['neutral', 'accent', 'success', 'warning', 'danger', 'info']) {\n  const name = document.createElement('small');\n  name.textContent = tone;\n  grid.append(name);\n  for (const variant of ['soft', 'filled', 'outlined']) {\n    grid.append(await slice.build('Badge', { label: tone[0].toUpperCase() + tone.slice(1), tone, variant }));\n  }\n}\n\nconst more = document.createElement('div');\nmore.style.cssText = 'display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px';\nfor (const size of ['sm', 'md', 'lg']) more.append(await slice.build('Badge', { label: size, tone: 'accent', size }));\nmore.append(\n  await slice.build('Badge', { dot: true, tone: 'danger', label: 'Unread' }),\n  await slice.build('Badge', { label: 'v3.4.1', shape: 'rounded' }),\n  await slice.build('Badge', { label: 'Design', color: '#db2777' }),\n  await slice.build('Badge', { label: 'Platform', color: '#0d9488', icon: 'tag' })\n);\n\nconst box = document.createElement('div');\nbox.append(grid, more);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:auto repeat(3, auto);gap:10px 16px;align-items:center;justify-items:start';
+grid.innerHTML = '<span></span><small>soft</small><small>filled</small><small>outlined</small>';
+for (const tone of ['neutral', 'accent', 'success', 'warning', 'danger', 'info']) {
+  const name = document.createElement('small');
+  name.textContent = tone;
+  grid.append(name);
+  for (const variant of ['soft', 'filled', 'outlined']) {
+    grid.append(await slice.build('Badge', { label: tone[0].toUpperCase() + tone.slice(1), tone, variant }));
+  }
+}
+
+const more = document.createElement('div');
+more.style.cssText = 'display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px';
+for (const size of ['sm', 'md', 'lg']) more.append(await slice.build('Badge', { label: size, tone: 'accent', size }));
+more.append(
+  await slice.build('Badge', { dot: true, tone: 'danger', label: 'Unread' }),
+  await slice.build('Badge', { label: 'v3.4.1', shape: 'rounded' }),
+  await slice.build('Badge', { label: 'Design', color: '#db2777' }),
+  await slice.build('Badge', { label: 'Platform', color: '#0d9488', icon: 'tag' })
+);
+
+const box = document.createElement('div');
+box.append(grid, more);
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -193,8 +330,6 @@ export default class BadgeDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -286,7 +421,10 @@ export default class BadgeDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -312,8 +450,8 @@ export default class BadgeDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Badge", props),

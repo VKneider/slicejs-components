@@ -5,7 +5,184 @@ export default class LoadingDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Saving a form","expected":"a profile Card with two fields and a Save button; Save covers only the card with a 'Saving…' overlay for about a second and a half, then a toast says it was saved; a quick second save shows nothing thanks to delayMs","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst loading = await slice.build('Loading', { variant: 'spinner', label: 'Saving…', delayMs: 150, minVisibleMs: 400 });\n\nconst name = await slice.build('Input', { label: 'Full name', value: 'Ana Ruiz' });\nconst email = await slice.build('Input', { label: 'Email', value: 'ana@example.com', type: 'email' });\nconst fields = document.createElement('div');\nfields.style.cssText = 'display:grid;gap:14px';\nfields.append(name, email);\n\nlet fast = false;\nconst card = await slice.build('Card', {\n  title: 'Profile',\n  subtitle: 'Shown to your team',\n  content: fields,\n  actions: [{\n    value: 'Save',\n    onClick: async () => {\n      loading.start(card);\n      // A pretend request: slow the first time, fast after.\n      await new Promise((r) => setTimeout(r, fast ? 80 : 1500));\n      fast = true;\n      loading.stop();\n      toasts.show('Profile saved', { type: 'success' });\n    }\n  }]\n});\ncard.style.maxWidth = '420px';\nreturn card;"},{"label":"Uploading with a progress bar","expected":"a Files panel with three files and an Upload button; the upload shows a bar along the top of the panel that fills from 0 to 100% with a label counting the files, without blocking the list","kind":"script","content":"const files = ['Q3 report.pdf', 'Team photo.jpg', 'Budget.xlsx'];\nconst loading = await slice.build('Loading', { variant: 'bar', progress: 0 });\n\nconst list = document.createElement('ul');\nlist.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;gap:8px';\nfor (const name of files) {\n  const li = document.createElement('li');\n  li.style.cssText = 'display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--primary-color) 6%,transparent)';\n  li.innerHTML = `<span>${name}</span><span style=\"opacity:.6\">Waiting</span>`;\n  list.append(li);\n}\n\nconst panel = document.createElement('section');\npanel.style.cssText = 'display:grid;gap:12px;width:100%;max-width:420px;padding:16px;border:1px solid var(--slice-border-raised,#ddd);border-radius:14px';\npanel.innerHTML = '<h3 style=\"margin:0\">Files</h3>';\npanel.append(list);\n\nconst upload = await slice.build('Button', {\n  value: 'Upload',\n  icon: 'upload',\n  onClick: async () => {\n    upload.disabled = true;\n    loading.progress = 0;\n    loading.start(panel);\n    for (let i = 0; i < files.length; i++) {\n      loading.label = `Uploading ${i + 1} of ${files.length}…`;\n      for (let step = 1; step <= 10; step++) {\n        await new Promise((r) => setTimeout(r, 70));\n        loading.progress = (i + step / 10) / files.length;\n      }\n      list.children[i].lastElementChild.textContent = 'Done';\n    }\n    loading.label = '';\n    loading.stop();\n    upload.disabled = false;\n  }\n});\npanel.append(upload);\nreturn panel;"},{"label":"Refreshing one card at a time","expected":"three metric cards, each with a refresh button; refreshing one blurs only that card with dots while it loads, and the other cards stay usable","kind":"script","content":"const metrics = [\n  { title: 'Revenue', value: '$48,210', icon: 'dollar' },\n  { title: 'Orders', value: '1,284', icon: 'cart' },\n  { title: 'Visitors', value: '32,911', icon: 'users' }\n];\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;width:100%';\n\nfor (const metric of metrics) {\n  const loading = await slice.build('Loading', { variant: 'dots', backdrop: 'blur', size: 'sm', minVisibleMs: 600 });\n  const value = document.createElement('div');\n  value.style.cssText = 'font-size:1.6rem;font-weight:700';\n  value.textContent = metric.value;\n  const card = await slice.build('Card', {\n    title: metric.title,\n    headerIcon: metric.icon,\n    content: value,\n    actions: [{\n      value: 'Refresh', variant: 'ghost', icon: 'refresh', size: 'sm',\n      onClick: async ({ card: target }) => {\n        loading.start(target);\n        await new Promise((r) => setTimeout(r, 900));\n        value.textContent = metric.value.replace(/\\d(?=\\D*$)/, (d) => String((Number(d) + 1) % 10));\n        loading.stop();\n      }\n    }]\n  });\n  grid.append(card);\n}\nreturn grid;"},{"label":"The welcome screen","expected":"two buttons: one shows the built-in welcome screen (kicker, title, subtitle and the Slice logo spinning under the card) for two and a half seconds, then it fades out; the other shows the bar variant along the top of the page, as for a route change","kind":"script","content":"const welcome = await slice.build('Loading', {\n  welcome: { kicker: 'Welcome to', title: 'Conclave', subtitle: 'Getting your space ready', minVisibleMs: 0 }\n});\nconst route = await slice.build('Loading', { variant: 'bar' });\n\nconst showWelcome = await slice.build('Button', {\n  value: 'Preview the welcome screen',\n  onClick: async () => {\n    welcome.start(null, { welcome: true });\n    await new Promise((r) => setTimeout(r, 2500));\n    welcome.stop();\n  }\n});\n\nconst showRoute = await slice.build('Button', {\n  value: 'Preview a route change',\n  variant: 'outlined',\n  onClick: async () => {\n    route.start();\n    await new Promise((r) => setTimeout(r, 1500));\n    route.stop();\n  }\n});\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap';\nrow.append(showWelcome, showRoute);\nreturn row;"},{"label":"Every variant","expected":"four boxes, each covered by a running loader: the Slice logo, a ring, dots and a top bar with a label","kind":"script","content":"const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:100%';\nfor (const variant of ['slice', 'spinner', 'dots', 'bar']) {\n  const box = document.createElement('div');\n  box.style.cssText = 'height:130px;border-radius:12px;border:1px solid var(--slice-border-raised,#ddd)';\n  grid.append(box);\n  const loading = await slice.build('Loading', { variant, label: variant, backdrop: variant === 'bar' ? 'none' : 'solid' });\n  loading.start(box);\n}\nreturn grid;"}];
+     this.scriptScenarios = [
+    {
+      label: "Saving a form",
+      expected: "a profile Card with two fields and a Save button; Save covers only the card with a 'Saving…' overlay for about a second and a half, then a toast says it was saved; a quick second save shows nothing thanks to delayMs",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst loading = await slice.build('Loading', { variant: 'spinner', label: 'Saving…', delayMs: 150, minVisibleMs: 400 });\n\nconst name = await slice.build('Input', { label: 'Full name', value: 'Ana Ruiz' });\nconst email = await slice.build('Input', { label: 'Email', value: 'ana@example.com', type: 'email' });\nconst fields = document.createElement('div');\nfields.style.cssText = 'display:grid;gap:14px';\nfields.append(name, email);\n\nlet fast = false;\nconst card = await slice.build('Card', {\n  title: 'Profile',\n  subtitle: 'Shown to your team',\n  content: fields,\n  actions: [{\n    value: 'Save',\n    onClick: async () => {\n      loading.start(card);\n      // A pretend request: slow the first time, fast after.\n      await new Promise((r) => setTimeout(r, fast ? 80 : 1500));\n      fast = true;\n      loading.stop();\n      toasts.show('Profile saved', { type: 'success' });\n    }\n  }]\n});\ncard.style.maxWidth = '420px';\nreturn card;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const loading = await slice.build('Loading', { variant: 'spinner', label: 'Saving…', delayMs: 150, minVisibleMs: 400 });
+
+const name = await slice.build('Input', { label: 'Full name', value: 'Ana Ruiz' });
+const email = await slice.build('Input', { label: 'Email', value: 'ana@example.com', type: 'email' });
+const fields = document.createElement('div');
+fields.style.cssText = 'display:grid;gap:14px';
+fields.append(name, email);
+
+let fast = false;
+const card = await slice.build('Card', {
+  title: 'Profile',
+  subtitle: 'Shown to your team',
+  content: fields,
+  actions: [{
+    value: 'Save',
+    onClick: async () => {
+      loading.start(card);
+      // A pretend request: slow the first time, fast after.
+      await new Promise((r) => setTimeout(r, fast ? 80 : 1500));
+      fast = true;
+      loading.stop();
+      toasts.show('Profile saved', { type: 'success' });
+    }
+  }]
+});
+card.style.maxWidth = '420px';
+return card;
+}
+    },
+    {
+      label: "Uploading with a progress bar",
+      expected: "a Files panel with three files and an Upload button; the upload shows a bar along the top of the panel that fills from 0 to 100% with a label counting the files, without blocking the list",
+      kind: "script",
+      content: "const files = ['Q3 report.pdf', 'Team photo.jpg', 'Budget.xlsx'];\nconst loading = await slice.build('Loading', { variant: 'bar', progress: 0 });\n\nconst list = document.createElement('ul');\nlist.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;gap:8px';\nfor (const name of files) {\n  const li = document.createElement('li');\n  li.style.cssText = 'display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--primary-color) 6%,transparent)';\n  li.innerHTML = `<span>${name}</span><span style=\"opacity:.6\">Waiting</span>`;\n  list.append(li);\n}\n\nconst panel = document.createElement('section');\npanel.style.cssText = 'display:grid;gap:12px;width:100%;max-width:420px;padding:16px;border:1px solid var(--slice-border-raised,#ddd);border-radius:14px';\npanel.innerHTML = '<h3 style=\"margin:0\">Files</h3>';\npanel.append(list);\n\nconst upload = await slice.build('Button', {\n  value: 'Upload',\n  icon: 'upload',\n  onClick: async () => {\n    upload.disabled = true;\n    loading.progress = 0;\n    loading.start(panel);\n    for (let i = 0; i < files.length; i++) {\n      loading.label = `Uploading ${i + 1} of ${files.length}…`;\n      for (let step = 1; step <= 10; step++) {\n        await new Promise((r) => setTimeout(r, 70));\n        loading.progress = (i + step / 10) / files.length;\n      }\n      list.children[i].lastElementChild.textContent = 'Done';\n    }\n    loading.label = '';\n    loading.stop();\n    upload.disabled = false;\n  }\n});\npanel.append(upload);\nreturn panel;",
+      run: async function (component, slice, document, mount) {
+const files = ['Q3 report.pdf', 'Team photo.jpg', 'Budget.xlsx'];
+const loading = await slice.build('Loading', { variant: 'bar', progress: 0 });
+
+const list = document.createElement('ul');
+list.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;gap:8px';
+for (const name of files) {
+  const li = document.createElement('li');
+  li.style.cssText = 'display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--primary-color) 6%,transparent)';
+  li.innerHTML = `<span>${name}</span><span style="opacity:.6">Waiting</span>`;
+  list.append(li);
+}
+
+const panel = document.createElement('section');
+panel.style.cssText = 'display:grid;gap:12px;width:100%;max-width:420px;padding:16px;border:1px solid var(--slice-border-raised,#ddd);border-radius:14px';
+panel.innerHTML = '<h3 style="margin:0">Files</h3>';
+panel.append(list);
+
+const upload = await slice.build('Button', {
+  value: 'Upload',
+  icon: 'upload',
+  onClick: async () => {
+    upload.disabled = true;
+    loading.progress = 0;
+    loading.start(panel);
+    for (let i = 0; i < files.length; i++) {
+      loading.label = `Uploading ${i + 1} of ${files.length}…`;
+      for (let step = 1; step <= 10; step++) {
+        await new Promise((r) => setTimeout(r, 70));
+        loading.progress = (i + step / 10) / files.length;
+      }
+      list.children[i].lastElementChild.textContent = 'Done';
+    }
+    loading.label = '';
+    loading.stop();
+    upload.disabled = false;
+  }
+});
+panel.append(upload);
+return panel;
+}
+    },
+    {
+      label: "Refreshing one card at a time",
+      expected: "three metric cards, each with a refresh button; refreshing one blurs only that card with dots while it loads, and the other cards stay usable",
+      kind: "script",
+      content: "const metrics = [\n  { title: 'Revenue', value: '$48,210', icon: 'dollar' },\n  { title: 'Orders', value: '1,284', icon: 'cart' },\n  { title: 'Visitors', value: '32,911', icon: 'users' }\n];\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;width:100%';\n\nfor (const metric of metrics) {\n  const loading = await slice.build('Loading', { variant: 'dots', backdrop: 'blur', size: 'sm', minVisibleMs: 600 });\n  const value = document.createElement('div');\n  value.style.cssText = 'font-size:1.6rem;font-weight:700';\n  value.textContent = metric.value;\n  const card = await slice.build('Card', {\n    title: metric.title,\n    headerIcon: metric.icon,\n    content: value,\n    actions: [{\n      value: 'Refresh', variant: 'ghost', icon: 'refresh', size: 'sm',\n      onClick: async ({ card: target }) => {\n        loading.start(target);\n        await new Promise((r) => setTimeout(r, 900));\n        value.textContent = metric.value.replace(/\\d(?=\\D*$)/, (d) => String((Number(d) + 1) % 10));\n        loading.stop();\n      }\n    }]\n  });\n  grid.append(card);\n}\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const metrics = [
+  { title: 'Revenue', value: '$48,210', icon: 'dollar' },
+  { title: 'Orders', value: '1,284', icon: 'cart' },
+  { title: 'Visitors', value: '32,911', icon: 'users' }
+];
+
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;width:100%';
+
+for (const metric of metrics) {
+  const loading = await slice.build('Loading', { variant: 'dots', backdrop: 'blur', size: 'sm', minVisibleMs: 600 });
+  const value = document.createElement('div');
+  value.style.cssText = 'font-size:1.6rem;font-weight:700';
+  value.textContent = metric.value;
+  const card = await slice.build('Card', {
+    title: metric.title,
+    headerIcon: metric.icon,
+    content: value,
+    actions: [{
+      value: 'Refresh', variant: 'ghost', icon: 'refresh', size: 'sm',
+      onClick: async ({ card: target }) => {
+        loading.start(target);
+        await new Promise((r) => setTimeout(r, 900));
+        value.textContent = metric.value.replace(/\d(?=\D*$)/, (d) => String((Number(d) + 1) % 10));
+        loading.stop();
+      }
+    }]
+  });
+  grid.append(card);
+}
+return grid;
+}
+    },
+    {
+      label: "The welcome screen",
+      expected: "two buttons: one shows the built-in welcome screen (kicker, title, subtitle and the Slice logo spinning under the card) for two and a half seconds, then it fades out; the other shows the bar variant along the top of the page, as for a route change",
+      kind: "script",
+      content: "const welcome = await slice.build('Loading', {\n  welcome: { kicker: 'Welcome to', title: 'Conclave', subtitle: 'Getting your space ready', minVisibleMs: 0 }\n});\nconst route = await slice.build('Loading', { variant: 'bar' });\n\nconst showWelcome = await slice.build('Button', {\n  value: 'Preview the welcome screen',\n  onClick: async () => {\n    welcome.start(null, { welcome: true });\n    await new Promise((r) => setTimeout(r, 2500));\n    welcome.stop();\n  }\n});\n\nconst showRoute = await slice.build('Button', {\n  value: 'Preview a route change',\n  variant: 'outlined',\n  onClick: async () => {\n    route.start();\n    await new Promise((r) => setTimeout(r, 1500));\n    route.stop();\n  }\n});\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap';\nrow.append(showWelcome, showRoute);\nreturn row;",
+      run: async function (component, slice, document, mount) {
+const welcome = await slice.build('Loading', {
+  welcome: { kicker: 'Welcome to', title: 'Conclave', subtitle: 'Getting your space ready', minVisibleMs: 0 }
+});
+const route = await slice.build('Loading', { variant: 'bar' });
+
+const showWelcome = await slice.build('Button', {
+  value: 'Preview the welcome screen',
+  onClick: async () => {
+    welcome.start(null, { welcome: true });
+    await new Promise((r) => setTimeout(r, 2500));
+    welcome.stop();
+  }
+});
+
+const showRoute = await slice.build('Button', {
+  value: 'Preview a route change',
+  variant: 'outlined',
+  onClick: async () => {
+    route.start();
+    await new Promise((r) => setTimeout(r, 1500));
+    route.stop();
+  }
+});
+
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap';
+row.append(showWelcome, showRoute);
+return row;
+}
+    },
+    {
+      label: "Every variant",
+      expected: "four boxes, each covered by a running loader: the Slice logo, a ring, dots and a top bar with a label",
+      kind: "script",
+      content: "const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:100%';\nfor (const variant of ['slice', 'spinner', 'dots', 'bar']) {\n  const box = document.createElement('div');\n  box.style.cssText = 'height:130px;border-radius:12px;border:1px solid var(--slice-border-raised,#ddd)';\n  grid.append(box);\n  const loading = await slice.build('Loading', { variant, label: variant, backdrop: variant === 'bar' ? 'none' : 'solid' });\n  loading.start(box);\n}\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:100%';
+for (const variant of ['slice', 'spinner', 'dots', 'bar']) {
+  const box = document.createElement('div');
+  box.style.cssText = 'height:130px;border-radius:12px;border:1px solid var(--slice-border-raised,#ddd)';
+  grid.append(box);
+  const loading = await slice.build('Loading', { variant, label: variant, backdrop: variant === 'bar' ? 'none' : 'solid' });
+  loading.start(box);
+}
+return grid;
+}
+    }
+  ];
   }
 
   async init() {
@@ -212,8 +389,6 @@ export default class LoadingDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -305,7 +480,10 @@ export default class LoadingDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -331,8 +509,8 @@ export default class LoadingDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

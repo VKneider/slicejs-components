@@ -5,7 +5,164 @@ export default class SkeletonServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Refreshing a table","expected":"an example table with a Refresh button; Refresh turns every value into a bar as long as its text (the column headers stay) for about a second and a half, then the table shows the new rows without moving","kind":"script","content":"const skeleton = await slice.build('SkeletonService', { singleton: true, sliceId: 'docsSkeleton' });\nconst batches = [\n  [['Item 1', 'Value 1', 'Status 1', 'Value A'], ['Item 2', 'Value 2', 'Status 2', 'Value B'], ['Item 3', 'Value 3', 'Status 3', 'Value C'], ['Item 4', 'Value 4', 'Status 4', 'Value D']],\n  [['Item 5', 'Value 5', 'Status 5', 'Value E'], ['Item 6', 'Value 6', 'Status 6', 'Value F'], ['Item 7', 'Value 7', 'Status 7', 'Value G'], ['Item 8', 'Value 8', 'Status 8', 'Value H']]\n];\nlet turn = 0;\nconst table = await slice.build('Table', { headers: ['Column 1', 'Column 2', 'Column 3', 'Column 4'], rows: batches[0] });\nconst fetchRows = () => new Promise((resolve) => setTimeout(() => resolve(batches[++turn % 2]), 1500));\nconst refresh = await slice.build('Button', {\n  value: 'Refresh', variant: 'outlined', size: 'sm',\n  onClick: async () => {\n    refresh.disabled = true;\n    table.rows = await skeleton.during(table, fetchRows());\n    refresh.disabled = false;\n  }\n});\nconst head = document.createElement('div');\nhead.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:10px';\nconst title = document.createElement('strong');\ntitle.textContent = 'Example table';\nhead.append(title, refresh);\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%';\nbox.append(head, table);\nreturn box;"},{"label":"A profile card, triggered by a button","expected":"a 'Show skeleton' button above a profile card with an avatar, a name, a role and two buttons; pressing it turns the card into blocks of their shapes (the avatar round) for about a second and a half, then the profile appears again in exactly the same place","kind":"script","content":"const skeleton = await slice.build('SkeletonService', { singleton: true, sliceId: 'docsSkeleton' });\nconst person = { name: 'User 1', role: 'Role 1', city: 'City 1' };\nconst card = document.createElement('section');\ncard.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;width:100%;padding:16px;border:1px solid var(--slice-border-raised, #ddd);border-radius:12px';\nconst avatar = await slice.build('Avatar', { name: person.name, size: 'lg' });\nconst text = document.createElement('div');\nconst name = document.createElement('strong');\nname.textContent = person.name;\nconst role = document.createElement('p');\nrole.style.cssText = 'margin:4px 0 10px;opacity:.75';\nrole.textContent = `${person.role} · ${person.city}`;\nconst actions = document.createElement('div');\nactions.style.cssText = 'display:flex;gap:8px';\nactions.append(await slice.build('Button', { value: 'Message', size: 'sm' }), await slice.build('Button', { value: 'Profile', variant: 'outlined', size: 'sm' }));\ntext.append(name, role, actions);\ncard.append(avatar, text);\n\nconst load = async () => {\n  trigger.disabled = true;\n  await skeleton.during(card, new Promise((r) => setTimeout(r, 1500)));\n  avatar.name = person.name;\n  name.textContent = person.name;\n  role.textContent = `${person.role} · ${person.city}`;\n  trigger.disabled = false;\n};\nconst trigger = await slice.build('Button', { value: 'Show skeleton', variant: 'outlined', size: 'sm', onClick: () => load() });\nload();\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:420px';\nbox.append(trigger, card);\nreturn box;"},{"label":"A list that is still loading: repeat, triggered by a button","expected":"a 'Show skeleton' button above a list of messages; pressing it shows six rows of shapes (round avatars, a name and a line of text each) for about a second and a half, built from its single first row, then the six real messages","kind":"script","content":"const skeleton = await slice.build('SkeletonService', { singleton: true, sliceId: 'docsSkeleton' });\nconst list = document.createElement('ul');\nlist.style.cssText = 'list-style:none;margin:0;padding:0;display:grid;gap:12px;width:100%;max-width:460px';\nconst row = async (who, text) => {\n  const li = document.createElement('li');\n  li.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center';\n  const body = document.createElement('div');\n  const strong = document.createElement('strong');\n  strong.textContent = who;\n  const p = document.createElement('p');\n  p.style.cssText = 'margin:2px 0 0;font-size:.9rem;opacity:.8';\n  p.textContent = text;\n  body.append(strong, p);\n  li.append(await slice.build('Avatar', { name: who, size: 'sm' }), body);\n  return li;\n};\nconst messages = [\n  ['User 1', 'Message 1'], ['User 2', 'Message 2'],\n  ['User 3', 'Message 3'], ['User 4', 'Message 4'],\n  ['User 5', 'Message 5'], ['User 6', 'Message 6']\n];\nconst load = async () => {\n  trigger.disabled = true;\n  slice.controller.destroyByContainer(list);\n  list.replaceChildren(await row('User', 'A message of about this length, to give the shape.'));\n  await skeleton.during(list, new Promise((r) => setTimeout(r, 1500)), { repeat: 6 });\n  const rows = [];\n  for (const [who, text] of messages) rows.push(await row(who, text));\n  slice.controller.destroyByContainer(list);\n  list.replaceChildren(...rows);\n  trigger.disabled = false;\n};\nconst trigger = await slice.build('Button', { value: 'Show skeleton', variant: 'outlined', size: 'sm', onClick: () => load() });\nload();\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:460px';\nbox.append(trigger, list);\nreturn box;"},{"label":"A dashboard of cards, triggered by a button","expected":"a 'Show skeleton' button above a dashboard of three cards; pressing it turns every card into blocks of its shape for about a second and a half, then the cards show new values without moving","kind":"script","content":"const skeleton = await slice.build('SkeletonService', { singleton: true, sliceId: 'docsSkeleton' });\nconst batches = [\n  [['Metric 1', 'Value 1'], ['Metric 2', 'Value 2'], ['Metric 3', 'Value 3']],\n  [['Metric 1', 'Value 4'], ['Metric 2', 'Value 5'], ['Metric 3', 'Value 6']]\n];\nlet turn = 0;\nconst cards = [];\nfor (const [title, text] of batches[0]) {\n  cards.push(await slice.build('Card', { title, text, variant: 'outlined' }));\n}\nconst grid = await slice.build('Grid', { columns: 3, minItemWidth: '180px', gap: 12, items: cards });\nconst load = async () => {\n  trigger.disabled = true;\n  await skeleton.during(grid, new Promise((r) => setTimeout(r, 1500)));\n  const next = batches[++turn % 2];\n  cards.forEach((card, i) => {\n    card.title = next[i][0];\n    card.text = next[i][1];\n  });\n  trigger.disabled = false;\n};\nconst trigger = await slice.build('Button', { value: 'Show skeleton', variant: 'outlined', size: 'sm', onClick: () => load() });\nload();\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%';\nbox.append(trigger, grid);\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "Refreshing a table",
+      expected: "an example table with a Refresh button; Refresh turns every value into a bar as long as its text (the column headers stay) for about a second and a half, then the table shows the new rows without moving",
+      kind: "script",
+      content: "const skeleton = await slice.build('SkeletonService', { singleton: true, sliceId: 'docsSkeleton' });\nconst batches = [\n  [['Item 1', 'Value 1', 'Status 1', 'Value A'], ['Item 2', 'Value 2', 'Status 2', 'Value B'], ['Item 3', 'Value 3', 'Status 3', 'Value C'], ['Item 4', 'Value 4', 'Status 4', 'Value D']],\n  [['Item 5', 'Value 5', 'Status 5', 'Value E'], ['Item 6', 'Value 6', 'Status 6', 'Value F'], ['Item 7', 'Value 7', 'Status 7', 'Value G'], ['Item 8', 'Value 8', 'Status 8', 'Value H']]\n];\nlet turn = 0;\nconst table = await slice.build('Table', { headers: ['Column 1', 'Column 2', 'Column 3', 'Column 4'], rows: batches[0] });\nconst fetchRows = () => new Promise((resolve) => setTimeout(() => resolve(batches[++turn % 2]), 1500));\nconst refresh = await slice.build('Button', {\n  value: 'Refresh', variant: 'outlined', size: 'sm',\n  onClick: async () => {\n    refresh.disabled = true;\n    table.rows = await skeleton.during(table, fetchRows());\n    refresh.disabled = false;\n  }\n});\nconst head = document.createElement('div');\nhead.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:10px';\nconst title = document.createElement('strong');\ntitle.textContent = 'Example table';\nhead.append(title, refresh);\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%';\nbox.append(head, table);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const skeleton = await slice.build('SkeletonService', { singleton: true, sliceId: 'docsSkeleton' });
+const batches = [
+  [['Item 1', 'Value 1', 'Status 1', 'Value A'], ['Item 2', 'Value 2', 'Status 2', 'Value B'], ['Item 3', 'Value 3', 'Status 3', 'Value C'], ['Item 4', 'Value 4', 'Status 4', 'Value D']],
+  [['Item 5', 'Value 5', 'Status 5', 'Value E'], ['Item 6', 'Value 6', 'Status 6', 'Value F'], ['Item 7', 'Value 7', 'Status 7', 'Value G'], ['Item 8', 'Value 8', 'Status 8', 'Value H']]
+];
+let turn = 0;
+const table = await slice.build('Table', { headers: ['Column 1', 'Column 2', 'Column 3', 'Column 4'], rows: batches[0] });
+const fetchRows = () => new Promise((resolve) => setTimeout(() => resolve(batches[++turn % 2]), 1500));
+const refresh = await slice.build('Button', {
+  value: 'Refresh', variant: 'outlined', size: 'sm',
+  onClick: async () => {
+    refresh.disabled = true;
+    table.rows = await skeleton.during(table, fetchRows());
+    refresh.disabled = false;
+  }
+});
+const head = document.createElement('div');
+head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:10px';
+const title = document.createElement('strong');
+title.textContent = 'Example table';
+head.append(title, refresh);
+const box = document.createElement('div');
+box.style.cssText = 'width:100%';
+box.append(head, table);
+return box;
+}
+    },
+    {
+      label: "A profile card, triggered by a button",
+      expected: "a 'Show skeleton' button above a profile card with an avatar, a name, a role and two buttons; pressing it turns the card into blocks of their shapes (the avatar round) for about a second and a half, then the profile appears again in exactly the same place",
+      kind: "script",
+      content: "const skeleton = await slice.build('SkeletonService', { singleton: true, sliceId: 'docsSkeleton' });\nconst person = { name: 'User 1', role: 'Role 1', city: 'City 1' };\nconst card = document.createElement('section');\ncard.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;width:100%;padding:16px;border:1px solid var(--slice-border-raised, #ddd);border-radius:12px';\nconst avatar = await slice.build('Avatar', { name: person.name, size: 'lg' });\nconst text = document.createElement('div');\nconst name = document.createElement('strong');\nname.textContent = person.name;\nconst role = document.createElement('p');\nrole.style.cssText = 'margin:4px 0 10px;opacity:.75';\nrole.textContent = `${person.role} · ${person.city}`;\nconst actions = document.createElement('div');\nactions.style.cssText = 'display:flex;gap:8px';\nactions.append(await slice.build('Button', { value: 'Message', size: 'sm' }), await slice.build('Button', { value: 'Profile', variant: 'outlined', size: 'sm' }));\ntext.append(name, role, actions);\ncard.append(avatar, text);\n\nconst load = async () => {\n  trigger.disabled = true;\n  await skeleton.during(card, new Promise((r) => setTimeout(r, 1500)));\n  avatar.name = person.name;\n  name.textContent = person.name;\n  role.textContent = `${person.role} · ${person.city}`;\n  trigger.disabled = false;\n};\nconst trigger = await slice.build('Button', { value: 'Show skeleton', variant: 'outlined', size: 'sm', onClick: () => load() });\nload();\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:420px';\nbox.append(trigger, card);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const skeleton = await slice.build('SkeletonService', { singleton: true, sliceId: 'docsSkeleton' });
+const person = { name: 'User 1', role: 'Role 1', city: 'City 1' };
+const card = document.createElement('section');
+card.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;width:100%;padding:16px;border:1px solid var(--slice-border-raised, #ddd);border-radius:12px';
+const avatar = await slice.build('Avatar', { name: person.name, size: 'lg' });
+const text = document.createElement('div');
+const name = document.createElement('strong');
+name.textContent = person.name;
+const role = document.createElement('p');
+role.style.cssText = 'margin:4px 0 10px;opacity:.75';
+role.textContent = `${person.role} · ${person.city}`;
+const actions = document.createElement('div');
+actions.style.cssText = 'display:flex;gap:8px';
+actions.append(await slice.build('Button', { value: 'Message', size: 'sm' }), await slice.build('Button', { value: 'Profile', variant: 'outlined', size: 'sm' }));
+text.append(name, role, actions);
+card.append(avatar, text);
+
+const load = async () => {
+  trigger.disabled = true;
+  await skeleton.during(card, new Promise((r) => setTimeout(r, 1500)));
+  avatar.name = person.name;
+  name.textContent = person.name;
+  role.textContent = `${person.role} · ${person.city}`;
+  trigger.disabled = false;
+};
+const trigger = await slice.build('Button', { value: 'Show skeleton', variant: 'outlined', size: 'sm', onClick: () => load() });
+load();
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:10px;width:100%;max-width:420px';
+box.append(trigger, card);
+return box;
+}
+    },
+    {
+      label: "A list that is still loading: repeat, triggered by a button",
+      expected: "a 'Show skeleton' button above a list of messages; pressing it shows six rows of shapes (round avatars, a name and a line of text each) for about a second and a half, built from its single first row, then the six real messages",
+      kind: "script",
+      content: "const skeleton = await slice.build('SkeletonService', { singleton: true, sliceId: 'docsSkeleton' });\nconst list = document.createElement('ul');\nlist.style.cssText = 'list-style:none;margin:0;padding:0;display:grid;gap:12px;width:100%;max-width:460px';\nconst row = async (who, text) => {\n  const li = document.createElement('li');\n  li.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center';\n  const body = document.createElement('div');\n  const strong = document.createElement('strong');\n  strong.textContent = who;\n  const p = document.createElement('p');\n  p.style.cssText = 'margin:2px 0 0;font-size:.9rem;opacity:.8';\n  p.textContent = text;\n  body.append(strong, p);\n  li.append(await slice.build('Avatar', { name: who, size: 'sm' }), body);\n  return li;\n};\nconst messages = [\n  ['User 1', 'Message 1'], ['User 2', 'Message 2'],\n  ['User 3', 'Message 3'], ['User 4', 'Message 4'],\n  ['User 5', 'Message 5'], ['User 6', 'Message 6']\n];\nconst load = async () => {\n  trigger.disabled = true;\n  slice.controller.destroyByContainer(list);\n  list.replaceChildren(await row('User', 'A message of about this length, to give the shape.'));\n  await skeleton.during(list, new Promise((r) => setTimeout(r, 1500)), { repeat: 6 });\n  const rows = [];\n  for (const [who, text] of messages) rows.push(await row(who, text));\n  slice.controller.destroyByContainer(list);\n  list.replaceChildren(...rows);\n  trigger.disabled = false;\n};\nconst trigger = await slice.build('Button', { value: 'Show skeleton', variant: 'outlined', size: 'sm', onClick: () => load() });\nload();\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:460px';\nbox.append(trigger, list);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const skeleton = await slice.build('SkeletonService', { singleton: true, sliceId: 'docsSkeleton' });
+const list = document.createElement('ul');
+list.style.cssText = 'list-style:none;margin:0;padding:0;display:grid;gap:12px;width:100%;max-width:460px';
+const row = async (who, text) => {
+  const li = document.createElement('li');
+  li.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center';
+  const body = document.createElement('div');
+  const strong = document.createElement('strong');
+  strong.textContent = who;
+  const p = document.createElement('p');
+  p.style.cssText = 'margin:2px 0 0;font-size:.9rem;opacity:.8';
+  p.textContent = text;
+  body.append(strong, p);
+  li.append(await slice.build('Avatar', { name: who, size: 'sm' }), body);
+  return li;
+};
+const messages = [
+  ['User 1', 'Message 1'], ['User 2', 'Message 2'],
+  ['User 3', 'Message 3'], ['User 4', 'Message 4'],
+  ['User 5', 'Message 5'], ['User 6', 'Message 6']
+];
+const load = async () => {
+  trigger.disabled = true;
+  slice.controller.destroyByContainer(list);
+  list.replaceChildren(await row('User', 'A message of about this length, to give the shape.'));
+  await skeleton.during(list, new Promise((r) => setTimeout(r, 1500)), { repeat: 6 });
+  const rows = [];
+  for (const [who, text] of messages) rows.push(await row(who, text));
+  slice.controller.destroyByContainer(list);
+  list.replaceChildren(...rows);
+  trigger.disabled = false;
+};
+const trigger = await slice.build('Button', { value: 'Show skeleton', variant: 'outlined', size: 'sm', onClick: () => load() });
+load();
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:10px;width:100%;max-width:460px';
+box.append(trigger, list);
+return box;
+}
+    },
+    {
+      label: "A dashboard of cards, triggered by a button",
+      expected: "a 'Show skeleton' button above a dashboard of three cards; pressing it turns every card into blocks of its shape for about a second and a half, then the cards show new values without moving",
+      kind: "script",
+      content: "const skeleton = await slice.build('SkeletonService', { singleton: true, sliceId: 'docsSkeleton' });\nconst batches = [\n  [['Metric 1', 'Value 1'], ['Metric 2', 'Value 2'], ['Metric 3', 'Value 3']],\n  [['Metric 1', 'Value 4'], ['Metric 2', 'Value 5'], ['Metric 3', 'Value 6']]\n];\nlet turn = 0;\nconst cards = [];\nfor (const [title, text] of batches[0]) {\n  cards.push(await slice.build('Card', { title, text, variant: 'outlined' }));\n}\nconst grid = await slice.build('Grid', { columns: 3, minItemWidth: '180px', gap: 12, items: cards });\nconst load = async () => {\n  trigger.disabled = true;\n  await skeleton.during(grid, new Promise((r) => setTimeout(r, 1500)));\n  const next = batches[++turn % 2];\n  cards.forEach((card, i) => {\n    card.title = next[i][0];\n    card.text = next[i][1];\n  });\n  trigger.disabled = false;\n};\nconst trigger = await slice.build('Button', { value: 'Show skeleton', variant: 'outlined', size: 'sm', onClick: () => load() });\nload();\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%';\nbox.append(trigger, grid);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const skeleton = await slice.build('SkeletonService', { singleton: true, sliceId: 'docsSkeleton' });
+const batches = [
+  [['Metric 1', 'Value 1'], ['Metric 2', 'Value 2'], ['Metric 3', 'Value 3']],
+  [['Metric 1', 'Value 4'], ['Metric 2', 'Value 5'], ['Metric 3', 'Value 6']]
+];
+let turn = 0;
+const cards = [];
+for (const [title, text] of batches[0]) {
+  cards.push(await slice.build('Card', { title, text, variant: 'outlined' }));
+}
+const grid = await slice.build('Grid', { columns: 3, minItemWidth: '180px', gap: 12, items: cards });
+const load = async () => {
+  trigger.disabled = true;
+  await skeleton.during(grid, new Promise((r) => setTimeout(r, 1500)));
+  const next = batches[++turn % 2];
+  cards.forEach((card, i) => {
+    card.title = next[i][0];
+    card.text = next[i][1];
+  });
+  trigger.disabled = false;
+};
+const trigger = await slice.build('Button', { value: 'Show skeleton', variant: 'outlined', size: 'sm', onClick: () => load() });
+load();
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:10px;width:100%';
+box.append(trigger, grid);
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -135,8 +292,6 @@ export default class SkeletonServiceDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -228,7 +383,10 @@ export default class SkeletonServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -254,8 +412,8 @@ export default class SkeletonServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Avatar", props),

@@ -5,7 +5,259 @@ export default class ShortcutServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Keyboard task list","expected":"a 'New task' field, a filter badge, a list of six tasks with the first highlighted, and a status line; J and K move the highlight, Ctrl+Enter marks the task done or not done, N puts the cursor in the field and Enter adds the task, E puts the selected title in the field to rename it, Delete removes it, U undoes, ] and [ change the filter and G then A, T or D jump to one, Ctrl+K opens a command palette that filters as you type and runs the chosen command with Enter, and ? opens the list of shortcuts with their keys; letters typed in the field only type","kind":"script","content":"const keys = await slice.build('ShortcutService', { singleton: true, sliceId: 'docsShortcuts' });\n\n// The example's area: focusable, and the `within` of its shortcuts.\nconst box = document.createElement('div');\nbox.tabIndex = 0;\nbox.setAttribute('aria-label', 'Task list with keyboard shortcuts');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:600px;padding:8px;border-radius:10px;outline-offset:2px';\n\n// ── The data, with an undo history ──\nlet tasks = [\n  { id: 1, title: 'Prepare the quarterly report', tag: 'Work', done: false },\n  { id: 2, title: 'Review the pull request for the Table', tag: 'Work', done: false },\n  { id: 3, title: 'Book the meeting room for Friday', tag: 'Office', done: true },\n  { id: 4, title: 'Buy paper for the shop', tag: 'Shop', done: false },\n  { id: 5, title: 'Call the client in Valencia', tag: 'Sales', done: false },\n  { id: 6, title: 'Update the team on the release', tag: 'Work', done: true }\n];\nlet nextId = 7;\nlet current = 0;\nlet filter = 'all';\nlet renaming = null;            // the id of the task being renamed\nconst FILTERS = [['all', 'All'], ['todo', 'To do'], ['done', 'Done']];\nconst history = [];\nconst remember = () => { history.push(JSON.stringify(tasks)); if (history.length > 30) history.shift(); };\n\nconst visible = () => tasks.filter((t) => filter === 'all' || (filter === 'done') === t.done);\nconst selected = () => visible()[current] || null;\n\n// ── The interface ──\nconst field = await slice.build('Input', {\n  label: 'New task', size: 'sm',\n  onEnter: (text, event) => {\n    if (event.ctrlKey || event.metaKey) return;          // Ctrl+Enter is a shortcut, not \"add\"\n    const title = text.trim();\n    if (!title) return;\n    remember();\n    if (renaming !== null) {\n      tasks = tasks.map((t) => (t.id === renaming ? { ...t, title } : t));\n      say('Renamed · U to undo');\n      renaming = null;\n      field.label = 'New task';\n    } else {\n      tasks = [{ id: nextId++, title, tag: 'Inbox', done: false }, ...tasks];\n      filter = filter === 'done' ? 'all' : filter;\n      current = 0;\n      say('Added · U to undo');\n    }\n    field.value = '';\n    paint();\n    box.focus();                                          // back to the list: the keys work again\n  }\n});\nconst filterBadge = await slice.build('Badge', { label: 'All', tone: 'accent' });\nconst list = document.createElement('div');\nlist.setAttribute('role', 'listbox');\nlist.setAttribute('aria-label', 'Tasks');\nlist.style.cssText = 'display:grid;gap:4px';\nconst status = document.createElement('small');\nstatus.style.cssText = 'opacity:.75;min-height:1.4em';\nconst say = (text) => { status.textContent = text; };\n\nconst paint = () => {\n  const items = visible();\n  current = Math.max(0, Math.min(current, items.length - 1));\n  filterBadge.label = FILTERS.find(([value]) => value === filter)[1];\n  list.replaceChildren(...items.map((task, i) => {\n    const row = document.createElement('div');\n    row.setAttribute('role', 'option');\n    row.setAttribute('aria-selected', String(i === current));\n    const on = i === current;\n    row.style.cssText = `display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:8px;border:1px solid ${on ? 'var(--primary-color)' : 'var(--primary-color-shade)'};${on ? 'background:color-mix(in srgb, var(--primary-color) 14%, transparent);' : ''}`;\n    const mark = document.createElement('span');\n    mark.textContent = task.done ? '✓' : '○';\n    mark.style.cssText = `width:1.2em;text-align:center;${task.done ? 'color:var(--success-color)' : 'opacity:.6'}`;\n    const title = document.createElement('span');\n    title.textContent = task.title;\n    title.style.cssText = `flex:1;${task.done ? 'text-decoration:line-through;opacity:.65' : ''}`;\n    const tag = document.createElement('small');\n    tag.textContent = task.tag;\n    tag.style.opacity = '.7';\n    row.append(mark, title, tag);\n    return row;\n  }));\n  if (!items.length) list.textContent = filter === 'done' ? 'Nothing done yet.' : 'Nothing to do.';\n};\n\n// ── A dialog that takes the keyboard while it is open ──\nconst openDialog = async (title, content, onKeys) => {\n  const dialog = await slice.build('Modal', { title, size: 'sm', content });\n  document.body.append(dialog);\n  keys.activate(dialog);                 // the task shortcuts wait\n  const shown = dialog.show();\n  onKeys?.(dialog);\n  const { returnValue } = await shown;\n  keys.deactivate(dialog);\n  slice.controller.destroyComponent(dialog);\n  return returnValue;\n};\n\nconst openHelp = () => {\n  const rows = document.createElement('div');\n  rows.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center';\n  let group = '';\n  for (const shortcut of keys.list().filter((s) => s.label)) {\n    if (shortcut.group !== group) {\n      group = shortcut.group;\n      const heading = document.createElement('strong');\n      heading.textContent = group;\n      heading.style.cssText = 'grid-column:1 / -1;margin-top:6px';\n      rows.append(heading);\n    }\n    const k = document.createElement('kbd');\n    k.textContent = shortcut.keys.join(' / ');\n    const label = document.createElement('span');\n    label.textContent = shortcut.label;\n    rows.append(k, label);\n  }\n  return openDialog('Keyboard shortcuts', rows);\n};\n\n// The palette lists the same commands, runs the chosen one after it closes.\nconst openPalette = async () => {\n  const wrap = document.createElement('div');\n  wrap.style.cssText = 'display:grid;gap:8px';\n  const results = document.createElement('div');\n  results.setAttribute('role', 'listbox');\n  results.style.cssText = 'display:grid;gap:2px;max-height:300px;overflow:auto';\n  let matches = [];\n  let pick = 0;\n  const show = (query) => {\n    const q = query.trim().toLowerCase();\n    matches = commands.filter((c) => c.combo !== 'mod+k' && (!q || `${c.label} ${c.group}`.toLowerCase().includes(q)));\n    pick = Math.min(pick, Math.max(0, matches.length - 1));\n    results.replaceChildren(...matches.map((c, i) => {\n      const row = document.createElement('div');\n      row.setAttribute('role', 'option');\n      row.setAttribute('aria-selected', String(i === pick));\n      row.style.cssText = `display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:6px;${i === pick ? 'background:color-mix(in srgb, var(--primary-color) 14%, transparent)' : ''}`;\n      const name = document.createElement('span');\n      name.textContent = c.label;\n      const k = document.createElement('kbd');\n      k.textContent = keys.format(c.combo);\n      row.append(name, k);\n      return row;\n    }));\n    if (!matches.length) results.textContent = 'No command matches.';\n  };\n  const search = await slice.build('Input', { label: 'Type a command', size: 'sm', onChange: (text) => { pick = 0; show(text); } });\n  wrap.append(search, results);\n  show('');\n  let chosen = null;\n  const answer = await openDialog('Commands', wrap, (dialog) => {\n    search.focus();\n    // Arrows and Enter are how this list works (its own keyboard model), not shortcuts.\n    search.addEventListener('keydown', (event) => {\n      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n        event.preventDefault();\n        pick = (pick + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % Math.max(1, matches.length);\n        show(search.value);\n      } else if (event.key === 'Enter' && matches[pick]) {\n        chosen = matches[pick];\n        dialog.close('run');\n      }\n    });\n  });\n  if (answer === 'run' && chosen) {\n    box.focus();\n    chosen.run();\n  }\n};\n\n// ── The commands: one list for the shortcuts, the palette and the help ──\nconst move = (step) => { current = Math.max(0, Math.min(visible().length - 1, current + step)); paint(); };\nconst hasTask = () => selected() !== null;\nconst setFilter = (value) => { filter = value; current = 0; paint(); };\nconst stepFilter = (step) => setFilter(FILTERS[(FILTERS.findIndex(([v]) => v === filter) + step + FILTERS.length) % FILTERS.length][0]);\nconst inField = () => document.activeElement?.closest?.('slice-input') === field;\nconst commands = [\n  // Ctrl only where an app is expected to take it (override: the browser uses Ctrl+K too).\n  { combo: 'mod+k', label: 'Command palette', group: 'General', override: true, typing: true, run: openPalette },\n  { combo: 'shift+?', label: 'Keyboard shortcuts', group: 'General', run: openHelp },\n  { combo: 'j', label: 'Next task', group: 'Move', repeat: true, run: () => move(1) },\n  { combo: 'k', label: 'Previous task', group: 'Move', repeat: true, run: () => move(-1) },\n  { combo: 'mod+enter', label: 'Done / not done', group: 'Tasks', when: hasTask, typing: false, run: () => {\n    const task = selected();\n    remember();\n    tasks = tasks.map((t) => (t.id === task.id ? { ...t, done: !t.done } : t));\n    say(`${task.done ? 'Back to do' : 'Done'} · U to undo`);\n    paint();\n  } },\n  { combo: 'n', label: 'New task', group: 'Tasks', run: () => { renaming = null; field.label = 'New task'; field.focus(); } },\n  { combo: 'e', label: 'Rename task', group: 'Tasks', when: hasTask, run: () => {\n    const task = selected();\n    renaming = task.id;\n    field.label = 'Rename task (Enter to save, Esc to cancel)';\n    field.value = task.title;\n    field.focus();\n  } },\n  { combo: 'escape', label: 'Leave the field', group: 'Tasks', when: inField, typing: true, run: () => {\n    renaming = null;\n    field.label = 'New task';\n    field.value = '';\n    box.focus();\n  } },\n  { combo: 'delete', label: 'Delete task', group: 'Tasks', when: hasTask, run: () => {\n    const task = selected();\n    remember();\n    tasks = tasks.filter((t) => t.id !== task.id);\n    say(`Deleted \"${task.title}\" · U to undo`);\n    paint();\n  } },\n  { combo: 'u', label: 'Undo', group: 'Tasks', run: () => {\n    const before = history.pop();\n    if (!before) { say('Nothing to undo.'); return; }\n    tasks = JSON.parse(before);\n    say('Undone.');\n    paint();\n  } },\n  { combo: ']', label: 'Next filter', group: 'View', run: () => stepFilter(1) },\n  { combo: '[', label: 'Previous filter', group: 'View', run: () => stepFilter(-1) },\n  { combo: 'g a', label: 'Show all', group: 'View', run: () => setFilter('all') },\n  { combo: 'g t', label: 'Show to do', group: 'View', run: () => setFilter('todo') },\n  { combo: 'g d', label: 'Show done', group: 'View', run: () => setFilter('done') }\n];\n\n// Registered on the field (they go when this example does), only with focus inside it.\nfor (const command of commands) {\n  keys.add(command.combo, field, () => command.run(), {\n    within: box, label: command.label, group: command.group, repeat: command.repeat, when: command.when,\n    override: command.override,\n    // In the field: plain keys only type; Ctrl+K and Esc still work, Ctrl+Enter does not.\n    inInputs: command.typing\n  });\n}\n\nconst head = document.createElement('div');\nhead.style.cssText = 'display:flex;gap:10px;align-items:end';\nfield.style.flex = '1';\nhead.append(field, filterBadge);\npaint();\nsay(`${keys.format('mod+k')} for every command · ? for the shortcuts`);\nbox.append(head, list, status);\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "Keyboard task list",
+      expected: "a 'New task' field, a filter badge, a list of six tasks with the first highlighted, and a status line; J and K move the highlight, Ctrl+Enter marks the task done or not done, N puts the cursor in the field and Enter adds the task, E puts the selected title in the field to rename it, Delete removes it, U undoes, ] and [ change the filter and G then A, T or D jump to one, Ctrl+K opens a command palette that filters as you type and runs the chosen command with Enter, and ? opens the list of shortcuts with their keys; letters typed in the field only type",
+      kind: "script",
+      content: "const keys = await slice.build('ShortcutService', { singleton: true, sliceId: 'docsShortcuts' });\n\n// The example's area: focusable, and the `within` of its shortcuts.\nconst box = document.createElement('div');\nbox.tabIndex = 0;\nbox.setAttribute('aria-label', 'Task list with keyboard shortcuts');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:600px;padding:8px;border-radius:10px;outline-offset:2px';\n\n// ── The data, with an undo history ──\nlet tasks = [\n  { id: 1, title: 'Prepare the quarterly report', tag: 'Work', done: false },\n  { id: 2, title: 'Review the pull request for the Table', tag: 'Work', done: false },\n  { id: 3, title: 'Book the meeting room for Friday', tag: 'Office', done: true },\n  { id: 4, title: 'Buy paper for the shop', tag: 'Shop', done: false },\n  { id: 5, title: 'Call the client in Valencia', tag: 'Sales', done: false },\n  { id: 6, title: 'Update the team on the release', tag: 'Work', done: true }\n];\nlet nextId = 7;\nlet current = 0;\nlet filter = 'all';\nlet renaming = null;            // the id of the task being renamed\nconst FILTERS = [['all', 'All'], ['todo', 'To do'], ['done', 'Done']];\nconst history = [];\nconst remember = () => { history.push(JSON.stringify(tasks)); if (history.length > 30) history.shift(); };\n\nconst visible = () => tasks.filter((t) => filter === 'all' || (filter === 'done') === t.done);\nconst selected = () => visible()[current] || null;\n\n// ── The interface ──\nconst field = await slice.build('Input', {\n  label: 'New task', size: 'sm',\n  onEnter: (text, event) => {\n    if (event.ctrlKey || event.metaKey) return;          // Ctrl+Enter is a shortcut, not \"add\"\n    const title = text.trim();\n    if (!title) return;\n    remember();\n    if (renaming !== null) {\n      tasks = tasks.map((t) => (t.id === renaming ? { ...t, title } : t));\n      say('Renamed · U to undo');\n      renaming = null;\n      field.label = 'New task';\n    } else {\n      tasks = [{ id: nextId++, title, tag: 'Inbox', done: false }, ...tasks];\n      filter = filter === 'done' ? 'all' : filter;\n      current = 0;\n      say('Added · U to undo');\n    }\n    field.value = '';\n    paint();\n    box.focus();                                          // back to the list: the keys work again\n  }\n});\nconst filterBadge = await slice.build('Badge', { label: 'All', tone: 'accent' });\nconst list = document.createElement('div');\nlist.setAttribute('role', 'listbox');\nlist.setAttribute('aria-label', 'Tasks');\nlist.style.cssText = 'display:grid;gap:4px';\nconst status = document.createElement('small');\nstatus.style.cssText = 'opacity:.75;min-height:1.4em';\nconst say = (text) => { status.textContent = text; };\n\nconst paint = () => {\n  const items = visible();\n  current = Math.max(0, Math.min(current, items.length - 1));\n  filterBadge.label = FILTERS.find(([value]) => value === filter)[1];\n  list.replaceChildren(...items.map((task, i) => {\n    const row = document.createElement('div');\n    row.setAttribute('role', 'option');\n    row.setAttribute('aria-selected', String(i === current));\n    const on = i === current;\n    row.style.cssText = `display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:8px;border:1px solid ${on ? 'var(--primary-color)' : 'var(--primary-color-shade)'};${on ? 'background:color-mix(in srgb, var(--primary-color) 14%, transparent);' : ''}`;\n    const mark = document.createElement('span');\n    mark.textContent = task.done ? '✓' : '○';\n    mark.style.cssText = `width:1.2em;text-align:center;${task.done ? 'color:var(--success-color)' : 'opacity:.6'}`;\n    const title = document.createElement('span');\n    title.textContent = task.title;\n    title.style.cssText = `flex:1;${task.done ? 'text-decoration:line-through;opacity:.65' : ''}`;\n    const tag = document.createElement('small');\n    tag.textContent = task.tag;\n    tag.style.opacity = '.7';\n    row.append(mark, title, tag);\n    return row;\n  }));\n  if (!items.length) list.textContent = filter === 'done' ? 'Nothing done yet.' : 'Nothing to do.';\n};\n\n// ── A dialog that takes the keyboard while it is open ──\nconst openDialog = async (title, content, onKeys) => {\n  const dialog = await slice.build('Modal', { title, size: 'sm', content });\n  document.body.append(dialog);\n  keys.activate(dialog);                 // the task shortcuts wait\n  const shown = dialog.show();\n  onKeys?.(dialog);\n  const { returnValue } = await shown;\n  keys.deactivate(dialog);\n  slice.controller.destroyComponent(dialog);\n  return returnValue;\n};\n\nconst openHelp = () => {\n  const rows = document.createElement('div');\n  rows.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center';\n  let group = '';\n  for (const shortcut of keys.list().filter((s) => s.label)) {\n    if (shortcut.group !== group) {\n      group = shortcut.group;\n      const heading = document.createElement('strong');\n      heading.textContent = group;\n      heading.style.cssText = 'grid-column:1 / -1;margin-top:6px';\n      rows.append(heading);\n    }\n    const k = document.createElement('kbd');\n    k.textContent = shortcut.keys.join(' / ');\n    const label = document.createElement('span');\n    label.textContent = shortcut.label;\n    rows.append(k, label);\n  }\n  return openDialog('Keyboard shortcuts', rows);\n};\n\n// The palette lists the same commands, runs the chosen one after it closes.\nconst openPalette = async () => {\n  const wrap = document.createElement('div');\n  wrap.style.cssText = 'display:grid;gap:8px';\n  const results = document.createElement('div');\n  results.setAttribute('role', 'listbox');\n  results.style.cssText = 'display:grid;gap:2px;max-height:300px;overflow:auto';\n  let matches = [];\n  let pick = 0;\n  const show = (query) => {\n    const q = query.trim().toLowerCase();\n    matches = commands.filter((c) => c.combo !== 'mod+k' && (!q || `${c.label} ${c.group}`.toLowerCase().includes(q)));\n    pick = Math.min(pick, Math.max(0, matches.length - 1));\n    results.replaceChildren(...matches.map((c, i) => {\n      const row = document.createElement('div');\n      row.setAttribute('role', 'option');\n      row.setAttribute('aria-selected', String(i === pick));\n      row.style.cssText = `display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:6px;${i === pick ? 'background:color-mix(in srgb, var(--primary-color) 14%, transparent)' : ''}`;\n      const name = document.createElement('span');\n      name.textContent = c.label;\n      const k = document.createElement('kbd');\n      k.textContent = keys.format(c.combo);\n      row.append(name, k);\n      return row;\n    }));\n    if (!matches.length) results.textContent = 'No command matches.';\n  };\n  const search = await slice.build('Input', { label: 'Type a command', size: 'sm', onChange: (text) => { pick = 0; show(text); } });\n  wrap.append(search, results);\n  show('');\n  let chosen = null;\n  const answer = await openDialog('Commands', wrap, (dialog) => {\n    search.focus();\n    // Arrows and Enter are how this list works (its own keyboard model), not shortcuts.\n    search.addEventListener('keydown', (event) => {\n      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n        event.preventDefault();\n        pick = (pick + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % Math.max(1, matches.length);\n        show(search.value);\n      } else if (event.key === 'Enter' && matches[pick]) {\n        chosen = matches[pick];\n        dialog.close('run');\n      }\n    });\n  });\n  if (answer === 'run' && chosen) {\n    box.focus();\n    chosen.run();\n  }\n};\n\n// ── The commands: one list for the shortcuts, the palette and the help ──\nconst move = (step) => { current = Math.max(0, Math.min(visible().length - 1, current + step)); paint(); };\nconst hasTask = () => selected() !== null;\nconst setFilter = (value) => { filter = value; current = 0; paint(); };\nconst stepFilter = (step) => setFilter(FILTERS[(FILTERS.findIndex(([v]) => v === filter) + step + FILTERS.length) % FILTERS.length][0]);\nconst inField = () => document.activeElement?.closest?.('slice-input') === field;\nconst commands = [\n  // Ctrl only where an app is expected to take it (override: the browser uses Ctrl+K too).\n  { combo: 'mod+k', label: 'Command palette', group: 'General', override: true, typing: true, run: openPalette },\n  { combo: 'shift+?', label: 'Keyboard shortcuts', group: 'General', run: openHelp },\n  { combo: 'j', label: 'Next task', group: 'Move', repeat: true, run: () => move(1) },\n  { combo: 'k', label: 'Previous task', group: 'Move', repeat: true, run: () => move(-1) },\n  { combo: 'mod+enter', label: 'Done / not done', group: 'Tasks', when: hasTask, typing: false, run: () => {\n    const task = selected();\n    remember();\n    tasks = tasks.map((t) => (t.id === task.id ? { ...t, done: !t.done } : t));\n    say(`${task.done ? 'Back to do' : 'Done'} · U to undo`);\n    paint();\n  } },\n  { combo: 'n', label: 'New task', group: 'Tasks', run: () => { renaming = null; field.label = 'New task'; field.focus(); } },\n  { combo: 'e', label: 'Rename task', group: 'Tasks', when: hasTask, run: () => {\n    const task = selected();\n    renaming = task.id;\n    field.label = 'Rename task (Enter to save, Esc to cancel)';\n    field.value = task.title;\n    field.focus();\n  } },\n  { combo: 'escape', label: 'Leave the field', group: 'Tasks', when: inField, typing: true, run: () => {\n    renaming = null;\n    field.label = 'New task';\n    field.value = '';\n    box.focus();\n  } },\n  { combo: 'delete', label: 'Delete task', group: 'Tasks', when: hasTask, run: () => {\n    const task = selected();\n    remember();\n    tasks = tasks.filter((t) => t.id !== task.id);\n    say(`Deleted \"${task.title}\" · U to undo`);\n    paint();\n  } },\n  { combo: 'u', label: 'Undo', group: 'Tasks', run: () => {\n    const before = history.pop();\n    if (!before) { say('Nothing to undo.'); return; }\n    tasks = JSON.parse(before);\n    say('Undone.');\n    paint();\n  } },\n  { combo: ']', label: 'Next filter', group: 'View', run: () => stepFilter(1) },\n  { combo: '[', label: 'Previous filter', group: 'View', run: () => stepFilter(-1) },\n  { combo: 'g a', label: 'Show all', group: 'View', run: () => setFilter('all') },\n  { combo: 'g t', label: 'Show to do', group: 'View', run: () => setFilter('todo') },\n  { combo: 'g d', label: 'Show done', group: 'View', run: () => setFilter('done') }\n];\n\n// Registered on the field (they go when this example does), only with focus inside it.\nfor (const command of commands) {\n  keys.add(command.combo, field, () => command.run(), {\n    within: box, label: command.label, group: command.group, repeat: command.repeat, when: command.when,\n    override: command.override,\n    // In the field: plain keys only type; Ctrl+K and Esc still work, Ctrl+Enter does not.\n    inInputs: command.typing\n  });\n}\n\nconst head = document.createElement('div');\nhead.style.cssText = 'display:flex;gap:10px;align-items:end';\nfield.style.flex = '1';\nhead.append(field, filterBadge);\npaint();\nsay(`${keys.format('mod+k')} for every command · ? for the shortcuts`);\nbox.append(head, list, status);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const keys = await slice.build('ShortcutService', { singleton: true, sliceId: 'docsShortcuts' });
+
+// The example's area: focusable, and the `within` of its shortcuts.
+const box = document.createElement('div');
+box.tabIndex = 0;
+box.setAttribute('aria-label', 'Task list with keyboard shortcuts');
+box.style.cssText = 'display:grid;gap:10px;width:100%;max-width:600px;padding:8px;border-radius:10px;outline-offset:2px';
+
+// ── The data, with an undo history ──
+let tasks = [
+  { id: 1, title: 'Prepare the quarterly report', tag: 'Work', done: false },
+  { id: 2, title: 'Review the pull request for the Table', tag: 'Work', done: false },
+  { id: 3, title: 'Book the meeting room for Friday', tag: 'Office', done: true },
+  { id: 4, title: 'Buy paper for the shop', tag: 'Shop', done: false },
+  { id: 5, title: 'Call the client in Valencia', tag: 'Sales', done: false },
+  { id: 6, title: 'Update the team on the release', tag: 'Work', done: true }
+];
+let nextId = 7;
+let current = 0;
+let filter = 'all';
+let renaming = null;            // the id of the task being renamed
+const FILTERS = [['all', 'All'], ['todo', 'To do'], ['done', 'Done']];
+const history = [];
+const remember = () => { history.push(JSON.stringify(tasks)); if (history.length > 30) history.shift(); };
+
+const visible = () => tasks.filter((t) => filter === 'all' || (filter === 'done') === t.done);
+const selected = () => visible()[current] || null;
+
+// ── The interface ──
+const field = await slice.build('Input', {
+  label: 'New task', size: 'sm',
+  onEnter: (text, event) => {
+    if (event.ctrlKey || event.metaKey) return;          // Ctrl+Enter is a shortcut, not "add"
+    const title = text.trim();
+    if (!title) return;
+    remember();
+    if (renaming !== null) {
+      tasks = tasks.map((t) => (t.id === renaming ? { ...t, title } : t));
+      say('Renamed · U to undo');
+      renaming = null;
+      field.label = 'New task';
+    } else {
+      tasks = [{ id: nextId++, title, tag: 'Inbox', done: false }, ...tasks];
+      filter = filter === 'done' ? 'all' : filter;
+      current = 0;
+      say('Added · U to undo');
+    }
+    field.value = '';
+    paint();
+    box.focus();                                          // back to the list: the keys work again
+  }
+});
+const filterBadge = await slice.build('Badge', { label: 'All', tone: 'accent' });
+const list = document.createElement('div');
+list.setAttribute('role', 'listbox');
+list.setAttribute('aria-label', 'Tasks');
+list.style.cssText = 'display:grid;gap:4px';
+const status = document.createElement('small');
+status.style.cssText = 'opacity:.75;min-height:1.4em';
+const say = (text) => { status.textContent = text; };
+
+const paint = () => {
+  const items = visible();
+  current = Math.max(0, Math.min(current, items.length - 1));
+  filterBadge.label = FILTERS.find(([value]) => value === filter)[1];
+  list.replaceChildren(...items.map((task, i) => {
+    const row = document.createElement('div');
+    row.setAttribute('role', 'option');
+    row.setAttribute('aria-selected', String(i === current));
+    const on = i === current;
+    row.style.cssText = `display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:8px;border:1px solid ${on ? 'var(--primary-color)' : 'var(--primary-color-shade)'};${on ? 'background:color-mix(in srgb, var(--primary-color) 14%, transparent);' : ''}`;
+    const mark = document.createElement('span');
+    mark.textContent = task.done ? '✓' : '○';
+    mark.style.cssText = `width:1.2em;text-align:center;${task.done ? 'color:var(--success-color)' : 'opacity:.6'}`;
+    const title = document.createElement('span');
+    title.textContent = task.title;
+    title.style.cssText = `flex:1;${task.done ? 'text-decoration:line-through;opacity:.65' : ''}`;
+    const tag = document.createElement('small');
+    tag.textContent = task.tag;
+    tag.style.opacity = '.7';
+    row.append(mark, title, tag);
+    return row;
+  }));
+  if (!items.length) list.textContent = filter === 'done' ? 'Nothing done yet.' : 'Nothing to do.';
+};
+
+// ── A dialog that takes the keyboard while it is open ──
+const openDialog = async (title, content, onKeys) => {
+  const dialog = await slice.build('Modal', { title, size: 'sm', content });
+  document.body.append(dialog);
+  keys.activate(dialog);                 // the task shortcuts wait
+  const shown = dialog.show();
+  onKeys?.(dialog);
+  const { returnValue } = await shown;
+  keys.deactivate(dialog);
+  slice.controller.destroyComponent(dialog);
+  return returnValue;
+};
+
+const openHelp = () => {
+  const rows = document.createElement('div');
+  rows.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center';
+  let group = '';
+  for (const shortcut of keys.list().filter((s) => s.label)) {
+    if (shortcut.group !== group) {
+      group = shortcut.group;
+      const heading = document.createElement('strong');
+      heading.textContent = group;
+      heading.style.cssText = 'grid-column:1 / -1;margin-top:6px';
+      rows.append(heading);
+    }
+    const k = document.createElement('kbd');
+    k.textContent = shortcut.keys.join(' / ');
+    const label = document.createElement('span');
+    label.textContent = shortcut.label;
+    rows.append(k, label);
+  }
+  return openDialog('Keyboard shortcuts', rows);
+};
+
+// The palette lists the same commands, runs the chosen one after it closes.
+const openPalette = async () => {
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'display:grid;gap:8px';
+  const results = document.createElement('div');
+  results.setAttribute('role', 'listbox');
+  results.style.cssText = 'display:grid;gap:2px;max-height:300px;overflow:auto';
+  let matches = [];
+  let pick = 0;
+  const show = (query) => {
+    const q = query.trim().toLowerCase();
+    matches = commands.filter((c) => c.combo !== 'mod+k' && (!q || `${c.label} ${c.group}`.toLowerCase().includes(q)));
+    pick = Math.min(pick, Math.max(0, matches.length - 1));
+    results.replaceChildren(...matches.map((c, i) => {
+      const row = document.createElement('div');
+      row.setAttribute('role', 'option');
+      row.setAttribute('aria-selected', String(i === pick));
+      row.style.cssText = `display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:6px;${i === pick ? 'background:color-mix(in srgb, var(--primary-color) 14%, transparent)' : ''}`;
+      const name = document.createElement('span');
+      name.textContent = c.label;
+      const k = document.createElement('kbd');
+      k.textContent = keys.format(c.combo);
+      row.append(name, k);
+      return row;
+    }));
+    if (!matches.length) results.textContent = 'No command matches.';
+  };
+  const search = await slice.build('Input', { label: 'Type a command', size: 'sm', onChange: (text) => { pick = 0; show(text); } });
+  wrap.append(search, results);
+  show('');
+  let chosen = null;
+  const answer = await openDialog('Commands', wrap, (dialog) => {
+    search.focus();
+    // Arrows and Enter are how this list works (its own keyboard model), not shortcuts.
+    search.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        pick = (pick + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % Math.max(1, matches.length);
+        show(search.value);
+      } else if (event.key === 'Enter' && matches[pick]) {
+        chosen = matches[pick];
+        dialog.close('run');
+      }
+    });
+  });
+  if (answer === 'run' && chosen) {
+    box.focus();
+    chosen.run();
+  }
+};
+
+// ── The commands: one list for the shortcuts, the palette and the help ──
+const move = (step) => { current = Math.max(0, Math.min(visible().length - 1, current + step)); paint(); };
+const hasTask = () => selected() !== null;
+const setFilter = (value) => { filter = value; current = 0; paint(); };
+const stepFilter = (step) => setFilter(FILTERS[(FILTERS.findIndex(([v]) => v === filter) + step + FILTERS.length) % FILTERS.length][0]);
+const inField = () => document.activeElement?.closest?.('slice-input') === field;
+const commands = [
+  // Ctrl only where an app is expected to take it (override: the browser uses Ctrl+K too).
+  { combo: 'mod+k', label: 'Command palette', group: 'General', override: true, typing: true, run: openPalette },
+  { combo: 'shift+?', label: 'Keyboard shortcuts', group: 'General', run: openHelp },
+  { combo: 'j', label: 'Next task', group: 'Move', repeat: true, run: () => move(1) },
+  { combo: 'k', label: 'Previous task', group: 'Move', repeat: true, run: () => move(-1) },
+  { combo: 'mod+enter', label: 'Done / not done', group: 'Tasks', when: hasTask, typing: false, run: () => {
+    const task = selected();
+    remember();
+    tasks = tasks.map((t) => (t.id === task.id ? { ...t, done: !t.done } : t));
+    say(`${task.done ? 'Back to do' : 'Done'} · U to undo`);
+    paint();
+  } },
+  { combo: 'n', label: 'New task', group: 'Tasks', run: () => { renaming = null; field.label = 'New task'; field.focus(); } },
+  { combo: 'e', label: 'Rename task', group: 'Tasks', when: hasTask, run: () => {
+    const task = selected();
+    renaming = task.id;
+    field.label = 'Rename task (Enter to save, Esc to cancel)';
+    field.value = task.title;
+    field.focus();
+  } },
+  { combo: 'escape', label: 'Leave the field', group: 'Tasks', when: inField, typing: true, run: () => {
+    renaming = null;
+    field.label = 'New task';
+    field.value = '';
+    box.focus();
+  } },
+  { combo: 'delete', label: 'Delete task', group: 'Tasks', when: hasTask, run: () => {
+    const task = selected();
+    remember();
+    tasks = tasks.filter((t) => t.id !== task.id);
+    say(`Deleted "${task.title}" · U to undo`);
+    paint();
+  } },
+  { combo: 'u', label: 'Undo', group: 'Tasks', run: () => {
+    const before = history.pop();
+    if (!before) { say('Nothing to undo.'); return; }
+    tasks = JSON.parse(before);
+    say('Undone.');
+    paint();
+  } },
+  { combo: ']', label: 'Next filter', group: 'View', run: () => stepFilter(1) },
+  { combo: '[', label: 'Previous filter', group: 'View', run: () => stepFilter(-1) },
+  { combo: 'g a', label: 'Show all', group: 'View', run: () => setFilter('all') },
+  { combo: 'g t', label: 'Show to do', group: 'View', run: () => setFilter('todo') },
+  { combo: 'g d', label: 'Show done', group: 'View', run: () => setFilter('done') }
+];
+
+// Registered on the field (they go when this example does), only with focus inside it.
+for (const command of commands) {
+  keys.add(command.combo, field, () => command.run(), {
+    within: box, label: command.label, group: command.group, repeat: command.repeat, when: command.when,
+    override: command.override,
+    // In the field: plain keys only type; Ctrl+K and Esc still work, Ctrl+Enter does not.
+    inInputs: command.typing
+  });
+}
+
+const head = document.createElement('div');
+head.style.cssText = 'display:flex;gap:10px;align-items:end';
+field.style.flex = '1';
+head.append(field, filterBadge);
+paint();
+say(`${keys.format('mod+k')} for every command · ? for the shortcuts`);
+box.append(head, list, status);
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -540,8 +792,6 @@ export default class ShortcutServiceDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -633,7 +883,10 @@ export default class ShortcutServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -659,8 +912,8 @@ export default class ShortcutServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Badge", props),

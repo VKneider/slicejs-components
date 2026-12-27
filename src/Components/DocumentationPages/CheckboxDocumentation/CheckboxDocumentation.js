@@ -5,7 +5,225 @@ export default class CheckboxDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"default unchecked","expected":"checkbox starts unchecked with right label","kind":"script","content":"const checkbox = await slice.build('Checkbox', {\n  label: 'Receive newsletter'\n});\n\nreturn checkbox;"},{"label":"pre-checked agreement","expected":"checkbox renders checked when checked is true","kind":"script","content":"const checkbox = await slice.build('Checkbox', {\n  label: 'I agree with privacy policy',\n  checked: true\n});\n\nreturn checkbox;"},{"label":"disabled checkbox","expected":"disabled state blocks interaction","kind":"script","content":"const checkbox = await slice.build('Checkbox', {\n  label: 'Managed by policy',\n  checked: true,\n  disabled: true\n});\n\nreturn checkbox;"},{"label":"checkbox with external toggle","expected":"button can update checkbox checked prop","kind":"script","content":"const checkbox = await slice.build('Checkbox', {\n  label: 'Enable reminders',\n  checked: false\n});\n\nconst toggle = await slice.build('Button', {\n  value: 'Toggle reminders',\n  onClick: () => {\n    checkbox.checked = !checkbox.checked;\n  }\n});\n\nconst host = document.createElement('div');\nhost.appendChild(checkbox);\nhost.appendChild(toggle);\nreturn host;"},{"label":"labelPlacement variations","expected":"left/right/top/bottom placements render correctly","kind":"script","content":"const placements = ['left', 'right', 'top', 'bottom'];\nconst host = document.createElement('div');\nhost.style.display = 'grid';\nhost.style.gridTemplateColumns = 'repeat(auto-fit, minmax(180px, 1fr))';\nhost.style.gap = '8px';\n\nfor (const placement of placements) {\n  const item = await slice.build('Checkbox', {\n    label: `Placement ${placement}`,\n    checked: placement === 'left' || placement === 'top',\n    labelPlacement: placement\n  });\n  host.appendChild(item);\n}\n\nreturn host;"},{"label":"checked state variations","expected":"shows both checked=true and checked=false states","kind":"script","content":"const host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.flexWrap = 'wrap';\nhost.style.gap = '10px';\n\nconst checkedOn = await slice.build('Checkbox', {\n  label: 'Checked true',\n  checked: true\n});\n\nconst checkedOff = await slice.build('Checkbox', {\n  label: 'Checked false',\n  checked: false\n});\n\nhost.appendChild(checkedOn);\nhost.appendChild(checkedOff);\nreturn host;"},{"label":"variant variations","expected":"default, outlined, soft, danger and plain styles","kind":"script","content":"const variants = ['default', 'outlined', 'soft', 'danger', 'plain'];\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.flexWrap = 'wrap';\nhost.style.gap = '10px';\n\nfor (const variant of variants) {\n  const item = await slice.build('Checkbox', {\n    label: variant,\n    checked: true,\n    variant\n  });\n  host.appendChild(item);\n}\n\nreturn host;"},{"label":"size variations","expected":"sm, md and lg render at increasing sizes","kind":"script","content":"const sizes = ['sm', 'md', 'lg'];\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.alignItems = 'center';\nhost.style.gap = '10px';\n\nfor (const size of sizes) {\n  const item = await slice.build('Checkbox', {\n    label: size,\n    checked: true,\n    size\n  });\n  host.appendChild(item);\n}\n\nreturn host;"},{"label":"plain variant in a dense list","expected":"no container chip, just the box and label","kind":"script","content":"const host = document.createElement('div');\nhost.style.display = 'grid';\nhost.style.gap = '4px';\n\nfor (const label of ['Enable notifications', 'Share usage data', 'Sync across devices']) {\n  const item = await slice.build('Checkbox', { label, variant: 'plain' });\n  host.appendChild(item);\n}\n\nreturn host;"},{"label":"borderless box via a custom property","expected":"box keeps its fill but loses the border","kind":"script","content":"const checkbox = await slice.build('Checkbox', {\n  label: 'Borderless',\n  checked: true,\n  variant: 'plain'\n});\n\ncheckbox.style.setProperty('--slice-checkbox-box-border-width', '0');\ncheckbox.style.setProperty(\n  '--slice-checkbox-box-surface',\n  'color-mix(in srgb, var(--primary-color) 18%, transparent)'\n);\n\nreturn checkbox;"},{"label":"destructive confirmation","expected":"danger variant for an irreversible action","kind":"script","content":"const checkbox = await slice.build('Checkbox', {\n  label: 'I understand this permanently deletes my account',\n  variant: 'danger'\n});\n\nreturn checkbox;"}];
+     this.scriptScenarios = [
+    {
+      label: "default unchecked",
+      expected: "checkbox starts unchecked with right label",
+      kind: "script",
+      content: "const checkbox = await slice.build('Checkbox', {\n  label: 'Receive newsletter'\n});\n\nreturn checkbox;",
+      run: async function (component, slice, document, mount) {
+const checkbox = await slice.build('Checkbox', {
+  label: 'Receive newsletter'
+});
+
+return checkbox;
+}
+    },
+    {
+      label: "pre-checked agreement",
+      expected: "checkbox renders checked when checked is true",
+      kind: "script",
+      content: "const checkbox = await slice.build('Checkbox', {\n  label: 'I agree with privacy policy',\n  checked: true\n});\n\nreturn checkbox;",
+      run: async function (component, slice, document, mount) {
+const checkbox = await slice.build('Checkbox', {
+  label: 'I agree with privacy policy',
+  checked: true
+});
+
+return checkbox;
+}
+    },
+    {
+      label: "disabled checkbox",
+      expected: "disabled state blocks interaction",
+      kind: "script",
+      content: "const checkbox = await slice.build('Checkbox', {\n  label: 'Managed by policy',\n  checked: true,\n  disabled: true\n});\n\nreturn checkbox;",
+      run: async function (component, slice, document, mount) {
+const checkbox = await slice.build('Checkbox', {
+  label: 'Managed by policy',
+  checked: true,
+  disabled: true
+});
+
+return checkbox;
+}
+    },
+    {
+      label: "checkbox with external toggle",
+      expected: "button can update checkbox checked prop",
+      kind: "script",
+      content: "const checkbox = await slice.build('Checkbox', {\n  label: 'Enable reminders',\n  checked: false\n});\n\nconst toggle = await slice.build('Button', {\n  value: 'Toggle reminders',\n  onClick: () => {\n    checkbox.checked = !checkbox.checked;\n  }\n});\n\nconst host = document.createElement('div');\nhost.appendChild(checkbox);\nhost.appendChild(toggle);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const checkbox = await slice.build('Checkbox', {
+  label: 'Enable reminders',
+  checked: false
+});
+
+const toggle = await slice.build('Button', {
+  value: 'Toggle reminders',
+  onClick: () => {
+    checkbox.checked = !checkbox.checked;
+  }
+});
+
+const host = document.createElement('div');
+host.appendChild(checkbox);
+host.appendChild(toggle);
+return host;
+}
+    },
+    {
+      label: "labelPlacement variations",
+      expected: "left/right/top/bottom placements render correctly",
+      kind: "script",
+      content: "const placements = ['left', 'right', 'top', 'bottom'];\nconst host = document.createElement('div');\nhost.style.display = 'grid';\nhost.style.gridTemplateColumns = 'repeat(auto-fit, minmax(180px, 1fr))';\nhost.style.gap = '8px';\n\nfor (const placement of placements) {\n  const item = await slice.build('Checkbox', {\n    label: `Placement ${placement}`,\n    checked: placement === 'left' || placement === 'top',\n    labelPlacement: placement\n  });\n  host.appendChild(item);\n}\n\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const placements = ['left', 'right', 'top', 'bottom'];
+const host = document.createElement('div');
+host.style.display = 'grid';
+host.style.gridTemplateColumns = 'repeat(auto-fit, minmax(180px, 1fr))';
+host.style.gap = '8px';
+
+for (const placement of placements) {
+  const item = await slice.build('Checkbox', {
+    label: `Placement ${placement}`,
+    checked: placement === 'left' || placement === 'top',
+    labelPlacement: placement
+  });
+  host.appendChild(item);
+}
+
+return host;
+}
+    },
+    {
+      label: "checked state variations",
+      expected: "shows both checked=true and checked=false states",
+      kind: "script",
+      content: "const host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.flexWrap = 'wrap';\nhost.style.gap = '10px';\n\nconst checkedOn = await slice.build('Checkbox', {\n  label: 'Checked true',\n  checked: true\n});\n\nconst checkedOff = await slice.build('Checkbox', {\n  label: 'Checked false',\n  checked: false\n});\n\nhost.appendChild(checkedOn);\nhost.appendChild(checkedOff);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const host = document.createElement('div');
+host.style.display = 'flex';
+host.style.flexWrap = 'wrap';
+host.style.gap = '10px';
+
+const checkedOn = await slice.build('Checkbox', {
+  label: 'Checked true',
+  checked: true
+});
+
+const checkedOff = await slice.build('Checkbox', {
+  label: 'Checked false',
+  checked: false
+});
+
+host.appendChild(checkedOn);
+host.appendChild(checkedOff);
+return host;
+}
+    },
+    {
+      label: "variant variations",
+      expected: "default, outlined, soft, danger and plain styles",
+      kind: "script",
+      content: "const variants = ['default', 'outlined', 'soft', 'danger', 'plain'];\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.flexWrap = 'wrap';\nhost.style.gap = '10px';\n\nfor (const variant of variants) {\n  const item = await slice.build('Checkbox', {\n    label: variant,\n    checked: true,\n    variant\n  });\n  host.appendChild(item);\n}\n\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const variants = ['default', 'outlined', 'soft', 'danger', 'plain'];
+const host = document.createElement('div');
+host.style.display = 'flex';
+host.style.flexWrap = 'wrap';
+host.style.gap = '10px';
+
+for (const variant of variants) {
+  const item = await slice.build('Checkbox', {
+    label: variant,
+    checked: true,
+    variant
+  });
+  host.appendChild(item);
+}
+
+return host;
+}
+    },
+    {
+      label: "size variations",
+      expected: "sm, md and lg render at increasing sizes",
+      kind: "script",
+      content: "const sizes = ['sm', 'md', 'lg'];\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.alignItems = 'center';\nhost.style.gap = '10px';\n\nfor (const size of sizes) {\n  const item = await slice.build('Checkbox', {\n    label: size,\n    checked: true,\n    size\n  });\n  host.appendChild(item);\n}\n\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const sizes = ['sm', 'md', 'lg'];
+const host = document.createElement('div');
+host.style.display = 'flex';
+host.style.alignItems = 'center';
+host.style.gap = '10px';
+
+for (const size of sizes) {
+  const item = await slice.build('Checkbox', {
+    label: size,
+    checked: true,
+    size
+  });
+  host.appendChild(item);
+}
+
+return host;
+}
+    },
+    {
+      label: "plain variant in a dense list",
+      expected: "no container chip, just the box and label",
+      kind: "script",
+      content: "const host = document.createElement('div');\nhost.style.display = 'grid';\nhost.style.gap = '4px';\n\nfor (const label of ['Enable notifications', 'Share usage data', 'Sync across devices']) {\n  const item = await slice.build('Checkbox', { label, variant: 'plain' });\n  host.appendChild(item);\n}\n\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const host = document.createElement('div');
+host.style.display = 'grid';
+host.style.gap = '4px';
+
+for (const label of ['Enable notifications', 'Share usage data', 'Sync across devices']) {
+  const item = await slice.build('Checkbox', { label, variant: 'plain' });
+  host.appendChild(item);
+}
+
+return host;
+}
+    },
+    {
+      label: "borderless box via a custom property",
+      expected: "box keeps its fill but loses the border",
+      kind: "script",
+      content: "const checkbox = await slice.build('Checkbox', {\n  label: 'Borderless',\n  checked: true,\n  variant: 'plain'\n});\n\ncheckbox.style.setProperty('--slice-checkbox-box-border-width', '0');\ncheckbox.style.setProperty(\n  '--slice-checkbox-box-surface',\n  'color-mix(in srgb, var(--primary-color) 18%, transparent)'\n);\n\nreturn checkbox;",
+      run: async function (component, slice, document, mount) {
+const checkbox = await slice.build('Checkbox', {
+  label: 'Borderless',
+  checked: true,
+  variant: 'plain'
+});
+
+checkbox.style.setProperty('--slice-checkbox-box-border-width', '0');
+checkbox.style.setProperty(
+  '--slice-checkbox-box-surface',
+  'color-mix(in srgb, var(--primary-color) 18%, transparent)'
+);
+
+return checkbox;
+}
+    },
+    {
+      label: "destructive confirmation",
+      expected: "danger variant for an irreversible action",
+      kind: "script",
+      content: "const checkbox = await slice.build('Checkbox', {\n  label: 'I understand this permanently deletes my account',\n  variant: 'danger'\n});\n\nreturn checkbox;",
+      run: async function (component, slice, document, mount) {
+const checkbox = await slice.build('Checkbox', {
+  label: 'I understand this permanently deletes my account',
+  variant: 'danger'
+});
+
+return checkbox;
+}
+    }
+  ];
   }
 
   async init() {
@@ -109,8 +327,6 @@ export default class CheckboxDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -202,7 +418,10 @@ export default class CheckboxDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -228,8 +447,8 @@ export default class CheckboxDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

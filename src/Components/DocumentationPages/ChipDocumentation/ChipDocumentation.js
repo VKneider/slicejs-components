@@ -5,7 +5,51 @@ export default class ChipDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Chips","expected":"plain, accent and warning chips in a row","kind":"script","content":"const row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;';\n\nrow.appendChild(await slice.build('Chip', { label: 'All' }));\nrow.appendChild(await slice.build('Chip', { label: 'Active', variant: 'accent', icon: 'check' }));\nrow.appendChild(await slice.build('Chip', { label: 'Deprecated', variant: 'warning' }));\nrow.appendChild(await slice.build('Chip', { label: 'Archived', variant: 'neutral', size: 'sm' }));\nreturn row;"},{"label":"Removable chips","expected":"clicking the x reports which chip was removed","kind":"script","content":"const log = document.createElement('p');\nlog.textContent = 'Nothing removed yet';\nlog.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8rem;color:var(--font-secondary-color);margin-top:10px;';\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\n\nfor (const label of ['Vue', 'React', 'Svelte']) {\n   row.appendChild(await slice.build('Chip', {\n      label,\n      removable: true,\n      onRemove: (removed) => { log.textContent = `Removed: ${removed}`; },\n   }));\n}\n\nconst wrap = document.createElement('div');\nwrap.appendChild(row);\nwrap.appendChild(log);\nreturn wrap;"}];
+     this.scriptScenarios = [
+    {
+      label: "Chips",
+      expected: "plain, accent and warning chips in a row",
+      kind: "script",
+      content: "const row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;';\n\nrow.appendChild(await slice.build('Chip', { label: 'All' }));\nrow.appendChild(await slice.build('Chip', { label: 'Active', variant: 'accent', icon: 'check' }));\nrow.appendChild(await slice.build('Chip', { label: 'Deprecated', variant: 'warning' }));\nrow.appendChild(await slice.build('Chip', { label: 'Archived', variant: 'neutral', size: 'sm' }));\nreturn row;",
+      run: async function (component, slice, document, mount) {
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;';
+
+row.appendChild(await slice.build('Chip', { label: 'All' }));
+row.appendChild(await slice.build('Chip', { label: 'Active', variant: 'accent', icon: 'check' }));
+row.appendChild(await slice.build('Chip', { label: 'Deprecated', variant: 'warning' }));
+row.appendChild(await slice.build('Chip', { label: 'Archived', variant: 'neutral', size: 'sm' }));
+return row;
+}
+    },
+    {
+      label: "Removable chips",
+      expected: "clicking the x reports which chip was removed",
+      kind: "script",
+      content: "const log = document.createElement('p');\nlog.textContent = 'Nothing removed yet';\nlog.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8rem;color:var(--font-secondary-color);margin-top:10px;';\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\n\nfor (const label of ['Vue', 'React', 'Svelte']) {\n   row.appendChild(await slice.build('Chip', {\n      label,\n      removable: true,\n      onRemove: (removed) => { log.textContent = `Removed: ${removed}`; },\n   }));\n}\n\nconst wrap = document.createElement('div');\nwrap.appendChild(row);\nwrap.appendChild(log);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const log = document.createElement('p');
+log.textContent = 'Nothing removed yet';
+log.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8rem;color:var(--font-secondary-color);margin-top:10px;';
+
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';
+
+for (const label of ['Vue', 'React', 'Svelte']) {
+   row.appendChild(await slice.build('Chip', {
+      label,
+      removable: true,
+      onRemove: (removed) => { log.textContent = `Removed: ${removed}`; },
+   }));
+}
+
+const wrap = document.createElement('div');
+wrap.appendChild(row);
+wrap.appendChild(log);
+return wrap;
+}
+    }
+  ];
   }
 
   async init() {
@@ -124,8 +168,6 @@ export default class ChipDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -217,7 +259,10 @@ export default class ChipDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -243,8 +288,8 @@ export default class ChipDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Chip", props)

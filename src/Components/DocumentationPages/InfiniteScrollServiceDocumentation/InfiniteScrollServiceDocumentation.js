@@ -5,7 +5,105 @@ export default class InfiniteScrollServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A feed","expected":"a scrolling box of posts; reaching the end shows 'Loading…' and adds the next 10 posts; after 4 pages it says 'You are all caught up'; a search box starts the feed over","kind":"script","content":"const scroller = await slice.build('InfiniteScrollService', { singleton: true });\n\n// A pretend API: 37 posts, 10 per page, a little slow.\nconst all = Array.from({ length: 37 }, (_, i) => ({ id: i + 1, author: ['Ana', 'Luis', 'María', 'José'][i % 4], text: `Post number ${i + 1}` }));\nconst api = async ({ page, query, signal }) => {\n  await new Promise((r) => setTimeout(r, 450));\n  if (signal?.aborted) throw new DOMException('aborted', 'AbortError');\n  const rows = all.filter((p) => !query || p.text.includes(query) || p.author.toLowerCase().includes(query.toLowerCase()));\n  return { items: rows.slice((page - 1) * 10, page * 10), done: page * 10 >= rows.length };\n};\n\nconst box = document.createElement('div');\nbox.style.cssText = 'height:320px;overflow:auto;border:1px solid var(--slice-border-raised,#ddd);border-radius:12px;padding:8px';\nconst list = document.createElement('div');\nlist.style.cssText = 'display:grid;gap:8px';\nconst status = document.createElement('p');\nstatus.style.cssText = 'margin:10px;text-align:center;opacity:.7';\nconst sentinel = document.createElement('div');\nbox.append(list, status, sentinel);\n\nlet query = '';\nconst feed = scroller.attach(sentinel, {\n  root: box,\n  pageSize: 10,\n  load: ({ page, signal }) => api({ page, query, signal }),\n  onItems: async (items, { first }) => {\n    if (first) list.replaceChildren();\n    for (const post of items) {\n      const row = document.createElement('div');\n      row.style.cssText = 'display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;background:color-mix(in srgb,var(--primary-color) 5%,transparent)';\n      row.append(await slice.build('Avatar', { name: post.author, size: 'sm' }), `${post.author}: ${post.text}`);\n      list.append(row);\n    }\n  },\n  onStateChange: (state) => {\n    status.textContent = { loading: 'Loading…', done: 'You are all caught up', error: 'Could not load more.', idle: '' }[state];\n  }\n});\n\nconst search = await slice.build('Input', {\n  label: 'Search posts', debounce: 250,\n  onChange: (value) => { query = value.trim(); feed.reset(); }\n});\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:grid;gap:12px;width:100%;max-width:480px';\nwrap.append(search, box);\nreturn wrap;"},{"label":"Load more after three pages","expected":"a list that loads by scrolling for three pages, then shows a 'Load more' button; the button loads one page at a time until the end","kind":"script","content":"const scroller = await slice.build('InfiniteScrollService', { singleton: true });\nconst total = 80;\n\nconst box = document.createElement('div');\nbox.style.cssText = 'height:260px;overflow:auto;border:1px solid var(--slice-border-raised,#ddd);border-radius:12px';\nconst list = document.createElement('ol');\nlist.style.cssText = 'margin:0;padding:8px 8px 8px 40px';\nconst footer = document.createElement('div');\nfooter.style.cssText = 'display:flex;justify-content:center;padding:10px';\nconst sentinel = document.createElement('div');\nbox.append(list, footer, sentinel);\n\nconst more = await slice.build('Button', { value: 'Load more', variant: 'outlined', onClick: () => feed.loadMore() });\nmore.hidden = true;\nfooter.append(more);\n\nconst feed = scroller.attach(sentinel, {\n  root: box,\n  pageSize: 15,\n  autoLimit: 3,\n  load: async ({ page }) => {\n    await new Promise((r) => setTimeout(r, 300));\n    const from = (page - 1) * 15;\n    return Array.from({ length: Math.max(0, Math.min(15, total - from)) }, (_, i) => `Order #${1000 + from + i}`);\n  },\n  onItems: (items) => list.append(...items.map((text) => Object.assign(document.createElement('li'), { textContent: text }))),\n  onStateChange: (state) => {\n    // After the automatic pages, the button takes over.\n    more.hidden = state === 'done' || feed.page <= 3;\n    more.disabled = state === 'loading';\n  }\n});\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "A feed",
+      expected: "a scrolling box of posts; reaching the end shows 'Loading…' and adds the next 10 posts; after 4 pages it says 'You are all caught up'; a search box starts the feed over",
+      kind: "script",
+      content: "const scroller = await slice.build('InfiniteScrollService', { singleton: true });\n\n// A pretend API: 37 posts, 10 per page, a little slow.\nconst all = Array.from({ length: 37 }, (_, i) => ({ id: i + 1, author: ['Ana', 'Luis', 'María', 'José'][i % 4], text: `Post number ${i + 1}` }));\nconst api = async ({ page, query, signal }) => {\n  await new Promise((r) => setTimeout(r, 450));\n  if (signal?.aborted) throw new DOMException('aborted', 'AbortError');\n  const rows = all.filter((p) => !query || p.text.includes(query) || p.author.toLowerCase().includes(query.toLowerCase()));\n  return { items: rows.slice((page - 1) * 10, page * 10), done: page * 10 >= rows.length };\n};\n\nconst box = document.createElement('div');\nbox.style.cssText = 'height:320px;overflow:auto;border:1px solid var(--slice-border-raised,#ddd);border-radius:12px;padding:8px';\nconst list = document.createElement('div');\nlist.style.cssText = 'display:grid;gap:8px';\nconst status = document.createElement('p');\nstatus.style.cssText = 'margin:10px;text-align:center;opacity:.7';\nconst sentinel = document.createElement('div');\nbox.append(list, status, sentinel);\n\nlet query = '';\nconst feed = scroller.attach(sentinel, {\n  root: box,\n  pageSize: 10,\n  load: ({ page, signal }) => api({ page, query, signal }),\n  onItems: async (items, { first }) => {\n    if (first) list.replaceChildren();\n    for (const post of items) {\n      const row = document.createElement('div');\n      row.style.cssText = 'display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;background:color-mix(in srgb,var(--primary-color) 5%,transparent)';\n      row.append(await slice.build('Avatar', { name: post.author, size: 'sm' }), `${post.author}: ${post.text}`);\n      list.append(row);\n    }\n  },\n  onStateChange: (state) => {\n    status.textContent = { loading: 'Loading…', done: 'You are all caught up', error: 'Could not load more.', idle: '' }[state];\n  }\n});\n\nconst search = await slice.build('Input', {\n  label: 'Search posts', debounce: 250,\n  onChange: (value) => { query = value.trim(); feed.reset(); }\n});\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:grid;gap:12px;width:100%;max-width:480px';\nwrap.append(search, box);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const scroller = await slice.build('InfiniteScrollService', { singleton: true });
+
+// A pretend API: 37 posts, 10 per page, a little slow.
+const all = Array.from({ length: 37 }, (_, i) => ({ id: i + 1, author: ['Ana', 'Luis', 'María', 'José'][i % 4], text: `Post number ${i + 1}` }));
+const api = async ({ page, query, signal }) => {
+  await new Promise((r) => setTimeout(r, 450));
+  if (signal?.aborted) throw new DOMException('aborted', 'AbortError');
+  const rows = all.filter((p) => !query || p.text.includes(query) || p.author.toLowerCase().includes(query.toLowerCase()));
+  return { items: rows.slice((page - 1) * 10, page * 10), done: page * 10 >= rows.length };
+};
+
+const box = document.createElement('div');
+box.style.cssText = 'height:320px;overflow:auto;border:1px solid var(--slice-border-raised,#ddd);border-radius:12px;padding:8px';
+const list = document.createElement('div');
+list.style.cssText = 'display:grid;gap:8px';
+const status = document.createElement('p');
+status.style.cssText = 'margin:10px;text-align:center;opacity:.7';
+const sentinel = document.createElement('div');
+box.append(list, status, sentinel);
+
+let query = '';
+const feed = scroller.attach(sentinel, {
+  root: box,
+  pageSize: 10,
+  load: ({ page, signal }) => api({ page, query, signal }),
+  onItems: async (items, { first }) => {
+    if (first) list.replaceChildren();
+    for (const post of items) {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;background:color-mix(in srgb,var(--primary-color) 5%,transparent)';
+      row.append(await slice.build('Avatar', { name: post.author, size: 'sm' }), `${post.author}: ${post.text}`);
+      list.append(row);
+    }
+  },
+  onStateChange: (state) => {
+    status.textContent = { loading: 'Loading…', done: 'You are all caught up', error: 'Could not load more.', idle: '' }[state];
+  }
+});
+
+const search = await slice.build('Input', {
+  label: 'Search posts', debounce: 250,
+  onChange: (value) => { query = value.trim(); feed.reset(); }
+});
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'display:grid;gap:12px;width:100%;max-width:480px';
+wrap.append(search, box);
+return wrap;
+}
+    },
+    {
+      label: "Load more after three pages",
+      expected: "a list that loads by scrolling for three pages, then shows a 'Load more' button; the button loads one page at a time until the end",
+      kind: "script",
+      content: "const scroller = await slice.build('InfiniteScrollService', { singleton: true });\nconst total = 80;\n\nconst box = document.createElement('div');\nbox.style.cssText = 'height:260px;overflow:auto;border:1px solid var(--slice-border-raised,#ddd);border-radius:12px';\nconst list = document.createElement('ol');\nlist.style.cssText = 'margin:0;padding:8px 8px 8px 40px';\nconst footer = document.createElement('div');\nfooter.style.cssText = 'display:flex;justify-content:center;padding:10px';\nconst sentinel = document.createElement('div');\nbox.append(list, footer, sentinel);\n\nconst more = await slice.build('Button', { value: 'Load more', variant: 'outlined', onClick: () => feed.loadMore() });\nmore.hidden = true;\nfooter.append(more);\n\nconst feed = scroller.attach(sentinel, {\n  root: box,\n  pageSize: 15,\n  autoLimit: 3,\n  load: async ({ page }) => {\n    await new Promise((r) => setTimeout(r, 300));\n    const from = (page - 1) * 15;\n    return Array.from({ length: Math.max(0, Math.min(15, total - from)) }, (_, i) => `Order #${1000 + from + i}`);\n  },\n  onItems: (items) => list.append(...items.map((text) => Object.assign(document.createElement('li'), { textContent: text }))),\n  onStateChange: (state) => {\n    // After the automatic pages, the button takes over.\n    more.hidden = state === 'done' || feed.page <= 3;\n    more.disabled = state === 'loading';\n  }\n});\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const scroller = await slice.build('InfiniteScrollService', { singleton: true });
+const total = 80;
+
+const box = document.createElement('div');
+box.style.cssText = 'height:260px;overflow:auto;border:1px solid var(--slice-border-raised,#ddd);border-radius:12px';
+const list = document.createElement('ol');
+list.style.cssText = 'margin:0;padding:8px 8px 8px 40px';
+const footer = document.createElement('div');
+footer.style.cssText = 'display:flex;justify-content:center;padding:10px';
+const sentinel = document.createElement('div');
+box.append(list, footer, sentinel);
+
+const more = await slice.build('Button', { value: 'Load more', variant: 'outlined', onClick: () => feed.loadMore() });
+more.hidden = true;
+footer.append(more);
+
+const feed = scroller.attach(sentinel, {
+  root: box,
+  pageSize: 15,
+  autoLimit: 3,
+  load: async ({ page }) => {
+    await new Promise((r) => setTimeout(r, 300));
+    const from = (page - 1) * 15;
+    return Array.from({ length: Math.max(0, Math.min(15, total - from)) }, (_, i) => `Order #${1000 + from + i}`);
+  },
+  onItems: (items) => list.append(...items.map((text) => Object.assign(document.createElement('li'), { textContent: text }))),
+  onStateChange: (state) => {
+    // After the automatic pages, the button takes over.
+    more.hidden = state === 'done' || feed.page <= 3;
+    more.disabled = state === 'loading';
+  }
+});
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -135,8 +233,6 @@ export default class InfiniteScrollServiceDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -228,7 +324,10 @@ export default class InfiniteScrollServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -254,8 +353,8 @@ export default class InfiniteScrollServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Avatar", props),

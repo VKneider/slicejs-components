@@ -5,7 +5,58 @@ export default class ToastDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Type variants","expected":"five toasts with different type icons and colors","kind":"script","content":"const container = document.createElement('div');\ncontainer.style.display = 'flex';\ncontainer.style.flexDirection = 'column';\ncontainer.style.gap = '0.5rem';\nconst types = ['success', 'error', 'warning', 'info', 'default'];\nconst labels = ['File saved', 'Connection lost', 'Low disk space', 'Update available', 'No icon variant'];\nfor (let i = 0; i < types.length; i++) {\n  container.appendChild(await slice.build('Toast', { message: labels[i], type: types[i], duration: 0 }));\n}\nreturn container;"},{"label":"Sticky toast (duration 0)","expected":"toast stays visible until closed","kind":"script","content":"return await slice.build('Toast', { message: 'This toast stays until you close it', type: 'warning', duration: 0 });"},{"label":"Custom color","expected":"toast with dark blue background and light blue accent","kind":"script","content":"return await slice.build('Toast', {\n  message: 'Custom-styled toast',\n  type: 'info',\n  duration: 0,\n  customColor: { background: '#1e3a5f', text: '#e0f2fe', accent: '#38bdf8' }\n});"},{"label":"Non-dismissable","expected":"toast with no close button","kind":"script","content":"return await slice.build('Toast', { message: 'Auto-dismiss only', dismissable: false });"}];
+     this.scriptScenarios = [
+    {
+      label: "Type variants",
+      expected: "five toasts with different type icons and colors",
+      kind: "script",
+      content: "const container = document.createElement('div');\ncontainer.style.display = 'flex';\ncontainer.style.flexDirection = 'column';\ncontainer.style.gap = '0.5rem';\nconst types = ['success', 'error', 'warning', 'info', 'default'];\nconst labels = ['File saved', 'Connection lost', 'Low disk space', 'Update available', 'No icon variant'];\nfor (let i = 0; i < types.length; i++) {\n  container.appendChild(await slice.build('Toast', { message: labels[i], type: types[i], duration: 0 }));\n}\nreturn container;",
+      run: async function (component, slice, document, mount) {
+const container = document.createElement('div');
+container.style.display = 'flex';
+container.style.flexDirection = 'column';
+container.style.gap = '0.5rem';
+const types = ['success', 'error', 'warning', 'info', 'default'];
+const labels = ['File saved', 'Connection lost', 'Low disk space', 'Update available', 'No icon variant'];
+for (let i = 0; i < types.length; i++) {
+  container.appendChild(await slice.build('Toast', { message: labels[i], type: types[i], duration: 0 }));
+}
+return container;
+}
+    },
+    {
+      label: "Sticky toast (duration 0)",
+      expected: "toast stays visible until closed",
+      kind: "script",
+      content: "return await slice.build('Toast', { message: 'This toast stays until you close it', type: 'warning', duration: 0 });",
+      run: async function (component, slice, document, mount) {
+return await slice.build('Toast', { message: 'This toast stays until you close it', type: 'warning', duration: 0 });
+}
+    },
+    {
+      label: "Custom color",
+      expected: "toast with dark blue background and light blue accent",
+      kind: "script",
+      content: "return await slice.build('Toast', {\n  message: 'Custom-styled toast',\n  type: 'info',\n  duration: 0,\n  customColor: { background: '#1e3a5f', text: '#e0f2fe', accent: '#38bdf8' }\n});",
+      run: async function (component, slice, document, mount) {
+return await slice.build('Toast', {
+  message: 'Custom-styled toast',
+  type: 'info',
+  duration: 0,
+  customColor: { background: '#1e3a5f', text: '#e0f2fe', accent: '#38bdf8' }
+});
+}
+    },
+    {
+      label: "Non-dismissable",
+      expected: "toast with no close button",
+      kind: "script",
+      content: "return await slice.build('Toast', { message: 'Auto-dismiss only', dismissable: false });",
+      run: async function (component, slice, document, mount) {
+return await slice.build('Toast', { message: 'Auto-dismiss only', dismissable: false });
+}
+    }
+  ];
   }
 
   async init() {
@@ -317,8 +368,6 @@ export default class ToastDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -410,7 +459,10 @@ export default class ToastDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -436,8 +488,8 @@ export default class ToastDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Toast", props)

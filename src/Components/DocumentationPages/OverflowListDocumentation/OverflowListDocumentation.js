@@ -5,7 +5,93 @@ export default class OverflowListDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A table toolbar inside a narrow panel","expected":"At 420–520px, Export, Duplicate, Archive and Delete move under More while Save view stays pinned. Change the width with the buttons, open More, and check that the status line follows the partition.","kind":"script","content":"const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Measuring the toolbar...';\nconst actions = [];\nfor (const [id, label, priority, pinned] of [\n  ['save', 'Save view', 100, true],\n  ['publish', 'Publish', 80, false],\n  ['preview', 'Preview', 60, false],\n  ['share', 'Share', 40, false],\n  ['export', 'Export CSV', 30, false],\n  ['duplicate', 'Duplicate', 20, false],\n  ['archive', 'Archive', 10, false],\n  ['delete', 'Delete', 0, false]\n]) {\n  const button = await slice.build('Button', {\n    value: label, size: 'sm', variant: id === 'save' ? 'filled' : 'outlined',\n    onClick: () => { status.textContent = `${label} requested.`; }\n  });\n  actions.push({ id, node: button, priority, pinned });\n}\nconst toolbar = await slice.build('OverflowList', {\n  ariaLabel: 'Orders table actions', gap: 8, items: actions,\n  onChange: ({ visibleItems, overflowItems, constrained }) => {\n    status.textContent = `${visibleItems.length} visible - ${overflowItems.length} in More${constrained ? ' - constrained' : ''}`;\n  }\n});\nconst frame = document.createElement('div'); frame.style.cssText = 'width:520px;max-width:100%;transition:width .2s';\nconst shell = document.createElement('div'); shell.style.cssText = 'border:1px solid var(--slice-border);border-radius:12px;padding:12px;box-sizing:border-box';\nconst head = document.createElement('div'); head.style.cssText = 'display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px';\nconst title = document.createElement('strong'); title.textContent = 'Orders';\nconst meta = document.createElement('span'); meta.style.cssText = 'font-size:.75rem;color:var(--font-secondary-color)'; meta.textContent = '24 results - 6 columns';\nhead.append(title, meta);\nconst rows = document.createElement('div'); rows.style.cssText = 'display:grid;margin-top:12px;border-top:1px solid var(--slice-border)';\nfor (const [ref, customer, total] of [['#1042', 'Acme', '$1,240'], ['#1041', 'Northwind', '$860'], ['#1040', 'Globex', '$320']]) {\n  const row = document.createElement('div'); row.style.cssText = 'display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px solid var(--slice-border);font-size:.82rem';\n  const left = document.createElement('span'); left.textContent = `${ref} - ${customer}`;\n  const right = document.createElement('span'); right.textContent = total;\n  row.append(left, right); rows.append(row);\n}\nshell.append(head, toolbar, rows); frame.append(shell);\nconst controls = document.createElement('div'); controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px';\nfor (const [label, width] of [['Narrow (420px)', '420px'], ['Medium (560px)', '560px'], ['Full width', '100%']]) {\n  controls.append(await slice.build('Button', { value: label, size: 'sm', variant: 'ghost', onClick: () => { frame.style.width = width; } }));\n}\nconst box = document.createElement('div'); box.style.width = '100%'; box.append(controls, frame, status); return box;"},{"label":"Filters that keep their remove buttons","expected":"A 300px filter bar with seven chips. Some chips live under More; removing one updates both the total and the visible/overflow counts. Widen the bar to bring them back.","kind":"script","content":"const filters = [['status','Status: active'],['owner','Owner: design team'],['due','Due: this week'],['priority','Priority: high'],['region','Region: Americas'],['type','Type: invoice'],['source','Source: referral']];\nlet active = filters.length;\nconst list = await slice.build('OverflowList', {\n  ariaLabel: 'Active filters',\n  texts: { more: '+{count} filters', moreLabel: 'Show {count} hidden filters' },\n  onChange: ({ visibleItems, overflowItems }) => {\n    status.textContent = `${active} filters active - ${visibleItems.length} visible, ${overflowItems.length} under More.`;\n  }\n});\nconst status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = '7 filters active.';\nconst items = [];\nfor (const [id, label] of filters) {\n  const chip = await slice.build('Chip', { label, removable: true, variant: id === 'priority' ? 'warning' : 'neutral', onRemove: () => {\n    active -= 1;\n    list.items = list.items.filter(item => item.id !== id);\n  } });\n  items.push({ id, node: chip, priority: id === 'status' ? 10 : 0 });\n}\nlist.items = items;\nconst frame = document.createElement('div'); frame.style.cssText = 'width:300px;max-width:100%;transition:width .2s'; frame.append(list);\nconst controls = document.createElement('div'); controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px';\ncontrols.append(\n  await slice.build('Button', { value: 'Compact (300px)', size: 'sm', variant: 'outlined', onClick: () => { frame.style.width = '300px'; } }),\n  await slice.build('Button', { value: 'Full width', size: 'sm', variant: 'ghost', onClick: () => { frame.style.width = '100%'; } })\n);\nconst box = document.createElement('div'); box.style.width = '100%'; box.append(controls, frame, status); return box;"}];
+     this.scriptScenarios = [
+    {
+      label: "A table toolbar inside a narrow panel",
+      expected: "At 420–520px, Export, Duplicate, Archive and Delete move under More while Save view stays pinned. Change the width with the buttons, open More, and check that the status line follows the partition.",
+      kind: "script",
+      content: "const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Measuring the toolbar...';\nconst actions = [];\nfor (const [id, label, priority, pinned] of [\n  ['save', 'Save view', 100, true],\n  ['publish', 'Publish', 80, false],\n  ['preview', 'Preview', 60, false],\n  ['share', 'Share', 40, false],\n  ['export', 'Export CSV', 30, false],\n  ['duplicate', 'Duplicate', 20, false],\n  ['archive', 'Archive', 10, false],\n  ['delete', 'Delete', 0, false]\n]) {\n  const button = await slice.build('Button', {\n    value: label, size: 'sm', variant: id === 'save' ? 'filled' : 'outlined',\n    onClick: () => { status.textContent = `${label} requested.`; }\n  });\n  actions.push({ id, node: button, priority, pinned });\n}\nconst toolbar = await slice.build('OverflowList', {\n  ariaLabel: 'Orders table actions', gap: 8, items: actions,\n  onChange: ({ visibleItems, overflowItems, constrained }) => {\n    status.textContent = `${visibleItems.length} visible - ${overflowItems.length} in More${constrained ? ' - constrained' : ''}`;\n  }\n});\nconst frame = document.createElement('div'); frame.style.cssText = 'width:520px;max-width:100%;transition:width .2s';\nconst shell = document.createElement('div'); shell.style.cssText = 'border:1px solid var(--slice-border);border-radius:12px;padding:12px;box-sizing:border-box';\nconst head = document.createElement('div'); head.style.cssText = 'display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px';\nconst title = document.createElement('strong'); title.textContent = 'Orders';\nconst meta = document.createElement('span'); meta.style.cssText = 'font-size:.75rem;color:var(--font-secondary-color)'; meta.textContent = '24 results - 6 columns';\nhead.append(title, meta);\nconst rows = document.createElement('div'); rows.style.cssText = 'display:grid;margin-top:12px;border-top:1px solid var(--slice-border)';\nfor (const [ref, customer, total] of [['#1042', 'Acme', '$1,240'], ['#1041', 'Northwind', '$860'], ['#1040', 'Globex', '$320']]) {\n  const row = document.createElement('div'); row.style.cssText = 'display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px solid var(--slice-border);font-size:.82rem';\n  const left = document.createElement('span'); left.textContent = `${ref} - ${customer}`;\n  const right = document.createElement('span'); right.textContent = total;\n  row.append(left, right); rows.append(row);\n}\nshell.append(head, toolbar, rows); frame.append(shell);\nconst controls = document.createElement('div'); controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px';\nfor (const [label, width] of [['Narrow (420px)', '420px'], ['Medium (560px)', '560px'], ['Full width', '100%']]) {\n  controls.append(await slice.build('Button', { value: label, size: 'sm', variant: 'ghost', onClick: () => { frame.style.width = width; } }));\n}\nconst box = document.createElement('div'); box.style.width = '100%'; box.append(controls, frame, status); return box;",
+      run: async function (component, slice, document, mount) {
+const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Measuring the toolbar...';
+const actions = [];
+for (const [id, label, priority, pinned] of [
+  ['save', 'Save view', 100, true],
+  ['publish', 'Publish', 80, false],
+  ['preview', 'Preview', 60, false],
+  ['share', 'Share', 40, false],
+  ['export', 'Export CSV', 30, false],
+  ['duplicate', 'Duplicate', 20, false],
+  ['archive', 'Archive', 10, false],
+  ['delete', 'Delete', 0, false]
+]) {
+  const button = await slice.build('Button', {
+    value: label, size: 'sm', variant: id === 'save' ? 'filled' : 'outlined',
+    onClick: () => { status.textContent = `${label} requested.`; }
+  });
+  actions.push({ id, node: button, priority, pinned });
+}
+const toolbar = await slice.build('OverflowList', {
+  ariaLabel: 'Orders table actions', gap: 8, items: actions,
+  onChange: ({ visibleItems, overflowItems, constrained }) => {
+    status.textContent = `${visibleItems.length} visible - ${overflowItems.length} in More${constrained ? ' - constrained' : ''}`;
+  }
+});
+const frame = document.createElement('div'); frame.style.cssText = 'width:520px;max-width:100%;transition:width .2s';
+const shell = document.createElement('div'); shell.style.cssText = 'border:1px solid var(--slice-border);border-radius:12px;padding:12px;box-sizing:border-box';
+const head = document.createElement('div'); head.style.cssText = 'display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px';
+const title = document.createElement('strong'); title.textContent = 'Orders';
+const meta = document.createElement('span'); meta.style.cssText = 'font-size:.75rem;color:var(--font-secondary-color)'; meta.textContent = '24 results - 6 columns';
+head.append(title, meta);
+const rows = document.createElement('div'); rows.style.cssText = 'display:grid;margin-top:12px;border-top:1px solid var(--slice-border)';
+for (const [ref, customer, total] of [['#1042', 'Acme', '$1,240'], ['#1041', 'Northwind', '$860'], ['#1040', 'Globex', '$320']]) {
+  const row = document.createElement('div'); row.style.cssText = 'display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px solid var(--slice-border);font-size:.82rem';
+  const left = document.createElement('span'); left.textContent = `${ref} - ${customer}`;
+  const right = document.createElement('span'); right.textContent = total;
+  row.append(left, right); rows.append(row);
+}
+shell.append(head, toolbar, rows); frame.append(shell);
+const controls = document.createElement('div'); controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px';
+for (const [label, width] of [['Narrow (420px)', '420px'], ['Medium (560px)', '560px'], ['Full width', '100%']]) {
+  controls.append(await slice.build('Button', { value: label, size: 'sm', variant: 'ghost', onClick: () => { frame.style.width = width; } }));
+}
+const box = document.createElement('div'); box.style.width = '100%'; box.append(controls, frame, status); return box;
+}
+    },
+    {
+      label: "Filters that keep their remove buttons",
+      expected: "A 300px filter bar with seven chips. Some chips live under More; removing one updates both the total and the visible/overflow counts. Widen the bar to bring them back.",
+      kind: "script",
+      content: "const filters = [['status','Status: active'],['owner','Owner: design team'],['due','Due: this week'],['priority','Priority: high'],['region','Region: Americas'],['type','Type: invoice'],['source','Source: referral']];\nlet active = filters.length;\nconst list = await slice.build('OverflowList', {\n  ariaLabel: 'Active filters',\n  texts: { more: '+{count} filters', moreLabel: 'Show {count} hidden filters' },\n  onChange: ({ visibleItems, overflowItems }) => {\n    status.textContent = `${active} filters active - ${visibleItems.length} visible, ${overflowItems.length} under More.`;\n  }\n});\nconst status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = '7 filters active.';\nconst items = [];\nfor (const [id, label] of filters) {\n  const chip = await slice.build('Chip', { label, removable: true, variant: id === 'priority' ? 'warning' : 'neutral', onRemove: () => {\n    active -= 1;\n    list.items = list.items.filter(item => item.id !== id);\n  } });\n  items.push({ id, node: chip, priority: id === 'status' ? 10 : 0 });\n}\nlist.items = items;\nconst frame = document.createElement('div'); frame.style.cssText = 'width:300px;max-width:100%;transition:width .2s'; frame.append(list);\nconst controls = document.createElement('div'); controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px';\ncontrols.append(\n  await slice.build('Button', { value: 'Compact (300px)', size: 'sm', variant: 'outlined', onClick: () => { frame.style.width = '300px'; } }),\n  await slice.build('Button', { value: 'Full width', size: 'sm', variant: 'ghost', onClick: () => { frame.style.width = '100%'; } })\n);\nconst box = document.createElement('div'); box.style.width = '100%'; box.append(controls, frame, status); return box;",
+      run: async function (component, slice, document, mount) {
+const filters = [['status','Status: active'],['owner','Owner: design team'],['due','Due: this week'],['priority','Priority: high'],['region','Region: Americas'],['type','Type: invoice'],['source','Source: referral']];
+let active = filters.length;
+const list = await slice.build('OverflowList', {
+  ariaLabel: 'Active filters',
+  texts: { more: '+{count} filters', moreLabel: 'Show {count} hidden filters' },
+  onChange: ({ visibleItems, overflowItems }) => {
+    status.textContent = `${active} filters active - ${visibleItems.length} visible, ${overflowItems.length} under More.`;
+  }
+});
+const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = '7 filters active.';
+const items = [];
+for (const [id, label] of filters) {
+  const chip = await slice.build('Chip', { label, removable: true, variant: id === 'priority' ? 'warning' : 'neutral', onRemove: () => {
+    active -= 1;
+    list.items = list.items.filter(item => item.id !== id);
+  } });
+  items.push({ id, node: chip, priority: id === 'status' ? 10 : 0 });
+}
+list.items = items;
+const frame = document.createElement('div'); frame.style.cssText = 'width:300px;max-width:100%;transition:width .2s'; frame.append(list);
+const controls = document.createElement('div'); controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px';
+controls.append(
+  await slice.build('Button', { value: 'Compact (300px)', size: 'sm', variant: 'outlined', onClick: () => { frame.style.width = '300px'; } }),
+  await slice.build('Button', { value: 'Full width', size: 'sm', variant: 'ghost', onClick: () => { frame.style.width = '100%'; } })
+);
+const box = document.createElement('div'); box.style.width = '100%'; box.append(controls, frame, status); return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -216,8 +302,6 @@ export default class OverflowListDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -309,7 +393,10 @@ export default class OverflowListDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -335,8 +422,8 @@ export default class OverflowListDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

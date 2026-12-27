@@ -5,7 +5,114 @@ export default class RouteDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"static route config","expected":"Route stores path/component props for exact matching","kind":"script","content":"const route = await slice.build('Route', {\n  path: '/account',\n  component: 'CardDocumentation'\n});\n\nconst summary = document.createElement('p');\nsummary.textContent = `${route.path} -> ${route.component}`;\nreturn summary;"},{"label":"dynamic path matcher","expected":"Route extracts params from ${param} patterns","kind":"script","content":"const route = await slice.build('Route', {\n  path: '/users/${id}',\n  component: 'CardDocumentation'\n});\n\nconst matcher = route.compilePathPattern('/users/${id}');\nconst match = '/users/42'.match(matcher.regex);\nconst output = document.createElement('p');\noutput.textContent = match ? `Param ${matcher.paramNames[0]}=${match[1]}` : 'No match';\nreturn output;"},{"label":"metadata payload","expected":"Route keeps metadata available for routed component","kind":"script","content":"const route = await slice.build('Route', {\n  path: '/billing',\n  component: 'CardDocumentation',\n  metadata: { private: true, title: 'Billing' }\n});\n\nconst info = document.createElement('p');\ninfo.textContent = `Metadata title: ${route.props.metadata.title}`;\nreturn info;"},{"label":"showcase navigation controls","expected":"buttons call await slice.router.navigate to move between Route targets","kind":"script","content":"const routeHome = await slice.build('Route', {\n  path: '/docs/route-showcase/home',\n  component: 'DemoRouteHome',\n  metadata: { title: 'Route Showcase Home' }\n});\n\nconst routeDetails = await slice.build('Route', {\n  path: '/docs/route-showcase/details',\n  component: 'DemoRouteDetails',\n  metadata: { title: 'Route Showcase Details' }\n});\n\nconst title = document.createElement('p');\ntitle.textContent = 'Route showcase: use controls to navigate';\n\nconst controls = document.createElement('div');\ncontrols.style.display = 'flex';\ncontrols.style.gap = '8px';\ncontrols.style.margin = '8px 0 12px';\n\nconst goHome = await slice.build('Button', {\n  value: 'Go Home Route',\n  onClick: async () => {\n    await slice.router.navigate('/docs/route-showcase/home');\n  }\n});\n\nconst goDetails = await slice.build('Button', {\n  value: 'Go Details Route',\n  onClick: async () => {\n    await slice.router.navigate('/docs/route-showcase/details');\n  }\n});\n\ncontrols.appendChild(goHome);\ncontrols.appendChild(goDetails);\n\nconst note = document.createElement('p');\nnote.textContent = 'Current path: ' + window.location.pathname;\n\nconst host = document.createElement('div');\nhost.appendChild(title);\nhost.appendChild(controls);\nhost.appendChild(note);\nhost.appendChild(routeHome);\nhost.appendChild(routeDetails);\nreturn host;"}];
+     this.scriptScenarios = [
+    {
+      label: "static route config",
+      expected: "Route stores path/component props for exact matching",
+      kind: "script",
+      content: "const route = await slice.build('Route', {\n  path: '/account',\n  component: 'CardDocumentation'\n});\n\nconst summary = document.createElement('p');\nsummary.textContent = `${route.path} -> ${route.component}`;\nreturn summary;",
+      run: async function (component, slice, document, mount) {
+const route = await slice.build('Route', {
+  path: '/account',
+  component: 'CardDocumentation'
+});
+
+const summary = document.createElement('p');
+summary.textContent = `${route.path} -> ${route.component}`;
+return summary;
+}
+    },
+    {
+      label: "dynamic path matcher",
+      expected: "Route extracts params from ${param} patterns",
+      kind: "script",
+      content: "const route = await slice.build('Route', {\n  path: '/users/${id}',\n  component: 'CardDocumentation'\n});\n\nconst matcher = route.compilePathPattern('/users/${id}');\nconst match = '/users/42'.match(matcher.regex);\nconst output = document.createElement('p');\noutput.textContent = match ? `Param ${matcher.paramNames[0]}=${match[1]}` : 'No match';\nreturn output;",
+      run: async function (component, slice, document, mount) {
+const route = await slice.build('Route', {
+  path: '/users/${id}',
+  component: 'CardDocumentation'
+});
+
+const matcher = route.compilePathPattern('/users/${id}');
+const match = '/users/42'.match(matcher.regex);
+const output = document.createElement('p');
+output.textContent = match ? `Param ${matcher.paramNames[0]}=${match[1]}` : 'No match';
+return output;
+}
+    },
+    {
+      label: "metadata payload",
+      expected: "Route keeps metadata available for routed component",
+      kind: "script",
+      content: "const route = await slice.build('Route', {\n  path: '/billing',\n  component: 'CardDocumentation',\n  metadata: { private: true, title: 'Billing' }\n});\n\nconst info = document.createElement('p');\ninfo.textContent = `Metadata title: ${route.props.metadata.title}`;\nreturn info;",
+      run: async function (component, slice, document, mount) {
+const route = await slice.build('Route', {
+  path: '/billing',
+  component: 'CardDocumentation',
+  metadata: { private: true, title: 'Billing' }
+});
+
+const info = document.createElement('p');
+info.textContent = `Metadata title: ${route.props.metadata.title}`;
+return info;
+}
+    },
+    {
+      label: "showcase navigation controls",
+      expected: "buttons call await slice.router.navigate to move between Route targets",
+      kind: "script",
+      content: "const routeHome = await slice.build('Route', {\n  path: '/docs/route-showcase/home',\n  component: 'DemoRouteHome',\n  metadata: { title: 'Route Showcase Home' }\n});\n\nconst routeDetails = await slice.build('Route', {\n  path: '/docs/route-showcase/details',\n  component: 'DemoRouteDetails',\n  metadata: { title: 'Route Showcase Details' }\n});\n\nconst title = document.createElement('p');\ntitle.textContent = 'Route showcase: use controls to navigate';\n\nconst controls = document.createElement('div');\ncontrols.style.display = 'flex';\ncontrols.style.gap = '8px';\ncontrols.style.margin = '8px 0 12px';\n\nconst goHome = await slice.build('Button', {\n  value: 'Go Home Route',\n  onClick: async () => {\n    await slice.router.navigate('/docs/route-showcase/home');\n  }\n});\n\nconst goDetails = await slice.build('Button', {\n  value: 'Go Details Route',\n  onClick: async () => {\n    await slice.router.navigate('/docs/route-showcase/details');\n  }\n});\n\ncontrols.appendChild(goHome);\ncontrols.appendChild(goDetails);\n\nconst note = document.createElement('p');\nnote.textContent = 'Current path: ' + window.location.pathname;\n\nconst host = document.createElement('div');\nhost.appendChild(title);\nhost.appendChild(controls);\nhost.appendChild(note);\nhost.appendChild(routeHome);\nhost.appendChild(routeDetails);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const routeHome = await slice.build('Route', {
+  path: '/docs/route-showcase/home',
+  component: 'DemoRouteHome',
+  metadata: { title: 'Route Showcase Home' }
+});
+
+const routeDetails = await slice.build('Route', {
+  path: '/docs/route-showcase/details',
+  component: 'DemoRouteDetails',
+  metadata: { title: 'Route Showcase Details' }
+});
+
+const title = document.createElement('p');
+title.textContent = 'Route showcase: use controls to navigate';
+
+const controls = document.createElement('div');
+controls.style.display = 'flex';
+controls.style.gap = '8px';
+controls.style.margin = '8px 0 12px';
+
+const goHome = await slice.build('Button', {
+  value: 'Go Home Route',
+  onClick: async () => {
+    await slice.router.navigate('/docs/route-showcase/home');
+  }
+});
+
+const goDetails = await slice.build('Button', {
+  value: 'Go Details Route',
+  onClick: async () => {
+    await slice.router.navigate('/docs/route-showcase/details');
+  }
+});
+
+controls.appendChild(goHome);
+controls.appendChild(goDetails);
+
+const note = document.createElement('p');
+note.textContent = 'Current path: ' + window.location.pathname;
+
+const host = document.createElement('div');
+host.appendChild(title);
+host.appendChild(controls);
+host.appendChild(note);
+host.appendChild(routeHome);
+host.appendChild(routeDetails);
+return host;
+}
+    }
+  ];
   }
 
   async init() {
@@ -109,8 +216,6 @@ export default class RouteDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -202,7 +307,10 @@ export default class RouteDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -228,8 +336,8 @@ export default class RouteDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

@@ -5,7 +5,262 @@ export default class DragDropServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Basic drag with ghost","expected":"box moves with a semi-transparent ghost clone","kind":"script","content":"const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst box = document.createElement('div');\nbox.textContent = 'Drag me';\nObject.assign(box.style, {\n  width: '140px', height: '90px',\n  background: '#3b82f6', color: '#fff',\n  display: 'flex', alignItems: 'center', justifyContent: 'center',\n  borderRadius: '8px', cursor: 'grab', fontFamily: 'system-ui, sans-serif',\n  fontWeight: '600', touchAction: 'none'\n});\n\ndnd.makeDraggable(box, { ghost: true });\nmount(box);"},{"label":"Axis constraint","expected":"box only moves horizontally","kind":"script","content":"const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst container = document.createElement('div');\nObject.assign(container.style, { display: 'flex', gap: '2rem', alignItems: 'center', flexWrap: 'wrap' });\n\n['both', 'x', 'y'].forEach(axis => {\n  const box = document.createElement('div');\n  box.textContent = axis;\n  Object.assign(box.style, {\n    width: '100px', height: '70px',\n    background: axis === 'x' ? '#10b981' : axis === 'y' ? '#f59e0b' : '#3b82f6',\n    color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',\n    borderRadius: '8px', cursor: 'grab', fontFamily: 'system-ui, sans-serif',\n    fontWeight: '600', touchAction: 'none'\n  });\n  dnd.makeDraggable(box, { axis, ghost: true });\n  container.appendChild(box);\n});\n\nmount(container);"},{"label":"Drop zone with visual feedback","expected":"zone highlights on hover, shows success on drop","kind":"script","content":"const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst box = document.createElement('div');\nbox.textContent = 'Drag me';\nObject.assign(box.style, {\n  width: '120px', height: '80px',\n  background: '#8b5cf6', color: '#fff',\n  display: 'flex', alignItems: 'center', justifyContent: 'center',\n  borderRadius: '8px', cursor: 'grab', fontFamily: 'system-ui, sans-serif',\n  fontWeight: '600', touchAction: 'none'\n});\ndnd.makeDraggable(box, { ghost: true, data: { type: 'task' } });\n\nconst zone = document.createElement('div');\nzone.textContent = 'Drop here';\nObject.assign(zone.style, {\n  width: '220px', height: '160px',\n  border: '2px dashed #c4b5fd', borderRadius: '8px',\n  display: 'flex', alignItems: 'center', justifyContent: 'center',\n  fontFamily: 'system-ui, sans-serif', color: '#7c3aed',\n  fontWeight: '500', transition: 'all .2s'\n});\ndnd.makeDroppable(zone, {\n  accept: (data) => data?.type === 'task',\n  onDragEnter: () => { zone.style.background = '#ede9fe'; zone.style.borderColor = '#8b5cf6'; zone.textContent = 'Release to drop'; },\n  onDragLeave: () => { zone.style.background = ''; zone.style.borderColor = '#c4b5fd'; zone.textContent = 'Drop here'; },\n  onDrop: () => { zone.textContent = 'Dropped!'; zone.style.background = '#dcfce7'; zone.style.borderColor = '#22c55e'; zone.style.color = '#166534'; }\n});\n\nconst wrapper = document.createElement('div');\nObject.assign(wrapper.style, { display: 'flex', gap: '2rem', alignItems: 'center', padding: '0.5rem' });\nwrapper.appendChild(box);\nwrapper.appendChild(zone);\nmount(wrapper);"},{"label":"Resize from edges","expected":"panel grows and shrinks by dragging the small squares at the right, bottom, and corner","kind":"script","content":"const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst panel = document.createElement('div');\nObject.assign(panel.style, {\n  width: '200px', height: '120px',\n  background: '#f0f9ff', border: '1px solid #7dd3fc',\n  borderRadius: '8px', display: 'flex',\n  alignItems: 'center', justifyContent: 'center',\n  fontFamily: 'system-ui, sans-serif', color: '#0369a1',\n  fontWeight: '500', textAlign: 'center', padding: '0.5rem'\n});\n\nconst label = document.createElement('span');\nlabel.textContent = 'hover the right, bottom, and corner edges';\nObject.assign(label.style, { fontSize: '13px', lineHeight: '1.4' });\npanel.appendChild(label);\n\ndnd.makeResizable(panel, { handles: ['se', 'e', 's'], minWidth: 120, minHeight: 80 });\nmount(panel);"},{"label":"Draggable by header, resizable by edges","expected":"drag the blue header to move, grab the edge squares to resize","kind":"script","content":"const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst panel = document.createElement('div');\npanel.innerHTML = '<div style=\"padding:8px 12px;background:#e0e7ff;border-radius:8px 8px 0 0;cursor:grab;font-weight:600;font-family:system-ui,sans-serif;color:#4338ca;user-select:none\">Header (drag here)</div><div style=\"padding:16px;font-family:system-ui,sans-serif;color:#374151\">Resize using the edge squares</div>';\nObject.assign(panel.style, {\n  width: '240px', border: '1px solid #a5b4fc',\n  borderRadius: '8px', background: '#fff',\n  position: 'relative'\n});\ndnd.makeDraggable(panel, { handle: 'div:first-child' });\ndnd.makeResizable(panel, { handles: ['se', 'e', 's'], minWidth: 180, minHeight: 100 });\nmount(panel);"},{"label":"Free positioning","expected":"box stays where you drop it","kind":"script","content":"const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst box = document.createElement('div');\nbox.textContent = 'Drag and release';\nObject.assign(box.style, {\n  width: '150px', height: '90px',\n  background: '#f43f5e', color: '#fff',\n  display: 'flex', alignItems: 'center', justifyContent: 'center',\n  borderRadius: '8px', cursor: 'grab', fontFamily: 'system-ui, sans-serif',\n  fontWeight: '600', touchAction: 'none', position: 'relative', zIndex: '1'\n});\n\ndnd.makeDraggable(box, { ghost: true, freePosition: true });\nmount(box);"},{"label":"Sortable list","expected":"drag items to reorder the list","kind":"script","content":"const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst container = document.createElement('div');\nObject.assign(container.style, {\n  display: 'flex', flexDirection: 'column', gap: '6px',\n  width: '260px', fontFamily: 'system-ui, sans-serif'\n});\n\nconst labels = ['Task A', 'Task B', 'Task C', 'Task D'];\nconst colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'];\n\nlabels.forEach((text, i) => {\n  const item = document.createElement('div');\n  item.textContent = text;\n  Object.assign(item.style, {\n    padding: '12px 16px', background: colors[i], color: '#fff',\n    borderRadius: '6px', cursor: 'grab', fontWeight: '500',\n    touchAction: 'none'\n  });\n  container.appendChild(item);\n});\n\ndnd.makeSortable(container, {\n  items: 'div',\n  onReorder: ({ fromIndex, toIndex }) => {\n    console.log(`Moved ${fromIndex} → ${toIndex}`);\n  }\n});\n\nconst note = document.createElement('p');\nnote.textContent = 'Drag any item to reorder the list';\nObject.assign(note.style, { fontSize: '13px', color: '#6b7280', marginTop: '8px' });\n\nconst wrapper = document.createElement('div');\nwrapper.appendChild(container);\nwrapper.appendChild(note);\nmount(wrapper);"},{"label":"Chained auto-scroll","expected":"the inner box scrolls first, then the page takes over and brings a drop target under the held pointer","kind":"script","content":"const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst frame = document.createElement('div');\nObject.assign(frame.style, { display: 'flex', gap: '1.5rem', alignItems: 'flex-start' });\n\n// A nested scroll container holding the draggable…\nconst scroller = document.createElement('div');\nObject.assign(scroller.style, {\n  width: '200px', height: '180px', overflowY: 'auto',\n  border: '1px solid #cbd5e1', borderRadius: '8px', padding: '8px'\n});\nconst box = document.createElement('div');\nbox.textContent = 'Hold me at the bottom edge';\nObject.assign(box.style, {\n  padding: '10px', background: '#3b82f6', color: '#fff',\n  borderRadius: '6px', fontFamily: 'system-ui, sans-serif',\n  fontSize: '13px', fontWeight: '500', cursor: 'grab',\n  touchAction: 'none', marginBottom: '700px'\n});\nscroller.appendChild(box);\nscroller.appendChild(document.createElement('div'));   // makes the container scrollable\ndnd.makeDraggable(box, { ghost: true });\n\n// …and a drop target that lives on the page, far below the fold.\nconst zone = document.createElement('div');\nzone.textContent = 'Drop here (far below)';\nObject.assign(zone.style, {\n  marginTop: '900px', padding: '24px', textAlign: 'center',\n  border: '2px dashed #a78bfa', borderRadius: '8px',\n  fontFamily: 'system-ui, sans-serif', color: '#6d28d9'\n});\ndnd.makeDroppable(zone, {\n  onDragEnter: () => { zone.style.background = '#ede9fe'; },\n  onDragLeave: () => { zone.style.background = ''; },\n  onDrop: () => { zone.textContent = 'Dropped!'; zone.style.background = '#dcfce7'; }\n});\n\nframe.appendChild(scroller);\nframe.appendChild(zone);\nmount(frame);"}];
+     this.scriptScenarios = [
+    {
+      label: "Basic drag with ghost",
+      expected: "box moves with a semi-transparent ghost clone",
+      kind: "script",
+      content: "const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst box = document.createElement('div');\nbox.textContent = 'Drag me';\nObject.assign(box.style, {\n  width: '140px', height: '90px',\n  background: '#3b82f6', color: '#fff',\n  display: 'flex', alignItems: 'center', justifyContent: 'center',\n  borderRadius: '8px', cursor: 'grab', fontFamily: 'system-ui, sans-serif',\n  fontWeight: '600', touchAction: 'none'\n});\n\ndnd.makeDraggable(box, { ghost: true });\nmount(box);",
+      run: async function (component, slice, document, mount) {
+const dnd = await slice.build('DragDropService', { singleton: true });
+
+const box = document.createElement('div');
+box.textContent = 'Drag me';
+Object.assign(box.style, {
+  width: '140px', height: '90px',
+  background: '#3b82f6', color: '#fff',
+  display: 'flex', alignItems: 'center', justifyContent: 'center',
+  borderRadius: '8px', cursor: 'grab', fontFamily: 'system-ui, sans-serif',
+  fontWeight: '600', touchAction: 'none'
+});
+
+dnd.makeDraggable(box, { ghost: true });
+mount(box);
+}
+    },
+    {
+      label: "Axis constraint",
+      expected: "box only moves horizontally",
+      kind: "script",
+      content: "const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst container = document.createElement('div');\nObject.assign(container.style, { display: 'flex', gap: '2rem', alignItems: 'center', flexWrap: 'wrap' });\n\n['both', 'x', 'y'].forEach(axis => {\n  const box = document.createElement('div');\n  box.textContent = axis;\n  Object.assign(box.style, {\n    width: '100px', height: '70px',\n    background: axis === 'x' ? '#10b981' : axis === 'y' ? '#f59e0b' : '#3b82f6',\n    color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',\n    borderRadius: '8px', cursor: 'grab', fontFamily: 'system-ui, sans-serif',\n    fontWeight: '600', touchAction: 'none'\n  });\n  dnd.makeDraggable(box, { axis, ghost: true });\n  container.appendChild(box);\n});\n\nmount(container);",
+      run: async function (component, slice, document, mount) {
+const dnd = await slice.build('DragDropService', { singleton: true });
+
+const container = document.createElement('div');
+Object.assign(container.style, { display: 'flex', gap: '2rem', alignItems: 'center', flexWrap: 'wrap' });
+
+['both', 'x', 'y'].forEach(axis => {
+  const box = document.createElement('div');
+  box.textContent = axis;
+  Object.assign(box.style, {
+    width: '100px', height: '70px',
+    background: axis === 'x' ? '#10b981' : axis === 'y' ? '#f59e0b' : '#3b82f6',
+    color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
+    borderRadius: '8px', cursor: 'grab', fontFamily: 'system-ui, sans-serif',
+    fontWeight: '600', touchAction: 'none'
+  });
+  dnd.makeDraggable(box, { axis, ghost: true });
+  container.appendChild(box);
+});
+
+mount(container);
+}
+    },
+    {
+      label: "Drop zone with visual feedback",
+      expected: "zone highlights on hover, shows success on drop",
+      kind: "script",
+      content: "const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst box = document.createElement('div');\nbox.textContent = 'Drag me';\nObject.assign(box.style, {\n  width: '120px', height: '80px',\n  background: '#8b5cf6', color: '#fff',\n  display: 'flex', alignItems: 'center', justifyContent: 'center',\n  borderRadius: '8px', cursor: 'grab', fontFamily: 'system-ui, sans-serif',\n  fontWeight: '600', touchAction: 'none'\n});\ndnd.makeDraggable(box, { ghost: true, data: { type: 'task' } });\n\nconst zone = document.createElement('div');\nzone.textContent = 'Drop here';\nObject.assign(zone.style, {\n  width: '220px', height: '160px',\n  border: '2px dashed #c4b5fd', borderRadius: '8px',\n  display: 'flex', alignItems: 'center', justifyContent: 'center',\n  fontFamily: 'system-ui, sans-serif', color: '#7c3aed',\n  fontWeight: '500', transition: 'all .2s'\n});\ndnd.makeDroppable(zone, {\n  accept: (data) => data?.type === 'task',\n  onDragEnter: () => { zone.style.background = '#ede9fe'; zone.style.borderColor = '#8b5cf6'; zone.textContent = 'Release to drop'; },\n  onDragLeave: () => { zone.style.background = ''; zone.style.borderColor = '#c4b5fd'; zone.textContent = 'Drop here'; },\n  onDrop: () => { zone.textContent = 'Dropped!'; zone.style.background = '#dcfce7'; zone.style.borderColor = '#22c55e'; zone.style.color = '#166534'; }\n});\n\nconst wrapper = document.createElement('div');\nObject.assign(wrapper.style, { display: 'flex', gap: '2rem', alignItems: 'center', padding: '0.5rem' });\nwrapper.appendChild(box);\nwrapper.appendChild(zone);\nmount(wrapper);",
+      run: async function (component, slice, document, mount) {
+const dnd = await slice.build('DragDropService', { singleton: true });
+
+const box = document.createElement('div');
+box.textContent = 'Drag me';
+Object.assign(box.style, {
+  width: '120px', height: '80px',
+  background: '#8b5cf6', color: '#fff',
+  display: 'flex', alignItems: 'center', justifyContent: 'center',
+  borderRadius: '8px', cursor: 'grab', fontFamily: 'system-ui, sans-serif',
+  fontWeight: '600', touchAction: 'none'
+});
+dnd.makeDraggable(box, { ghost: true, data: { type: 'task' } });
+
+const zone = document.createElement('div');
+zone.textContent = 'Drop here';
+Object.assign(zone.style, {
+  width: '220px', height: '160px',
+  border: '2px dashed #c4b5fd', borderRadius: '8px',
+  display: 'flex', alignItems: 'center', justifyContent: 'center',
+  fontFamily: 'system-ui, sans-serif', color: '#7c3aed',
+  fontWeight: '500', transition: 'all .2s'
+});
+dnd.makeDroppable(zone, {
+  accept: (data) => data?.type === 'task',
+  onDragEnter: () => { zone.style.background = '#ede9fe'; zone.style.borderColor = '#8b5cf6'; zone.textContent = 'Release to drop'; },
+  onDragLeave: () => { zone.style.background = ''; zone.style.borderColor = '#c4b5fd'; zone.textContent = 'Drop here'; },
+  onDrop: () => { zone.textContent = 'Dropped!'; zone.style.background = '#dcfce7'; zone.style.borderColor = '#22c55e'; zone.style.color = '#166534'; }
+});
+
+const wrapper = document.createElement('div');
+Object.assign(wrapper.style, { display: 'flex', gap: '2rem', alignItems: 'center', padding: '0.5rem' });
+wrapper.appendChild(box);
+wrapper.appendChild(zone);
+mount(wrapper);
+}
+    },
+    {
+      label: "Resize from edges",
+      expected: "panel grows and shrinks by dragging the small squares at the right, bottom, and corner",
+      kind: "script",
+      content: "const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst panel = document.createElement('div');\nObject.assign(panel.style, {\n  width: '200px', height: '120px',\n  background: '#f0f9ff', border: '1px solid #7dd3fc',\n  borderRadius: '8px', display: 'flex',\n  alignItems: 'center', justifyContent: 'center',\n  fontFamily: 'system-ui, sans-serif', color: '#0369a1',\n  fontWeight: '500', textAlign: 'center', padding: '0.5rem'\n});\n\nconst label = document.createElement('span');\nlabel.textContent = 'hover the right, bottom, and corner edges';\nObject.assign(label.style, { fontSize: '13px', lineHeight: '1.4' });\npanel.appendChild(label);\n\ndnd.makeResizable(panel, { handles: ['se', 'e', 's'], minWidth: 120, minHeight: 80 });\nmount(panel);",
+      run: async function (component, slice, document, mount) {
+const dnd = await slice.build('DragDropService', { singleton: true });
+
+const panel = document.createElement('div');
+Object.assign(panel.style, {
+  width: '200px', height: '120px',
+  background: '#f0f9ff', border: '1px solid #7dd3fc',
+  borderRadius: '8px', display: 'flex',
+  alignItems: 'center', justifyContent: 'center',
+  fontFamily: 'system-ui, sans-serif', color: '#0369a1',
+  fontWeight: '500', textAlign: 'center', padding: '0.5rem'
+});
+
+const label = document.createElement('span');
+label.textContent = 'hover the right, bottom, and corner edges';
+Object.assign(label.style, { fontSize: '13px', lineHeight: '1.4' });
+panel.appendChild(label);
+
+dnd.makeResizable(panel, { handles: ['se', 'e', 's'], minWidth: 120, minHeight: 80 });
+mount(panel);
+}
+    },
+    {
+      label: "Draggable by header, resizable by edges",
+      expected: "drag the blue header to move, grab the edge squares to resize",
+      kind: "script",
+      content: "const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst panel = document.createElement('div');\npanel.innerHTML = '<div style=\"padding:8px 12px;background:#e0e7ff;border-radius:8px 8px 0 0;cursor:grab;font-weight:600;font-family:system-ui,sans-serif;color:#4338ca;user-select:none\">Header (drag here)</div><div style=\"padding:16px;font-family:system-ui,sans-serif;color:#374151\">Resize using the edge squares</div>';\nObject.assign(panel.style, {\n  width: '240px', border: '1px solid #a5b4fc',\n  borderRadius: '8px', background: '#fff',\n  position: 'relative'\n});\ndnd.makeDraggable(panel, { handle: 'div:first-child' });\ndnd.makeResizable(panel, { handles: ['se', 'e', 's'], minWidth: 180, minHeight: 100 });\nmount(panel);",
+      run: async function (component, slice, document, mount) {
+const dnd = await slice.build('DragDropService', { singleton: true });
+
+const panel = document.createElement('div');
+panel.innerHTML = '<div style="padding:8px 12px;background:#e0e7ff;border-radius:8px 8px 0 0;cursor:grab;font-weight:600;font-family:system-ui,sans-serif;color:#4338ca;user-select:none">Header (drag here)</div><div style="padding:16px;font-family:system-ui,sans-serif;color:#374151">Resize using the edge squares</div>';
+Object.assign(panel.style, {
+  width: '240px', border: '1px solid #a5b4fc',
+  borderRadius: '8px', background: '#fff',
+  position: 'relative'
+});
+dnd.makeDraggable(panel, { handle: 'div:first-child' });
+dnd.makeResizable(panel, { handles: ['se', 'e', 's'], minWidth: 180, minHeight: 100 });
+mount(panel);
+}
+    },
+    {
+      label: "Free positioning",
+      expected: "box stays where you drop it",
+      kind: "script",
+      content: "const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst box = document.createElement('div');\nbox.textContent = 'Drag and release';\nObject.assign(box.style, {\n  width: '150px', height: '90px',\n  background: '#f43f5e', color: '#fff',\n  display: 'flex', alignItems: 'center', justifyContent: 'center',\n  borderRadius: '8px', cursor: 'grab', fontFamily: 'system-ui, sans-serif',\n  fontWeight: '600', touchAction: 'none', position: 'relative', zIndex: '1'\n});\n\ndnd.makeDraggable(box, { ghost: true, freePosition: true });\nmount(box);",
+      run: async function (component, slice, document, mount) {
+const dnd = await slice.build('DragDropService', { singleton: true });
+
+const box = document.createElement('div');
+box.textContent = 'Drag and release';
+Object.assign(box.style, {
+  width: '150px', height: '90px',
+  background: '#f43f5e', color: '#fff',
+  display: 'flex', alignItems: 'center', justifyContent: 'center',
+  borderRadius: '8px', cursor: 'grab', fontFamily: 'system-ui, sans-serif',
+  fontWeight: '600', touchAction: 'none', position: 'relative', zIndex: '1'
+});
+
+dnd.makeDraggable(box, { ghost: true, freePosition: true });
+mount(box);
+}
+    },
+    {
+      label: "Sortable list",
+      expected: "drag items to reorder the list",
+      kind: "script",
+      content: "const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst container = document.createElement('div');\nObject.assign(container.style, {\n  display: 'flex', flexDirection: 'column', gap: '6px',\n  width: '260px', fontFamily: 'system-ui, sans-serif'\n});\n\nconst labels = ['Task A', 'Task B', 'Task C', 'Task D'];\nconst colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'];\n\nlabels.forEach((text, i) => {\n  const item = document.createElement('div');\n  item.textContent = text;\n  Object.assign(item.style, {\n    padding: '12px 16px', background: colors[i], color: '#fff',\n    borderRadius: '6px', cursor: 'grab', fontWeight: '500',\n    touchAction: 'none'\n  });\n  container.appendChild(item);\n});\n\ndnd.makeSortable(container, {\n  items: 'div',\n  onReorder: ({ fromIndex, toIndex }) => {\n    console.log(`Moved ${fromIndex} → ${toIndex}`);\n  }\n});\n\nconst note = document.createElement('p');\nnote.textContent = 'Drag any item to reorder the list';\nObject.assign(note.style, { fontSize: '13px', color: '#6b7280', marginTop: '8px' });\n\nconst wrapper = document.createElement('div');\nwrapper.appendChild(container);\nwrapper.appendChild(note);\nmount(wrapper);",
+      run: async function (component, slice, document, mount) {
+const dnd = await slice.build('DragDropService', { singleton: true });
+
+const container = document.createElement('div');
+Object.assign(container.style, {
+  display: 'flex', flexDirection: 'column', gap: '6px',
+  width: '260px', fontFamily: 'system-ui, sans-serif'
+});
+
+const labels = ['Task A', 'Task B', 'Task C', 'Task D'];
+const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'];
+
+labels.forEach((text, i) => {
+  const item = document.createElement('div');
+  item.textContent = text;
+  Object.assign(item.style, {
+    padding: '12px 16px', background: colors[i], color: '#fff',
+    borderRadius: '6px', cursor: 'grab', fontWeight: '500',
+    touchAction: 'none'
+  });
+  container.appendChild(item);
+});
+
+dnd.makeSortable(container, {
+  items: 'div',
+  onReorder: ({ fromIndex, toIndex }) => {
+    console.log(`Moved ${fromIndex} → ${toIndex}`);
+  }
+});
+
+const note = document.createElement('p');
+note.textContent = 'Drag any item to reorder the list';
+Object.assign(note.style, { fontSize: '13px', color: '#6b7280', marginTop: '8px' });
+
+const wrapper = document.createElement('div');
+wrapper.appendChild(container);
+wrapper.appendChild(note);
+mount(wrapper);
+}
+    },
+    {
+      label: "Chained auto-scroll",
+      expected: "the inner box scrolls first, then the page takes over and brings a drop target under the held pointer",
+      kind: "script",
+      content: "const dnd = await slice.build('DragDropService', { singleton: true });\n\nconst frame = document.createElement('div');\nObject.assign(frame.style, { display: 'flex', gap: '1.5rem', alignItems: 'flex-start' });\n\n// A nested scroll container holding the draggable…\nconst scroller = document.createElement('div');\nObject.assign(scroller.style, {\n  width: '200px', height: '180px', overflowY: 'auto',\n  border: '1px solid #cbd5e1', borderRadius: '8px', padding: '8px'\n});\nconst box = document.createElement('div');\nbox.textContent = 'Hold me at the bottom edge';\nObject.assign(box.style, {\n  padding: '10px', background: '#3b82f6', color: '#fff',\n  borderRadius: '6px', fontFamily: 'system-ui, sans-serif',\n  fontSize: '13px', fontWeight: '500', cursor: 'grab',\n  touchAction: 'none', marginBottom: '700px'\n});\nscroller.appendChild(box);\nscroller.appendChild(document.createElement('div'));   // makes the container scrollable\ndnd.makeDraggable(box, { ghost: true });\n\n// …and a drop target that lives on the page, far below the fold.\nconst zone = document.createElement('div');\nzone.textContent = 'Drop here (far below)';\nObject.assign(zone.style, {\n  marginTop: '900px', padding: '24px', textAlign: 'center',\n  border: '2px dashed #a78bfa', borderRadius: '8px',\n  fontFamily: 'system-ui, sans-serif', color: '#6d28d9'\n});\ndnd.makeDroppable(zone, {\n  onDragEnter: () => { zone.style.background = '#ede9fe'; },\n  onDragLeave: () => { zone.style.background = ''; },\n  onDrop: () => { zone.textContent = 'Dropped!'; zone.style.background = '#dcfce7'; }\n});\n\nframe.appendChild(scroller);\nframe.appendChild(zone);\nmount(frame);",
+      run: async function (component, slice, document, mount) {
+const dnd = await slice.build('DragDropService', { singleton: true });
+
+const frame = document.createElement('div');
+Object.assign(frame.style, { display: 'flex', gap: '1.5rem', alignItems: 'flex-start' });
+
+// A nested scroll container holding the draggable…
+const scroller = document.createElement('div');
+Object.assign(scroller.style, {
+  width: '200px', height: '180px', overflowY: 'auto',
+  border: '1px solid #cbd5e1', borderRadius: '8px', padding: '8px'
+});
+const box = document.createElement('div');
+box.textContent = 'Hold me at the bottom edge';
+Object.assign(box.style, {
+  padding: '10px', background: '#3b82f6', color: '#fff',
+  borderRadius: '6px', fontFamily: 'system-ui, sans-serif',
+  fontSize: '13px', fontWeight: '500', cursor: 'grab',
+  touchAction: 'none', marginBottom: '700px'
+});
+scroller.appendChild(box);
+scroller.appendChild(document.createElement('div'));   // makes the container scrollable
+dnd.makeDraggable(box, { ghost: true });
+
+// …and a drop target that lives on the page, far below the fold.
+const zone = document.createElement('div');
+zone.textContent = 'Drop here (far below)';
+Object.assign(zone.style, {
+  marginTop: '900px', padding: '24px', textAlign: 'center',
+  border: '2px dashed #a78bfa', borderRadius: '8px',
+  fontFamily: 'system-ui, sans-serif', color: '#6d28d9'
+});
+dnd.makeDroppable(zone, {
+  onDragEnter: () => { zone.style.background = '#ede9fe'; },
+  onDragLeave: () => { zone.style.background = ''; },
+  onDrop: () => { zone.textContent = 'Dropped!'; zone.style.background = '#dcfce7'; }
+});
+
+frame.appendChild(scroller);
+frame.appendChild(zone);
+mount(frame);
+}
+    }
+  ];
   }
 
   async init() {
@@ -306,8 +561,6 @@ export default class DragDropServiceDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -399,7 +652,10 @@ export default class DragDropServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -425,8 +681,8 @@ export default class DragDropServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("DragDropService", props)

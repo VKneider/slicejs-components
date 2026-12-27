@@ -5,7 +5,107 @@ export default class SplitPaneDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A project workspace","expected":"Three independently sized panels: a real file tree, editable project notes and a details card. Drag or use arrow keys; collapse and restore the explorer without losing the draft.","kind":"script","content":"const tree = await slice.build('TreeView', {\n  items: [{ id: 'src', label: 'src', expanded: true, items: [\n    { id: 'app', label: 'App.js', description: 'Application entry' },\n    { id: 'notes', label: 'release-notes.md', description: 'Draft for the next release' },\n    { id: 'theme', label: 'theme.css' }\n  ] }]\n});\nconst notes = await slice.build('Textarea', {\n  label: 'release-notes.md', labelPlacement: 'above', rows: 10,\n  value: '# Release notes\\n\\n- SplitPane: resizable workspaces\\n- Grid: masonry collections\\n\\nWrite your next idea here…',\n  help: 'Your draft stays intact when a panel resizes or collapses.'\n});\nconst editor = document.createElement('div');\neditor.style.cssText = 'padding:12px;box-sizing:border-box';\neditor.append(notes);\nconst details = await slice.build('Card', {\n  title: 'Release checklist', subtitle: 'Workspace / components', variant: 'ghost',\n  content: await slice.build('ProgressBar', { value: 3, max: 5, label: 'Reviewed', showValue: true }),\n  text: 'Check keyboard controls, small containers, translations, cleanup and documentation.'\n});\nconst pane = await slice.build('SplitPane', {\n  sizes: [24, 50, 26],\n  panels: [\n    { id: 'files', label: 'Project files', content: tree, minSize: 12, maxSize: 40, collapsible: true },\n    { id: 'editor', label: 'Editor', content: editor, minSize: 30 },\n    { id: 'inspector', label: 'Inspector', content: details, minSize: 15, collapsible: true }\n  ]\n});\npane.style.cssText = 'height:380px;border:1px solid var(--slice-border);border-radius:12px;overflow:hidden';\nconst controls = document.createElement('div');\ncontrols.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px';\ncontrols.append(\n  await slice.build('Button', { value: 'Toggle files', variant: 'outlined', size: 'sm', onClick: () => pane.toggle('files') }),\n  await slice.build('Button', { value: 'Toggle inspector', variant: 'outlined', size: 'sm', onClick: () => pane.toggle('inspector') }),\n  await slice.build('Button', { value: 'Reset sizes', variant: 'ghost', size: 'sm', onClick: () => { pane.expand('files'); pane.expand('inspector'); pane.sizes = [24, 50, 26]; } })\n);\nconst box = document.createElement('div'); box.style.width = '100%'; box.append(controls, pane);\nreturn box;"},{"label":"Review with a collapsible activity log","expected":"A side-by-side copy review above a collapsible activity log. Both orientations work together; edits remain intact after collapse.","kind":"script","content":"const before = await slice.build('Card', { title: 'Current copy', text: 'Build an app with reusable components.', variant: 'outlined' });\nconst after = await slice.build('Textarea', { label: 'Proposed copy', labelPlacement: 'above', rows: 6, value: 'Build your next workspace with Slice. Resize panels, arrange cards and keep your flow.' });\nconst review = await slice.build('SplitPane', {\n  sizes: [45, 55], panels: [{ id: 'before', label: 'Current copy', content: before, minSize: 20 }, { id: 'after', label: 'Proposed copy', content: after, minSize: 25 }]\n});\nconst activity = await slice.build('Card', { title: 'Activity', subtitle: 'Today', text: '09:10 Draft created · 10:25 Copy updated · 11:00 Review requested', variant: 'ghost' });\nconst pane = await slice.build('SplitPane', {\n  orientation: 'vertical', sizes: [72, 28],\n  panels: [{ id: 'review', label: 'Copy comparison', content: review, minSize: 35 }, { id: 'activity', label: 'Activity log', content: activity, minSize: 15, maxSize: 50, collapsible: true }]\n});\npane.style.height = '400px';\nreturn pane;"},{"label":"Remember this layout","expected":"A two-panel planning board. Save the current distribution, resize it, then Restore to recover both sizes and collapsed panels.","kind":"script","content":"const key = 'slice-split-pane-planning-v1';\nconst pane = await slice.build('SplitPane', {\n  sizes: [35, 65], panels: [\n    { id: 'brief', label: 'Project brief', collapsible: true, minSize: 15, content: await slice.build('Card', { title: 'Project brief', text: 'Keep the review workspace comfortable on each screen.', variant: 'ghost' }) },\n    { id: 'tasks', label: 'Tasks', minSize: 25, content: await slice.build('Card', { title: 'Next actions', text: 'Review constraints, try keyboard resizing, then save a layout.', variant: 'outlined' }) }\n  ]\n});\npane.style.height = '240px';\nconst status = document.createElement('p'); status.setAttribute('role', 'status');\nconst controls = document.createElement('div'); controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';\ncontrols.append(\n  await slice.build('Button', { value: 'Save layout', size: 'sm', onClick: () => {\n    try { localStorage.setItem(key, JSON.stringify({ sizes: pane.sizes, collapsed: pane.panels.filter(p => p.collapsed).map(p => p.id) })); status.textContent = 'Layout saved.'; }\n    catch { status.textContent = 'Storage is unavailable.'; }\n  } }),\n  await slice.build('Button', { value: 'Restore layout', variant: 'outlined', size: 'sm', onClick: () => {\n    try {\n      const saved = JSON.parse(localStorage.getItem(key) || 'null');\n      if (!saved || !Array.isArray(saved.sizes) || saved.sizes.length !== pane.panels.length || !saved.sizes.every(v => Number.isFinite(v) && v >= 0)) { status.textContent = 'Save a layout first.'; return; }\n      pane.panels = pane.panels.map(p => ({ ...p, collapsed: Array.isArray(saved.collapsed) && saved.collapsed.includes(p.id) }));\n      pane.sizes = saved.sizes; status.textContent = 'Layout restored.';\n    } catch { status.textContent = 'The saved layout could not be read.'; }\n  } })\n);\nconst box = document.createElement('div'); box.style.width = '100%'; box.append(controls, status, pane); return box;"}];
+     this.scriptScenarios = [
+    {
+      label: "A project workspace",
+      expected: "Three independently sized panels: a real file tree, editable project notes and a details card. Drag or use arrow keys; collapse and restore the explorer without losing the draft.",
+      kind: "script",
+      content: "const tree = await slice.build('TreeView', {\n  items: [{ id: 'src', label: 'src', expanded: true, items: [\n    { id: 'app', label: 'App.js', description: 'Application entry' },\n    { id: 'notes', label: 'release-notes.md', description: 'Draft for the next release' },\n    { id: 'theme', label: 'theme.css' }\n  ] }]\n});\nconst notes = await slice.build('Textarea', {\n  label: 'release-notes.md', labelPlacement: 'above', rows: 10,\n  value: '# Release notes\\n\\n- SplitPane: resizable workspaces\\n- Grid: masonry collections\\n\\nWrite your next idea here…',\n  help: 'Your draft stays intact when a panel resizes or collapses.'\n});\nconst editor = document.createElement('div');\neditor.style.cssText = 'padding:12px;box-sizing:border-box';\neditor.append(notes);\nconst details = await slice.build('Card', {\n  title: 'Release checklist', subtitle: 'Workspace / components', variant: 'ghost',\n  content: await slice.build('ProgressBar', { value: 3, max: 5, label: 'Reviewed', showValue: true }),\n  text: 'Check keyboard controls, small containers, translations, cleanup and documentation.'\n});\nconst pane = await slice.build('SplitPane', {\n  sizes: [24, 50, 26],\n  panels: [\n    { id: 'files', label: 'Project files', content: tree, minSize: 12, maxSize: 40, collapsible: true },\n    { id: 'editor', label: 'Editor', content: editor, minSize: 30 },\n    { id: 'inspector', label: 'Inspector', content: details, minSize: 15, collapsible: true }\n  ]\n});\npane.style.cssText = 'height:380px;border:1px solid var(--slice-border);border-radius:12px;overflow:hidden';\nconst controls = document.createElement('div');\ncontrols.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px';\ncontrols.append(\n  await slice.build('Button', { value: 'Toggle files', variant: 'outlined', size: 'sm', onClick: () => pane.toggle('files') }),\n  await slice.build('Button', { value: 'Toggle inspector', variant: 'outlined', size: 'sm', onClick: () => pane.toggle('inspector') }),\n  await slice.build('Button', { value: 'Reset sizes', variant: 'ghost', size: 'sm', onClick: () => { pane.expand('files'); pane.expand('inspector'); pane.sizes = [24, 50, 26]; } })\n);\nconst box = document.createElement('div'); box.style.width = '100%'; box.append(controls, pane);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const tree = await slice.build('TreeView', {
+  items: [{ id: 'src', label: 'src', expanded: true, items: [
+    { id: 'app', label: 'App.js', description: 'Application entry' },
+    { id: 'notes', label: 'release-notes.md', description: 'Draft for the next release' },
+    { id: 'theme', label: 'theme.css' }
+  ] }]
+});
+const notes = await slice.build('Textarea', {
+  label: 'release-notes.md', labelPlacement: 'above', rows: 10,
+  value: '# Release notes\n\n- SplitPane: resizable workspaces\n- Grid: masonry collections\n\nWrite your next idea here…',
+  help: 'Your draft stays intact when a panel resizes or collapses.'
+});
+const editor = document.createElement('div');
+editor.style.cssText = 'padding:12px;box-sizing:border-box';
+editor.append(notes);
+const details = await slice.build('Card', {
+  title: 'Release checklist', subtitle: 'Workspace / components', variant: 'ghost',
+  content: await slice.build('ProgressBar', { value: 3, max: 5, label: 'Reviewed', showValue: true }),
+  text: 'Check keyboard controls, small containers, translations, cleanup and documentation.'
+});
+const pane = await slice.build('SplitPane', {
+  sizes: [24, 50, 26],
+  panels: [
+    { id: 'files', label: 'Project files', content: tree, minSize: 12, maxSize: 40, collapsible: true },
+    { id: 'editor', label: 'Editor', content: editor, minSize: 30 },
+    { id: 'inspector', label: 'Inspector', content: details, minSize: 15, collapsible: true }
+  ]
+});
+pane.style.cssText = 'height:380px;border:1px solid var(--slice-border);border-radius:12px;overflow:hidden';
+const controls = document.createElement('div');
+controls.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px';
+controls.append(
+  await slice.build('Button', { value: 'Toggle files', variant: 'outlined', size: 'sm', onClick: () => pane.toggle('files') }),
+  await slice.build('Button', { value: 'Toggle inspector', variant: 'outlined', size: 'sm', onClick: () => pane.toggle('inspector') }),
+  await slice.build('Button', { value: 'Reset sizes', variant: 'ghost', size: 'sm', onClick: () => { pane.expand('files'); pane.expand('inspector'); pane.sizes = [24, 50, 26]; } })
+);
+const box = document.createElement('div'); box.style.width = '100%'; box.append(controls, pane);
+return box;
+}
+    },
+    {
+      label: "Review with a collapsible activity log",
+      expected: "A side-by-side copy review above a collapsible activity log. Both orientations work together; edits remain intact after collapse.",
+      kind: "script",
+      content: "const before = await slice.build('Card', { title: 'Current copy', text: 'Build an app with reusable components.', variant: 'outlined' });\nconst after = await slice.build('Textarea', { label: 'Proposed copy', labelPlacement: 'above', rows: 6, value: 'Build your next workspace with Slice. Resize panels, arrange cards and keep your flow.' });\nconst review = await slice.build('SplitPane', {\n  sizes: [45, 55], panels: [{ id: 'before', label: 'Current copy', content: before, minSize: 20 }, { id: 'after', label: 'Proposed copy', content: after, minSize: 25 }]\n});\nconst activity = await slice.build('Card', { title: 'Activity', subtitle: 'Today', text: '09:10 Draft created · 10:25 Copy updated · 11:00 Review requested', variant: 'ghost' });\nconst pane = await slice.build('SplitPane', {\n  orientation: 'vertical', sizes: [72, 28],\n  panels: [{ id: 'review', label: 'Copy comparison', content: review, minSize: 35 }, { id: 'activity', label: 'Activity log', content: activity, minSize: 15, maxSize: 50, collapsible: true }]\n});\npane.style.height = '400px';\nreturn pane;",
+      run: async function (component, slice, document, mount) {
+const before = await slice.build('Card', { title: 'Current copy', text: 'Build an app with reusable components.', variant: 'outlined' });
+const after = await slice.build('Textarea', { label: 'Proposed copy', labelPlacement: 'above', rows: 6, value: 'Build your next workspace with Slice. Resize panels, arrange cards and keep your flow.' });
+const review = await slice.build('SplitPane', {
+  sizes: [45, 55], panels: [{ id: 'before', label: 'Current copy', content: before, minSize: 20 }, { id: 'after', label: 'Proposed copy', content: after, minSize: 25 }]
+});
+const activity = await slice.build('Card', { title: 'Activity', subtitle: 'Today', text: '09:10 Draft created · 10:25 Copy updated · 11:00 Review requested', variant: 'ghost' });
+const pane = await slice.build('SplitPane', {
+  orientation: 'vertical', sizes: [72, 28],
+  panels: [{ id: 'review', label: 'Copy comparison', content: review, minSize: 35 }, { id: 'activity', label: 'Activity log', content: activity, minSize: 15, maxSize: 50, collapsible: true }]
+});
+pane.style.height = '400px';
+return pane;
+}
+    },
+    {
+      label: "Remember this layout",
+      expected: "A two-panel planning board. Save the current distribution, resize it, then Restore to recover both sizes and collapsed panels.",
+      kind: "script",
+      content: "const key = 'slice-split-pane-planning-v1';\nconst pane = await slice.build('SplitPane', {\n  sizes: [35, 65], panels: [\n    { id: 'brief', label: 'Project brief', collapsible: true, minSize: 15, content: await slice.build('Card', { title: 'Project brief', text: 'Keep the review workspace comfortable on each screen.', variant: 'ghost' }) },\n    { id: 'tasks', label: 'Tasks', minSize: 25, content: await slice.build('Card', { title: 'Next actions', text: 'Review constraints, try keyboard resizing, then save a layout.', variant: 'outlined' }) }\n  ]\n});\npane.style.height = '240px';\nconst status = document.createElement('p'); status.setAttribute('role', 'status');\nconst controls = document.createElement('div'); controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';\ncontrols.append(\n  await slice.build('Button', { value: 'Save layout', size: 'sm', onClick: () => {\n    try { localStorage.setItem(key, JSON.stringify({ sizes: pane.sizes, collapsed: pane.panels.filter(p => p.collapsed).map(p => p.id) })); status.textContent = 'Layout saved.'; }\n    catch { status.textContent = 'Storage is unavailable.'; }\n  } }),\n  await slice.build('Button', { value: 'Restore layout', variant: 'outlined', size: 'sm', onClick: () => {\n    try {\n      const saved = JSON.parse(localStorage.getItem(key) || 'null');\n      if (!saved || !Array.isArray(saved.sizes) || saved.sizes.length !== pane.panels.length || !saved.sizes.every(v => Number.isFinite(v) && v >= 0)) { status.textContent = 'Save a layout first.'; return; }\n      pane.panels = pane.panels.map(p => ({ ...p, collapsed: Array.isArray(saved.collapsed) && saved.collapsed.includes(p.id) }));\n      pane.sizes = saved.sizes; status.textContent = 'Layout restored.';\n    } catch { status.textContent = 'The saved layout could not be read.'; }\n  } })\n);\nconst box = document.createElement('div'); box.style.width = '100%'; box.append(controls, status, pane); return box;",
+      run: async function (component, slice, document, mount) {
+const key = 'slice-split-pane-planning-v1';
+const pane = await slice.build('SplitPane', {
+  sizes: [35, 65], panels: [
+    { id: 'brief', label: 'Project brief', collapsible: true, minSize: 15, content: await slice.build('Card', { title: 'Project brief', text: 'Keep the review workspace comfortable on each screen.', variant: 'ghost' }) },
+    { id: 'tasks', label: 'Tasks', minSize: 25, content: await slice.build('Card', { title: 'Next actions', text: 'Review constraints, try keyboard resizing, then save a layout.', variant: 'outlined' }) }
+  ]
+});
+pane.style.height = '240px';
+const status = document.createElement('p'); status.setAttribute('role', 'status');
+const controls = document.createElement('div'); controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+controls.append(
+  await slice.build('Button', { value: 'Save layout', size: 'sm', onClick: () => {
+    try { localStorage.setItem(key, JSON.stringify({ sizes: pane.sizes, collapsed: pane.panels.filter(p => p.collapsed).map(p => p.id) })); status.textContent = 'Layout saved.'; }
+    catch { status.textContent = 'Storage is unavailable.'; }
+  } }),
+  await slice.build('Button', { value: 'Restore layout', variant: 'outlined', size: 'sm', onClick: () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || 'null');
+      if (!saved || !Array.isArray(saved.sizes) || saved.sizes.length !== pane.panels.length || !saved.sizes.every(v => Number.isFinite(v) && v >= 0)) { status.textContent = 'Save a layout first.'; return; }
+      pane.panels = pane.panels.map(p => ({ ...p, collapsed: Array.isArray(saved.collapsed) && saved.collapsed.includes(p.id) }));
+      pane.sizes = saved.sizes; status.textContent = 'Layout restored.';
+    } catch { status.textContent = 'The saved layout could not be read.'; }
+  } })
+);
+const box = document.createElement('div'); box.style.width = '100%'; box.append(controls, status, pane); return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -272,8 +372,6 @@ export default class SplitPaneDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -365,7 +463,10 @@ export default class SplitPaneDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -391,8 +492,8 @@ export default class SplitPaneDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

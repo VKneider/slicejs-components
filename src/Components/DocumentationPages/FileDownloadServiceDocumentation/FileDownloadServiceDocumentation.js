@@ -5,7 +5,43 @@ export default class FileDownloadServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Save a file","expected":"clicking either button saves a file to your device","kind":"script","content":"const downloads = await slice.build('FileDownloadService', { singleton: true });\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-family:system-ui,sans-serif;';\n\nconst rows = [\n  { id: 1, name: 'Ada' },\n  { id: 2, name: 'Grace' },\n  { id: 3, name: 'Katherine' },\n];\n\nwrap.appendChild(await slice.build('Button', {\n  value: 'Download .json',\n  onClick: () => downloads.download('people.json', JSON.stringify(rows, null, 2), 'application/json'),\n}));\n\nwrap.appendChild(await slice.build('Button', {\n  value: 'Download .csv',\n  variant: 'outlined',\n  onClick: () => downloads.download(\n    'people.csv',\n    ['id,name', ...rows.map((r) => `${r.id},${r.name}`)].join('\\n'),\n    'text/csv'\n  ),\n}));\n\nmount(wrap);"}];
+     this.scriptScenarios = [
+    {
+      label: "Save a file",
+      expected: "clicking either button saves a file to your device",
+      kind: "script",
+      content: "const downloads = await slice.build('FileDownloadService', { singleton: true });\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-family:system-ui,sans-serif;';\n\nconst rows = [\n  { id: 1, name: 'Ada' },\n  { id: 2, name: 'Grace' },\n  { id: 3, name: 'Katherine' },\n];\n\nwrap.appendChild(await slice.build('Button', {\n  value: 'Download .json',\n  onClick: () => downloads.download('people.json', JSON.stringify(rows, null, 2), 'application/json'),\n}));\n\nwrap.appendChild(await slice.build('Button', {\n  value: 'Download .csv',\n  variant: 'outlined',\n  onClick: () => downloads.download(\n    'people.csv',\n    ['id,name', ...rows.map((r) => `${r.id},${r.name}`)].join('\\n'),\n    'text/csv'\n  ),\n}));\n\nmount(wrap);",
+      run: async function (component, slice, document, mount) {
+const downloads = await slice.build('FileDownloadService', { singleton: true });
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-family:system-ui,sans-serif;';
+
+const rows = [
+  { id: 1, name: 'Ada' },
+  { id: 2, name: 'Grace' },
+  { id: 3, name: 'Katherine' },
+];
+
+wrap.appendChild(await slice.build('Button', {
+  value: 'Download .json',
+  onClick: () => downloads.download('people.json', JSON.stringify(rows, null, 2), 'application/json'),
+}));
+
+wrap.appendChild(await slice.build('Button', {
+  value: 'Download .csv',
+  variant: 'outlined',
+  onClick: () => downloads.download(
+    'people.csv',
+    ['id,name', ...rows.map((r) => `${r.id},${r.name}`)].join('\n'),
+    'text/csv'
+  ),
+}));
+
+mount(wrap);
+}
+    }
+  ];
   }
 
   async init() {
@@ -188,8 +224,6 @@ export default class FileDownloadServiceDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -281,7 +315,10 @@ export default class FileDownloadServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -307,8 +344,8 @@ export default class FileDownloadServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

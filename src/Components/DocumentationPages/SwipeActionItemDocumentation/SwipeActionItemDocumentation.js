@@ -5,7 +5,48 @@ export default class SwipeActionItemDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Coordinated swipeable list","expected":"Drag any row left or right (or focus and press Arrow keys). Opening one row closes the others.","kind":"script","content":"const status = document.createElement('p');\nstatus.style.cssText = 'margin:0 0 10px;font-size:.85rem;color:var(--font-secondary-color);';\nstatus.textContent = 'Swipe a row left or right to trigger an action.';\n\nconst list = document.createElement('div');\nlist.style.cssText = 'display:flex;flex-direction:column;gap:8px;max-width:440px;';\n\nconst messages = [\n   'Deploy v2.2 to staging',\n   'Review PinInput & NetworkStatusService PR',\n   'Mobile gesture testing checklist',\n];\n\nfor (const msg of messages) {\n   const row = await slice.build('SwipeActionItem', {\n      group: 'demo-inbox',\n      content: msg,\n      leftActions: [{ id: 'archive', label: 'Archive', tone: 'success' }],\n      rightActions: [\n         { id: 'snooze', label: 'Snooze', tone: 'warning' },\n         { id: 'delete', label: 'Delete', tone: 'danger' },\n      ],\n      onAction: ({ action, fullSwipe }) => {\n         status.textContent = `Triggered \"${action.label}\" on \"${msg}\"${fullSwipe ? ' (full-swipe)' : ''}`;\n      },\n   });\n   list.appendChild(row);\n}\n\nconst wrap = document.createElement('div');\nwrap.append(status, list);\nreturn wrap;"}];
+     this.scriptScenarios = [
+    {
+      label: "Coordinated swipeable list",
+      expected: "Drag any row left or right (or focus and press Arrow keys). Opening one row closes the others.",
+      kind: "script",
+      content: "const status = document.createElement('p');\nstatus.style.cssText = 'margin:0 0 10px;font-size:.85rem;color:var(--font-secondary-color);';\nstatus.textContent = 'Swipe a row left or right to trigger an action.';\n\nconst list = document.createElement('div');\nlist.style.cssText = 'display:flex;flex-direction:column;gap:8px;max-width:440px;';\n\nconst messages = [\n   'Deploy v2.2 to staging',\n   'Review PinInput & NetworkStatusService PR',\n   'Mobile gesture testing checklist',\n];\n\nfor (const msg of messages) {\n   const row = await slice.build('SwipeActionItem', {\n      group: 'demo-inbox',\n      content: msg,\n      leftActions: [{ id: 'archive', label: 'Archive', tone: 'success' }],\n      rightActions: [\n         { id: 'snooze', label: 'Snooze', tone: 'warning' },\n         { id: 'delete', label: 'Delete', tone: 'danger' },\n      ],\n      onAction: ({ action, fullSwipe }) => {\n         status.textContent = `Triggered \"${action.label}\" on \"${msg}\"${fullSwipe ? ' (full-swipe)' : ''}`;\n      },\n   });\n   list.appendChild(row);\n}\n\nconst wrap = document.createElement('div');\nwrap.append(status, list);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const status = document.createElement('p');
+status.style.cssText = 'margin:0 0 10px;font-size:.85rem;color:var(--font-secondary-color);';
+status.textContent = 'Swipe a row left or right to trigger an action.';
+
+const list = document.createElement('div');
+list.style.cssText = 'display:flex;flex-direction:column;gap:8px;max-width:440px;';
+
+const messages = [
+   'Deploy v2.2 to staging',
+   'Review PinInput & NetworkStatusService PR',
+   'Mobile gesture testing checklist',
+];
+
+for (const msg of messages) {
+   const row = await slice.build('SwipeActionItem', {
+      group: 'demo-inbox',
+      content: msg,
+      leftActions: [{ id: 'archive', label: 'Archive', tone: 'success' }],
+      rightActions: [
+         { id: 'snooze', label: 'Snooze', tone: 'warning' },
+         { id: 'delete', label: 'Delete', tone: 'danger' },
+      ],
+      onAction: ({ action, fullSwipe }) => {
+         status.textContent = `Triggered "${action.label}" on "${msg}"${fullSwipe ? ' (full-swipe)' : ''}`;
+      },
+   });
+   list.appendChild(row);
+}
+
+const wrap = document.createElement('div');
+wrap.append(status, list);
+return wrap;
+}
+    }
+  ];
   }
 
   async init() {
@@ -78,8 +119,6 @@ export default class SwipeActionItemDocumentation extends HTMLElement {
     if (!Array.isArray(this.scriptScenarios) || this.scriptScenarios.length === 0) return;
     const host = this.querySelector('.documentation-content');
     if (!host) return;
-
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
       // Render where the author put the :::script blocks.
       //
@@ -172,7 +211,10 @@ export default class SwipeActionItemDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -198,8 +240,8 @@ export default class SwipeActionItemDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("SwipeActionItem", props)

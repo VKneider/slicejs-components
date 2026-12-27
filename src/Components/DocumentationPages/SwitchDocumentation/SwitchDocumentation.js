@@ -5,7 +5,187 @@ export default class SwitchDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"settings switch","expected":"switch renders with label and initial checked state","kind":"script","content":"const sw = await slice.build('Switch', {\n  label: 'Dark mode',\n  checked: true\n});\n\nreturn sw;"},{"label":"switch with callback","expected":"onChange runs on interaction and updates the status text","kind":"script","content":"const status = document.createElement('p');\nstatus.textContent = 'State: off';\n\nconst sw = await slice.build('Switch', {\n  label: 'Auto-save',\n  checked: false,\n  onChange: () => {\n    status.textContent = `State: ${sw.checked ? 'on' : 'off'}`;\n  }\n});\n\nconst host = document.createElement('div');\nhost.appendChild(sw);\nhost.appendChild(status);\nreturn host;"},{"label":"disabled switch","expected":"disabled switch keeps value but blocks changes","kind":"script","content":"const sw = await slice.build('Switch', {\n  label: 'Controlled by admin',\n  checked: true,\n  disabled: true\n});\n\nreturn sw;"},{"label":"switch with custom color","expected":"customColor updates active visual accent","kind":"script","content":"const sw = await slice.build('Switch', {\n  label: 'Deploy protection',\n  checked: true,\n  customColor: { accent: '#16a34a' }\n});\n\nreturn sw;"},{"label":"labelPlacement variations","expected":"left/right/top/bottom placements render correctly","kind":"script","content":"const placements = ['left', 'right', 'top', 'bottom'];\nconst host = document.createElement('div');\nhost.style.display = 'grid';\nhost.style.gridTemplateColumns = 'repeat(auto-fit, minmax(180px, 1fr))';\nhost.style.gap = '8px';\n\nfor (const placement of placements) {\n  const item = await slice.build('Switch', {\n    label: `Placement ${placement}`,\n    checked: placement === 'left' || placement === 'top',\n    labelPlacement: placement\n  });\n  host.appendChild(item);\n}\n\nreturn host;"},{"label":"checked state variations","expected":"shows both checked=true and checked=false states","kind":"script","content":"const host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.flexWrap = 'wrap';\nhost.style.gap = '10px';\n\nconst onState = await slice.build('Switch', {\n  label: 'Checked true',\n  checked: true\n});\n\nconst offState = await slice.build('Switch', {\n  label: 'Checked false',\n  checked: false\n});\n\nhost.appendChild(onState);\nhost.appendChild(offState);\nreturn host;"},{"label":"variant variations","expected":"default, outlined, soft, danger and plain styles","kind":"script","content":"const host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.flexWrap = 'wrap';\nhost.style.gap = '10px';\n\nfor (const variant of ['default', 'outlined', 'soft', 'danger', 'plain']) {\n  host.appendChild(await slice.build('Switch', {\n    label: variant,\n    checked: true,\n    variant\n  }));\n}\n\nreturn host;"},{"label":"size variations","expected":"sm, md and lg render at increasing sizes","kind":"script","content":"const host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.alignItems = 'center';\nhost.style.gap = '10px';\n\nfor (const size of ['sm', 'md', 'lg']) {\n  host.appendChild(await slice.build('Switch', {\n    label: size,\n    checked: true,\n    size\n  }));\n}\n\nreturn host;"},{"label":"Switch and Checkbox side by side","expected":"same variant and size read as one family","kind":"script","content":"const host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.flexWrap = 'wrap';\nhost.style.alignItems = 'center';\nhost.style.gap = '10px';\n\nhost.appendChild(await slice.build('Switch', { label: 'Sync', checked: true, variant: 'outlined', size: 'sm' }));\nhost.appendChild(await slice.build('Checkbox', { label: 'Remember me', checked: true, variant: 'outlined', size: 'sm' }));\n\nreturn host;"}];
+     this.scriptScenarios = [
+    {
+      label: "settings switch",
+      expected: "switch renders with label and initial checked state",
+      kind: "script",
+      content: "const sw = await slice.build('Switch', {\n  label: 'Dark mode',\n  checked: true\n});\n\nreturn sw;",
+      run: async function (component, slice, document, mount) {
+const sw = await slice.build('Switch', {
+  label: 'Dark mode',
+  checked: true
+});
+
+return sw;
+}
+    },
+    {
+      label: "switch with callback",
+      expected: "onChange runs on interaction and updates the status text",
+      kind: "script",
+      content: "const status = document.createElement('p');\nstatus.textContent = 'State: off';\n\nconst sw = await slice.build('Switch', {\n  label: 'Auto-save',\n  checked: false,\n  onChange: () => {\n    status.textContent = `State: ${sw.checked ? 'on' : 'off'}`;\n  }\n});\n\nconst host = document.createElement('div');\nhost.appendChild(sw);\nhost.appendChild(status);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const status = document.createElement('p');
+status.textContent = 'State: off';
+
+const sw = await slice.build('Switch', {
+  label: 'Auto-save',
+  checked: false,
+  onChange: () => {
+    status.textContent = `State: ${sw.checked ? 'on' : 'off'}`;
+  }
+});
+
+const host = document.createElement('div');
+host.appendChild(sw);
+host.appendChild(status);
+return host;
+}
+    },
+    {
+      label: "disabled switch",
+      expected: "disabled switch keeps value but blocks changes",
+      kind: "script",
+      content: "const sw = await slice.build('Switch', {\n  label: 'Controlled by admin',\n  checked: true,\n  disabled: true\n});\n\nreturn sw;",
+      run: async function (component, slice, document, mount) {
+const sw = await slice.build('Switch', {
+  label: 'Controlled by admin',
+  checked: true,
+  disabled: true
+});
+
+return sw;
+}
+    },
+    {
+      label: "switch with custom color",
+      expected: "customColor updates active visual accent",
+      kind: "script",
+      content: "const sw = await slice.build('Switch', {\n  label: 'Deploy protection',\n  checked: true,\n  customColor: { accent: '#16a34a' }\n});\n\nreturn sw;",
+      run: async function (component, slice, document, mount) {
+const sw = await slice.build('Switch', {
+  label: 'Deploy protection',
+  checked: true,
+  customColor: { accent: '#16a34a' }
+});
+
+return sw;
+}
+    },
+    {
+      label: "labelPlacement variations",
+      expected: "left/right/top/bottom placements render correctly",
+      kind: "script",
+      content: "const placements = ['left', 'right', 'top', 'bottom'];\nconst host = document.createElement('div');\nhost.style.display = 'grid';\nhost.style.gridTemplateColumns = 'repeat(auto-fit, minmax(180px, 1fr))';\nhost.style.gap = '8px';\n\nfor (const placement of placements) {\n  const item = await slice.build('Switch', {\n    label: `Placement ${placement}`,\n    checked: placement === 'left' || placement === 'top',\n    labelPlacement: placement\n  });\n  host.appendChild(item);\n}\n\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const placements = ['left', 'right', 'top', 'bottom'];
+const host = document.createElement('div');
+host.style.display = 'grid';
+host.style.gridTemplateColumns = 'repeat(auto-fit, minmax(180px, 1fr))';
+host.style.gap = '8px';
+
+for (const placement of placements) {
+  const item = await slice.build('Switch', {
+    label: `Placement ${placement}`,
+    checked: placement === 'left' || placement === 'top',
+    labelPlacement: placement
+  });
+  host.appendChild(item);
+}
+
+return host;
+}
+    },
+    {
+      label: "checked state variations",
+      expected: "shows both checked=true and checked=false states",
+      kind: "script",
+      content: "const host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.flexWrap = 'wrap';\nhost.style.gap = '10px';\n\nconst onState = await slice.build('Switch', {\n  label: 'Checked true',\n  checked: true\n});\n\nconst offState = await slice.build('Switch', {\n  label: 'Checked false',\n  checked: false\n});\n\nhost.appendChild(onState);\nhost.appendChild(offState);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const host = document.createElement('div');
+host.style.display = 'flex';
+host.style.flexWrap = 'wrap';
+host.style.gap = '10px';
+
+const onState = await slice.build('Switch', {
+  label: 'Checked true',
+  checked: true
+});
+
+const offState = await slice.build('Switch', {
+  label: 'Checked false',
+  checked: false
+});
+
+host.appendChild(onState);
+host.appendChild(offState);
+return host;
+}
+    },
+    {
+      label: "variant variations",
+      expected: "default, outlined, soft, danger and plain styles",
+      kind: "script",
+      content: "const host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.flexWrap = 'wrap';\nhost.style.gap = '10px';\n\nfor (const variant of ['default', 'outlined', 'soft', 'danger', 'plain']) {\n  host.appendChild(await slice.build('Switch', {\n    label: variant,\n    checked: true,\n    variant\n  }));\n}\n\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const host = document.createElement('div');
+host.style.display = 'flex';
+host.style.flexWrap = 'wrap';
+host.style.gap = '10px';
+
+for (const variant of ['default', 'outlined', 'soft', 'danger', 'plain']) {
+  host.appendChild(await slice.build('Switch', {
+    label: variant,
+    checked: true,
+    variant
+  }));
+}
+
+return host;
+}
+    },
+    {
+      label: "size variations",
+      expected: "sm, md and lg render at increasing sizes",
+      kind: "script",
+      content: "const host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.alignItems = 'center';\nhost.style.gap = '10px';\n\nfor (const size of ['sm', 'md', 'lg']) {\n  host.appendChild(await slice.build('Switch', {\n    label: size,\n    checked: true,\n    size\n  }));\n}\n\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const host = document.createElement('div');
+host.style.display = 'flex';
+host.style.alignItems = 'center';
+host.style.gap = '10px';
+
+for (const size of ['sm', 'md', 'lg']) {
+  host.appendChild(await slice.build('Switch', {
+    label: size,
+    checked: true,
+    size
+  }));
+}
+
+return host;
+}
+    },
+    {
+      label: "Switch and Checkbox side by side",
+      expected: "same variant and size read as one family",
+      kind: "script",
+      content: "const host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.flexWrap = 'wrap';\nhost.style.alignItems = 'center';\nhost.style.gap = '10px';\n\nhost.appendChild(await slice.build('Switch', { label: 'Sync', checked: true, variant: 'outlined', size: 'sm' }));\nhost.appendChild(await slice.build('Checkbox', { label: 'Remember me', checked: true, variant: 'outlined', size: 'sm' }));\n\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const host = document.createElement('div');
+host.style.display = 'flex';
+host.style.flexWrap = 'wrap';
+host.style.alignItems = 'center';
+host.style.gap = '10px';
+
+host.appendChild(await slice.build('Switch', { label: 'Sync', checked: true, variant: 'outlined', size: 'sm' }));
+host.appendChild(await slice.build('Checkbox', { label: 'Remember me', checked: true, variant: 'outlined', size: 'sm' }));
+
+return host;
+}
+    }
+  ];
   }
 
   async init() {
@@ -109,8 +289,6 @@ export default class SwitchDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -202,7 +380,10 @@ export default class SwitchDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -228,8 +409,8 @@ export default class SwitchDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Checkbox", props),

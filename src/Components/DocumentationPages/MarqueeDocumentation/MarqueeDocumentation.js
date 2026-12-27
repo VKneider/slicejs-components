@@ -5,7 +5,100 @@ export default class MarqueeDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"One set of Cards, decorative repetition","expected":"Original Cards stay alive; visual copies do not run their constructors","kind":"script","content":"const cards = [];\nfor (const [title, text] of [\n  ['Navbar', 'Structure the page navigation.'],\n  ['Card', 'Give one piece of content its own space.'],\n  ['Grid', 'Arrange the pieces to fit the content.'],\n]) {\n  cards.push(await slice.build('Card', { title, text }));\n}\nconst marquee = await slice.build('Marquee', {\n  ariaLabel: 'Component previews', items: cards, itemWidth: '240px', speed: 32,\n});\nreturn marquee;"},{"label":"Badges and icons, reverse direction","expected":"Existing Badge and Icon instances repeat visually in a reverse strip","kind":"script","content":"const items = [];\nfor (const [name, label] of [\n  ['rocket', 'Fast setup'],\n  ['palette', 'Themeable'],\n  ['check-circle', 'Accessible'],\n  ['shield-check', 'Typed'],\n]) {\n  const row = document.createElement('div');\n  row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:4px 12px';\n  row.append(\n    await slice.build('Icon', { name, size: 'md' }),\n    await slice.build('Badge', { label, variant: 'soft', tone: 'accent' }),\n  );\n  items.push(row);\n}\nreturn slice.build('Marquee', {\n  ariaLabel: 'Slice.js qualities', items, itemWidth: '190px', gap: 18,\n  speed: 46, direction: 'reverse', fade: true,\n});"},{"label":"Illustrated Cards as a visual strip","expected":"Real Cards keep one accessible source list and gracefully use a static layout when needed","kind":"script","content":"const items = [];\nfor (const [src, alt, caption] of [\n  ['/images/mega-menu/technology.svg', 'Technology illustration', 'Technology'],\n  ['/images/mega-menu/home.svg', 'Home illustration', 'Home'],\n  ['/images/mega-menu/outdoors.svg', 'Outdoors illustration', 'Outdoors'],\n]) {\n  const card = await slice.build('Card', {\n    title: caption, image: src, imageAlt: alt,\n  });\n  items.push(card);\n}\nreturn slice.build('Marquee', {\n  ariaLabel: 'Illustrated categories', items, itemWidth: '220px', gap: 20,\n  speed: 28, pauseOnHover: true,\n});"},{"label":"Interactive content remains usable","expected":"Buttons and Inputs stay in a single static list instead of being visually duplicated","kind":"script","content":"const items = [];\nfor (const label of ['Create', 'Review', 'Publish']) {\n  const panel = document.createElement('div');\n  panel.style.cssText = 'display:grid;gap:10px;min-width:210px;padding:16px';\n  const heading = document.createElement('strong');\n  heading.textContent = label;\n  const input = await slice.build('Input', { label: `${label} note`, placeholder: 'Add a note' });\n  const button = await slice.build('Button', { value: label, variant: 'outlined', onClick: () => {} });\n  panel.append(heading, input, button);\n  items.push(panel);\n}\nreturn slice.build('Marquee', {\n  ariaLabel: 'Workflow controls', items, itemWidth: '240px', gap: 16, controls: true,\n});"}];
+     this.scriptScenarios = [
+    {
+      label: "One set of Cards, decorative repetition",
+      expected: "Original Cards stay alive; visual copies do not run their constructors",
+      kind: "script",
+      content: "const cards = [];\nfor (const [title, text] of [\n  ['Navbar', 'Structure the page navigation.'],\n  ['Card', 'Give one piece of content its own space.'],\n  ['Grid', 'Arrange the pieces to fit the content.'],\n]) {\n  cards.push(await slice.build('Card', { title, text }));\n}\nconst marquee = await slice.build('Marquee', {\n  ariaLabel: 'Component previews', items: cards, itemWidth: '240px', speed: 32,\n});\nreturn marquee;",
+      run: async function (component, slice, document, mount) {
+const cards = [];
+for (const [title, text] of [
+  ['Navbar', 'Structure the page navigation.'],
+  ['Card', 'Give one piece of content its own space.'],
+  ['Grid', 'Arrange the pieces to fit the content.'],
+]) {
+  cards.push(await slice.build('Card', { title, text }));
+}
+const marquee = await slice.build('Marquee', {
+  ariaLabel: 'Component previews', items: cards, itemWidth: '240px', speed: 32,
+});
+return marquee;
+}
+    },
+    {
+      label: "Badges and icons, reverse direction",
+      expected: "Existing Badge and Icon instances repeat visually in a reverse strip",
+      kind: "script",
+      content: "const items = [];\nfor (const [name, label] of [\n  ['rocket', 'Fast setup'],\n  ['palette', 'Themeable'],\n  ['check-circle', 'Accessible'],\n  ['shield-check', 'Typed'],\n]) {\n  const row = document.createElement('div');\n  row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:4px 12px';\n  row.append(\n    await slice.build('Icon', { name, size: 'md' }),\n    await slice.build('Badge', { label, variant: 'soft', tone: 'accent' }),\n  );\n  items.push(row);\n}\nreturn slice.build('Marquee', {\n  ariaLabel: 'Slice.js qualities', items, itemWidth: '190px', gap: 18,\n  speed: 46, direction: 'reverse', fade: true,\n});",
+      run: async function (component, slice, document, mount) {
+const items = [];
+for (const [name, label] of [
+  ['rocket', 'Fast setup'],
+  ['palette', 'Themeable'],
+  ['check-circle', 'Accessible'],
+  ['shield-check', 'Typed'],
+]) {
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:4px 12px';
+  row.append(
+    await slice.build('Icon', { name, size: 'md' }),
+    await slice.build('Badge', { label, variant: 'soft', tone: 'accent' }),
+  );
+  items.push(row);
+}
+return slice.build('Marquee', {
+  ariaLabel: 'Slice.js qualities', items, itemWidth: '190px', gap: 18,
+  speed: 46, direction: 'reverse', fade: true,
+});
+}
+    },
+    {
+      label: "Illustrated Cards as a visual strip",
+      expected: "Real Cards keep one accessible source list and gracefully use a static layout when needed",
+      kind: "script",
+      content: "const items = [];\nfor (const [src, alt, caption] of [\n  ['/images/mega-menu/technology.svg', 'Technology illustration', 'Technology'],\n  ['/images/mega-menu/home.svg', 'Home illustration', 'Home'],\n  ['/images/mega-menu/outdoors.svg', 'Outdoors illustration', 'Outdoors'],\n]) {\n  const card = await slice.build('Card', {\n    title: caption, image: src, imageAlt: alt,\n  });\n  items.push(card);\n}\nreturn slice.build('Marquee', {\n  ariaLabel: 'Illustrated categories', items, itemWidth: '220px', gap: 20,\n  speed: 28, pauseOnHover: true,\n});",
+      run: async function (component, slice, document, mount) {
+const items = [];
+for (const [src, alt, caption] of [
+  ['/images/mega-menu/technology.svg', 'Technology illustration', 'Technology'],
+  ['/images/mega-menu/home.svg', 'Home illustration', 'Home'],
+  ['/images/mega-menu/outdoors.svg', 'Outdoors illustration', 'Outdoors'],
+]) {
+  const card = await slice.build('Card', {
+    title: caption, image: src, imageAlt: alt,
+  });
+  items.push(card);
+}
+return slice.build('Marquee', {
+  ariaLabel: 'Illustrated categories', items, itemWidth: '220px', gap: 20,
+  speed: 28, pauseOnHover: true,
+});
+}
+    },
+    {
+      label: "Interactive content remains usable",
+      expected: "Buttons and Inputs stay in a single static list instead of being visually duplicated",
+      kind: "script",
+      content: "const items = [];\nfor (const label of ['Create', 'Review', 'Publish']) {\n  const panel = document.createElement('div');\n  panel.style.cssText = 'display:grid;gap:10px;min-width:210px;padding:16px';\n  const heading = document.createElement('strong');\n  heading.textContent = label;\n  const input = await slice.build('Input', { label: `${label} note`, placeholder: 'Add a note' });\n  const button = await slice.build('Button', { value: label, variant: 'outlined', onClick: () => {} });\n  panel.append(heading, input, button);\n  items.push(panel);\n}\nreturn slice.build('Marquee', {\n  ariaLabel: 'Workflow controls', items, itemWidth: '240px', gap: 16, controls: true,\n});",
+      run: async function (component, slice, document, mount) {
+const items = [];
+for (const label of ['Create', 'Review', 'Publish']) {
+  const panel = document.createElement('div');
+  panel.style.cssText = 'display:grid;gap:10px;min-width:210px;padding:16px';
+  const heading = document.createElement('strong');
+  heading.textContent = label;
+  const input = await slice.build('Input', { label: `${label} note`, placeholder: 'Add a note' });
+  const button = await slice.build('Button', { value: label, variant: 'outlined', onClick: () => {} });
+  panel.append(heading, input, button);
+  items.push(panel);
+}
+return slice.build('Marquee', {
+  ariaLabel: 'Workflow controls', items, itemWidth: '240px', gap: 16, controls: true,
+});
+}
+    }
+  ];
   }
 
   async init() {
@@ -77,8 +170,6 @@ export default class MarqueeDocumentation extends HTMLElement {
     if (!Array.isArray(this.scriptScenarios) || this.scriptScenarios.length === 0) return;
     const host = this.querySelector('.documentation-content');
     if (!host) return;
-
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
       // Render where the author put the :::script blocks.
       //
@@ -171,7 +262,10 @@ export default class MarqueeDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -197,8 +291,8 @@ export default class MarqueeDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Badge", props),

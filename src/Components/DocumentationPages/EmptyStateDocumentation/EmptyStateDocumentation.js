@@ -5,7 +5,52 @@ export default class EmptyStateDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"With an action","expected":"an icon, a title, a sentence and a button that logs the click","kind":"script","content":"const note = document.createElement('p');\nnote.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8rem;color:var(--font-secondary-color);margin-top:10px;';\nnote.textContent = 'Click the button, then watch this line.';\n\nconst empty = await slice.build('EmptyState', {\n  icon: 'inbox-full',\n  title: 'No messages yet',\n  description: 'Replies from your team will show up here.',\n  buttonLabel: 'Invite a teammate',\n  buttonOnClick: () => { note.textContent = 'Teammate invited.'; },\n});\n\nmount(empty);\nmount(note);"},{"label":"Read-only","expected":"just the title and sentence","kind":"script","content":"return await slice.build('EmptyState', {\n  icon: 'search',\n  title: 'No results',\n  description: 'Try a different search term.',\n});"},{"label":"Minimal","expected":"a title with nothing else","kind":"script","content":"return await slice.build('EmptyState', { title: 'Nothing to show' });"}];
+     this.scriptScenarios = [
+    {
+      label: "With an action",
+      expected: "an icon, a title, a sentence and a button that logs the click",
+      kind: "script",
+      content: "const note = document.createElement('p');\nnote.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8rem;color:var(--font-secondary-color);margin-top:10px;';\nnote.textContent = 'Click the button, then watch this line.';\n\nconst empty = await slice.build('EmptyState', {\n  icon: 'inbox-full',\n  title: 'No messages yet',\n  description: 'Replies from your team will show up here.',\n  buttonLabel: 'Invite a teammate',\n  buttonOnClick: () => { note.textContent = 'Teammate invited.'; },\n});\n\nmount(empty);\nmount(note);",
+      run: async function (component, slice, document, mount) {
+const note = document.createElement('p');
+note.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8rem;color:var(--font-secondary-color);margin-top:10px;';
+note.textContent = 'Click the button, then watch this line.';
+
+const empty = await slice.build('EmptyState', {
+  icon: 'inbox-full',
+  title: 'No messages yet',
+  description: 'Replies from your team will show up here.',
+  buttonLabel: 'Invite a teammate',
+  buttonOnClick: () => { note.textContent = 'Teammate invited.'; },
+});
+
+mount(empty);
+mount(note);
+}
+    },
+    {
+      label: "Read-only",
+      expected: "just the title and sentence",
+      kind: "script",
+      content: "return await slice.build('EmptyState', {\n  icon: 'search',\n  title: 'No results',\n  description: 'Try a different search term.',\n});",
+      run: async function (component, slice, document, mount) {
+return await slice.build('EmptyState', {
+  icon: 'search',
+  title: 'No results',
+  description: 'Try a different search term.',
+});
+}
+    },
+    {
+      label: "Minimal",
+      expected: "a title with nothing else",
+      kind: "script",
+      content: "return await slice.build('EmptyState', { title: 'Nothing to show' });",
+      run: async function (component, slice, document, mount) {
+return await slice.build('EmptyState', { title: 'Nothing to show' });
+}
+    }
+  ];
   }
 
   async init() {
@@ -124,8 +169,6 @@ export default class EmptyStateDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -217,7 +260,10 @@ export default class EmptyStateDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -243,8 +289,8 @@ export default class EmptyStateDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("EmptyState", props)

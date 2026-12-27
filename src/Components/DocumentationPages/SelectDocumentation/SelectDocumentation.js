@@ -5,7 +5,139 @@ export default class SelectDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Searchable, grouped, with descriptions","expected":"type to filter; groups keep their headings; France is disabled","kind":"script","content":"const select = await slice.build('Select', {\n  label: 'Country',\n  placeholder: 'Type to search',\n  searchable: true,\n  clearable: true,\n  options: [\n    {\n      label: 'Americas', options: [\n        { value: 'ar', label: 'Argentina', description: 'Buenos Aires' },\n        { value: 'br', label: 'Brasil', description: 'Brasília' },\n        { value: 'mx', label: 'México', description: 'Ciudad de México' },\n        { value: 've', label: 'Venezuela', description: 'Caracas' }\n      ]\n    },\n    {\n      label: 'Europe', options: [\n        { value: 'es', label: 'España', description: 'Madrid' },\n        { value: 'fr', label: 'France', description: 'Not available yet', disabled: true }\n      ]\n    }\n  ],\n  selected: 've'\n});\nselect.style.maxWidth = '320px';\nreturn select;"},{"label":"Multiple with chips, Select all and a limit","expected":"picks show as chips; at most three","kind":"script","content":"const result = document.createElement('p');\nconst select = await slice.build('Select', {\n  label: 'Skills (up to 3)',\n  multiple: true,\n  searchable: true,\n  selectAll: true,\n  max: 3,\n  options: ['JavaScript', 'TypeScript', 'CSS', 'Node.js', 'Rust', 'Go'],\n  selected: ['JavaScript', 'CSS'],\n  onChange: (values) => { result.textContent = `Selected: ${values.join(', ') || 'none'}`; }\n});\nselect.style.maxWidth = '360px';\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(select, result);\nreturn box;"},{"label":"Creatable tags","expected":"type a new tag and press Enter to create it","kind":"script","content":"const select = await slice.build('Select', {\n  label: 'Tags',\n  multiple: true,\n  creatable: true,\n  options: ['bug', 'feature', 'docs'],\n  selected: ['bug'],\n  help: 'Type a tag that does not exist and press Enter'\n});\nselect.style.maxWidth = '360px';\nreturn select;"},{"label":"Options from a server","expected":"typing asks a (simulated) server; Loading… shows meanwhile","kind":"script","content":"const people = ['Ana López', 'Andrés Pérez', 'Beatriz Ruiz', 'Bruno Díaz', 'Carla Méndez', 'Carlos Rivas', 'Daniela Torres'];\nconst select = await slice.build('Select', {\n  label: 'Assignee',\n  placeholder: 'Type a name',\n  clearable: true,\n  loadOptions: async (query, { signal }) => {\n    await new Promise((resolve) => setTimeout(resolve, 500));\n    if (signal.aborted) return [];\n    return people\n      .filter((name) => name.toLowerCase().includes(query.toLowerCase()))\n      .map((name) => ({ value: name.toLowerCase().replace(/\\s+/g, '-'), label: name }));\n  }\n});\nselect.style.maxWidth = '320px';\nreturn select;"},{"label":"Variants, sizes and states","expected":"outlined, filled and ghost; small and large; an error and a hint","kind":"script","content":"const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px 16px;width:100%';\nconst options = ['Draft', 'In review', 'Published'];\nconst fields = [\n  { label: 'Outlined', variant: 'outlined', selected: 'Draft' },\n  { label: 'Filled', variant: 'filled', selected: 'In review' },\n  { label: 'Ghost', variant: 'ghost', selected: 'Published' },\n  { label: 'Small', size: 'sm' },\n  { label: 'Large', size: 'lg', help: 'A hint under the field' },\n  { label: 'Status', required: true, error: 'Choose a status to continue' }\n];\nfor (const props of fields) grid.appendChild(await slice.build('Select', { options, ...props }));\nreturn grid;"},{"label":"5,000 options","expected":"the list scrolls smoothly; type a letter to jump","kind":"script","content":"const options = Array.from({ length: 5000 }, (_, i) => ({ value: i + 1, label: `Order #${String(i + 1).padStart(5, '0')}` }));\nconst select = await slice.build('Select', { label: 'Order', options, searchable: true });\nselect.style.maxWidth = '320px';\nreturn select;"}];
+     this.scriptScenarios = [
+    {
+      label: "Searchable, grouped, with descriptions",
+      expected: "type to filter; groups keep their headings; France is disabled",
+      kind: "script",
+      content: "const select = await slice.build('Select', {\n  label: 'Country',\n  placeholder: 'Type to search',\n  searchable: true,\n  clearable: true,\n  options: [\n    {\n      label: 'Americas', options: [\n        { value: 'ar', label: 'Argentina', description: 'Buenos Aires' },\n        { value: 'br', label: 'Brasil', description: 'Brasília' },\n        { value: 'mx', label: 'México', description: 'Ciudad de México' },\n        { value: 've', label: 'Venezuela', description: 'Caracas' }\n      ]\n    },\n    {\n      label: 'Europe', options: [\n        { value: 'es', label: 'España', description: 'Madrid' },\n        { value: 'fr', label: 'France', description: 'Not available yet', disabled: true }\n      ]\n    }\n  ],\n  selected: 've'\n});\nselect.style.maxWidth = '320px';\nreturn select;",
+      run: async function (component, slice, document, mount) {
+const select = await slice.build('Select', {
+  label: 'Country',
+  placeholder: 'Type to search',
+  searchable: true,
+  clearable: true,
+  options: [
+    {
+      label: 'Americas', options: [
+        { value: 'ar', label: 'Argentina', description: 'Buenos Aires' },
+        { value: 'br', label: 'Brasil', description: 'Brasília' },
+        { value: 'mx', label: 'México', description: 'Ciudad de México' },
+        { value: 've', label: 'Venezuela', description: 'Caracas' }
+      ]
+    },
+    {
+      label: 'Europe', options: [
+        { value: 'es', label: 'España', description: 'Madrid' },
+        { value: 'fr', label: 'France', description: 'Not available yet', disabled: true }
+      ]
+    }
+  ],
+  selected: 've'
+});
+select.style.maxWidth = '320px';
+return select;
+}
+    },
+    {
+      label: "Multiple with chips, Select all and a limit",
+      expected: "picks show as chips; at most three",
+      kind: "script",
+      content: "const result = document.createElement('p');\nconst select = await slice.build('Select', {\n  label: 'Skills (up to 3)',\n  multiple: true,\n  searchable: true,\n  selectAll: true,\n  max: 3,\n  options: ['JavaScript', 'TypeScript', 'CSS', 'Node.js', 'Rust', 'Go'],\n  selected: ['JavaScript', 'CSS'],\n  onChange: (values) => { result.textContent = `Selected: ${values.join(', ') || 'none'}`; }\n});\nselect.style.maxWidth = '360px';\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(select, result);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const result = document.createElement('p');
+const select = await slice.build('Select', {
+  label: 'Skills (up to 3)',
+  multiple: true,
+  searchable: true,
+  selectAll: true,
+  max: 3,
+  options: ['JavaScript', 'TypeScript', 'CSS', 'Node.js', 'Rust', 'Go'],
+  selected: ['JavaScript', 'CSS'],
+  onChange: (values) => { result.textContent = `Selected: ${values.join(', ') || 'none'}`; }
+});
+select.style.maxWidth = '360px';
+const box = document.createElement('div');
+box.style.width = '100%';
+box.append(select, result);
+return box;
+}
+    },
+    {
+      label: "Creatable tags",
+      expected: "type a new tag and press Enter to create it",
+      kind: "script",
+      content: "const select = await slice.build('Select', {\n  label: 'Tags',\n  multiple: true,\n  creatable: true,\n  options: ['bug', 'feature', 'docs'],\n  selected: ['bug'],\n  help: 'Type a tag that does not exist and press Enter'\n});\nselect.style.maxWidth = '360px';\nreturn select;",
+      run: async function (component, slice, document, mount) {
+const select = await slice.build('Select', {
+  label: 'Tags',
+  multiple: true,
+  creatable: true,
+  options: ['bug', 'feature', 'docs'],
+  selected: ['bug'],
+  help: 'Type a tag that does not exist and press Enter'
+});
+select.style.maxWidth = '360px';
+return select;
+}
+    },
+    {
+      label: "Options from a server",
+      expected: "typing asks a (simulated) server; Loading… shows meanwhile",
+      kind: "script",
+      content: "const people = ['Ana López', 'Andrés Pérez', 'Beatriz Ruiz', 'Bruno Díaz', 'Carla Méndez', 'Carlos Rivas', 'Daniela Torres'];\nconst select = await slice.build('Select', {\n  label: 'Assignee',\n  placeholder: 'Type a name',\n  clearable: true,\n  loadOptions: async (query, { signal }) => {\n    await new Promise((resolve) => setTimeout(resolve, 500));\n    if (signal.aborted) return [];\n    return people\n      .filter((name) => name.toLowerCase().includes(query.toLowerCase()))\n      .map((name) => ({ value: name.toLowerCase().replace(/\\s+/g, '-'), label: name }));\n  }\n});\nselect.style.maxWidth = '320px';\nreturn select;",
+      run: async function (component, slice, document, mount) {
+const people = ['Ana López', 'Andrés Pérez', 'Beatriz Ruiz', 'Bruno Díaz', 'Carla Méndez', 'Carlos Rivas', 'Daniela Torres'];
+const select = await slice.build('Select', {
+  label: 'Assignee',
+  placeholder: 'Type a name',
+  clearable: true,
+  loadOptions: async (query, { signal }) => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    if (signal.aborted) return [];
+    return people
+      .filter((name) => name.toLowerCase().includes(query.toLowerCase()))
+      .map((name) => ({ value: name.toLowerCase().replace(/\s+/g, '-'), label: name }));
+  }
+});
+select.style.maxWidth = '320px';
+return select;
+}
+    },
+    {
+      label: "Variants, sizes and states",
+      expected: "outlined, filled and ghost; small and large; an error and a hint",
+      kind: "script",
+      content: "const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px 16px;width:100%';\nconst options = ['Draft', 'In review', 'Published'];\nconst fields = [\n  { label: 'Outlined', variant: 'outlined', selected: 'Draft' },\n  { label: 'Filled', variant: 'filled', selected: 'In review' },\n  { label: 'Ghost', variant: 'ghost', selected: 'Published' },\n  { label: 'Small', size: 'sm' },\n  { label: 'Large', size: 'lg', help: 'A hint under the field' },\n  { label: 'Status', required: true, error: 'Choose a status to continue' }\n];\nfor (const props of fields) grid.appendChild(await slice.build('Select', { options, ...props }));\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px 16px;width:100%';
+const options = ['Draft', 'In review', 'Published'];
+const fields = [
+  { label: 'Outlined', variant: 'outlined', selected: 'Draft' },
+  { label: 'Filled', variant: 'filled', selected: 'In review' },
+  { label: 'Ghost', variant: 'ghost', selected: 'Published' },
+  { label: 'Small', size: 'sm' },
+  { label: 'Large', size: 'lg', help: 'A hint under the field' },
+  { label: 'Status', required: true, error: 'Choose a status to continue' }
+];
+for (const props of fields) grid.appendChild(await slice.build('Select', { options, ...props }));
+return grid;
+}
+    },
+    {
+      label: "5,000 options",
+      expected: "the list scrolls smoothly; type a letter to jump",
+      kind: "script",
+      content: "const options = Array.from({ length: 5000 }, (_, i) => ({ value: i + 1, label: `Order #${String(i + 1).padStart(5, '0')}` }));\nconst select = await slice.build('Select', { label: 'Order', options, searchable: true });\nselect.style.maxWidth = '320px';\nreturn select;",
+      run: async function (component, slice, document, mount) {
+const options = Array.from({ length: 5000 }, (_, i) => ({ value: i + 1, label: `Order #${String(i + 1).padStart(5, '0')}` }));
+const select = await slice.build('Select', { label: 'Order', options, searchable: true });
+select.style.maxWidth = '320px';
+return select;
+}
+    }
+  ];
   }
 
   async init() {
@@ -152,8 +284,6 @@ export default class SelectDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -245,7 +375,10 @@ export default class SelectDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -271,8 +404,8 @@ export default class SelectDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Select", props)

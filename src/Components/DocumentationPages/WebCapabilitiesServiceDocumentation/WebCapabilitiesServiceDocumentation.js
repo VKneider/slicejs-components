@@ -5,7 +5,51 @@ export default class WebCapabilitiesServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Inspect device capabilities and test share/haptics","expected":"View live capability detection and trigger Web Share (or clipboard fallback) and haptics","kind":"script","content":"const cap = await slice.build('WebCapabilitiesService', { sliceId: 'demo-web-cap' });\n\nconst pre = document.createElement('pre');\npre.style.cssText = 'margin:0 0 12px;padding:10px 12px;border-radius:8px;background:var(--secondary-background-color);border:1px solid var(--medium-color);font-size:.8rem;color:var(--font-primary-color);';\npre.textContent = JSON.stringify(cap.getCapabilities(), null, 2);\n\nconst status = document.createElement('p');\nstatus.style.cssText = 'margin:10px 0 0;font-size:.85rem;color:var(--font-secondary-color);';\nstatus.textContent = 'Ready.';\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\n\nrow.appendChild(await slice.build('Button', {\n   value: 'Share / Copy Link',\n   onClick: async () => {\n      const res = await cap.share({ title: 'Slice.js Components', url: window.location.href });\n      status.textContent = `Share result: ${JSON.stringify(res)}`;\n   },\n}));\n\nrow.appendChild(await slice.build('Button', {\n   value: 'Haptic (success)',\n   variant: 'outlined',\n   onClick: () => {\n      const ok = cap.haptic('success');\n      status.textContent = ok ? 'Vibration triggered.' : 'Vibration not supported on this device.';\n   },\n}));\n\nconst wrap = document.createElement('div');\nwrap.appendChild(pre);\nwrap.appendChild(row);\nwrap.appendChild(status);\nreturn wrap;"}];
+     this.scriptScenarios = [
+    {
+      label: "Inspect device capabilities and test share/haptics",
+      expected: "View live capability detection and trigger Web Share (or clipboard fallback) and haptics",
+      kind: "script",
+      content: "const cap = await slice.build('WebCapabilitiesService', { sliceId: 'demo-web-cap' });\n\nconst pre = document.createElement('pre');\npre.style.cssText = 'margin:0 0 12px;padding:10px 12px;border-radius:8px;background:var(--secondary-background-color);border:1px solid var(--medium-color);font-size:.8rem;color:var(--font-primary-color);';\npre.textContent = JSON.stringify(cap.getCapabilities(), null, 2);\n\nconst status = document.createElement('p');\nstatus.style.cssText = 'margin:10px 0 0;font-size:.85rem;color:var(--font-secondary-color);';\nstatus.textContent = 'Ready.';\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\n\nrow.appendChild(await slice.build('Button', {\n   value: 'Share / Copy Link',\n   onClick: async () => {\n      const res = await cap.share({ title: 'Slice.js Components', url: window.location.href });\n      status.textContent = `Share result: ${JSON.stringify(res)}`;\n   },\n}));\n\nrow.appendChild(await slice.build('Button', {\n   value: 'Haptic (success)',\n   variant: 'outlined',\n   onClick: () => {\n      const ok = cap.haptic('success');\n      status.textContent = ok ? 'Vibration triggered.' : 'Vibration not supported on this device.';\n   },\n}));\n\nconst wrap = document.createElement('div');\nwrap.appendChild(pre);\nwrap.appendChild(row);\nwrap.appendChild(status);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const cap = await slice.build('WebCapabilitiesService', { sliceId: 'demo-web-cap' });
+
+const pre = document.createElement('pre');
+pre.style.cssText = 'margin:0 0 12px;padding:10px 12px;border-radius:8px;background:var(--secondary-background-color);border:1px solid var(--medium-color);font-size:.8rem;color:var(--font-primary-color);';
+pre.textContent = JSON.stringify(cap.getCapabilities(), null, 2);
+
+const status = document.createElement('p');
+status.style.cssText = 'margin:10px 0 0;font-size:.85rem;color:var(--font-secondary-color);';
+status.textContent = 'Ready.';
+
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';
+
+row.appendChild(await slice.build('Button', {
+   value: 'Share / Copy Link',
+   onClick: async () => {
+      const res = await cap.share({ title: 'Slice.js Components', url: window.location.href });
+      status.textContent = `Share result: ${JSON.stringify(res)}`;
+   },
+}));
+
+row.appendChild(await slice.build('Button', {
+   value: 'Haptic (success)',
+   variant: 'outlined',
+   onClick: () => {
+      const ok = cap.haptic('success');
+      status.textContent = ok ? 'Vibration triggered.' : 'Vibration not supported on this device.';
+   },
+}));
+
+const wrap = document.createElement('div');
+wrap.appendChild(pre);
+wrap.appendChild(row);
+wrap.appendChild(status);
+return wrap;
+}
+    }
+  ];
   }
 
   async init() {
@@ -78,8 +122,6 @@ export default class WebCapabilitiesServiceDocumentation extends HTMLElement {
     if (!Array.isArray(this.scriptScenarios) || this.scriptScenarios.length === 0) return;
     const host = this.querySelector('.documentation-content');
     if (!host) return;
-
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
       // Render where the author put the :::script blocks.
       //
@@ -172,7 +214,10 @@ export default class WebCapabilitiesServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -198,8 +243,8 @@ export default class WebCapabilitiesServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

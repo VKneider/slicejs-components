@@ -5,7 +5,72 @@ export default class HtmlServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"What each layer keeps","expected":"three renderings of the same hostile input; the tracker pixel and the onerror handler do not survive","kind":"script","content":"const html = await slice.build('HtmlService', { singleton: true });\n\n// Deliberately hostile input: a tracking pixel, an event handler, and a\n// javascript: link — the three things that actually show up in real payloads.\nconst hostile = '<p>Hi <b>there</b></p>'\n   + '<img src=\"https://tracker.example/pixel.gif\">'\n   + '<span onclick=\"alert(1)\">click</span>'\n   + '<a href=\"javascript:alert(2)\">link</a>';\n\nconst render = (label, value) => {\n   const box = document.createElement('div');\n   box.style.cssText = 'font-family:system-ui,sans-serif;margin-bottom:14px;';\n\n   const h = document.createElement('strong');\n   h.textContent = label;\n   box.appendChild(h);\n\n   const out = document.createElement('div');\n   out.style.cssText = 'padding:8px;border:1px dashed var(--medium-color);border-radius:6px;margin-top:4px;font-size:.85rem;';\n   out.innerHTML = value;\n   box.appendChild(out);\n\n   const raw = document.createElement('code');\n   raw.style.cssText = 'display:block;margin-top:4px;font-size:.7rem;color:var(--font-secondary-color);word-break:break-all;';\n   raw.textContent = value;\n   box.appendChild(raw);\n\n   return box;\n};\n\nconst wrap = document.createElement('div');\nwrap.appendChild(render('sanitize() — HTML you built', html.sanitize(hostile)));\nwrap.appendChild(render('sanitizeRichText() — HTML someone else wrote', html.sanitizeRichText(hostile)));\nwrap.appendChild(render('toText() — just the words', html.toText(hostile)));\nmount(wrap);"},{"label":"Links in foreign content are forced open safely","expected":"the link opens in a new tab with rel=noopener, so shared content cannot reach back into this tab","kind":"script","content":"const html = await slice.build('HtmlService', { singleton: true });\n\nconst out = document.createElement('div');\nout.innerHTML = html.sanitizeRichText('<p>Read the <a href=\"https://example.com\">docs</a>.</p>');\n\nconst note = document.createElement('p');\nnote.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8rem;color:var(--font-secondary-color);margin-top:10px;';\nnote.textContent = 'Every anchor gets target=\"_blank\" and rel=\"noopener noreferrer nofollow\".';\n\nconst wrap = document.createElement('div');\nwrap.appendChild(out);\nwrap.appendChild(note);\nmount(wrap);"}];
+     this.scriptScenarios = [
+    {
+      label: "What each layer keeps",
+      expected: "three renderings of the same hostile input; the tracker pixel and the onerror handler do not survive",
+      kind: "script",
+      content: "const html = await slice.build('HtmlService', { singleton: true });\n\n// Deliberately hostile input: a tracking pixel, an event handler, and a\n// javascript: link — the three things that actually show up in real payloads.\nconst hostile = '<p>Hi <b>there</b></p>'\n   + '<img src=\"https://tracker.example/pixel.gif\">'\n   + '<span onclick=\"alert(1)\">click</span>'\n   + '<a href=\"javascript:alert(2)\">link</a>';\n\nconst render = (label, value) => {\n   const box = document.createElement('div');\n   box.style.cssText = 'font-family:system-ui,sans-serif;margin-bottom:14px;';\n\n   const h = document.createElement('strong');\n   h.textContent = label;\n   box.appendChild(h);\n\n   const out = document.createElement('div');\n   out.style.cssText = 'padding:8px;border:1px dashed var(--medium-color);border-radius:6px;margin-top:4px;font-size:.85rem;';\n   out.innerHTML = value;\n   box.appendChild(out);\n\n   const raw = document.createElement('code');\n   raw.style.cssText = 'display:block;margin-top:4px;font-size:.7rem;color:var(--font-secondary-color);word-break:break-all;';\n   raw.textContent = value;\n   box.appendChild(raw);\n\n   return box;\n};\n\nconst wrap = document.createElement('div');\nwrap.appendChild(render('sanitize() — HTML you built', html.sanitize(hostile)));\nwrap.appendChild(render('sanitizeRichText() — HTML someone else wrote', html.sanitizeRichText(hostile)));\nwrap.appendChild(render('toText() — just the words', html.toText(hostile)));\nmount(wrap);",
+      run: async function (component, slice, document, mount) {
+const html = await slice.build('HtmlService', { singleton: true });
+
+// Deliberately hostile input: a tracking pixel, an event handler, and a
+// javascript: link — the three things that actually show up in real payloads.
+const hostile = '<p>Hi <b>there</b></p>'
+   + '<img src="https://tracker.example/pixel.gif">'
+   + '<span onclick="alert(1)">click</span>'
+   + '<a href="javascript:alert(2)">link</a>';
+
+const render = (label, value) => {
+   const box = document.createElement('div');
+   box.style.cssText = 'font-family:system-ui,sans-serif;margin-bottom:14px;';
+
+   const h = document.createElement('strong');
+   h.textContent = label;
+   box.appendChild(h);
+
+   const out = document.createElement('div');
+   out.style.cssText = 'padding:8px;border:1px dashed var(--medium-color);border-radius:6px;margin-top:4px;font-size:.85rem;';
+   out.innerHTML = value;
+   box.appendChild(out);
+
+   const raw = document.createElement('code');
+   raw.style.cssText = 'display:block;margin-top:4px;font-size:.7rem;color:var(--font-secondary-color);word-break:break-all;';
+   raw.textContent = value;
+   box.appendChild(raw);
+
+   return box;
+};
+
+const wrap = document.createElement('div');
+wrap.appendChild(render('sanitize() — HTML you built', html.sanitize(hostile)));
+wrap.appendChild(render('sanitizeRichText() — HTML someone else wrote', html.sanitizeRichText(hostile)));
+wrap.appendChild(render('toText() — just the words', html.toText(hostile)));
+mount(wrap);
+}
+    },
+    {
+      label: "Links in foreign content are forced open safely",
+      expected: "the link opens in a new tab with rel=noopener, so shared content cannot reach back into this tab",
+      kind: "script",
+      content: "const html = await slice.build('HtmlService', { singleton: true });\n\nconst out = document.createElement('div');\nout.innerHTML = html.sanitizeRichText('<p>Read the <a href=\"https://example.com\">docs</a>.</p>');\n\nconst note = document.createElement('p');\nnote.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8rem;color:var(--font-secondary-color);margin-top:10px;';\nnote.textContent = 'Every anchor gets target=\"_blank\" and rel=\"noopener noreferrer nofollow\".';\n\nconst wrap = document.createElement('div');\nwrap.appendChild(out);\nwrap.appendChild(note);\nmount(wrap);",
+      run: async function (component, slice, document, mount) {
+const html = await slice.build('HtmlService', { singleton: true });
+
+const out = document.createElement('div');
+out.innerHTML = html.sanitizeRichText('<p>Read the <a href="https://example.com">docs</a>.</p>');
+
+const note = document.createElement('p');
+note.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8rem;color:var(--font-secondary-color);margin-top:10px;';
+note.textContent = 'Every anchor gets target="_blank" and rel="noopener noreferrer nofollow".';
+
+const wrap = document.createElement('div');
+wrap.appendChild(out);
+wrap.appendChild(note);
+mount(wrap);
+}
+    }
+  ];
   }
 
   async init() {
@@ -284,8 +349,6 @@ export default class HtmlServiceDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -377,7 +440,10 @@ export default class HtmlServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -403,8 +469,8 @@ export default class HtmlServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("HtmlService", props)

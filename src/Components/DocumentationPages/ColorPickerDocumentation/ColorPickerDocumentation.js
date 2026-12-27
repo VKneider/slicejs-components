@@ -5,7 +5,93 @@ export default class ColorPickerDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"plain picker","expected":"a labelled swatch showing its hex value","kind":"script","content":"const picker = await slice.build('ColorPicker', {\n  label: 'Primary color',\n  value: '#9333ea'\n});\nreturn picker;"},{"label":"with a CSS variable hint","expected":"the variable name under the control","kind":"script","content":"const picker = await slice.build('ColorPicker', {\n  label: 'Danger',\n  value: '#dc2626',\n  hint: '--danger-color'\n});\n\nconst host = document.createElement('div');\nhost.style.maxWidth = '280px';\nhost.appendChild(picker);\nreturn host;"},{"label":"colour table","expected":"a row of independent swatches, each with its own value","kind":"script","content":"const tokens = [\n  { label: 'Primary', value: '#9333ea' },\n  { label: 'Secondary', value: '#0891b2' },\n  { label: 'Success', value: '#059669' },\n  { label: 'Warning', value: '#d97706' },\n  { label: 'Danger', value: '#dc2626' }\n];\n\nconst host = document.createElement('div');\nhost.style.display = 'grid';\nhost.style.gridTemplateColumns = 'repeat(auto-fit, minmax(200px, 1fr))';\nhost.style.gap = '0.75rem';\n\nfor (const token of tokens) {\n  host.appendChild(await slice.build('ColorPicker', {\n    label: token.label,\n    value: token.value,\n    hint: '--' + token.label.toLowerCase() + '-color'\n  }));\n}\nreturn host;"},{"label":"onChange on every edit","expected":"the swatch updates as the value is dragged","kind":"script","content":"const readout = document.createElement('p');\nreadout.style.fontFamily = 'var(--font-family-code, monospace)';\nreadout.style.marginTop = '0.5rem';\n\nconst picker = await slice.build('ColorPicker', {\n  label: 'Pick a colour',\n  value: '#059669',\n  onChange: (hex) => {\n    readout.textContent = 'onChange -> ' + hex;\n  }\n});\n\nconst host = document.createElement('div');\nhost.style.maxWidth = '280px';\nhost.appendChild(picker);\nhost.appendChild(readout);\nreturn host;"}];
+     this.scriptScenarios = [
+    {
+      label: "plain picker",
+      expected: "a labelled swatch showing its hex value",
+      kind: "script",
+      content: "const picker = await slice.build('ColorPicker', {\n  label: 'Primary color',\n  value: '#9333ea'\n});\nreturn picker;",
+      run: async function (component, slice, document, mount) {
+const picker = await slice.build('ColorPicker', {
+  label: 'Primary color',
+  value: '#9333ea'
+});
+return picker;
+}
+    },
+    {
+      label: "with a CSS variable hint",
+      expected: "the variable name under the control",
+      kind: "script",
+      content: "const picker = await slice.build('ColorPicker', {\n  label: 'Danger',\n  value: '#dc2626',\n  hint: '--danger-color'\n});\n\nconst host = document.createElement('div');\nhost.style.maxWidth = '280px';\nhost.appendChild(picker);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const picker = await slice.build('ColorPicker', {
+  label: 'Danger',
+  value: '#dc2626',
+  hint: '--danger-color'
+});
+
+const host = document.createElement('div');
+host.style.maxWidth = '280px';
+host.appendChild(picker);
+return host;
+}
+    },
+    {
+      label: "colour table",
+      expected: "a row of independent swatches, each with its own value",
+      kind: "script",
+      content: "const tokens = [\n  { label: 'Primary', value: '#9333ea' },\n  { label: 'Secondary', value: '#0891b2' },\n  { label: 'Success', value: '#059669' },\n  { label: 'Warning', value: '#d97706' },\n  { label: 'Danger', value: '#dc2626' }\n];\n\nconst host = document.createElement('div');\nhost.style.display = 'grid';\nhost.style.gridTemplateColumns = 'repeat(auto-fit, minmax(200px, 1fr))';\nhost.style.gap = '0.75rem';\n\nfor (const token of tokens) {\n  host.appendChild(await slice.build('ColorPicker', {\n    label: token.label,\n    value: token.value,\n    hint: '--' + token.label.toLowerCase() + '-color'\n  }));\n}\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const tokens = [
+  { label: 'Primary', value: '#9333ea' },
+  { label: 'Secondary', value: '#0891b2' },
+  { label: 'Success', value: '#059669' },
+  { label: 'Warning', value: '#d97706' },
+  { label: 'Danger', value: '#dc2626' }
+];
+
+const host = document.createElement('div');
+host.style.display = 'grid';
+host.style.gridTemplateColumns = 'repeat(auto-fit, minmax(200px, 1fr))';
+host.style.gap = '0.75rem';
+
+for (const token of tokens) {
+  host.appendChild(await slice.build('ColorPicker', {
+    label: token.label,
+    value: token.value,
+    hint: '--' + token.label.toLowerCase() + '-color'
+  }));
+}
+return host;
+}
+    },
+    {
+      label: "onChange on every edit",
+      expected: "the swatch updates as the value is dragged",
+      kind: "script",
+      content: "const readout = document.createElement('p');\nreadout.style.fontFamily = 'var(--font-family-code, monospace)';\nreadout.style.marginTop = '0.5rem';\n\nconst picker = await slice.build('ColorPicker', {\n  label: 'Pick a colour',\n  value: '#059669',\n  onChange: (hex) => {\n    readout.textContent = 'onChange -> ' + hex;\n  }\n});\n\nconst host = document.createElement('div');\nhost.style.maxWidth = '280px';\nhost.appendChild(picker);\nhost.appendChild(readout);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const readout = document.createElement('p');
+readout.style.fontFamily = 'var(--font-family-code, monospace)';
+readout.style.marginTop = '0.5rem';
+
+const picker = await slice.build('ColorPicker', {
+  label: 'Pick a colour',
+  value: '#059669',
+  onChange: (hex) => {
+    readout.textContent = 'onChange -> ' + hex;
+  }
+});
+
+const host = document.createElement('div');
+host.style.maxWidth = '280px';
+host.appendChild(picker);
+host.appendChild(readout);
+return host;
+}
+    }
+  ];
   }
 
   async init() {
@@ -223,8 +309,6 @@ export default class ColorPickerDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -316,7 +400,10 @@ export default class ColorPickerDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -342,8 +429,8 @@ export default class ColorPickerDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("ColorPicker", props)

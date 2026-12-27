@@ -5,7 +5,140 @@ export default class LayoutDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"An admin panel that becomes a drawer","expected":"a framed app 'Acme Admin' with a sticky header, a sidebar of four links and a dashboard in main; the 'Phone width' button narrows the frame so the sidebar hides behind a menu button that opens it as a drawer","kind":"script","content":"const link = (text, current) => {\n  const a = document.createElement('a');\n  a.href = '#';\n  a.textContent = text;\n  a.style.cssText = `display:block;padding:9px 12px;border-radius:8px;text-decoration:none;color:inherit;${current ? 'background:color-mix(in srgb, var(--primary-color) 14%, transparent);font-weight:600' : ''}`;\n  if (current) a.setAttribute('aria-current', 'page');\n  a.addEventListener('click', (e) => e.preventDefault());\n  return a;\n};\nconst nav = document.createElement('div');\nnav.style.cssText = 'display:grid;gap:2px;padding:12px';\nnav.append(link('Dashboard', true), link('Orders'), link('Customers'), link('Settings'));\n\nconst top = document.createElement('div');\ntop.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px';\nconst brand = document.createElement('strong');\nbrand.textContent = 'Acme Admin';\ntop.append(brand, await slice.build('Avatar', { name: 'Ana López', size: 'sm' }));\n\nconst dashboard = await slice.build('Grid', {\n  columns: { 0: 1, 520: 2 }, gap: 12,\n  items: [\n    await slice.build('Card', { title: '$48,210', subtitle: 'Revenue', variant: 'outlined' }),\n    await slice.build('Card', { title: '1,284', subtitle: 'Orders', variant: 'outlined' })\n  ]\n});\n\nconst app = await slice.build('Layout', {\n  landmarks: false,\n  stickyHeader: true,\n  sidebarWidth: 210,\n  collapseBelow: 640,\n  header: top,\n  sidebar: nav,\n  main: dashboard\n});\n// Assign style properties one by one: cssText would erase the width variables Layout sets on itself.\nObject.assign(app.style, { height: '380px', overflow: 'auto', border: '1px solid var(--slice-border-raised, #ddd)', borderRadius: '12px', transition: 'width .2s', width: '100%' });\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:8px;margin-bottom:12px';\nbar.append(\n  await slice.build('Button', { value: 'Desktop width', variant: 'outlined', size: 'sm', onClick: () => { app.style.width = '100%'; } }),\n  await slice.build('Button', { value: 'Phone width', variant: 'outlined', size: 'sm', onClick: () => { app.style.width = '380px'; } })\n);\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%';\nbox.append(bar, app);\nreturn box;"},{"label":"A docs page with a table of contents","expected":"a three-column frame: a menu on the left, an article limited to a readable width in the middle, and an 'On this page' list in the aside on the right; a footer at the bottom","kind":"script","content":"const list = (title, items) => {\n  const box = document.createElement('div');\n  box.style.cssText = 'padding:14px;font-size:.88rem';\n  const h = document.createElement('p');\n  h.style.cssText = 'margin:0 0 8px;font-weight:700';\n  h.textContent = title;\n  const ul = document.createElement('ul');\n  ul.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;gap:6px';\n  for (const item of items) {\n    const li = document.createElement('li');\n    li.textContent = item;\n    ul.append(li);\n  }\n  box.append(h, ul);\n  return box;\n};\nconst article = document.createElement('article');\narticle.style.lineHeight = '1.65';\nconst h1 = document.createElement('h2');\nh1.style.marginTop = '0';\nh1.textContent = 'Routing';\nconst p = document.createElement('p');\np.textContent = 'Routes map a path to a component. The router builds the component the first time the path is visited and keeps it, so going back is instant and the view keeps its state.';\narticle.append(h1, p, p.cloneNode(true));\nconst footer = document.createElement('div');\nfooter.style.cssText = 'padding:12px 16px;font-size:.8rem;opacity:.75';\nfooter.textContent = 'Edit this page on GitHub';\n\nconst docs = await slice.build('Layout', {\n  landmarks: false,\n  sidebarWidth: 180,\n  asideWidth: 180,\n  contentWidth: '60ch',\n  collapseBelow: 720,\n  sidebar: list('Guide', ['Install', 'Components', 'Routing', 'Themes']),\n  main: article,\n  aside: list('On this page', ['Defining routes', 'Parameters', 'Guards']),\n  footer\n});\nObject.assign(docs.style, { border: '1px solid var(--slice-border-raised, #ddd)', borderRadius: '12px', overflow: 'hidden' });\nreturn docs;"},{"label":"Swapping views with showing()","expected":"a frame with a sidebar of three buttons; each one shows its view in main, and coming back to a view keeps what was typed in it","kind":"script","content":"const views = {};\nfor (const name of ['Profile', 'Billing', 'Security']) {\n  const view = document.createElement('section');\n  const h = document.createElement('h3');\n  h.style.marginTop = '0';\n  h.textContent = name;\n  view.append(h, await slice.build('Input', { label: `${name} notes` }));\n  views[name] = view;\n}\nconst nav = document.createElement('div');\nnav.style.cssText = 'display:grid;gap:6px;padding:12px';\nconst settings = await slice.build('Layout', { landmarks: false, skipLink: false, sidebarWidth: 160, collapseBelow: 0, sidebar: nav });\nfor (const name of Object.keys(views)) {\n  nav.append(await slice.build('Button', { value: name, variant: 'ghost', onClick: () => settings.showing(views[name]) }));\n}\nawait settings.showing(views.Profile);\nObject.assign(settings.style, { border: '1px solid var(--slice-border-raised, #ddd)', borderRadius: '12px', overflow: 'hidden' });\nreturn settings;"}];
+     this.scriptScenarios = [
+    {
+      label: "An admin panel that becomes a drawer",
+      expected: "a framed app 'Acme Admin' with a sticky header, a sidebar of four links and a dashboard in main; the 'Phone width' button narrows the frame so the sidebar hides behind a menu button that opens it as a drawer",
+      kind: "script",
+      content: "const link = (text, current) => {\n  const a = document.createElement('a');\n  a.href = '#';\n  a.textContent = text;\n  a.style.cssText = `display:block;padding:9px 12px;border-radius:8px;text-decoration:none;color:inherit;${current ? 'background:color-mix(in srgb, var(--primary-color) 14%, transparent);font-weight:600' : ''}`;\n  if (current) a.setAttribute('aria-current', 'page');\n  a.addEventListener('click', (e) => e.preventDefault());\n  return a;\n};\nconst nav = document.createElement('div');\nnav.style.cssText = 'display:grid;gap:2px;padding:12px';\nnav.append(link('Dashboard', true), link('Orders'), link('Customers'), link('Settings'));\n\nconst top = document.createElement('div');\ntop.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px';\nconst brand = document.createElement('strong');\nbrand.textContent = 'Acme Admin';\ntop.append(brand, await slice.build('Avatar', { name: 'Ana López', size: 'sm' }));\n\nconst dashboard = await slice.build('Grid', {\n  columns: { 0: 1, 520: 2 }, gap: 12,\n  items: [\n    await slice.build('Card', { title: '$48,210', subtitle: 'Revenue', variant: 'outlined' }),\n    await slice.build('Card', { title: '1,284', subtitle: 'Orders', variant: 'outlined' })\n  ]\n});\n\nconst app = await slice.build('Layout', {\n  landmarks: false,\n  stickyHeader: true,\n  sidebarWidth: 210,\n  collapseBelow: 640,\n  header: top,\n  sidebar: nav,\n  main: dashboard\n});\n// Assign style properties one by one: cssText would erase the width variables Layout sets on itself.\nObject.assign(app.style, { height: '380px', overflow: 'auto', border: '1px solid var(--slice-border-raised, #ddd)', borderRadius: '12px', transition: 'width .2s', width: '100%' });\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:8px;margin-bottom:12px';\nbar.append(\n  await slice.build('Button', { value: 'Desktop width', variant: 'outlined', size: 'sm', onClick: () => { app.style.width = '100%'; } }),\n  await slice.build('Button', { value: 'Phone width', variant: 'outlined', size: 'sm', onClick: () => { app.style.width = '380px'; } })\n);\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%';\nbox.append(bar, app);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const link = (text, current) => {
+  const a = document.createElement('a');
+  a.href = '#';
+  a.textContent = text;
+  a.style.cssText = `display:block;padding:9px 12px;border-radius:8px;text-decoration:none;color:inherit;${current ? 'background:color-mix(in srgb, var(--primary-color) 14%, transparent);font-weight:600' : ''}`;
+  if (current) a.setAttribute('aria-current', 'page');
+  a.addEventListener('click', (e) => e.preventDefault());
+  return a;
+};
+const nav = document.createElement('div');
+nav.style.cssText = 'display:grid;gap:2px;padding:12px';
+nav.append(link('Dashboard', true), link('Orders'), link('Customers'), link('Settings'));
+
+const top = document.createElement('div');
+top.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px';
+const brand = document.createElement('strong');
+brand.textContent = 'Acme Admin';
+top.append(brand, await slice.build('Avatar', { name: 'Ana López', size: 'sm' }));
+
+const dashboard = await slice.build('Grid', {
+  columns: { 0: 1, 520: 2 }, gap: 12,
+  items: [
+    await slice.build('Card', { title: '$48,210', subtitle: 'Revenue', variant: 'outlined' }),
+    await slice.build('Card', { title: '1,284', subtitle: 'Orders', variant: 'outlined' })
+  ]
+});
+
+const app = await slice.build('Layout', {
+  landmarks: false,
+  stickyHeader: true,
+  sidebarWidth: 210,
+  collapseBelow: 640,
+  header: top,
+  sidebar: nav,
+  main: dashboard
+});
+// Assign style properties one by one: cssText would erase the width variables Layout sets on itself.
+Object.assign(app.style, { height: '380px', overflow: 'auto', border: '1px solid var(--slice-border-raised, #ddd)', borderRadius: '12px', transition: 'width .2s', width: '100%' });
+
+const bar = document.createElement('div');
+bar.style.cssText = 'display:flex;gap:8px;margin-bottom:12px';
+bar.append(
+  await slice.build('Button', { value: 'Desktop width', variant: 'outlined', size: 'sm', onClick: () => { app.style.width = '100%'; } }),
+  await slice.build('Button', { value: 'Phone width', variant: 'outlined', size: 'sm', onClick: () => { app.style.width = '380px'; } })
+);
+const box = document.createElement('div');
+box.style.cssText = 'width:100%';
+box.append(bar, app);
+return box;
+}
+    },
+    {
+      label: "A docs page with a table of contents",
+      expected: "a three-column frame: a menu on the left, an article limited to a readable width in the middle, and an 'On this page' list in the aside on the right; a footer at the bottom",
+      kind: "script",
+      content: "const list = (title, items) => {\n  const box = document.createElement('div');\n  box.style.cssText = 'padding:14px;font-size:.88rem';\n  const h = document.createElement('p');\n  h.style.cssText = 'margin:0 0 8px;font-weight:700';\n  h.textContent = title;\n  const ul = document.createElement('ul');\n  ul.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;gap:6px';\n  for (const item of items) {\n    const li = document.createElement('li');\n    li.textContent = item;\n    ul.append(li);\n  }\n  box.append(h, ul);\n  return box;\n};\nconst article = document.createElement('article');\narticle.style.lineHeight = '1.65';\nconst h1 = document.createElement('h2');\nh1.style.marginTop = '0';\nh1.textContent = 'Routing';\nconst p = document.createElement('p');\np.textContent = 'Routes map a path to a component. The router builds the component the first time the path is visited and keeps it, so going back is instant and the view keeps its state.';\narticle.append(h1, p, p.cloneNode(true));\nconst footer = document.createElement('div');\nfooter.style.cssText = 'padding:12px 16px;font-size:.8rem;opacity:.75';\nfooter.textContent = 'Edit this page on GitHub';\n\nconst docs = await slice.build('Layout', {\n  landmarks: false,\n  sidebarWidth: 180,\n  asideWidth: 180,\n  contentWidth: '60ch',\n  collapseBelow: 720,\n  sidebar: list('Guide', ['Install', 'Components', 'Routing', 'Themes']),\n  main: article,\n  aside: list('On this page', ['Defining routes', 'Parameters', 'Guards']),\n  footer\n});\nObject.assign(docs.style, { border: '1px solid var(--slice-border-raised, #ddd)', borderRadius: '12px', overflow: 'hidden' });\nreturn docs;",
+      run: async function (component, slice, document, mount) {
+const list = (title, items) => {
+  const box = document.createElement('div');
+  box.style.cssText = 'padding:14px;font-size:.88rem';
+  const h = document.createElement('p');
+  h.style.cssText = 'margin:0 0 8px;font-weight:700';
+  h.textContent = title;
+  const ul = document.createElement('ul');
+  ul.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;gap:6px';
+  for (const item of items) {
+    const li = document.createElement('li');
+    li.textContent = item;
+    ul.append(li);
+  }
+  box.append(h, ul);
+  return box;
+};
+const article = document.createElement('article');
+article.style.lineHeight = '1.65';
+const h1 = document.createElement('h2');
+h1.style.marginTop = '0';
+h1.textContent = 'Routing';
+const p = document.createElement('p');
+p.textContent = 'Routes map a path to a component. The router builds the component the first time the path is visited and keeps it, so going back is instant and the view keeps its state.';
+article.append(h1, p, p.cloneNode(true));
+const footer = document.createElement('div');
+footer.style.cssText = 'padding:12px 16px;font-size:.8rem;opacity:.75';
+footer.textContent = 'Edit this page on GitHub';
+
+const docs = await slice.build('Layout', {
+  landmarks: false,
+  sidebarWidth: 180,
+  asideWidth: 180,
+  contentWidth: '60ch',
+  collapseBelow: 720,
+  sidebar: list('Guide', ['Install', 'Components', 'Routing', 'Themes']),
+  main: article,
+  aside: list('On this page', ['Defining routes', 'Parameters', 'Guards']),
+  footer
+});
+Object.assign(docs.style, { border: '1px solid var(--slice-border-raised, #ddd)', borderRadius: '12px', overflow: 'hidden' });
+return docs;
+}
+    },
+    {
+      label: "Swapping views with showing()",
+      expected: "a frame with a sidebar of three buttons; each one shows its view in main, and coming back to a view keeps what was typed in it",
+      kind: "script",
+      content: "const views = {};\nfor (const name of ['Profile', 'Billing', 'Security']) {\n  const view = document.createElement('section');\n  const h = document.createElement('h3');\n  h.style.marginTop = '0';\n  h.textContent = name;\n  view.append(h, await slice.build('Input', { label: `${name} notes` }));\n  views[name] = view;\n}\nconst nav = document.createElement('div');\nnav.style.cssText = 'display:grid;gap:6px;padding:12px';\nconst settings = await slice.build('Layout', { landmarks: false, skipLink: false, sidebarWidth: 160, collapseBelow: 0, sidebar: nav });\nfor (const name of Object.keys(views)) {\n  nav.append(await slice.build('Button', { value: name, variant: 'ghost', onClick: () => settings.showing(views[name]) }));\n}\nawait settings.showing(views.Profile);\nObject.assign(settings.style, { border: '1px solid var(--slice-border-raised, #ddd)', borderRadius: '12px', overflow: 'hidden' });\nreturn settings;",
+      run: async function (component, slice, document, mount) {
+const views = {};
+for (const name of ['Profile', 'Billing', 'Security']) {
+  const view = document.createElement('section');
+  const h = document.createElement('h3');
+  h.style.marginTop = '0';
+  h.textContent = name;
+  view.append(h, await slice.build('Input', { label: `${name} notes` }));
+  views[name] = view;
+}
+const nav = document.createElement('div');
+nav.style.cssText = 'display:grid;gap:6px;padding:12px';
+const settings = await slice.build('Layout', { landmarks: false, skipLink: false, sidebarWidth: 160, collapseBelow: 0, sidebar: nav });
+for (const name of Object.keys(views)) {
+  nav.append(await slice.build('Button', { value: name, variant: 'ghost', onClick: () => settings.showing(views[name]) }));
+}
+await settings.showing(views.Profile);
+Object.assign(settings.style, { border: '1px solid var(--slice-border-raised, #ddd)', borderRadius: '12px', overflow: 'hidden' });
+return settings;
+}
+    }
+  ];
   }
 
   async init() {
@@ -165,8 +298,6 @@ export default class LayoutDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -258,7 +389,10 @@ export default class LayoutDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -284,8 +418,8 @@ export default class LayoutDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Avatar", props),

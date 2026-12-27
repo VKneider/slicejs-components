@@ -5,7 +5,46 @@ export default class AvatarGroupDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Project cards with members","expected":"three project Cards, each with a group of member avatars in its footer; +N opens a Modal with everyone on that project","kind":"script","content":"const people = ['Ana López', 'Lucas Molina', 'María Ruiz', 'José Pérez', 'Sofía Rey', 'Diego Fuentes', 'Carla Soto'].map((name, i) => ({ name, status: i % 3 === 0 ? 'online' : '' }));\nconst projects = [\n  { name: 'Website redesign', team: people.slice(0, 6) },\n  { name: 'Mobile app', team: people.slice(2, 5) },\n  { name: 'Public API', team: people.slice(1, 3) }\n];\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;width:100%';\nfor (const project of projects) {\n  const group = await slice.build('AvatarGroup', {\n    items: project.team,\n    max: 4,\n    onMoreClick: async () => {\n      const list = document.createElement('div');\n      list.style.cssText = 'display:grid;gap:10px';\n      for (const person of project.team) {\n        const row = document.createElement('div');\n        row.style.cssText = 'display:flex;gap:10px;align-items:center';\n        row.append(await slice.build('Avatar', { ...person, size: 'sm' }), person.name);\n        list.append(row);\n      }\n      const modal = await slice.build('Modal', { title: `${project.name} team`, size: 'sm', destroyOnClose: true, content: list, actions: [{ value: 'Close', variant: 'ghost' }] });\n      document.body.append(modal);\n      await modal.show();\n    }\n  });\n  grid.append(await slice.build('Card', { title: project.name, subtitle: `${project.team.length} members`, content: group }));\n}\nreturn grid;"}];
+     this.scriptScenarios = [
+    {
+      label: "Project cards with members",
+      expected: "three project Cards, each with a group of member avatars in its footer; +N opens a Modal with everyone on that project",
+      kind: "script",
+      content: "const people = ['Ana López', 'Lucas Molina', 'María Ruiz', 'José Pérez', 'Sofía Rey', 'Diego Fuentes', 'Carla Soto'].map((name, i) => ({ name, status: i % 3 === 0 ? 'online' : '' }));\nconst projects = [\n  { name: 'Website redesign', team: people.slice(0, 6) },\n  { name: 'Mobile app', team: people.slice(2, 5) },\n  { name: 'Public API', team: people.slice(1, 3) }\n];\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;width:100%';\nfor (const project of projects) {\n  const group = await slice.build('AvatarGroup', {\n    items: project.team,\n    max: 4,\n    onMoreClick: async () => {\n      const list = document.createElement('div');\n      list.style.cssText = 'display:grid;gap:10px';\n      for (const person of project.team) {\n        const row = document.createElement('div');\n        row.style.cssText = 'display:flex;gap:10px;align-items:center';\n        row.append(await slice.build('Avatar', { ...person, size: 'sm' }), person.name);\n        list.append(row);\n      }\n      const modal = await slice.build('Modal', { title: `${project.name} team`, size: 'sm', destroyOnClose: true, content: list, actions: [{ value: 'Close', variant: 'ghost' }] });\n      document.body.append(modal);\n      await modal.show();\n    }\n  });\n  grid.append(await slice.build('Card', { title: project.name, subtitle: `${project.team.length} members`, content: group }));\n}\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const people = ['Ana López', 'Lucas Molina', 'María Ruiz', 'José Pérez', 'Sofía Rey', 'Diego Fuentes', 'Carla Soto'].map((name, i) => ({ name, status: i % 3 === 0 ? 'online' : '' }));
+const projects = [
+  { name: 'Website redesign', team: people.slice(0, 6) },
+  { name: 'Mobile app', team: people.slice(2, 5) },
+  { name: 'Public API', team: people.slice(1, 3) }
+];
+
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;width:100%';
+for (const project of projects) {
+  const group = await slice.build('AvatarGroup', {
+    items: project.team,
+    max: 4,
+    onMoreClick: async () => {
+      const list = document.createElement('div');
+      list.style.cssText = 'display:grid;gap:10px';
+      for (const person of project.team) {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;gap:10px;align-items:center';
+        row.append(await slice.build('Avatar', { ...person, size: 'sm' }), person.name);
+        list.append(row);
+      }
+      const modal = await slice.build('Modal', { title: `${project.name} team`, size: 'sm', destroyOnClose: true, content: list, actions: [{ value: 'Close', variant: 'ghost' }] });
+      document.body.append(modal);
+      await modal.show();
+    }
+  });
+  grid.append(await slice.build('Card', { title: project.name, subtitle: `${project.team.length} members`, content: group }));
+}
+return grid;
+}
+    }
+  ];
   }
 
   async init() {
@@ -149,8 +188,6 @@ export default class AvatarGroupDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -242,7 +279,10 @@ export default class AvatarGroupDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -268,8 +308,8 @@ export default class AvatarGroupDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Avatar", props),

@@ -5,7 +5,112 @@ export default class TimelineDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A history in a split layout (with date ranges)","expected":"a section header 'Section' and a timeline with a column of date ranges on the left ('Year 1 — now', 'Year 1 — Year 2', 'Year 0 — Year 1'); each item has a title, a subtitle and a short description; the current one has an accent badge 'Now'","kind":"script","content":"const section = document.createElement('section');\nsection.style.cssText = 'display:grid;gap:22px;width:100%';\nsection.append(\n  await slice.build('SectionHeader', { eyebrow: 'Section', title: 'Section title', size: 'sm' }),\n  await slice.build('Timeline', {\n    layout: 'split',\n    items: [\n      { dateLabel: 'Year 1 — now', title: 'Item 1', badge: 'Now', text: 'Subtitle 1', content: 'A short description of the current item.' },\n      { dateLabel: 'Year 1 — Year 2', title: 'Item 2', text: 'Subtitle 2', content: 'A short description of the second item.' },\n      { dateLabel: 'Year 0 — Year 1', title: 'Item 3', text: 'Subtitle 3', content: 'A short description of the third item.' }\n    ]\n  })\n);\nreturn section;"},{"label":"Done, current and upcoming","expected":"a compact timeline with icon markers: 'Step 1' and 'Step 2' done, 'Step 3' current with a ring and an action button, 'Step 4' upcoming, hollow and grey with a dashed line before it; dates show with time","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst day = (d, h) => new Date(2026, 10, d, h, 15);\nreturn await slice.build('Timeline', {\n  marker: 'icon',\n  size: 'sm',\n  dateFormat: 'datetime',\n  items: [\n    { date: day(6, 9), title: 'Step 1', icon: 'cart', text: 'A short description.' },\n    { date: day(6, 16), title: 'Step 2', icon: 'archive', text: 'A short description.' },\n    {\n      date: day(7, 8), title: 'Step 3', icon: 'truck', state: 'current', tone: 'info', text: 'A short description of the current step.',\n      content: await slice.build('Button', { value: 'Action', size: 'sm', variant: 'outlined', onClick: () => toasts.show('Action selected.') })\n    },\n    { dateLabel: 'Expected date', title: 'Step 4', icon: 'home', state: 'upcoming' }\n  ]\n});"},{"label":"Changelog grouped by month","expected":"a changelog with month headings ('Month 2', 'Month 1'); each entry has a version title with a badge (Feature, Fix), a date, a short text and the title links to the docs","kind":"script","content":"return await slice.build('Timeline', {\n  groupBy: 'month',\n  sort: 'newest',\n  tone: 'accent',\n  items: [\n    { date: '2026-10-12', title: 'v1.0.0', badge: 'Feature', text: 'A short description of this release.', href: '/docs' },\n    { date: '2026-11-08', title: 'v1.2.0', badge: 'Feature', text: 'A short description of this release.', href: '/docs' },\n    { date: '2026-10-28', title: 'v1.1.1', badge: 'Fix', tone: 'warning', text: 'A short description of this fix.' },\n    { date: '2026-11-02', title: 'v1.1.0', badge: 'Feature', text: 'A short description of this release.', href: '/docs' }\n  ]\n});"},{"label":"Activity on a record (relative dates, grouped by day)","expected":"activity grouped under 'Today' and 'Yesterday' with relative times such as '20 minutes ago' and '3 hours ago'; only coloured dots per kind of change are used","kind":"script","content":"const ago = (minutes) => new Date(Date.now() - minutes * 60000);\nreturn await slice.build('Timeline', {\n  groupBy: 'day',\n  dateFormat: 'relative',\n  size: 'sm',\n  items: [\n    { date: ago(20), title: 'User 1 changed the status to Status 1', tone: 'success' },\n    { date: ago(180), title: 'User 2 added a comment', text: '“A short example comment.”', tone: 'info' },\n    { date: ago(60 * 26), title: 'User 1 created the record', tone: 'neutral' }\n  ]\n});"},{"label":"Alternate layout","expected":"a centred line with milestones on both sides, the date across from each one; on a narrow screen it becomes one column","kind":"script","content":"return await slice.build('Timeline', {\n  layout: 'alternate',\n  dateFormat: 'year',\n  marker: 'icon',\n  variant: 'filled',\n  items: [\n    { date: '2018-05-01', title: 'Milestone 1', icon: 'code', text: 'A short description of the first milestone.' },\n    { date: '2021-02-01', title: 'Milestone 2', icon: 'map-pin', text: 'A short description of the second milestone.' },\n    { date: '2024-09-01', title: 'Milestone 3', icon: 'terminal', text: 'A short description of the third milestone.' },\n    { date: '2026-03-01', title: 'Milestone 4', icon: 'globe', text: 'A short description of the fourth milestone.' }\n  ]\n});"}];
+     this.scriptScenarios = [
+    {
+      label: "A history in a split layout (with date ranges)",
+      expected: "a section header 'Section' and a timeline with a column of date ranges on the left ('Year 1 — now', 'Year 1 — Year 2', 'Year 0 — Year 1'); each item has a title, a subtitle and a short description; the current one has an accent badge 'Now'",
+      kind: "script",
+      content: "const section = document.createElement('section');\nsection.style.cssText = 'display:grid;gap:22px;width:100%';\nsection.append(\n  await slice.build('SectionHeader', { eyebrow: 'Section', title: 'Section title', size: 'sm' }),\n  await slice.build('Timeline', {\n    layout: 'split',\n    items: [\n      { dateLabel: 'Year 1 — now', title: 'Item 1', badge: 'Now', text: 'Subtitle 1', content: 'A short description of the current item.' },\n      { dateLabel: 'Year 1 — Year 2', title: 'Item 2', text: 'Subtitle 2', content: 'A short description of the second item.' },\n      { dateLabel: 'Year 0 — Year 1', title: 'Item 3', text: 'Subtitle 3', content: 'A short description of the third item.' }\n    ]\n  })\n);\nreturn section;",
+      run: async function (component, slice, document, mount) {
+const section = document.createElement('section');
+section.style.cssText = 'display:grid;gap:22px;width:100%';
+section.append(
+  await slice.build('SectionHeader', { eyebrow: 'Section', title: 'Section title', size: 'sm' }),
+  await slice.build('Timeline', {
+    layout: 'split',
+    items: [
+      { dateLabel: 'Year 1 — now', title: 'Item 1', badge: 'Now', text: 'Subtitle 1', content: 'A short description of the current item.' },
+      { dateLabel: 'Year 1 — Year 2', title: 'Item 2', text: 'Subtitle 2', content: 'A short description of the second item.' },
+      { dateLabel: 'Year 0 — Year 1', title: 'Item 3', text: 'Subtitle 3', content: 'A short description of the third item.' }
+    ]
+  })
+);
+return section;
+}
+    },
+    {
+      label: "Done, current and upcoming",
+      expected: "a compact timeline with icon markers: 'Step 1' and 'Step 2' done, 'Step 3' current with a ring and an action button, 'Step 4' upcoming, hollow and grey with a dashed line before it; dates show with time",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst day = (d, h) => new Date(2026, 10, d, h, 15);\nreturn await slice.build('Timeline', {\n  marker: 'icon',\n  size: 'sm',\n  dateFormat: 'datetime',\n  items: [\n    { date: day(6, 9), title: 'Step 1', icon: 'cart', text: 'A short description.' },\n    { date: day(6, 16), title: 'Step 2', icon: 'archive', text: 'A short description.' },\n    {\n      date: day(7, 8), title: 'Step 3', icon: 'truck', state: 'current', tone: 'info', text: 'A short description of the current step.',\n      content: await slice.build('Button', { value: 'Action', size: 'sm', variant: 'outlined', onClick: () => toasts.show('Action selected.') })\n    },\n    { dateLabel: 'Expected date', title: 'Step 4', icon: 'home', state: 'upcoming' }\n  ]\n});",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const day = (d, h) => new Date(2026, 10, d, h, 15);
+return await slice.build('Timeline', {
+  marker: 'icon',
+  size: 'sm',
+  dateFormat: 'datetime',
+  items: [
+    { date: day(6, 9), title: 'Step 1', icon: 'cart', text: 'A short description.' },
+    { date: day(6, 16), title: 'Step 2', icon: 'archive', text: 'A short description.' },
+    {
+      date: day(7, 8), title: 'Step 3', icon: 'truck', state: 'current', tone: 'info', text: 'A short description of the current step.',
+      content: await slice.build('Button', { value: 'Action', size: 'sm', variant: 'outlined', onClick: () => toasts.show('Action selected.') })
+    },
+    { dateLabel: 'Expected date', title: 'Step 4', icon: 'home', state: 'upcoming' }
+  ]
+});
+}
+    },
+    {
+      label: "Changelog grouped by month",
+      expected: "a changelog with month headings ('Month 2', 'Month 1'); each entry has a version title with a badge (Feature, Fix), a date, a short text and the title links to the docs",
+      kind: "script",
+      content: "return await slice.build('Timeline', {\n  groupBy: 'month',\n  sort: 'newest',\n  tone: 'accent',\n  items: [\n    { date: '2026-10-12', title: 'v1.0.0', badge: 'Feature', text: 'A short description of this release.', href: '/docs' },\n    { date: '2026-11-08', title: 'v1.2.0', badge: 'Feature', text: 'A short description of this release.', href: '/docs' },\n    { date: '2026-10-28', title: 'v1.1.1', badge: 'Fix', tone: 'warning', text: 'A short description of this fix.' },\n    { date: '2026-11-02', title: 'v1.1.0', badge: 'Feature', text: 'A short description of this release.', href: '/docs' }\n  ]\n});",
+      run: async function (component, slice, document, mount) {
+return await slice.build('Timeline', {
+  groupBy: 'month',
+  sort: 'newest',
+  tone: 'accent',
+  items: [
+    { date: '2026-10-12', title: 'v1.0.0', badge: 'Feature', text: 'A short description of this release.', href: '/docs' },
+    { date: '2026-11-08', title: 'v1.2.0', badge: 'Feature', text: 'A short description of this release.', href: '/docs' },
+    { date: '2026-10-28', title: 'v1.1.1', badge: 'Fix', tone: 'warning', text: 'A short description of this fix.' },
+    { date: '2026-11-02', title: 'v1.1.0', badge: 'Feature', text: 'A short description of this release.', href: '/docs' }
+  ]
+});
+}
+    },
+    {
+      label: "Activity on a record (relative dates, grouped by day)",
+      expected: "activity grouped under 'Today' and 'Yesterday' with relative times such as '20 minutes ago' and '3 hours ago'; only coloured dots per kind of change are used",
+      kind: "script",
+      content: "const ago = (minutes) => new Date(Date.now() - minutes * 60000);\nreturn await slice.build('Timeline', {\n  groupBy: 'day',\n  dateFormat: 'relative',\n  size: 'sm',\n  items: [\n    { date: ago(20), title: 'User 1 changed the status to Status 1', tone: 'success' },\n    { date: ago(180), title: 'User 2 added a comment', text: '“A short example comment.”', tone: 'info' },\n    { date: ago(60 * 26), title: 'User 1 created the record', tone: 'neutral' }\n  ]\n});",
+      run: async function (component, slice, document, mount) {
+const ago = (minutes) => new Date(Date.now() - minutes * 60000);
+return await slice.build('Timeline', {
+  groupBy: 'day',
+  dateFormat: 'relative',
+  size: 'sm',
+  items: [
+    { date: ago(20), title: 'User 1 changed the status to Status 1', tone: 'success' },
+    { date: ago(180), title: 'User 2 added a comment', text: '“A short example comment.”', tone: 'info' },
+    { date: ago(60 * 26), title: 'User 1 created the record', tone: 'neutral' }
+  ]
+});
+}
+    },
+    {
+      label: "Alternate layout",
+      expected: "a centred line with milestones on both sides, the date across from each one; on a narrow screen it becomes one column",
+      kind: "script",
+      content: "return await slice.build('Timeline', {\n  layout: 'alternate',\n  dateFormat: 'year',\n  marker: 'icon',\n  variant: 'filled',\n  items: [\n    { date: '2018-05-01', title: 'Milestone 1', icon: 'code', text: 'A short description of the first milestone.' },\n    { date: '2021-02-01', title: 'Milestone 2', icon: 'map-pin', text: 'A short description of the second milestone.' },\n    { date: '2024-09-01', title: 'Milestone 3', icon: 'terminal', text: 'A short description of the third milestone.' },\n    { date: '2026-03-01', title: 'Milestone 4', icon: 'globe', text: 'A short description of the fourth milestone.' }\n  ]\n});",
+      run: async function (component, slice, document, mount) {
+return await slice.build('Timeline', {
+  layout: 'alternate',
+  dateFormat: 'year',
+  marker: 'icon',
+  variant: 'filled',
+  items: [
+    { date: '2018-05-01', title: 'Milestone 1', icon: 'code', text: 'A short description of the first milestone.' },
+    { date: '2021-02-01', title: 'Milestone 2', icon: 'map-pin', text: 'A short description of the second milestone.' },
+    { date: '2024-09-01', title: 'Milestone 3', icon: 'terminal', text: 'A short description of the third milestone.' },
+    { date: '2026-03-01', title: 'Milestone 4', icon: 'globe', text: 'A short description of the fourth milestone.' }
+  ]
+});
+}
+    }
+  ];
   }
 
   async init() {
@@ -164,8 +269,6 @@ export default class TimelineDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -257,7 +360,10 @@ export default class TimelineDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -283,8 +389,8 @@ export default class TimelineDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

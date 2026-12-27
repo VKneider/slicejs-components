@@ -167,3 +167,69 @@ test('generated script scenarios emit static bundle dependency hints for slice.b
   const hintBlock = generatedJs.slice(generatedJs.indexOf('static _bundleScriptDependencies'));
   assert.equal((hintBlock.match(/slice\.build\("ErrorState"/g) || []).length, 1);
 });
+
+test('generated script scenarios precompile async runners without AsyncFunction or new Function (CSP-safe)', async () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'slice-docs-generator-csp-'));
+  const outputDir = path.join(tmpRoot, 'DocumentationPages');
+
+  writeComponentFiles({
+    frontMatter: {
+      title: 'Csp Safe',
+      route: '/docs/test/csp-safe',
+      section: 'Test',
+      group: 'Parser',
+      order: 5,
+      component: 'CspSafeDocumentation',
+      markdownSource: '# Csp Safe'
+    },
+    html: '<div class="script-block"></div><div class="script-block"></div>',
+    jsBlocks: [
+      {
+        id: 'scenario-1',
+        type: 'script',
+        attrs: { label: 'valid async scenario' },
+        content: "const v = await Promise.resolve('csp-ok');\nreturn v; // trailing comment without newline"
+      },
+      {
+        id: 'scenario-2',
+        type: 'script',
+        attrs: { label: 'syntax error scenario' },
+        content: 'const broken = ;'
+      }
+    ]
+  }, outputDir, 'csp-safe.md');
+
+  const generatedJsPath = path.join(outputDir, 'CspSafeDocumentation', 'CspSafeDocumentation.js');
+  const generatedJs = fs.readFileSync(generatedJsPath, 'utf8');
+
+  assert.doesNotMatch(generatedJs, /\bAsyncFunction\b/);
+  assert.doesNotMatch(generatedJs, /\bnew\s+Function\b/);
+  assert.match(generatedJs, /run:\s*async function \(component, slice, document, mount\)/);
+
+  // Import the generated module in Node with minimal browser globals to prove
+  // it is valid ESM and its precompiled runners execute cleanly.
+  const prevHTMLElement = globalThis.HTMLElement;
+  const prevCustomElements = globalThis.customElements;
+  const prevSlice = globalThis.slice;
+  try {
+    globalThis.HTMLElement = class {};
+    globalThis.customElements = { define() {} };
+    globalThis.slice = {
+      attachTemplate() {},
+      controller: { setComponentProps() {} }
+    };
+    const { pathToFileURL } = await import('node:url');
+    const mod = await import(pathToFileURL(generatedJsPath).href);
+    const instance = new mod.default({});
+    assert.equal(instance.scriptScenarios.length, 2);
+    assert.equal(await instance.scriptScenarios[0].run(instance, {}, {}, () => {}), 'csp-ok');
+    await assert.rejects(
+      () => instance.scriptScenarios[1].run(instance, {}, {}, () => {}),
+      SyntaxError
+    );
+  } finally {
+    globalThis.HTMLElement = prevHTMLElement;
+    globalThis.customElements = prevCustomElements;
+    globalThis.slice = prevSlice;
+  }
+});

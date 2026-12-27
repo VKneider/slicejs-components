@@ -5,7 +5,105 @@ export default class SectionHeaderDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A section with a 'View all' link","expected":"a section header with the eyebrow 'Section', a title, a description and a 'View all' link on the right; below it, three cards","kind":"script","content":"const section = document.createElement('section');\nsection.style.cssText = 'display:grid;gap:24px;width:100%';\nconst cards = document.createElement('div');\ncards.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px';\nfor (const [title, text] of [['Item 1', 'A short description of the first item.'], ['Item 2', 'A short description of the second item.'], ['Item 3', 'A short description of the third item.']]) {\n  cards.append(await slice.build('Card', { title, text, variant: 'outlined' }));\n}\nsection.append(\n  await slice.build('SectionHeader', {\n    eyebrow: 'Section',\n    title: 'Section title',\n    description: 'A short description for this section.',\n    anchor: 'section',\n    actions: [{ label: 'View all', href: '/docs' }]\n  }),\n  cards\n);\nreturn section;"},{"label":"Page opening, centred, with two actions","expected":"a large centred header: eyebrow 'Section', a big title, a description, and two buttons 'Action 1' (filled) and 'Action 2' (outlined)","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nreturn await slice.build('SectionHeader', {\n  size: 'lg',\n  align: 'center',\n  headingLevel: 1,\n  eyebrow: 'Section',\n  title: 'Page title',\n  description: 'A short description for this page.',\n  actions: [\n    { label: 'Action 1', onClick: () => toasts.show('Action 1 selected.') },\n    { label: 'Action 2', onClick: () => toasts.show('Action 2 selected.') }\n  ]\n});"},{"label":"Small headers with a divider","expected":"two small headers with a line under each: 'Section 1' with a 'View all' link, and 'Section 2' with an outlined 'Action' button with an icon","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:28px;width:100%;max-width:640px';\nbox.append(\n  await slice.build('SectionHeader', { size: 'sm', divider: true, title: 'Section 1', description: 'A short description.', actions: [{ label: 'View all', href: '/docs' }] }),\n  await slice.build('SectionHeader', { size: 'sm', divider: true, title: 'Section 2', actions: [{ label: 'Action', variant: 'outlined', icon: { name: 'user-add' }, onClick: () => toasts.show('Action selected.') }] })\n);\nreturn box;"},{"label":"Eyebrow tones","expected":"four small headers whose eyebrows are coloured accent, success, warning and neutral","kind":"script","content":"const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:20px;width:100%';\nfor (const [tone, eyebrow] of [['accent', 'Label 1'], ['success', 'Label 2'], ['warning', 'Label 3'], ['neutral', 'Label 4']]) {\n  box.append(await slice.build('SectionHeader', { size: 'sm', tone, eyebrow, title: `${eyebrow} title` }));\n}\nreturn box;"},{"label":"Title styles: plain, underline and rule","expected":"three headers: one with no line, one with a short accent bar under the title, and one with a full line under the title","kind":"script","content":"const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:28px;width:100%;max-width:640px';\nfor (const [titleStyle, title] of [['plain', 'Plain'], ['underline', 'Underline'], ['rule', 'Rule']]) {\n  box.append(await slice.build('SectionHeader', {\n    size: 'sm',\n    titleStyle,\n    eyebrow: 'Section',\n    title,\n    description: 'A short description for this section.'\n  }));\n}\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "A section with a 'View all' link",
+      expected: "a section header with the eyebrow 'Section', a title, a description and a 'View all' link on the right; below it, three cards",
+      kind: "script",
+      content: "const section = document.createElement('section');\nsection.style.cssText = 'display:grid;gap:24px;width:100%';\nconst cards = document.createElement('div');\ncards.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px';\nfor (const [title, text] of [['Item 1', 'A short description of the first item.'], ['Item 2', 'A short description of the second item.'], ['Item 3', 'A short description of the third item.']]) {\n  cards.append(await slice.build('Card', { title, text, variant: 'outlined' }));\n}\nsection.append(\n  await slice.build('SectionHeader', {\n    eyebrow: 'Section',\n    title: 'Section title',\n    description: 'A short description for this section.',\n    anchor: 'section',\n    actions: [{ label: 'View all', href: '/docs' }]\n  }),\n  cards\n);\nreturn section;",
+      run: async function (component, slice, document, mount) {
+const section = document.createElement('section');
+section.style.cssText = 'display:grid;gap:24px;width:100%';
+const cards = document.createElement('div');
+cards.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px';
+for (const [title, text] of [['Item 1', 'A short description of the first item.'], ['Item 2', 'A short description of the second item.'], ['Item 3', 'A short description of the third item.']]) {
+  cards.append(await slice.build('Card', { title, text, variant: 'outlined' }));
+}
+section.append(
+  await slice.build('SectionHeader', {
+    eyebrow: 'Section',
+    title: 'Section title',
+    description: 'A short description for this section.',
+    anchor: 'section',
+    actions: [{ label: 'View all', href: '/docs' }]
+  }),
+  cards
+);
+return section;
+}
+    },
+    {
+      label: "Page opening, centred, with two actions",
+      expected: "a large centred header: eyebrow 'Section', a big title, a description, and two buttons 'Action 1' (filled) and 'Action 2' (outlined)",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nreturn await slice.build('SectionHeader', {\n  size: 'lg',\n  align: 'center',\n  headingLevel: 1,\n  eyebrow: 'Section',\n  title: 'Page title',\n  description: 'A short description for this page.',\n  actions: [\n    { label: 'Action 1', onClick: () => toasts.show('Action 1 selected.') },\n    { label: 'Action 2', onClick: () => toasts.show('Action 2 selected.') }\n  ]\n});",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+return await slice.build('SectionHeader', {
+  size: 'lg',
+  align: 'center',
+  headingLevel: 1,
+  eyebrow: 'Section',
+  title: 'Page title',
+  description: 'A short description for this page.',
+  actions: [
+    { label: 'Action 1', onClick: () => toasts.show('Action 1 selected.') },
+    { label: 'Action 2', onClick: () => toasts.show('Action 2 selected.') }
+  ]
+});
+}
+    },
+    {
+      label: "Small headers with a divider",
+      expected: "two small headers with a line under each: 'Section 1' with a 'View all' link, and 'Section 2' with an outlined 'Action' button with an icon",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:28px;width:100%;max-width:640px';\nbox.append(\n  await slice.build('SectionHeader', { size: 'sm', divider: true, title: 'Section 1', description: 'A short description.', actions: [{ label: 'View all', href: '/docs' }] }),\n  await slice.build('SectionHeader', { size: 'sm', divider: true, title: 'Section 2', actions: [{ label: 'Action', variant: 'outlined', icon: { name: 'user-add' }, onClick: () => toasts.show('Action selected.') }] })\n);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:28px;width:100%;max-width:640px';
+box.append(
+  await slice.build('SectionHeader', { size: 'sm', divider: true, title: 'Section 1', description: 'A short description.', actions: [{ label: 'View all', href: '/docs' }] }),
+  await slice.build('SectionHeader', { size: 'sm', divider: true, title: 'Section 2', actions: [{ label: 'Action', variant: 'outlined', icon: { name: 'user-add' }, onClick: () => toasts.show('Action selected.') }] })
+);
+return box;
+}
+    },
+    {
+      label: "Eyebrow tones",
+      expected: "four small headers whose eyebrows are coloured accent, success, warning and neutral",
+      kind: "script",
+      content: "const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:20px;width:100%';\nfor (const [tone, eyebrow] of [['accent', 'Label 1'], ['success', 'Label 2'], ['warning', 'Label 3'], ['neutral', 'Label 4']]) {\n  box.append(await slice.build('SectionHeader', { size: 'sm', tone, eyebrow, title: `${eyebrow} title` }));\n}\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:20px;width:100%';
+for (const [tone, eyebrow] of [['accent', 'Label 1'], ['success', 'Label 2'], ['warning', 'Label 3'], ['neutral', 'Label 4']]) {
+  box.append(await slice.build('SectionHeader', { size: 'sm', tone, eyebrow, title: `${eyebrow} title` }));
+}
+return box;
+}
+    },
+    {
+      label: "Title styles: plain, underline and rule",
+      expected: "three headers: one with no line, one with a short accent bar under the title, and one with a full line under the title",
+      kind: "script",
+      content: "const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:28px;width:100%;max-width:640px';\nfor (const [titleStyle, title] of [['plain', 'Plain'], ['underline', 'Underline'], ['rule', 'Rule']]) {\n  box.append(await slice.build('SectionHeader', {\n    size: 'sm',\n    titleStyle,\n    eyebrow: 'Section',\n    title,\n    description: 'A short description for this section.'\n  }));\n}\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:28px;width:100%;max-width:640px';
+for (const [titleStyle, title] of [['plain', 'Plain'], ['underline', 'Underline'], ['rule', 'Rule']]) {
+  box.append(await slice.build('SectionHeader', {
+    size: 'sm',
+    titleStyle,
+    eyebrow: 'Section',
+    title,
+    description: 'A short description for this section.'
+  }));
+}
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -164,8 +262,6 @@ export default class SectionHeaderDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -257,7 +353,10 @@ export default class SectionHeaderDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -283,8 +382,8 @@ export default class SectionHeaderDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Card", props),

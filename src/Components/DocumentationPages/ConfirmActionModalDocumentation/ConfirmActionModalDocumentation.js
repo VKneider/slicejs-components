@@ -5,7 +5,118 @@ export default class ConfirmActionModalDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Yes / no","expected":"the flow stops at the dialog until you answer; try Escape and the backdrop too","kind":"script","content":"const confirm = await slice.build('ConfirmActionModal', { sliceId: 'demo-confirm' });\n\n// It has to be IN the document. The Modal is built inside this element, and\n// showModal() on a detached <dialog> is a silent no-op - nothing appears and\n// the promise still settles, so the failure looks like \"the button is dead\".\ndocument.body.appendChild(confirm);\n\nconst log = document.createElement('p');\nlog.style.cssText = 'font-family:system-ui,sans-serif;font-size:.85rem;color:var(--font-secondary-color);margin:0 0 10px;';\nlog.textContent = 'Nothing decided yet.';\n\nconst ask = async () => {\n   const ok = await confirm.ask({\n      title: 'Delete “Quarterly report”?',\n      message: 'It moves to trash, where it stays for 30 days.',\n      confirmLabel: 'Delete',\n      danger: true,\n   });\n   log.textContent = ok ? 'Deleted.' : 'Kept.';\n};\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;';\n\nrow.appendChild(await slice.build('Button', { value: 'Delete the report', variant: 'danger', onClick: ask }));\nrow.appendChild(await slice.build('Button', {\n   value: 'Rename instead',\n   variant: 'outlined',\n   onClick: async () => {\n      const name = await confirm.prompt({\n         title: 'Rename report',\n         inputLabel: 'New name',\n         inputValue: 'Quarterly report',\n         required: true,\n      });\n      log.textContent = name === null ? 'Renaming cancelled.' : `Renamed to “${name}”.`;\n   },\n}));\n\nconst wrap = document.createElement('div');\nwrap.appendChild(log);\nwrap.appendChild(row);\nmount(wrap);"},{"label":"Through the event manager","expected":"the buttons never touch the component — they just emit on the channel","kind":"script","content":"// A different channel, because the demo above already built a modal on the\n// default one and EVERY instance subscribes. Two on one page, one channel,\n// means one question opens two dialogs — which is exactly the footgun this\n// component has.\nconst confirm = await slice.build('ConfirmActionModal', {\n   sliceId: 'demo-confirm-evt',\n   eventName: 'demo:confirm:request',\n});\ndocument.body.appendChild(confirm);\n\nconst log = document.createElement('p');\nlog.style.cssText = 'font-family:system-ui,sans-serif;font-size:.85rem;color:var(--font-secondary-color);margin:0 0 10px;';\nlog.textContent = 'Nothing emitted yet.';\n\n// A stand-in for a call site with no reference to the component: a save\n// routine, a store subscriber, a keyboard shortcut.\nconst emitFromAnywhere = (payload) => {\n   log.textContent = 'Asked. Answer in the dialog…';\n   slice.events.emit('demo:confirm:request', payload);\n};\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;';\n\nrow.appendChild(await slice.build('Button', {\n   value: 'Emit a question',\n   variant: 'danger',\n   onClick: () => emitFromAnywhere({\n      title: 'Discard 3 unsent responses?',\n      message: 'They will not be recoverable.',\n      danger: true,\n      onConfirm: () => { log.textContent = 'Emitter heard: yes.'; },\n      onCancel: () => { log.textContent = 'Emitter heard: no.'; },\n   }),\n}));\n\nrow.appendChild(await slice.build('Button', {\n   value: 'Emit a prompt',\n   variant: 'outlined',\n   onClick: () => emitFromAnywhere({\n      title: 'Your name',\n      inputLabel: 'Name',\n      inputValue: 'Ana',\n      onConfirm: (name) => { log.textContent = `Emitter heard: “${name}”.`; },\n   }),\n}));\n\nconst wrap = document.createElement('div');\nwrap.appendChild(log);\nwrap.appendChild(row);\nmount(wrap);"}];
+     this.scriptScenarios = [
+    {
+      label: "Yes / no",
+      expected: "the flow stops at the dialog until you answer; try Escape and the backdrop too",
+      kind: "script",
+      content: "const confirm = await slice.build('ConfirmActionModal', { sliceId: 'demo-confirm' });\n\n// It has to be IN the document. The Modal is built inside this element, and\n// showModal() on a detached <dialog> is a silent no-op - nothing appears and\n// the promise still settles, so the failure looks like \"the button is dead\".\ndocument.body.appendChild(confirm);\n\nconst log = document.createElement('p');\nlog.style.cssText = 'font-family:system-ui,sans-serif;font-size:.85rem;color:var(--font-secondary-color);margin:0 0 10px;';\nlog.textContent = 'Nothing decided yet.';\n\nconst ask = async () => {\n   const ok = await confirm.ask({\n      title: 'Delete “Quarterly report”?',\n      message: 'It moves to trash, where it stays for 30 days.',\n      confirmLabel: 'Delete',\n      danger: true,\n   });\n   log.textContent = ok ? 'Deleted.' : 'Kept.';\n};\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;';\n\nrow.appendChild(await slice.build('Button', { value: 'Delete the report', variant: 'danger', onClick: ask }));\nrow.appendChild(await slice.build('Button', {\n   value: 'Rename instead',\n   variant: 'outlined',\n   onClick: async () => {\n      const name = await confirm.prompt({\n         title: 'Rename report',\n         inputLabel: 'New name',\n         inputValue: 'Quarterly report',\n         required: true,\n      });\n      log.textContent = name === null ? 'Renaming cancelled.' : `Renamed to “${name}”.`;\n   },\n}));\n\nconst wrap = document.createElement('div');\nwrap.appendChild(log);\nwrap.appendChild(row);\nmount(wrap);",
+      run: async function (component, slice, document, mount) {
+const confirm = await slice.build('ConfirmActionModal', { sliceId: 'demo-confirm' });
+
+// It has to be IN the document. The Modal is built inside this element, and
+// showModal() on a detached <dialog> is a silent no-op - nothing appears and
+// the promise still settles, so the failure looks like "the button is dead".
+document.body.appendChild(confirm);
+
+const log = document.createElement('p');
+log.style.cssText = 'font-family:system-ui,sans-serif;font-size:.85rem;color:var(--font-secondary-color);margin:0 0 10px;';
+log.textContent = 'Nothing decided yet.';
+
+const ask = async () => {
+   const ok = await confirm.ask({
+      title: 'Delete “Quarterly report”?',
+      message: 'It moves to trash, where it stays for 30 days.',
+      confirmLabel: 'Delete',
+      danger: true,
+   });
+   log.textContent = ok ? 'Deleted.' : 'Kept.';
+};
+
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;';
+
+row.appendChild(await slice.build('Button', { value: 'Delete the report', variant: 'danger', onClick: ask }));
+row.appendChild(await slice.build('Button', {
+   value: 'Rename instead',
+   variant: 'outlined',
+   onClick: async () => {
+      const name = await confirm.prompt({
+         title: 'Rename report',
+         inputLabel: 'New name',
+         inputValue: 'Quarterly report',
+         required: true,
+      });
+      log.textContent = name === null ? 'Renaming cancelled.' : `Renamed to “${name}”.`;
+   },
+}));
+
+const wrap = document.createElement('div');
+wrap.appendChild(log);
+wrap.appendChild(row);
+mount(wrap);
+}
+    },
+    {
+      label: "Through the event manager",
+      expected: "the buttons never touch the component — they just emit on the channel",
+      kind: "script",
+      content: "// A different channel, because the demo above already built a modal on the\n// default one and EVERY instance subscribes. Two on one page, one channel,\n// means one question opens two dialogs — which is exactly the footgun this\n// component has.\nconst confirm = await slice.build('ConfirmActionModal', {\n   sliceId: 'demo-confirm-evt',\n   eventName: 'demo:confirm:request',\n});\ndocument.body.appendChild(confirm);\n\nconst log = document.createElement('p');\nlog.style.cssText = 'font-family:system-ui,sans-serif;font-size:.85rem;color:var(--font-secondary-color);margin:0 0 10px;';\nlog.textContent = 'Nothing emitted yet.';\n\n// A stand-in for a call site with no reference to the component: a save\n// routine, a store subscriber, a keyboard shortcut.\nconst emitFromAnywhere = (payload) => {\n   log.textContent = 'Asked. Answer in the dialog…';\n   slice.events.emit('demo:confirm:request', payload);\n};\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;';\n\nrow.appendChild(await slice.build('Button', {\n   value: 'Emit a question',\n   variant: 'danger',\n   onClick: () => emitFromAnywhere({\n      title: 'Discard 3 unsent responses?',\n      message: 'They will not be recoverable.',\n      danger: true,\n      onConfirm: () => { log.textContent = 'Emitter heard: yes.'; },\n      onCancel: () => { log.textContent = 'Emitter heard: no.'; },\n   }),\n}));\n\nrow.appendChild(await slice.build('Button', {\n   value: 'Emit a prompt',\n   variant: 'outlined',\n   onClick: () => emitFromAnywhere({\n      title: 'Your name',\n      inputLabel: 'Name',\n      inputValue: 'Ana',\n      onConfirm: (name) => { log.textContent = `Emitter heard: “${name}”.`; },\n   }),\n}));\n\nconst wrap = document.createElement('div');\nwrap.appendChild(log);\nwrap.appendChild(row);\nmount(wrap);",
+      run: async function (component, slice, document, mount) {
+// A different channel, because the demo above already built a modal on the
+// default one and EVERY instance subscribes. Two on one page, one channel,
+// means one question opens two dialogs — which is exactly the footgun this
+// component has.
+const confirm = await slice.build('ConfirmActionModal', {
+   sliceId: 'demo-confirm-evt',
+   eventName: 'demo:confirm:request',
+});
+document.body.appendChild(confirm);
+
+const log = document.createElement('p');
+log.style.cssText = 'font-family:system-ui,sans-serif;font-size:.85rem;color:var(--font-secondary-color);margin:0 0 10px;';
+log.textContent = 'Nothing emitted yet.';
+
+// A stand-in for a call site with no reference to the component: a save
+// routine, a store subscriber, a keyboard shortcut.
+const emitFromAnywhere = (payload) => {
+   log.textContent = 'Asked. Answer in the dialog…';
+   slice.events.emit('demo:confirm:request', payload);
+};
+
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;';
+
+row.appendChild(await slice.build('Button', {
+   value: 'Emit a question',
+   variant: 'danger',
+   onClick: () => emitFromAnywhere({
+      title: 'Discard 3 unsent responses?',
+      message: 'They will not be recoverable.',
+      danger: true,
+      onConfirm: () => { log.textContent = 'Emitter heard: yes.'; },
+      onCancel: () => { log.textContent = 'Emitter heard: no.'; },
+   }),
+}));
+
+row.appendChild(await slice.build('Button', {
+   value: 'Emit a prompt',
+   variant: 'outlined',
+   onClick: () => emitFromAnywhere({
+      title: 'Your name',
+      inputLabel: 'Name',
+      inputValue: 'Ana',
+      onConfirm: (name) => { log.textContent = `Emitter heard: “${name}”.`; },
+   }),
+}));
+
+const wrap = document.createElement('div');
+wrap.appendChild(log);
+wrap.appendChild(row);
+mount(wrap);
+}
+    }
+  ];
   }
 
   async init() {
@@ -357,8 +468,6 @@ export default class ConfirmActionModalDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -450,7 +559,10 @@ export default class ConfirmActionModalDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -476,8 +588,8 @@ export default class ConfirmActionModalDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

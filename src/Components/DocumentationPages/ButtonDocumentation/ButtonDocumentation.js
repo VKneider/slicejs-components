@@ -5,7 +5,260 @@ export default class ButtonDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Sizes","expected":"a full-size and a compact button side by side","kind":"script","content":"const row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;align-items:center;';\n\nconst big = await slice.build('Button', { value: 'Save changes' });\nconst small = await slice.build('Button', { value: 'Save', size: 'sm' });\nrow.appendChild(big);\nrow.appendChild(small);\nmount(row);"},{"label":"Danger variant","expected":"a red destructive button","kind":"script","content":"const row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;align-items:center;';\n\nconst save = await slice.build('Button', { value: 'Keep' });\nconst del = await slice.build('Button', {\n  value: 'Delete project',\n  variant: 'danger',\n  icon: { name: 'trash-bin', iconStyle: 'filled' }\n});\nrow.appendChild(save);\nrow.appendChild(del);\nmount(row);"},{"label":"Variants","expected":"filled, outlined, ghost and soft buttons","kind":"script","content":"const row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;';\n\nfor (const variant of ['filled', 'outlined', 'ghost', 'soft']) {\n  const btn = await slice.build('Button', { value: variant, variant });\n  row.appendChild(btn);\n}\n\nreturn row;"},{"label":"Loading state","expected":"static loading buttons and an interactive async action button","kind":"script","content":"const row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;';\n\nconst staticFilled = await slice.build('Button', {\n  value: 'Saving',\n  loading: true\n});\n\nconst staticOutlined = await slice.build('Button', {\n  value: 'Syncing',\n  variant: 'outlined',\n  loading: true\n});\n\nconst interactive = await slice.build('Button', {\n  value: 'Save changes',\n  onClick: async () => {\n    interactive.loading = true;\n    try {\n      await new Promise((resolve) => setTimeout(resolve, 1200));\n    } finally {\n      interactive.loading = false;\n    }\n  }\n});\n\nrow.appendChild(staticFilled);\nrow.appendChild(staticOutlined);\nrow.appendChild(interactive);\nreturn row;"},{"label":"Primary and secondary variants","expected":"renders two styled action buttons","kind":"script","content":"const primary = await slice.build('Button', { value: 'Primary Action' });\nconst secondary = await slice.build('Button', {\n  value: 'Secondary Action',\n  customColor: { background: '#5468ff', text: '#ffffff' }\n});\n\nconst row = document.createElement('div');\nrow.appendChild(primary);\nrow.appendChild(secondary);\nreturn row;"},{"label":"Button with callback state","expected":"click toggles button label","kind":"script","content":"const clickButton = await slice.build('Button', {\n  value: 'Click me',\n  onClick: () => {\n    clickButton.value = clickButton.value === 'Click me' ? 'Clicked' : 'Click me';\n  }\n});\n\nconst helper = document.createElement('p');\nhelper.textContent = 'Click the button to toggle its text.';\n\nconst wrapper = document.createElement('div');\nwrapper.appendChild(helper);\nwrapper.appendChild(clickButton);\nreturn wrapper;"},{"label":"Icon + custom color use case","expected":"renders call-to-action button with icon","kind":"script","content":"const cta = await slice.build('Button', {\n  value: 'Download package',\n  icon: { name: 'download', iconStyle: 'filled' },\n  customColor: { background: '#16a34a', text: '#ffffff' }\n});\n\nconst text = document.createElement('p');\ntext.textContent = 'Typical CTA usage with icon and branded color.';\n\nconst block = document.createElement('div');\nblock.appendChild(text);\nblock.appendChild(cta);\nreturn block;"},{"label":"Toolbar action group","expected":"renders a compact row of related actions","kind":"script","content":"const actions = [\n  { value: 'Edit', icon: { name: 'edit', iconStyle: 'filled' } },\n  { value: 'Share', icon: { name: 'share-nodes', iconStyle: 'filled' }, customColor: { background: '#2563eb', text: '#ffffff' } },\n  { value: 'Delete', icon: { name: 'trash-bin', iconStyle: 'filled' }, customColor: { background: '#dc2626', text: '#ffffff' } }\n];\n\nconst row = document.createElement('div');\n\nfor (const config of actions) {\n  const button = await slice.build('Button', config);\n  row.appendChild(button);\n}\n\nreturn row;"},{"label":"Button inside card footer","expected":"button used as secondary action in card","kind":"script","content":"const card = await slice.build('Card', {\n  title: 'Invoice #412',\n  text: 'Pending approval from accounting.',\n  variant: 'outlined'\n});\n\nconst approve = await slice.build('Button', {\n  value: 'Approve',\n  customColor: { background: '#15803d', text: '#ffffff' }\n});\n\nconst reject = await slice.build('Button', {\n  value: 'Reject',\n  customColor: { background: '#b91c1c', text: '#ffffff' }\n});\n\nconst footer = document.createElement('div');\nfooter.appendChild(approve);\nfooter.appendChild(reject);\n\nconst host = document.createElement('div');\nhost.appendChild(card);\nhost.appendChild(footer);\nreturn host;"},{"label":"Icon-only utility row","expected":"small icon buttons for quick actions","kind":"script","content":"const iconConfigs = [\n  { name: 'search', iconStyle: 'filled', size: '16px', color: '#0f172a' },\n  { name: 'download', iconStyle: 'filled', size: '16px', color: '#0f172a' },\n  { name: 'copy', iconStyle: 'filled', size: '16px', color: '#0f172a' }\n];\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:6px;';\n\nfor (const iconConfig of iconConfigs) {\n  const button = await slice.build('Button', {\n    value: '',\n    size: 'sm',\n    icon: iconConfig,\n    customColor: { background: '#e2e8f0', text: '#0f172a' }\n  });\n  row.appendChild(button);\n}\n\nreturn row;"},{"label":"async loading action","expected":"button reflects loading-like action flow","kind":"script","content":"const submit = await slice.build('Button', {\n  value: 'Submit',\n  onClick: async () => {\n    submit.value = 'Submitting...';\n    await new Promise((resolve) => setTimeout(resolve, 400));\n    submit.value = 'Submitted';\n  }\n});\n\nreturn submit;"}];
+     this.scriptScenarios = [
+    {
+      label: "Sizes",
+      expected: "a full-size and a compact button side by side",
+      kind: "script",
+      content: "const row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;align-items:center;';\n\nconst big = await slice.build('Button', { value: 'Save changes' });\nconst small = await slice.build('Button', { value: 'Save', size: 'sm' });\nrow.appendChild(big);\nrow.appendChild(small);\nmount(row);",
+      run: async function (component, slice, document, mount) {
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:10px;align-items:center;';
+
+const big = await slice.build('Button', { value: 'Save changes' });
+const small = await slice.build('Button', { value: 'Save', size: 'sm' });
+row.appendChild(big);
+row.appendChild(small);
+mount(row);
+}
+    },
+    {
+      label: "Danger variant",
+      expected: "a red destructive button",
+      kind: "script",
+      content: "const row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;align-items:center;';\n\nconst save = await slice.build('Button', { value: 'Keep' });\nconst del = await slice.build('Button', {\n  value: 'Delete project',\n  variant: 'danger',\n  icon: { name: 'trash-bin', iconStyle: 'filled' }\n});\nrow.appendChild(save);\nrow.appendChild(del);\nmount(row);",
+      run: async function (component, slice, document, mount) {
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:10px;align-items:center;';
+
+const save = await slice.build('Button', { value: 'Keep' });
+const del = await slice.build('Button', {
+  value: 'Delete project',
+  variant: 'danger',
+  icon: { name: 'trash-bin', iconStyle: 'filled' }
+});
+row.appendChild(save);
+row.appendChild(del);
+mount(row);
+}
+    },
+    {
+      label: "Variants",
+      expected: "filled, outlined, ghost and soft buttons",
+      kind: "script",
+      content: "const row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;';\n\nfor (const variant of ['filled', 'outlined', 'ghost', 'soft']) {\n  const btn = await slice.build('Button', { value: variant, variant });\n  row.appendChild(btn);\n}\n\nreturn row;",
+      run: async function (component, slice, document, mount) {
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;';
+
+for (const variant of ['filled', 'outlined', 'ghost', 'soft']) {
+  const btn = await slice.build('Button', { value: variant, variant });
+  row.appendChild(btn);
+}
+
+return row;
+}
+    },
+    {
+      label: "Loading state",
+      expected: "static loading buttons and an interactive async action button",
+      kind: "script",
+      content: "const row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;';\n\nconst staticFilled = await slice.build('Button', {\n  value: 'Saving',\n  loading: true\n});\n\nconst staticOutlined = await slice.build('Button', {\n  value: 'Syncing',\n  variant: 'outlined',\n  loading: true\n});\n\nconst interactive = await slice.build('Button', {\n  value: 'Save changes',\n  onClick: async () => {\n    interactive.loading = true;\n    try {\n      await new Promise((resolve) => setTimeout(resolve, 1200));\n    } finally {\n      interactive.loading = false;\n    }\n  }\n});\n\nrow.appendChild(staticFilled);\nrow.appendChild(staticOutlined);\nrow.appendChild(interactive);\nreturn row;",
+      run: async function (component, slice, document, mount) {
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;align-items:center;';
+
+const staticFilled = await slice.build('Button', {
+  value: 'Saving',
+  loading: true
+});
+
+const staticOutlined = await slice.build('Button', {
+  value: 'Syncing',
+  variant: 'outlined',
+  loading: true
+});
+
+const interactive = await slice.build('Button', {
+  value: 'Save changes',
+  onClick: async () => {
+    interactive.loading = true;
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+    } finally {
+      interactive.loading = false;
+    }
+  }
+});
+
+row.appendChild(staticFilled);
+row.appendChild(staticOutlined);
+row.appendChild(interactive);
+return row;
+}
+    },
+    {
+      label: "Primary and secondary variants",
+      expected: "renders two styled action buttons",
+      kind: "script",
+      content: "const primary = await slice.build('Button', { value: 'Primary Action' });\nconst secondary = await slice.build('Button', {\n  value: 'Secondary Action',\n  customColor: { background: '#5468ff', text: '#ffffff' }\n});\n\nconst row = document.createElement('div');\nrow.appendChild(primary);\nrow.appendChild(secondary);\nreturn row;",
+      run: async function (component, slice, document, mount) {
+const primary = await slice.build('Button', { value: 'Primary Action' });
+const secondary = await slice.build('Button', {
+  value: 'Secondary Action',
+  customColor: { background: '#5468ff', text: '#ffffff' }
+});
+
+const row = document.createElement('div');
+row.appendChild(primary);
+row.appendChild(secondary);
+return row;
+}
+    },
+    {
+      label: "Button with callback state",
+      expected: "click toggles button label",
+      kind: "script",
+      content: "const clickButton = await slice.build('Button', {\n  value: 'Click me',\n  onClick: () => {\n    clickButton.value = clickButton.value === 'Click me' ? 'Clicked' : 'Click me';\n  }\n});\n\nconst helper = document.createElement('p');\nhelper.textContent = 'Click the button to toggle its text.';\n\nconst wrapper = document.createElement('div');\nwrapper.appendChild(helper);\nwrapper.appendChild(clickButton);\nreturn wrapper;",
+      run: async function (component, slice, document, mount) {
+const clickButton = await slice.build('Button', {
+  value: 'Click me',
+  onClick: () => {
+    clickButton.value = clickButton.value === 'Click me' ? 'Clicked' : 'Click me';
+  }
+});
+
+const helper = document.createElement('p');
+helper.textContent = 'Click the button to toggle its text.';
+
+const wrapper = document.createElement('div');
+wrapper.appendChild(helper);
+wrapper.appendChild(clickButton);
+return wrapper;
+}
+    },
+    {
+      label: "Icon + custom color use case",
+      expected: "renders call-to-action button with icon",
+      kind: "script",
+      content: "const cta = await slice.build('Button', {\n  value: 'Download package',\n  icon: { name: 'download', iconStyle: 'filled' },\n  customColor: { background: '#16a34a', text: '#ffffff' }\n});\n\nconst text = document.createElement('p');\ntext.textContent = 'Typical CTA usage with icon and branded color.';\n\nconst block = document.createElement('div');\nblock.appendChild(text);\nblock.appendChild(cta);\nreturn block;",
+      run: async function (component, slice, document, mount) {
+const cta = await slice.build('Button', {
+  value: 'Download package',
+  icon: { name: 'download', iconStyle: 'filled' },
+  customColor: { background: '#16a34a', text: '#ffffff' }
+});
+
+const text = document.createElement('p');
+text.textContent = 'Typical CTA usage with icon and branded color.';
+
+const block = document.createElement('div');
+block.appendChild(text);
+block.appendChild(cta);
+return block;
+}
+    },
+    {
+      label: "Toolbar action group",
+      expected: "renders a compact row of related actions",
+      kind: "script",
+      content: "const actions = [\n  { value: 'Edit', icon: { name: 'edit', iconStyle: 'filled' } },\n  { value: 'Share', icon: { name: 'share-nodes', iconStyle: 'filled' }, customColor: { background: '#2563eb', text: '#ffffff' } },\n  { value: 'Delete', icon: { name: 'trash-bin', iconStyle: 'filled' }, customColor: { background: '#dc2626', text: '#ffffff' } }\n];\n\nconst row = document.createElement('div');\n\nfor (const config of actions) {\n  const button = await slice.build('Button', config);\n  row.appendChild(button);\n}\n\nreturn row;",
+      run: async function (component, slice, document, mount) {
+const actions = [
+  { value: 'Edit', icon: { name: 'edit', iconStyle: 'filled' } },
+  { value: 'Share', icon: { name: 'share-nodes', iconStyle: 'filled' }, customColor: { background: '#2563eb', text: '#ffffff' } },
+  { value: 'Delete', icon: { name: 'trash-bin', iconStyle: 'filled' }, customColor: { background: '#dc2626', text: '#ffffff' } }
+];
+
+const row = document.createElement('div');
+
+for (const config of actions) {
+  const button = await slice.build('Button', config);
+  row.appendChild(button);
+}
+
+return row;
+}
+    },
+    {
+      label: "Button inside card footer",
+      expected: "button used as secondary action in card",
+      kind: "script",
+      content: "const card = await slice.build('Card', {\n  title: 'Invoice #412',\n  text: 'Pending approval from accounting.',\n  variant: 'outlined'\n});\n\nconst approve = await slice.build('Button', {\n  value: 'Approve',\n  customColor: { background: '#15803d', text: '#ffffff' }\n});\n\nconst reject = await slice.build('Button', {\n  value: 'Reject',\n  customColor: { background: '#b91c1c', text: '#ffffff' }\n});\n\nconst footer = document.createElement('div');\nfooter.appendChild(approve);\nfooter.appendChild(reject);\n\nconst host = document.createElement('div');\nhost.appendChild(card);\nhost.appendChild(footer);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const card = await slice.build('Card', {
+  title: 'Invoice #412',
+  text: 'Pending approval from accounting.',
+  variant: 'outlined'
+});
+
+const approve = await slice.build('Button', {
+  value: 'Approve',
+  customColor: { background: '#15803d', text: '#ffffff' }
+});
+
+const reject = await slice.build('Button', {
+  value: 'Reject',
+  customColor: { background: '#b91c1c', text: '#ffffff' }
+});
+
+const footer = document.createElement('div');
+footer.appendChild(approve);
+footer.appendChild(reject);
+
+const host = document.createElement('div');
+host.appendChild(card);
+host.appendChild(footer);
+return host;
+}
+    },
+    {
+      label: "Icon-only utility row",
+      expected: "small icon buttons for quick actions",
+      kind: "script",
+      content: "const iconConfigs = [\n  { name: 'search', iconStyle: 'filled', size: '16px', color: '#0f172a' },\n  { name: 'download', iconStyle: 'filled', size: '16px', color: '#0f172a' },\n  { name: 'copy', iconStyle: 'filled', size: '16px', color: '#0f172a' }\n];\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:6px;';\n\nfor (const iconConfig of iconConfigs) {\n  const button = await slice.build('Button', {\n    value: '',\n    size: 'sm',\n    icon: iconConfig,\n    customColor: { background: '#e2e8f0', text: '#0f172a' }\n  });\n  row.appendChild(button);\n}\n\nreturn row;",
+      run: async function (component, slice, document, mount) {
+const iconConfigs = [
+  { name: 'search', iconStyle: 'filled', size: '16px', color: '#0f172a' },
+  { name: 'download', iconStyle: 'filled', size: '16px', color: '#0f172a' },
+  { name: 'copy', iconStyle: 'filled', size: '16px', color: '#0f172a' }
+];
+
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:6px;';
+
+for (const iconConfig of iconConfigs) {
+  const button = await slice.build('Button', {
+    value: '',
+    size: 'sm',
+    icon: iconConfig,
+    customColor: { background: '#e2e8f0', text: '#0f172a' }
+  });
+  row.appendChild(button);
+}
+
+return row;
+}
+    },
+    {
+      label: "async loading action",
+      expected: "button reflects loading-like action flow",
+      kind: "script",
+      content: "const submit = await slice.build('Button', {\n  value: 'Submit',\n  onClick: async () => {\n    submit.value = 'Submitting...';\n    await new Promise((resolve) => setTimeout(resolve, 400));\n    submit.value = 'Submitted';\n  }\n});\n\nreturn submit;",
+      run: async function (component, slice, document, mount) {
+const submit = await slice.build('Button', {
+  value: 'Submit',
+  onClick: async () => {
+    submit.value = 'Submitting...';
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    submit.value = 'Submitted';
+  }
+});
+
+return submit;
+}
+    }
+  ];
   }
 
   async init() {
@@ -149,8 +402,6 @@ export default class ButtonDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -242,7 +493,10 @@ export default class ButtonDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -268,8 +522,8 @@ export default class ButtonDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

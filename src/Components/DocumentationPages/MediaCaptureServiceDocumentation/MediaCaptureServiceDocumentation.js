@@ -5,7 +5,34 @@ export default class MediaCaptureServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Browser media capability inspector","expected":"Shows which capture and encoding APIs are available in the current browser context","kind":"script","content":"const media = await slice.build('MediaCaptureService', { sliceId: 'demo-media-cap' });\nconst sup = media.checkSupport();\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;width:100%;max-width:560px;';\n\nfor (const [key, ok] of Object.entries(sup)) {\n   const card = document.createElement('div');\n   card.style.cssText = 'padding:12px 14px;border-radius:12px;border:1px solid var(--medium-color);background:var(--secondary-background-color);display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:600;';\n   const name = document.createElement('span');\n   name.textContent = key;\n   const badge = document.createElement('span');\n   badge.style.cssText = `padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;color:#fff;background:${ok ? 'var(--success-color, #16a34a)' : 'var(--danger-color, #dc2626)'};`;\n   badge.textContent = ok ? 'YES' : 'NO';\n   card.append(name, badge);\n   grid.appendChild(card);\n}\nreturn grid;"}];
+     this.scriptScenarios = [
+    {
+      label: "Browser media capability inspector",
+      expected: "Shows which capture and encoding APIs are available in the current browser context",
+      kind: "script",
+      content: "const media = await slice.build('MediaCaptureService', { sliceId: 'demo-media-cap' });\nconst sup = media.checkSupport();\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;width:100%;max-width:560px;';\n\nfor (const [key, ok] of Object.entries(sup)) {\n   const card = document.createElement('div');\n   card.style.cssText = 'padding:12px 14px;border-radius:12px;border:1px solid var(--medium-color);background:var(--secondary-background-color);display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:600;';\n   const name = document.createElement('span');\n   name.textContent = key;\n   const badge = document.createElement('span');\n   badge.style.cssText = `padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;color:#fff;background:${ok ? 'var(--success-color, #16a34a)' : 'var(--danger-color, #dc2626)'};`;\n   badge.textContent = ok ? 'YES' : 'NO';\n   card.append(name, badge);\n   grid.appendChild(card);\n}\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const media = await slice.build('MediaCaptureService', { sliceId: 'demo-media-cap' });
+const sup = media.checkSupport();
+
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;width:100%;max-width:560px;';
+
+for (const [key, ok] of Object.entries(sup)) {
+   const card = document.createElement('div');
+   card.style.cssText = 'padding:12px 14px;border-radius:12px;border:1px solid var(--medium-color);background:var(--secondary-background-color);display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:600;';
+   const name = document.createElement('span');
+   name.textContent = key;
+   const badge = document.createElement('span');
+   badge.style.cssText = `padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;color:#fff;background:${ok ? 'var(--success-color, #16a34a)' : 'var(--danger-color, #dc2626)'};`;
+   badge.textContent = ok ? 'YES' : 'NO';
+   card.append(name, badge);
+   grid.appendChild(card);
+}
+return grid;
+}
+    }
+  ];
   }
 
   async init() {
@@ -78,8 +105,6 @@ export default class MediaCaptureServiceDocumentation extends HTMLElement {
     if (!Array.isArray(this.scriptScenarios) || this.scriptScenarios.length === 0) return;
     const host = this.querySelector('.documentation-content');
     if (!host) return;
-
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
       // Render where the author put the :::script blocks.
       //
@@ -172,7 +197,10 @@ export default class MediaCaptureServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -198,8 +226,8 @@ export default class MediaCaptureServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("MediaCaptureService", props)

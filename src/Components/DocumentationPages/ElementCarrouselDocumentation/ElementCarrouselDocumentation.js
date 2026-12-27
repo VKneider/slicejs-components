@@ -5,7 +5,208 @@ export default class ElementCarrouselDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Product gallery with thumbnails","expected":"a product page: a photo gallery with thumbnails under it on one side, and the name, price, colour choice and Add to cart on the other; picking a colour moves the gallery to that photo","kind":"script","content":"// Pretend photos: a gradient and an icon stand in for real images.\nconst photos = [\n  { name: 'Front', colors: ['#1e3a8a', '#60a5fa'], icon: 'headphones', color: 'Navy' },\n  { name: 'Side', colors: ['#334155', '#94a3b8'], icon: 'headphones', color: 'Navy' },\n  { name: 'Case', colors: ['#7c2d12', '#fb923c'], icon: 'cart', color: 'Sunset' },\n  { name: 'Detail', colors: ['#14532d', '#4ade80'], icon: 'star', color: 'Forest' },\n  { name: 'In use', colors: ['#581c87', '#c084fc'], icon: 'user', color: 'Forest' }\n];\n\nconst picture = async (photo, size) => {\n  const box = document.createElement('div');\n  box.style.cssText = `display:grid;place-items:center;aspect-ratio:${size === 'thumb' ? 'auto' : '4 / 3'};\n    border-radius:${size === 'thumb' ? '6px' : '14px'};color:#fff;\n    background:linear-gradient(135deg, ${photo.colors[0]}, ${photo.colors[1]})`;\n  box.setAttribute('role', 'img');\n  box.setAttribute('aria-label', photo.name);\n  box.appendChild(await slice.build('Icon', { name: photo.icon, size: size === 'thumb' ? 'small' : '64px' }));\n  return box;\n};\n\nconst gallery = await slice.build('ElementCarrousel', {\n  label: 'Photos of Aria wireless headphones',\n  elements: await Promise.all(photos.map((p) => picture(p))),\n  indicators: 'thumbnails',\n  // Thumbnails are built from the photo data, not from the slides.\n  thumbnail: (_slide, i) => {\n    const t = document.createElement('div');\n    t.style.cssText = `width:100%;height:100%;background:linear-gradient(135deg, ${photos[i].colors[0]}, ${photos[i].colors[1]})`;\n    return t;\n  }\n});\n\nconst info = document.createElement('div');\ninfo.style.cssText = 'display:grid;gap:12px;align-content:start';\ninfo.innerHTML = `<div style=\"font-size:.8rem;opacity:.7\">Audio · Headphones</div>\n  <h3 style=\"margin:0\">Aria wireless headphones</h3>\n  <div style=\"font-size:1.4rem;font-weight:700\">$149</div>\n  <p style=\"margin:0;opacity:.8\">40 hours of battery, noise cancelling, and a case that folds flat.</p>`;\ninfo.prepend(await slice.build('Badge', { label: 'In stock', tone: 'success' }));\n\nconst colors = ['Navy', 'Sunset', 'Forest'];\nconst picker = document.createElement('div');\npicker.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';\nfor (const color of colors) {\n  picker.appendChild(await slice.build('Button', {\n    value: color, variant: 'outlined', size: 'sm',\n    // A colour shows its first photo.\n    onClick: () => gallery.goTo(photos.findIndex((p) => p.color === color))\n  }));\n}\ninfo.appendChild(picker);\ninfo.appendChild(await slice.build('Button', { value: 'Add to cart', icon: 'cart' }));\n\nconst page = document.createElement('div');\npage.style.cssText = 'width:100%;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:start';\npage.append(gallery, info);\nreturn page;"},{"label":"Recommended courses (several per view)","expected":"a 'Recommended for you' heading with a See all button, and a row of course Cards: one per view on a phone, two from 560px and three from 900px, with a peek of the next card and arrows beside the row; Enrol on a card changes its button to Enrolled","kind":"script","content":"const courses = [\n  { title: 'Components from scratch', teacher: 'Ana Ruiz', hours: 6, level: 'Beginner', icon: 'code' },\n  { title: 'Accessible forms', teacher: 'Luis Pérez', hours: 4, level: 'Intermediate', icon: 'check' },\n  { title: 'Design tokens', teacher: 'María Gil', hours: 3, level: 'Beginner', icon: 'palette' },\n  { title: 'Testing with Playwright', teacher: 'Jorge Díaz', hours: 8, level: 'Advanced', icon: 'star' },\n  { title: 'Routing in an SPA', teacher: 'Ana Ruiz', hours: 5, level: 'Intermediate', icon: 'book-open' },\n  { title: 'Performance basics', teacher: 'Carla Soto', hours: 2, level: 'Beginner', icon: 'clock' }\n];\nconst tone = { Beginner: 'success', Intermediate: 'warning', Advanced: 'danger' };\n\nconst cards = await Promise.all(courses.map((course) => slice.build('Card', {\n  title: course.title,\n  subtitle: `${course.teacher} · ${course.hours} h`,\n  headerIcon: course.icon,\n  badge: { label: course.level, tone: tone[course.level] },\n  text: 'Short videos, exercises and a final project you can show.',\n  actions: [{\n    value: 'Enrol', size: 'sm',\n    onClick: ({ card }) => { card.actions = [{ value: 'Enrolled', icon: 'check', variant: 'soft', size: 'sm', disabled: true }]; }\n  }]\n})));\n\nconst row = await slice.build('ElementCarrousel', {\n  label: 'Recommended courses',\n  elements: cards,\n  perView: { 0: 1, 560: 2, 900: 3 },\n  peek: 48,\n  arrows: 'outside',\n  indicators: 'none'\n});\n\nconst header = document.createElement('div');\nheader.style.cssText = 'display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px';\nheader.innerHTML = '<h3 style=\"margin:0\">Recommended for you</h3>';\nheader.appendChild(await slice.build('Button', { value: 'See all', variant: 'ghost', size: 'sm', icon: 'arrow-right' }));\n\nconst section = document.createElement('section');\nsection.style.cssText = 'width:100%;min-width:0';\nsection.append(header, row);\nreturn section;"},{"label":"Testimonials that move by themselves","expected":"a centred testimonial with the ones around it dimmed; it moves every 6 seconds and loops; hovering or focusing it holds it; a pause button and dots sit under it","kind":"script","content":"const quotes = [\n  { text: 'We moved our dashboard in a week. The components just fit together.', name: 'Laura M.', role: 'Product lead' },\n  { text: 'The docs answer the question I have, with an example I can copy.', name: 'Pedro A.', role: 'Frontend developer' },\n  { text: 'Our forms finally work with a keyboard and a screen reader.', name: 'Sofía R.', role: 'Accessibility lead' },\n  { text: 'Small, fast and no build step. Exactly what our team needed.', name: 'Diego F.', role: 'CTO' }\n];\n\nconst slides = await Promise.all(quotes.map(async (q) => {\n  const card = await slice.build('Card', {\n    variant: 'filled',\n    headerIcon: 'quote',\n    title: q.name,\n    subtitle: q.role,\n    text: `“${q.text}”`\n  });\n  return card;\n}));\n\nconst testimonials = await slice.build('ElementCarrousel', {\n  label: 'What our customers say',\n  elements: slides,\n  align: 'center',\n  peek: 56,\n  loop: true,\n  autoplay: 6000,\n  onChange: (index) => { status.textContent = `Showing ${quotes[index].name}`; }\n});\n\nconst status = document.createElement('p');\nstatus.style.cssText = 'margin:8px 0 0;font-size:.8rem;opacity:.7;text-align:center';\nstatus.textContent = `Showing ${quotes[0].name}`;\n\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%;min-width:0';\nbox.append(testimonials, status);\nreturn box;"},{"label":"What's new, with a count","expected":"a release notes panel: one Card per release, a '1 / 4' count under it, overlay arrows; Read more on a card opens a Modal with the details","kind":"script","content":"const releases = [\n  { version: '3.4', date: 'Oct 2026', title: 'Faster first load', notes: 'Templates are cached and styles load in parallel.' },\n  { version: '3.3', date: 'Sep 2026', title: 'Tooltips everywhere', notes: 'One provider for every tooltip in a page.' },\n  { version: '3.2', date: 'Aug 2026', title: 'New date picker', notes: 'Ranges, presets and the locale’s first day of the week.' },\n  { version: '3.1', date: 'Jul 2026', title: 'File uploads', notes: 'Progress, retry, cancel and checks for type and size.' }\n];\n\nconst cards = await Promise.all(releases.map((r) => slice.build('Card', {\n  title: r.title,\n  subtitle: `v${r.version} · ${r.date}`,\n  icon: 'star',\n  text: r.notes,\n  actions: [{\n    value: 'Read more', variant: 'ghost', icon: 'arrow-right',\n    onClick: async () => {\n      const modal = await slice.build('Modal', {\n        title: `Version ${r.version}: ${r.title}`,\n        description: r.date,\n        destroyOnClose: true,\n        content: r.notes,\n        actions: [{ value: 'Close', variant: 'ghost' }]\n      });\n      document.body.appendChild(modal);\n      await modal.show();\n    }\n  }]\n})));\n\nconst panel = await slice.build('ElementCarrousel', {\n  label: 'Release notes',\n  elements: cards,\n  indicators: 'count'\n});\npanel.style.cssText = 'width:100%;max-width:420px;min-width:0';\nreturn panel;"}];
+     this.scriptScenarios = [
+    {
+      label: "Product gallery with thumbnails",
+      expected: "a product page: a photo gallery with thumbnails under it on one side, and the name, price, colour choice and Add to cart on the other; picking a colour moves the gallery to that photo",
+      kind: "script",
+      content: "// Pretend photos: a gradient and an icon stand in for real images.\nconst photos = [\n  { name: 'Front', colors: ['#1e3a8a', '#60a5fa'], icon: 'headphones', color: 'Navy' },\n  { name: 'Side', colors: ['#334155', '#94a3b8'], icon: 'headphones', color: 'Navy' },\n  { name: 'Case', colors: ['#7c2d12', '#fb923c'], icon: 'cart', color: 'Sunset' },\n  { name: 'Detail', colors: ['#14532d', '#4ade80'], icon: 'star', color: 'Forest' },\n  { name: 'In use', colors: ['#581c87', '#c084fc'], icon: 'user', color: 'Forest' }\n];\n\nconst picture = async (photo, size) => {\n  const box = document.createElement('div');\n  box.style.cssText = `display:grid;place-items:center;aspect-ratio:${size === 'thumb' ? 'auto' : '4 / 3'};\n    border-radius:${size === 'thumb' ? '6px' : '14px'};color:#fff;\n    background:linear-gradient(135deg, ${photo.colors[0]}, ${photo.colors[1]})`;\n  box.setAttribute('role', 'img');\n  box.setAttribute('aria-label', photo.name);\n  box.appendChild(await slice.build('Icon', { name: photo.icon, size: size === 'thumb' ? 'small' : '64px' }));\n  return box;\n};\n\nconst gallery = await slice.build('ElementCarrousel', {\n  label: 'Photos of Aria wireless headphones',\n  elements: await Promise.all(photos.map((p) => picture(p))),\n  indicators: 'thumbnails',\n  // Thumbnails are built from the photo data, not from the slides.\n  thumbnail: (_slide, i) => {\n    const t = document.createElement('div');\n    t.style.cssText = `width:100%;height:100%;background:linear-gradient(135deg, ${photos[i].colors[0]}, ${photos[i].colors[1]})`;\n    return t;\n  }\n});\n\nconst info = document.createElement('div');\ninfo.style.cssText = 'display:grid;gap:12px;align-content:start';\ninfo.innerHTML = `<div style=\"font-size:.8rem;opacity:.7\">Audio · Headphones</div>\n  <h3 style=\"margin:0\">Aria wireless headphones</h3>\n  <div style=\"font-size:1.4rem;font-weight:700\">$149</div>\n  <p style=\"margin:0;opacity:.8\">40 hours of battery, noise cancelling, and a case that folds flat.</p>`;\ninfo.prepend(await slice.build('Badge', { label: 'In stock', tone: 'success' }));\n\nconst colors = ['Navy', 'Sunset', 'Forest'];\nconst picker = document.createElement('div');\npicker.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';\nfor (const color of colors) {\n  picker.appendChild(await slice.build('Button', {\n    value: color, variant: 'outlined', size: 'sm',\n    // A colour shows its first photo.\n    onClick: () => gallery.goTo(photos.findIndex((p) => p.color === color))\n  }));\n}\ninfo.appendChild(picker);\ninfo.appendChild(await slice.build('Button', { value: 'Add to cart', icon: 'cart' }));\n\nconst page = document.createElement('div');\npage.style.cssText = 'width:100%;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:start';\npage.append(gallery, info);\nreturn page;",
+      run: async function (component, slice, document, mount) {
+// Pretend photos: a gradient and an icon stand in for real images.
+const photos = [
+  { name: 'Front', colors: ['#1e3a8a', '#60a5fa'], icon: 'headphones', color: 'Navy' },
+  { name: 'Side', colors: ['#334155', '#94a3b8'], icon: 'headphones', color: 'Navy' },
+  { name: 'Case', colors: ['#7c2d12', '#fb923c'], icon: 'cart', color: 'Sunset' },
+  { name: 'Detail', colors: ['#14532d', '#4ade80'], icon: 'star', color: 'Forest' },
+  { name: 'In use', colors: ['#581c87', '#c084fc'], icon: 'user', color: 'Forest' }
+];
+
+const picture = async (photo, size) => {
+  const box = document.createElement('div');
+  box.style.cssText = `display:grid;place-items:center;aspect-ratio:${size === 'thumb' ? 'auto' : '4 / 3'};
+    border-radius:${size === 'thumb' ? '6px' : '14px'};color:#fff;
+    background:linear-gradient(135deg, ${photo.colors[0]}, ${photo.colors[1]})`;
+  box.setAttribute('role', 'img');
+  box.setAttribute('aria-label', photo.name);
+  box.appendChild(await slice.build('Icon', { name: photo.icon, size: size === 'thumb' ? 'small' : '64px' }));
+  return box;
+};
+
+const gallery = await slice.build('ElementCarrousel', {
+  label: 'Photos of Aria wireless headphones',
+  elements: await Promise.all(photos.map((p) => picture(p))),
+  indicators: 'thumbnails',
+  // Thumbnails are built from the photo data, not from the slides.
+  thumbnail: (_slide, i) => {
+    const t = document.createElement('div');
+    t.style.cssText = `width:100%;height:100%;background:linear-gradient(135deg, ${photos[i].colors[0]}, ${photos[i].colors[1]})`;
+    return t;
+  }
+});
+
+const info = document.createElement('div');
+info.style.cssText = 'display:grid;gap:12px;align-content:start';
+info.innerHTML = `<div style="font-size:.8rem;opacity:.7">Audio · Headphones</div>
+  <h3 style="margin:0">Aria wireless headphones</h3>
+  <div style="font-size:1.4rem;font-weight:700">$149</div>
+  <p style="margin:0;opacity:.8">40 hours of battery, noise cancelling, and a case that folds flat.</p>`;
+info.prepend(await slice.build('Badge', { label: 'In stock', tone: 'success' }));
+
+const colors = ['Navy', 'Sunset', 'Forest'];
+const picker = document.createElement('div');
+picker.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+for (const color of colors) {
+  picker.appendChild(await slice.build('Button', {
+    value: color, variant: 'outlined', size: 'sm',
+    // A colour shows its first photo.
+    onClick: () => gallery.goTo(photos.findIndex((p) => p.color === color))
+  }));
+}
+info.appendChild(picker);
+info.appendChild(await slice.build('Button', { value: 'Add to cart', icon: 'cart' }));
+
+const page = document.createElement('div');
+page.style.cssText = 'width:100%;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:start';
+page.append(gallery, info);
+return page;
+}
+    },
+    {
+      label: "Recommended courses (several per view)",
+      expected: "a 'Recommended for you' heading with a See all button, and a row of course Cards: one per view on a phone, two from 560px and three from 900px, with a peek of the next card and arrows beside the row; Enrol on a card changes its button to Enrolled",
+      kind: "script",
+      content: "const courses = [\n  { title: 'Components from scratch', teacher: 'Ana Ruiz', hours: 6, level: 'Beginner', icon: 'code' },\n  { title: 'Accessible forms', teacher: 'Luis Pérez', hours: 4, level: 'Intermediate', icon: 'check' },\n  { title: 'Design tokens', teacher: 'María Gil', hours: 3, level: 'Beginner', icon: 'palette' },\n  { title: 'Testing with Playwright', teacher: 'Jorge Díaz', hours: 8, level: 'Advanced', icon: 'star' },\n  { title: 'Routing in an SPA', teacher: 'Ana Ruiz', hours: 5, level: 'Intermediate', icon: 'book-open' },\n  { title: 'Performance basics', teacher: 'Carla Soto', hours: 2, level: 'Beginner', icon: 'clock' }\n];\nconst tone = { Beginner: 'success', Intermediate: 'warning', Advanced: 'danger' };\n\nconst cards = await Promise.all(courses.map((course) => slice.build('Card', {\n  title: course.title,\n  subtitle: `${course.teacher} · ${course.hours} h`,\n  headerIcon: course.icon,\n  badge: { label: course.level, tone: tone[course.level] },\n  text: 'Short videos, exercises and a final project you can show.',\n  actions: [{\n    value: 'Enrol', size: 'sm',\n    onClick: ({ card }) => { card.actions = [{ value: 'Enrolled', icon: 'check', variant: 'soft', size: 'sm', disabled: true }]; }\n  }]\n})));\n\nconst row = await slice.build('ElementCarrousel', {\n  label: 'Recommended courses',\n  elements: cards,\n  perView: { 0: 1, 560: 2, 900: 3 },\n  peek: 48,\n  arrows: 'outside',\n  indicators: 'none'\n});\n\nconst header = document.createElement('div');\nheader.style.cssText = 'display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px';\nheader.innerHTML = '<h3 style=\"margin:0\">Recommended for you</h3>';\nheader.appendChild(await slice.build('Button', { value: 'See all', variant: 'ghost', size: 'sm', icon: 'arrow-right' }));\n\nconst section = document.createElement('section');\nsection.style.cssText = 'width:100%;min-width:0';\nsection.append(header, row);\nreturn section;",
+      run: async function (component, slice, document, mount) {
+const courses = [
+  { title: 'Components from scratch', teacher: 'Ana Ruiz', hours: 6, level: 'Beginner', icon: 'code' },
+  { title: 'Accessible forms', teacher: 'Luis Pérez', hours: 4, level: 'Intermediate', icon: 'check' },
+  { title: 'Design tokens', teacher: 'María Gil', hours: 3, level: 'Beginner', icon: 'palette' },
+  { title: 'Testing with Playwright', teacher: 'Jorge Díaz', hours: 8, level: 'Advanced', icon: 'star' },
+  { title: 'Routing in an SPA', teacher: 'Ana Ruiz', hours: 5, level: 'Intermediate', icon: 'book-open' },
+  { title: 'Performance basics', teacher: 'Carla Soto', hours: 2, level: 'Beginner', icon: 'clock' }
+];
+const tone = { Beginner: 'success', Intermediate: 'warning', Advanced: 'danger' };
+
+const cards = await Promise.all(courses.map((course) => slice.build('Card', {
+  title: course.title,
+  subtitle: `${course.teacher} · ${course.hours} h`,
+  headerIcon: course.icon,
+  badge: { label: course.level, tone: tone[course.level] },
+  text: 'Short videos, exercises and a final project you can show.',
+  actions: [{
+    value: 'Enrol', size: 'sm',
+    onClick: ({ card }) => { card.actions = [{ value: 'Enrolled', icon: 'check', variant: 'soft', size: 'sm', disabled: true }]; }
+  }]
+})));
+
+const row = await slice.build('ElementCarrousel', {
+  label: 'Recommended courses',
+  elements: cards,
+  perView: { 0: 1, 560: 2, 900: 3 },
+  peek: 48,
+  arrows: 'outside',
+  indicators: 'none'
+});
+
+const header = document.createElement('div');
+header.style.cssText = 'display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px';
+header.innerHTML = '<h3 style="margin:0">Recommended for you</h3>';
+header.appendChild(await slice.build('Button', { value: 'See all', variant: 'ghost', size: 'sm', icon: 'arrow-right' }));
+
+const section = document.createElement('section');
+section.style.cssText = 'width:100%;min-width:0';
+section.append(header, row);
+return section;
+}
+    },
+    {
+      label: "Testimonials that move by themselves",
+      expected: "a centred testimonial with the ones around it dimmed; it moves every 6 seconds and loops; hovering or focusing it holds it; a pause button and dots sit under it",
+      kind: "script",
+      content: "const quotes = [\n  { text: 'We moved our dashboard in a week. The components just fit together.', name: 'Laura M.', role: 'Product lead' },\n  { text: 'The docs answer the question I have, with an example I can copy.', name: 'Pedro A.', role: 'Frontend developer' },\n  { text: 'Our forms finally work with a keyboard and a screen reader.', name: 'Sofía R.', role: 'Accessibility lead' },\n  { text: 'Small, fast and no build step. Exactly what our team needed.', name: 'Diego F.', role: 'CTO' }\n];\n\nconst slides = await Promise.all(quotes.map(async (q) => {\n  const card = await slice.build('Card', {\n    variant: 'filled',\n    headerIcon: 'quote',\n    title: q.name,\n    subtitle: q.role,\n    text: `“${q.text}”`\n  });\n  return card;\n}));\n\nconst testimonials = await slice.build('ElementCarrousel', {\n  label: 'What our customers say',\n  elements: slides,\n  align: 'center',\n  peek: 56,\n  loop: true,\n  autoplay: 6000,\n  onChange: (index) => { status.textContent = `Showing ${quotes[index].name}`; }\n});\n\nconst status = document.createElement('p');\nstatus.style.cssText = 'margin:8px 0 0;font-size:.8rem;opacity:.7;text-align:center';\nstatus.textContent = `Showing ${quotes[0].name}`;\n\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%;min-width:0';\nbox.append(testimonials, status);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const quotes = [
+  { text: 'We moved our dashboard in a week. The components just fit together.', name: 'Laura M.', role: 'Product lead' },
+  { text: 'The docs answer the question I have, with an example I can copy.', name: 'Pedro A.', role: 'Frontend developer' },
+  { text: 'Our forms finally work with a keyboard and a screen reader.', name: 'Sofía R.', role: 'Accessibility lead' },
+  { text: 'Small, fast and no build step. Exactly what our team needed.', name: 'Diego F.', role: 'CTO' }
+];
+
+const slides = await Promise.all(quotes.map(async (q) => {
+  const card = await slice.build('Card', {
+    variant: 'filled',
+    headerIcon: 'quote',
+    title: q.name,
+    subtitle: q.role,
+    text: `“${q.text}”`
+  });
+  return card;
+}));
+
+const testimonials = await slice.build('ElementCarrousel', {
+  label: 'What our customers say',
+  elements: slides,
+  align: 'center',
+  peek: 56,
+  loop: true,
+  autoplay: 6000,
+  onChange: (index) => { status.textContent = `Showing ${quotes[index].name}`; }
+});
+
+const status = document.createElement('p');
+status.style.cssText = 'margin:8px 0 0;font-size:.8rem;opacity:.7;text-align:center';
+status.textContent = `Showing ${quotes[0].name}`;
+
+const box = document.createElement('div');
+box.style.cssText = 'width:100%;min-width:0';
+box.append(testimonials, status);
+return box;
+}
+    },
+    {
+      label: "What's new, with a count",
+      expected: "a release notes panel: one Card per release, a '1 / 4' count under it, overlay arrows; Read more on a card opens a Modal with the details",
+      kind: "script",
+      content: "const releases = [\n  { version: '3.4', date: 'Oct 2026', title: 'Faster first load', notes: 'Templates are cached and styles load in parallel.' },\n  { version: '3.3', date: 'Sep 2026', title: 'Tooltips everywhere', notes: 'One provider for every tooltip in a page.' },\n  { version: '3.2', date: 'Aug 2026', title: 'New date picker', notes: 'Ranges, presets and the locale’s first day of the week.' },\n  { version: '3.1', date: 'Jul 2026', title: 'File uploads', notes: 'Progress, retry, cancel and checks for type and size.' }\n];\n\nconst cards = await Promise.all(releases.map((r) => slice.build('Card', {\n  title: r.title,\n  subtitle: `v${r.version} · ${r.date}`,\n  icon: 'star',\n  text: r.notes,\n  actions: [{\n    value: 'Read more', variant: 'ghost', icon: 'arrow-right',\n    onClick: async () => {\n      const modal = await slice.build('Modal', {\n        title: `Version ${r.version}: ${r.title}`,\n        description: r.date,\n        destroyOnClose: true,\n        content: r.notes,\n        actions: [{ value: 'Close', variant: 'ghost' }]\n      });\n      document.body.appendChild(modal);\n      await modal.show();\n    }\n  }]\n})));\n\nconst panel = await slice.build('ElementCarrousel', {\n  label: 'Release notes',\n  elements: cards,\n  indicators: 'count'\n});\npanel.style.cssText = 'width:100%;max-width:420px;min-width:0';\nreturn panel;",
+      run: async function (component, slice, document, mount) {
+const releases = [
+  { version: '3.4', date: 'Oct 2026', title: 'Faster first load', notes: 'Templates are cached and styles load in parallel.' },
+  { version: '3.3', date: 'Sep 2026', title: 'Tooltips everywhere', notes: 'One provider for every tooltip in a page.' },
+  { version: '3.2', date: 'Aug 2026', title: 'New date picker', notes: 'Ranges, presets and the locale’s first day of the week.' },
+  { version: '3.1', date: 'Jul 2026', title: 'File uploads', notes: 'Progress, retry, cancel and checks for type and size.' }
+];
+
+const cards = await Promise.all(releases.map((r) => slice.build('Card', {
+  title: r.title,
+  subtitle: `v${r.version} · ${r.date}`,
+  icon: 'star',
+  text: r.notes,
+  actions: [{
+    value: 'Read more', variant: 'ghost', icon: 'arrow-right',
+    onClick: async () => {
+      const modal = await slice.build('Modal', {
+        title: `Version ${r.version}: ${r.title}`,
+        description: r.date,
+        destroyOnClose: true,
+        content: r.notes,
+        actions: [{ value: 'Close', variant: 'ghost' }]
+      });
+      document.body.appendChild(modal);
+      await modal.show();
+    }
+  }]
+})));
+
+const panel = await slice.build('ElementCarrousel', {
+  label: 'Release notes',
+  elements: cards,
+  indicators: 'count'
+});
+panel.style.cssText = 'width:100%;max-width:420px;min-width:0';
+return panel;
+}
+    }
+  ];
   }
 
   async init() {
@@ -164,8 +365,6 @@ export default class ElementCarrouselDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -257,7 +456,10 @@ export default class ElementCarrouselDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -283,8 +485,8 @@ export default class ElementCarrouselDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Badge", props),

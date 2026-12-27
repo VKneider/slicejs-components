@@ -5,7 +5,158 @@ export default class NavbarDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"The five variants","expected":"filled, surface, glass, transparent and floating bars, each marking Docs as the current page","kind":"script","content":"const stage = document.createElement('div');\nstage.style.cssText = 'display:flex;flex-direction:column;gap:16px;width:100%;padding:16px 0;background:linear-gradient(135deg,color-mix(in srgb,var(--primary-color) 14%,transparent),transparent)';\nconst items = [\n  { text: 'Home', path: '/' },\n  { text: 'Docs', path: '/docs' },\n  { text: 'Products', items: [{ label: 'Table', path: '/docs/data/table' }, { label: 'DropDown', path: '/docs/navigation/dropdown' }] },\n  { text: 'Blog', href: '#' }\n];\nconst looks = [['filled', 'underline'], ['surface', 'underline'], ['glass', 'pill'], ['transparent', 'pill'], ['floating', 'pill']];\nfor (const [variant, indicator] of looks) {\n  const nav = await slice.build('Navbar', {\n    variant,\n    indicator,\n    brand: { text: variant },\n    items,\n    buttons: [{ value: 'Sign in' }]\n  });\n  nav.style.width = '100%';\n  nav.setActivePath('/docs');\n  stage.appendChild(nav);\n}\nreturn stage;"},{"label":"Product site: nested menus and actions","expected":"Products opens on hover with submenus; Sign up on the right","kind":"script","content":"const nav = await slice.build('Navbar', {\n  variant: 'surface',\n  align: 'start',\n  brand: { logo: '/images/slicejs-mark-light.svg', text: 'Slice.js', path: '/' },\n  items: [\n    {\n      text: 'Products',\n      items: [\n        { label: 'Analytics', icon: 'chart', description: 'Dashboards and reports' },\n        {\n          label: 'Automation', icon: 'rocket', items: [\n            { label: 'Workflows' },\n            { label: 'Integrations', items: [{ label: 'Slack' }, { label: 'GitHub' }] }\n          ]\n        }\n      ]\n    },\n    { text: 'Docs', path: '/docs' },\n    { text: 'Pricing', path: '/pricing' }\n  ],\n  buttons: [{ value: 'Log in', variant: 'ghost' }, { value: 'Sign up' }]\n});\nnav.style.width = '100%';\nreturn nav;"},{"label":"Your own actions: a theme toggle and an avatar menu","expected":"a theme switch and an icon-only DropDown on the right","kind":"script","content":"const avatar = await slice.build('DropDown', {\n  icon: 'user-circle',\n  ariaLabel: 'Account',\n  variant: 'ghost',\n  items: [\n    { type: 'label', label: 'Signed in as Ana' },\n    { label: 'Profile', icon: 'user' },\n    { label: 'Settings', icon: 'cog' },\n    'separator',\n    { label: 'Sign out', danger: true }\n  ]\n});\nconst theme = await slice.build('Button', {\n  value: 'Theme',\n  variant: 'soft',\n  size: 'sm',\n  onClick: () => slice.setTheme(slice.stylesManager.themeManager.currentTheme === 'LIGHT' ? 'DARK' : 'LIGHT')\n});\nconst nav = await slice.build('Navbar', {\n  variant: 'glass',\n  align: 'end',\n  indicator: 'pill',\n  brand: { text: 'Dashboard' },\n  items: [\n    { text: 'Overview', path: '/docs' },\n    { text: 'Users', path: '/docs/input/select' },\n    { text: 'Logs', path: '/docs/internal/markdown-parser-rules' }\n  ],\n  actions: [theme, avatar]\n});\nnav.style.width = '100%';\nreturn nav;"},{"label":"Mobile menu modes","expected":"three narrow bars; tap a hamburger to open a drawer, a full screen or a sheet","kind":"script","content":"const row = document.createElement('div');\nrow.style.cssText = 'display:flex;flex-wrap:wrap;gap:16px;width:100%';\nfor (const mobileMenu of ['drawer', 'fullscreen', 'sheet']) {\n  const frame = document.createElement('div');\n  frame.style.cssText = 'flex:1 1 220px;min-width:0';\n  const nav = await slice.build('Navbar', {\n    variant: 'surface',\n    mobileMenu,\n    // A huge breakpoint keeps this demo in mobile mode on any screen.\n    breakpoint: 100000,\n    brand: { text: mobileMenu },\n    items: [\n      { text: 'Home', path: '/' },\n      { text: 'Docs', path: '/docs' },\n      { text: 'More', items: [{ label: 'Blog' }, { label: 'Changelog' }] }\n    ],\n    buttons: [{ value: 'Sign in' }]\n  });\n  nav.style.width = '100%';\n  frame.appendChild(nav);\n  row.appendChild(frame);\n}\nreturn row;"},{"label":"Sticky bar that hides on scroll","expected":"the bar sticks to the top of the page and hides while you scroll down","kind":"script","content":"const nav = await slice.build('Navbar', {\n  variant: 'glass',\n  position: 'sticky',\n  hideOnScroll: true,\n  brand: { text: 'Scroll me' },\n  items: [{ text: 'Home', path: '/' }, { text: 'Docs', path: '/docs' }]\n});\nnav.style.width = '100%';\nreturn nav;"}];
+     this.scriptScenarios = [
+    {
+      label: "The five variants",
+      expected: "filled, surface, glass, transparent and floating bars, each marking Docs as the current page",
+      kind: "script",
+      content: "const stage = document.createElement('div');\nstage.style.cssText = 'display:flex;flex-direction:column;gap:16px;width:100%;padding:16px 0;background:linear-gradient(135deg,color-mix(in srgb,var(--primary-color) 14%,transparent),transparent)';\nconst items = [\n  { text: 'Home', path: '/' },\n  { text: 'Docs', path: '/docs' },\n  { text: 'Products', items: [{ label: 'Table', path: '/docs/data/table' }, { label: 'DropDown', path: '/docs/navigation/dropdown' }] },\n  { text: 'Blog', href: '#' }\n];\nconst looks = [['filled', 'underline'], ['surface', 'underline'], ['glass', 'pill'], ['transparent', 'pill'], ['floating', 'pill']];\nfor (const [variant, indicator] of looks) {\n  const nav = await slice.build('Navbar', {\n    variant,\n    indicator,\n    brand: { text: variant },\n    items,\n    buttons: [{ value: 'Sign in' }]\n  });\n  nav.style.width = '100%';\n  nav.setActivePath('/docs');\n  stage.appendChild(nav);\n}\nreturn stage;",
+      run: async function (component, slice, document, mount) {
+const stage = document.createElement('div');
+stage.style.cssText = 'display:flex;flex-direction:column;gap:16px;width:100%;padding:16px 0;background:linear-gradient(135deg,color-mix(in srgb,var(--primary-color) 14%,transparent),transparent)';
+const items = [
+  { text: 'Home', path: '/' },
+  { text: 'Docs', path: '/docs' },
+  { text: 'Products', items: [{ label: 'Table', path: '/docs/data/table' }, { label: 'DropDown', path: '/docs/navigation/dropdown' }] },
+  { text: 'Blog', href: '#' }
+];
+const looks = [['filled', 'underline'], ['surface', 'underline'], ['glass', 'pill'], ['transparent', 'pill'], ['floating', 'pill']];
+for (const [variant, indicator] of looks) {
+  const nav = await slice.build('Navbar', {
+    variant,
+    indicator,
+    brand: { text: variant },
+    items,
+    buttons: [{ value: 'Sign in' }]
+  });
+  nav.style.width = '100%';
+  nav.setActivePath('/docs');
+  stage.appendChild(nav);
+}
+return stage;
+}
+    },
+    {
+      label: "Product site: nested menus and actions",
+      expected: "Products opens on hover with submenus; Sign up on the right",
+      kind: "script",
+      content: "const nav = await slice.build('Navbar', {\n  variant: 'surface',\n  align: 'start',\n  brand: { logo: '/images/slicejs-mark-light.svg', text: 'Slice.js', path: '/' },\n  items: [\n    {\n      text: 'Products',\n      items: [\n        { label: 'Analytics', icon: 'chart', description: 'Dashboards and reports' },\n        {\n          label: 'Automation', icon: 'rocket', items: [\n            { label: 'Workflows' },\n            { label: 'Integrations', items: [{ label: 'Slack' }, { label: 'GitHub' }] }\n          ]\n        }\n      ]\n    },\n    { text: 'Docs', path: '/docs' },\n    { text: 'Pricing', path: '/pricing' }\n  ],\n  buttons: [{ value: 'Log in', variant: 'ghost' }, { value: 'Sign up' }]\n});\nnav.style.width = '100%';\nreturn nav;",
+      run: async function (component, slice, document, mount) {
+const nav = await slice.build('Navbar', {
+  variant: 'surface',
+  align: 'start',
+  brand: { logo: '/images/slicejs-mark-light.svg', text: 'Slice.js', path: '/' },
+  items: [
+    {
+      text: 'Products',
+      items: [
+        { label: 'Analytics', icon: 'chart', description: 'Dashboards and reports' },
+        {
+          label: 'Automation', icon: 'rocket', items: [
+            { label: 'Workflows' },
+            { label: 'Integrations', items: [{ label: 'Slack' }, { label: 'GitHub' }] }
+          ]
+        }
+      ]
+    },
+    { text: 'Docs', path: '/docs' },
+    { text: 'Pricing', path: '/pricing' }
+  ],
+  buttons: [{ value: 'Log in', variant: 'ghost' }, { value: 'Sign up' }]
+});
+nav.style.width = '100%';
+return nav;
+}
+    },
+    {
+      label: "Your own actions: a theme toggle and an avatar menu",
+      expected: "a theme switch and an icon-only DropDown on the right",
+      kind: "script",
+      content: "const avatar = await slice.build('DropDown', {\n  icon: 'user-circle',\n  ariaLabel: 'Account',\n  variant: 'ghost',\n  items: [\n    { type: 'label', label: 'Signed in as Ana' },\n    { label: 'Profile', icon: 'user' },\n    { label: 'Settings', icon: 'cog' },\n    'separator',\n    { label: 'Sign out', danger: true }\n  ]\n});\nconst theme = await slice.build('Button', {\n  value: 'Theme',\n  variant: 'soft',\n  size: 'sm',\n  onClick: () => slice.setTheme(slice.stylesManager.themeManager.currentTheme === 'LIGHT' ? 'DARK' : 'LIGHT')\n});\nconst nav = await slice.build('Navbar', {\n  variant: 'glass',\n  align: 'end',\n  indicator: 'pill',\n  brand: { text: 'Dashboard' },\n  items: [\n    { text: 'Overview', path: '/docs' },\n    { text: 'Users', path: '/docs/input/select' },\n    { text: 'Logs', path: '/docs/internal/markdown-parser-rules' }\n  ],\n  actions: [theme, avatar]\n});\nnav.style.width = '100%';\nreturn nav;",
+      run: async function (component, slice, document, mount) {
+const avatar = await slice.build('DropDown', {
+  icon: 'user-circle',
+  ariaLabel: 'Account',
+  variant: 'ghost',
+  items: [
+    { type: 'label', label: 'Signed in as Ana' },
+    { label: 'Profile', icon: 'user' },
+    { label: 'Settings', icon: 'cog' },
+    'separator',
+    { label: 'Sign out', danger: true }
+  ]
+});
+const theme = await slice.build('Button', {
+  value: 'Theme',
+  variant: 'soft',
+  size: 'sm',
+  onClick: () => slice.setTheme(slice.stylesManager.themeManager.currentTheme === 'LIGHT' ? 'DARK' : 'LIGHT')
+});
+const nav = await slice.build('Navbar', {
+  variant: 'glass',
+  align: 'end',
+  indicator: 'pill',
+  brand: { text: 'Dashboard' },
+  items: [
+    { text: 'Overview', path: '/docs' },
+    { text: 'Users', path: '/docs/input/select' },
+    { text: 'Logs', path: '/docs/internal/markdown-parser-rules' }
+  ],
+  actions: [theme, avatar]
+});
+nav.style.width = '100%';
+return nav;
+}
+    },
+    {
+      label: "Mobile menu modes",
+      expected: "three narrow bars; tap a hamburger to open a drawer, a full screen or a sheet",
+      kind: "script",
+      content: "const row = document.createElement('div');\nrow.style.cssText = 'display:flex;flex-wrap:wrap;gap:16px;width:100%';\nfor (const mobileMenu of ['drawer', 'fullscreen', 'sheet']) {\n  const frame = document.createElement('div');\n  frame.style.cssText = 'flex:1 1 220px;min-width:0';\n  const nav = await slice.build('Navbar', {\n    variant: 'surface',\n    mobileMenu,\n    // A huge breakpoint keeps this demo in mobile mode on any screen.\n    breakpoint: 100000,\n    brand: { text: mobileMenu },\n    items: [\n      { text: 'Home', path: '/' },\n      { text: 'Docs', path: '/docs' },\n      { text: 'More', items: [{ label: 'Blog' }, { label: 'Changelog' }] }\n    ],\n    buttons: [{ value: 'Sign in' }]\n  });\n  nav.style.width = '100%';\n  frame.appendChild(nav);\n  row.appendChild(frame);\n}\nreturn row;",
+      run: async function (component, slice, document, mount) {
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;flex-wrap:wrap;gap:16px;width:100%';
+for (const mobileMenu of ['drawer', 'fullscreen', 'sheet']) {
+  const frame = document.createElement('div');
+  frame.style.cssText = 'flex:1 1 220px;min-width:0';
+  const nav = await slice.build('Navbar', {
+    variant: 'surface',
+    mobileMenu,
+    // A huge breakpoint keeps this demo in mobile mode on any screen.
+    breakpoint: 100000,
+    brand: { text: mobileMenu },
+    items: [
+      { text: 'Home', path: '/' },
+      { text: 'Docs', path: '/docs' },
+      { text: 'More', items: [{ label: 'Blog' }, { label: 'Changelog' }] }
+    ],
+    buttons: [{ value: 'Sign in' }]
+  });
+  nav.style.width = '100%';
+  frame.appendChild(nav);
+  row.appendChild(frame);
+}
+return row;
+}
+    },
+    {
+      label: "Sticky bar that hides on scroll",
+      expected: "the bar sticks to the top of the page and hides while you scroll down",
+      kind: "script",
+      content: "const nav = await slice.build('Navbar', {\n  variant: 'glass',\n  position: 'sticky',\n  hideOnScroll: true,\n  brand: { text: 'Scroll me' },\n  items: [{ text: 'Home', path: '/' }, { text: 'Docs', path: '/docs' }]\n});\nnav.style.width = '100%';\nreturn nav;",
+      run: async function (component, slice, document, mount) {
+const nav = await slice.build('Navbar', {
+  variant: 'glass',
+  position: 'sticky',
+  hideOnScroll: true,
+  brand: { text: 'Scroll me' },
+  items: [{ text: 'Home', path: '/' }, { text: 'Docs', path: '/docs' }]
+});
+nav.style.width = '100%';
+return nav;
+}
+    }
+  ];
   }
 
   async init() {
@@ -149,8 +300,6 @@ export default class NavbarDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -242,7 +391,10 @@ export default class NavbarDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -268,8 +420,8 @@ export default class NavbarDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

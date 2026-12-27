@@ -5,7 +5,108 @@ export default class PinInputDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"2FA verification inside a Form","expected":"a verification form with a grouped 6-digit PinInput (3-3) and a Verify button; submitting empty or partial shows validation feedback, completing or submitting all 6 digits shows a toast","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst form = await slice.build('Form', {\n  maxWidth: '440px',\n  submitText: 'Verify code',\n  schema: [\n    {\n      kind: 'field',\n      name: 'otp',\n      label: 'Authenticator code',\n      component: 'PinInput',\n      required: true,\n      props: {\n        length: 6,\n        groups: [3, 3],\n        clearable: true,\n        help: 'Try pasting \"482-910\" into any box.',\n        onComplete: (code) => toasts.show(`Code ${code} ready to verify.`),\n      },\n    },\n  ],\n  onSubmit: (values) => {\n    toasts.show(`Verified code: ${values.otp}`);\n  },\n});\nreturn form;"},{"label":"Alphanumeric license key with copy and paste","expected":"an 8-character uppercase alphanumeric PinInput grouped 4-4 with Copy and Clear buttons, prefilled with a sample key and a status line showing copy and completion events","kind":"script","content":"const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%;max-width:520px';\nconst status = document.createElement('p');\nstatus.style.cssText = 'margin:0;font-size:.875rem;opacity:.8';\nstatus.textContent = 'Use Copy or Ctrl+C to copy the full key, or paste a new 8-character code.';\n\nconst pin = await slice.build('PinInput', {\n  label: 'License key',\n  type: 'alphanumeric',\n  length: 8,\n  groups: [4, 4],\n  separator: '-',\n  caseTransform: 'upper',\n  value: 'SL4C2026',\n  copyable: true,\n  clearable: true,\n  onCopy: (code) => { status.textContent = `Copied full key: ${code}`; },\n  onComplete: (code) => { status.textContent = `Key complete: ${code}`; },\n});\n\nbox.append(pin, status);\nreturn box;"},{"label":"Masked PIN, variants and sizes","expected":"three PinInput controls: a 4-digit masked PIN in filled variant, a compact hex code in sm size, and a ghost underline 5-character code","kind":"script","content":"const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:18px;width:100%';\nbox.append(\n  await slice.build('PinInput', {\n    label: 'Card PIN (masked)',\n    length: 4,\n    mask: true,\n    variant: 'filled',\n    value: '1357',\n  }),\n  await slice.build('PinInput', {\n    label: 'Hex device token (sm)',\n    type: 'hex',\n    length: 6,\n    caseTransform: 'upper',\n    size: 'sm',\n    value: 'A4F09C',\n    copyable: true,\n  }),\n  await slice.build('PinInput', {\n    label: 'Invite code (ghost)',\n    type: 'alphanumeric',\n    length: 5,\n    caseTransform: 'upper',\n    variant: 'ghost',\n    placeholder: '_',\n  })\n);\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "2FA verification inside a Form",
+      expected: "a verification form with a grouped 6-digit PinInput (3-3) and a Verify button; submitting empty or partial shows validation feedback, completing or submitting all 6 digits shows a toast",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst form = await slice.build('Form', {\n  maxWidth: '440px',\n  submitText: 'Verify code',\n  schema: [\n    {\n      kind: 'field',\n      name: 'otp',\n      label: 'Authenticator code',\n      component: 'PinInput',\n      required: true,\n      props: {\n        length: 6,\n        groups: [3, 3],\n        clearable: true,\n        help: 'Try pasting \"482-910\" into any box.',\n        onComplete: (code) => toasts.show(`Code ${code} ready to verify.`),\n      },\n    },\n  ],\n  onSubmit: (values) => {\n    toasts.show(`Verified code: ${values.otp}`);\n  },\n});\nreturn form;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const form = await slice.build('Form', {
+  maxWidth: '440px',
+  submitText: 'Verify code',
+  schema: [
+    {
+      kind: 'field',
+      name: 'otp',
+      label: 'Authenticator code',
+      component: 'PinInput',
+      required: true,
+      props: {
+        length: 6,
+        groups: [3, 3],
+        clearable: true,
+        help: 'Try pasting "482-910" into any box.',
+        onComplete: (code) => toasts.show(`Code ${code} ready to verify.`),
+      },
+    },
+  ],
+  onSubmit: (values) => {
+    toasts.show(`Verified code: ${values.otp}`);
+  },
+});
+return form;
+}
+    },
+    {
+      label: "Alphanumeric license key with copy and paste",
+      expected: "an 8-character uppercase alphanumeric PinInput grouped 4-4 with Copy and Clear buttons, prefilled with a sample key and a status line showing copy and completion events",
+      kind: "script",
+      content: "const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%;max-width:520px';\nconst status = document.createElement('p');\nstatus.style.cssText = 'margin:0;font-size:.875rem;opacity:.8';\nstatus.textContent = 'Use Copy or Ctrl+C to copy the full key, or paste a new 8-character code.';\n\nconst pin = await slice.build('PinInput', {\n  label: 'License key',\n  type: 'alphanumeric',\n  length: 8,\n  groups: [4, 4],\n  separator: '-',\n  caseTransform: 'upper',\n  value: 'SL4C2026',\n  copyable: true,\n  clearable: true,\n  onCopy: (code) => { status.textContent = `Copied full key: ${code}`; },\n  onComplete: (code) => { status.textContent = `Key complete: ${code}`; },\n});\n\nbox.append(pin, status);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:12px;width:100%;max-width:520px';
+const status = document.createElement('p');
+status.style.cssText = 'margin:0;font-size:.875rem;opacity:.8';
+status.textContent = 'Use Copy or Ctrl+C to copy the full key, or paste a new 8-character code.';
+
+const pin = await slice.build('PinInput', {
+  label: 'License key',
+  type: 'alphanumeric',
+  length: 8,
+  groups: [4, 4],
+  separator: '-',
+  caseTransform: 'upper',
+  value: 'SL4C2026',
+  copyable: true,
+  clearable: true,
+  onCopy: (code) => { status.textContent = `Copied full key: ${code}`; },
+  onComplete: (code) => { status.textContent = `Key complete: ${code}`; },
+});
+
+box.append(pin, status);
+return box;
+}
+    },
+    {
+      label: "Masked PIN, variants and sizes",
+      expected: "three PinInput controls: a 4-digit masked PIN in filled variant, a compact hex code in sm size, and a ghost underline 5-character code",
+      kind: "script",
+      content: "const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:18px;width:100%';\nbox.append(\n  await slice.build('PinInput', {\n    label: 'Card PIN (masked)',\n    length: 4,\n    mask: true,\n    variant: 'filled',\n    value: '1357',\n  }),\n  await slice.build('PinInput', {\n    label: 'Hex device token (sm)',\n    type: 'hex',\n    length: 6,\n    caseTransform: 'upper',\n    size: 'sm',\n    value: 'A4F09C',\n    copyable: true,\n  }),\n  await slice.build('PinInput', {\n    label: 'Invite code (ghost)',\n    type: 'alphanumeric',\n    length: 5,\n    caseTransform: 'upper',\n    variant: 'ghost',\n    placeholder: '_',\n  })\n);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:18px;width:100%';
+box.append(
+  await slice.build('PinInput', {
+    label: 'Card PIN (masked)',
+    length: 4,
+    mask: true,
+    variant: 'filled',
+    value: '1357',
+  }),
+  await slice.build('PinInput', {
+    label: 'Hex device token (sm)',
+    type: 'hex',
+    length: 6,
+    caseTransform: 'upper',
+    size: 'sm',
+    value: 'A4F09C',
+    copyable: true,
+  }),
+  await slice.build('PinInput', {
+    label: 'Invite code (ghost)',
+    type: 'alphanumeric',
+    length: 5,
+    caseTransform: 'upper',
+    variant: 'ghost',
+    placeholder: '_',
+  })
+);
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -177,8 +278,6 @@ export default class PinInputDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -270,7 +369,10 @@ export default class PinInputDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -296,8 +398,8 @@ export default class PinInputDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Form", props),

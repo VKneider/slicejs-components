@@ -5,7 +5,176 @@ export default class ToolTipDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Editor toolbar","expected":"a toolbar of buttons, each with its name and shortcut; after the first tooltip, moving along the toolbar shows the others at once; Tab moves button to button with no extra stops","kind":"script","content":"const tools = [\n  { label: 'Bold', icon: 'letter-bold', shortcut: '⌘B' },\n  { label: 'Italic', icon: 'letter-italic', shortcut: '⌘I' },\n  { label: 'Underline', icon: 'letter-underline', shortcut: '⌘U' },\n  { label: 'Insert link', icon: 'link', shortcut: '⌘K' },\n  { label: 'Undo', icon: 'undo', shortcut: '⌘Z' }\n];\nconst toasts = await slice.build('ToastProvider', { singleton: true });\nconst bar = document.createElement('div');\nbar.setAttribute('role', 'toolbar');\nbar.setAttribute('aria-label', 'Formatting');\nbar.style.cssText = 'display:inline-flex;gap:4px;padding:6px;border:1px solid var(--slice-border-raised);border-radius:12px';\n\nfor (const tool of tools) {\n  // Icon only: no label on screen, the name in ariaLabel.\n  const button = await slice.build('Button', {\n    value: '', ariaLabel: tool.label, icon: tool.icon, variant: 'ghost', size: 'sm',\n    onClick: () => toasts.show(tool.label, { duration: 1200 })\n  });\n  const tip = await slice.build('ToolTip', { text: tool.label, shortcut: tool.shortcut, placement: 'bottom' });\n  tip.appendChild(button);\n  bar.appendChild(tip);\n}\nreturn bar;"},{"label":"Why is it disabled?","expected":"a disabled Publish button whose tooltip says the title is missing (on hover, or by tabbing to it); typing a title enables it and the tooltip changes to its shortcut","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst publish = await slice.build('Button', {\n  value: 'Publish', icon: 'upload', disabled: true,\n  onClick: () => toasts.show(`Published “${title.value}”`, { type: 'success' })\n});\nconst tip = await slice.build('ToolTip', { text: 'Add a title to publish', placement: 'right' });\ntip.appendChild(publish);\n\nconst title = await slice.build('Input', {\n  label: 'Title',\n  onChange: (value) => {\n    const ready = value.trim().length > 0;\n    publish.disabled = !ready;\n    // The same tooltip, saying something else once the button works.\n    tip.text = ready ? 'Publish now' : 'Add a title to publish';\n    tip.shortcut = ready ? '⌘↵' : '';\n  }\n});\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:14px;max-width:420px;width:100%;justify-items:start';\nbox.append(title, tip);\nreturn box;"},{"label":"A field with a toggletip","expected":"a phone field with an ⓘ beside its label; clicking the ⓘ explains why the number is asked for, with a link Tab can reach; Escape closes it and returns to the ⓘ","kind":"script","content":"const why = document.createElement('div');\nwhy.innerHTML = 'We only use it to text you about this delivery. <a href=\"#privacy\">Read the privacy policy</a>';\n\nconst info = await slice.build('ToolTip', { mode: 'toggletip', title: 'Why we ask', content: why, variant: 'light', placement: 'top-start' });\nconst button = await slice.build('Button', { value: '', ariaLabel: 'Why we ask for your phone', icon: 'info-circle', variant: 'ghost', size: 'sm' });\ninfo.appendChild(button);\n\nconst label = document.createElement('div');\nlabel.style.cssText = 'display:flex;align-items:center;gap:2px;font-weight:600;font-size:.9rem';\nlabel.append('Phone', info);\n\nconst phone = await slice.build('Input', { ariaLabel: 'Phone', type: 'tel', placeholder: '+58 412 000 0000', labelPlacement: 'above' });\nconst card = await slice.build('Card', { title: 'Delivery details', content: [label, phone] });\ncard.style.maxWidth = '420px';\nreturn card;"},{"label":"Copy with feedback","expected":"a Copy link button; clicking it copies the link and the tooltip says 'Copied!' for a moment, then goes back to 'Copy link'","kind":"script","content":"const link = 'https://slice.dev/invite/7f3a';\nconst field = await slice.build('Input', { value: link, readonly: true, ariaLabel: 'Invite link' });\nfield.style.flex = '1';\nconst tip = await slice.build('ToolTip', { text: 'Copy link', placement: 'top' });\nconst copy = await slice.build('Button', {\n  value: 'Copy', icon: 'file-clone', variant: 'outlined',\n  onClick: async () => {\n    try { await navigator.clipboard.writeText(link); } catch { /* the docs page may not allow it */ }\n    tip.text = 'Copied!';\n    tip.show();\n    setTimeout(() => { tip.hide(); tip.text = 'Copy link'; }, 1200);\n  }\n});\ntip.appendChild(copy);\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;align-items:center;max-width:480px;width:100%';\nrow.append(field, tip);\nreturn row;"},{"label":"Inside a Modal","expected":"a button opens a Modal whose icon buttons have tooltips, shown above the dialog; the first Escape closes the tooltip, the second the Modal","kind":"script","content":"const open = async () => {\n  const actions = document.createElement('div');\n  actions.style.cssText = 'display:flex;gap:8px';\n  for (const [label, icon] of [['Download', 'download'], ['Share', 'share-nodes'], ['Move to trash', 'trash-bin']]) {\n    const button = await slice.build('Button', { value: '', ariaLabel: label, icon, variant: 'outlined', size: 'sm' });\n    const tip = await slice.build('ToolTip', { text: label, showDelay: 200 });\n    tip.appendChild(button);\n    actions.appendChild(tip);\n  }\n  const modal = await slice.build('Modal', { title: 'quarterly-report.pdf', icon: 'file-lines', content: ['2.4 MB · edited yesterday', actions], destroyOnClose: true });\n  document.body.appendChild(modal);\n  modal.show();\n};\nreturn await slice.build('Button', { value: 'Open file', onClick: open });"},{"label":"Looks at a glance","expected":"the three variants, the small size, a rich tooltip with a title, and twelve placements; hover each to see it","kind":"script","content":"const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:22px;width:100%';\nconst row = () => {\n  const r = document.createElement('div');\n  r.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px';\n  box.appendChild(r);\n  return r;\n};\nconst add = async (target, label, props) => {\n  const tip = await slice.build('ToolTip', { showDelay: 0, ...props });\n  tip.appendChild(await slice.build('Button', { value: label, variant: 'outlined', size: 'sm' }));\n  target.appendChild(tip);\n};\nconst looks = row();\nfor (const variant of ['inverse', 'light', 'accent']) await add(looks, variant, { text: `variant: '${variant}'`, variant });\nawait add(looks, 'size sm', { text: 'A small tooltip', size: 'sm' });\nawait add(looks, 'rich', { title: 'Version history', text: 'See every change, and restore an earlier version.', shortcut: '⌥⌘H', maxWidth: 240 });\nawait add(looks, 'no arrow', { text: 'No arrow', arrow: false });\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(4,max-content);gap:10px;padding:30px 0';\nfor (const side of ['top', 'bottom', 'left', 'right']) {\n  for (const align of ['-start', '', '-end']) await add(grid, `${side}${align}`, { text: `placement: '${side}${align}'`, placement: `${side}${align}` });\n}\nbox.appendChild(grid);\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "Editor toolbar",
+      expected: "a toolbar of buttons, each with its name and shortcut; after the first tooltip, moving along the toolbar shows the others at once; Tab moves button to button with no extra stops",
+      kind: "script",
+      content: "const tools = [\n  { label: 'Bold', icon: 'letter-bold', shortcut: '⌘B' },\n  { label: 'Italic', icon: 'letter-italic', shortcut: '⌘I' },\n  { label: 'Underline', icon: 'letter-underline', shortcut: '⌘U' },\n  { label: 'Insert link', icon: 'link', shortcut: '⌘K' },\n  { label: 'Undo', icon: 'undo', shortcut: '⌘Z' }\n];\nconst toasts = await slice.build('ToastProvider', { singleton: true });\nconst bar = document.createElement('div');\nbar.setAttribute('role', 'toolbar');\nbar.setAttribute('aria-label', 'Formatting');\nbar.style.cssText = 'display:inline-flex;gap:4px;padding:6px;border:1px solid var(--slice-border-raised);border-radius:12px';\n\nfor (const tool of tools) {\n  // Icon only: no label on screen, the name in ariaLabel.\n  const button = await slice.build('Button', {\n    value: '', ariaLabel: tool.label, icon: tool.icon, variant: 'ghost', size: 'sm',\n    onClick: () => toasts.show(tool.label, { duration: 1200 })\n  });\n  const tip = await slice.build('ToolTip', { text: tool.label, shortcut: tool.shortcut, placement: 'bottom' });\n  tip.appendChild(button);\n  bar.appendChild(tip);\n}\nreturn bar;",
+      run: async function (component, slice, document, mount) {
+const tools = [
+  { label: 'Bold', icon: 'letter-bold', shortcut: '⌘B' },
+  { label: 'Italic', icon: 'letter-italic', shortcut: '⌘I' },
+  { label: 'Underline', icon: 'letter-underline', shortcut: '⌘U' },
+  { label: 'Insert link', icon: 'link', shortcut: '⌘K' },
+  { label: 'Undo', icon: 'undo', shortcut: '⌘Z' }
+];
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const bar = document.createElement('div');
+bar.setAttribute('role', 'toolbar');
+bar.setAttribute('aria-label', 'Formatting');
+bar.style.cssText = 'display:inline-flex;gap:4px;padding:6px;border:1px solid var(--slice-border-raised);border-radius:12px';
+
+for (const tool of tools) {
+  // Icon only: no label on screen, the name in ariaLabel.
+  const button = await slice.build('Button', {
+    value: '', ariaLabel: tool.label, icon: tool.icon, variant: 'ghost', size: 'sm',
+    onClick: () => toasts.show(tool.label, { duration: 1200 })
+  });
+  const tip = await slice.build('ToolTip', { text: tool.label, shortcut: tool.shortcut, placement: 'bottom' });
+  tip.appendChild(button);
+  bar.appendChild(tip);
+}
+return bar;
+}
+    },
+    {
+      label: "Why is it disabled?",
+      expected: "a disabled Publish button whose tooltip says the title is missing (on hover, or by tabbing to it); typing a title enables it and the tooltip changes to its shortcut",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst publish = await slice.build('Button', {\n  value: 'Publish', icon: 'upload', disabled: true,\n  onClick: () => toasts.show(`Published “${title.value}”`, { type: 'success' })\n});\nconst tip = await slice.build('ToolTip', { text: 'Add a title to publish', placement: 'right' });\ntip.appendChild(publish);\n\nconst title = await slice.build('Input', {\n  label: 'Title',\n  onChange: (value) => {\n    const ready = value.trim().length > 0;\n    publish.disabled = !ready;\n    // The same tooltip, saying something else once the button works.\n    tip.text = ready ? 'Publish now' : 'Add a title to publish';\n    tip.shortcut = ready ? '⌘↵' : '';\n  }\n});\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:14px;max-width:420px;width:100%;justify-items:start';\nbox.append(title, tip);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const publish = await slice.build('Button', {
+  value: 'Publish', icon: 'upload', disabled: true,
+  onClick: () => toasts.show(`Published “${title.value}”`, { type: 'success' })
+});
+const tip = await slice.build('ToolTip', { text: 'Add a title to publish', placement: 'right' });
+tip.appendChild(publish);
+
+const title = await slice.build('Input', {
+  label: 'Title',
+  onChange: (value) => {
+    const ready = value.trim().length > 0;
+    publish.disabled = !ready;
+    // The same tooltip, saying something else once the button works.
+    tip.text = ready ? 'Publish now' : 'Add a title to publish';
+    tip.shortcut = ready ? '⌘↵' : '';
+  }
+});
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:14px;max-width:420px;width:100%;justify-items:start';
+box.append(title, tip);
+return box;
+}
+    },
+    {
+      label: "A field with a toggletip",
+      expected: "a phone field with an ⓘ beside its label; clicking the ⓘ explains why the number is asked for, with a link Tab can reach; Escape closes it and returns to the ⓘ",
+      kind: "script",
+      content: "const why = document.createElement('div');\nwhy.innerHTML = 'We only use it to text you about this delivery. <a href=\"#privacy\">Read the privacy policy</a>';\n\nconst info = await slice.build('ToolTip', { mode: 'toggletip', title: 'Why we ask', content: why, variant: 'light', placement: 'top-start' });\nconst button = await slice.build('Button', { value: '', ariaLabel: 'Why we ask for your phone', icon: 'info-circle', variant: 'ghost', size: 'sm' });\ninfo.appendChild(button);\n\nconst label = document.createElement('div');\nlabel.style.cssText = 'display:flex;align-items:center;gap:2px;font-weight:600;font-size:.9rem';\nlabel.append('Phone', info);\n\nconst phone = await slice.build('Input', { ariaLabel: 'Phone', type: 'tel', placeholder: '+58 412 000 0000', labelPlacement: 'above' });\nconst card = await slice.build('Card', { title: 'Delivery details', content: [label, phone] });\ncard.style.maxWidth = '420px';\nreturn card;",
+      run: async function (component, slice, document, mount) {
+const why = document.createElement('div');
+why.innerHTML = 'We only use it to text you about this delivery. <a href="#privacy">Read the privacy policy</a>';
+
+const info = await slice.build('ToolTip', { mode: 'toggletip', title: 'Why we ask', content: why, variant: 'light', placement: 'top-start' });
+const button = await slice.build('Button', { value: '', ariaLabel: 'Why we ask for your phone', icon: 'info-circle', variant: 'ghost', size: 'sm' });
+info.appendChild(button);
+
+const label = document.createElement('div');
+label.style.cssText = 'display:flex;align-items:center;gap:2px;font-weight:600;font-size:.9rem';
+label.append('Phone', info);
+
+const phone = await slice.build('Input', { ariaLabel: 'Phone', type: 'tel', placeholder: '+58 412 000 0000', labelPlacement: 'above' });
+const card = await slice.build('Card', { title: 'Delivery details', content: [label, phone] });
+card.style.maxWidth = '420px';
+return card;
+}
+    },
+    {
+      label: "Copy with feedback",
+      expected: "a Copy link button; clicking it copies the link and the tooltip says 'Copied!' for a moment, then goes back to 'Copy link'",
+      kind: "script",
+      content: "const link = 'https://slice.dev/invite/7f3a';\nconst field = await slice.build('Input', { value: link, readonly: true, ariaLabel: 'Invite link' });\nfield.style.flex = '1';\nconst tip = await slice.build('ToolTip', { text: 'Copy link', placement: 'top' });\nconst copy = await slice.build('Button', {\n  value: 'Copy', icon: 'file-clone', variant: 'outlined',\n  onClick: async () => {\n    try { await navigator.clipboard.writeText(link); } catch { /* the docs page may not allow it */ }\n    tip.text = 'Copied!';\n    tip.show();\n    setTimeout(() => { tip.hide(); tip.text = 'Copy link'; }, 1200);\n  }\n});\ntip.appendChild(copy);\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;align-items:center;max-width:480px;width:100%';\nrow.append(field, tip);\nreturn row;",
+      run: async function (component, slice, document, mount) {
+const link = 'https://slice.dev/invite/7f3a';
+const field = await slice.build('Input', { value: link, readonly: true, ariaLabel: 'Invite link' });
+field.style.flex = '1';
+const tip = await slice.build('ToolTip', { text: 'Copy link', placement: 'top' });
+const copy = await slice.build('Button', {
+  value: 'Copy', icon: 'file-clone', variant: 'outlined',
+  onClick: async () => {
+    try { await navigator.clipboard.writeText(link); } catch { /* the docs page may not allow it */ }
+    tip.text = 'Copied!';
+    tip.show();
+    setTimeout(() => { tip.hide(); tip.text = 'Copy link'; }, 1200);
+  }
+});
+tip.appendChild(copy);
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:8px;align-items:center;max-width:480px;width:100%';
+row.append(field, tip);
+return row;
+}
+    },
+    {
+      label: "Inside a Modal",
+      expected: "a button opens a Modal whose icon buttons have tooltips, shown above the dialog; the first Escape closes the tooltip, the second the Modal",
+      kind: "script",
+      content: "const open = async () => {\n  const actions = document.createElement('div');\n  actions.style.cssText = 'display:flex;gap:8px';\n  for (const [label, icon] of [['Download', 'download'], ['Share', 'share-nodes'], ['Move to trash', 'trash-bin']]) {\n    const button = await slice.build('Button', { value: '', ariaLabel: label, icon, variant: 'outlined', size: 'sm' });\n    const tip = await slice.build('ToolTip', { text: label, showDelay: 200 });\n    tip.appendChild(button);\n    actions.appendChild(tip);\n  }\n  const modal = await slice.build('Modal', { title: 'quarterly-report.pdf', icon: 'file-lines', content: ['2.4 MB · edited yesterday', actions], destroyOnClose: true });\n  document.body.appendChild(modal);\n  modal.show();\n};\nreturn await slice.build('Button', { value: 'Open file', onClick: open });",
+      run: async function (component, slice, document, mount) {
+const open = async () => {
+  const actions = document.createElement('div');
+  actions.style.cssText = 'display:flex;gap:8px';
+  for (const [label, icon] of [['Download', 'download'], ['Share', 'share-nodes'], ['Move to trash', 'trash-bin']]) {
+    const button = await slice.build('Button', { value: '', ariaLabel: label, icon, variant: 'outlined', size: 'sm' });
+    const tip = await slice.build('ToolTip', { text: label, showDelay: 200 });
+    tip.appendChild(button);
+    actions.appendChild(tip);
+  }
+  const modal = await slice.build('Modal', { title: 'quarterly-report.pdf', icon: 'file-lines', content: ['2.4 MB · edited yesterday', actions], destroyOnClose: true });
+  document.body.appendChild(modal);
+  modal.show();
+};
+return await slice.build('Button', { value: 'Open file', onClick: open });
+}
+    },
+    {
+      label: "Looks at a glance",
+      expected: "the three variants, the small size, a rich tooltip with a title, and twelve placements; hover each to see it",
+      kind: "script",
+      content: "const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:22px;width:100%';\nconst row = () => {\n  const r = document.createElement('div');\n  r.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px';\n  box.appendChild(r);\n  return r;\n};\nconst add = async (target, label, props) => {\n  const tip = await slice.build('ToolTip', { showDelay: 0, ...props });\n  tip.appendChild(await slice.build('Button', { value: label, variant: 'outlined', size: 'sm' }));\n  target.appendChild(tip);\n};\nconst looks = row();\nfor (const variant of ['inverse', 'light', 'accent']) await add(looks, variant, { text: `variant: '${variant}'`, variant });\nawait add(looks, 'size sm', { text: 'A small tooltip', size: 'sm' });\nawait add(looks, 'rich', { title: 'Version history', text: 'See every change, and restore an earlier version.', shortcut: '⌥⌘H', maxWidth: 240 });\nawait add(looks, 'no arrow', { text: 'No arrow', arrow: false });\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(4,max-content);gap:10px;padding:30px 0';\nfor (const side of ['top', 'bottom', 'left', 'right']) {\n  for (const align of ['-start', '', '-end']) await add(grid, `${side}${align}`, { text: `placement: '${side}${align}'`, placement: `${side}${align}` });\n}\nbox.appendChild(grid);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:22px;width:100%';
+const row = () => {
+  const r = document.createElement('div');
+  r.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px';
+  box.appendChild(r);
+  return r;
+};
+const add = async (target, label, props) => {
+  const tip = await slice.build('ToolTip', { showDelay: 0, ...props });
+  tip.appendChild(await slice.build('Button', { value: label, variant: 'outlined', size: 'sm' }));
+  target.appendChild(tip);
+};
+const looks = row();
+for (const variant of ['inverse', 'light', 'accent']) await add(looks, variant, { text: `variant: '${variant}'`, variant });
+await add(looks, 'size sm', { text: 'A small tooltip', size: 'sm' });
+await add(looks, 'rich', { title: 'Version history', text: 'See every change, and restore an earlier version.', shortcut: '⌥⌘H', maxWidth: 240 });
+await add(looks, 'no arrow', { text: 'No arrow', arrow: false });
+
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(4,max-content);gap:10px;padding:30px 0';
+for (const side of ['top', 'bottom', 'left', 'right']) {
+  for (const align of ['-start', '', '-end']) await add(grid, `${side}${align}`, { text: `placement: '${side}${align}'`, placement: `${side}${align}` });
+}
+box.appendChild(grid);
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -180,8 +349,6 @@ export default class ToolTipDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -273,7 +440,10 @@ export default class ToolTipDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -299,8 +469,8 @@ export default class ToolTipDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

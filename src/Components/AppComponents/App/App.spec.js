@@ -59,4 +59,17 @@ test.describe('App shell', () => {
          'https://github.com/VKneider/slicejs-components'
       );
    });
+
+   test('home View Card docs navigates to /docs/layout/card, not 404', async ({ page }) => {
+      await page.goto('/');
+      await page.waitForFunction(() => !!window.slice?.router, null, { timeout: 30_000 });
+
+      const btn = page.locator('slice-visual-library-home').getByText('View Card docs', { exact: true });
+      await expect(btn).toBeVisible();
+      await btn.click();
+
+      await page.waitForURL('**/docs/layout/card', { timeout: 15_000 });
+      await expect(page.locator('slice-carddocumentation')).toBeVisible();
+      await expect(page.locator('slice-not-found')).toHaveCount(0);
+   });
 });

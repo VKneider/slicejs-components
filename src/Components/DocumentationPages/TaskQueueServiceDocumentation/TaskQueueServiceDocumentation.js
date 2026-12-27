@@ -5,7 +5,66 @@ export default class TaskQueueServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Live prioritized queue runner","expected":"Enqueue normal or high-priority tasks and watch concurrency, progress, and stats update in real time","kind":"script","content":"const queue = await slice.build('TaskQueueService', {\n   sliceId: 'demo-task-queue',\n   concurrency: 2,\n   maxRetries: 1,\n   retryDelay: 300,\n});\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;';\n\nconst statsBar = document.createElement('div');\nstatsBar.style.cssText = 'padding:10px 14px;border-radius:12px;border:1px solid var(--medium-color);background:var(--secondary-background-color);font-family:monospace;font-size:.82rem;';\n\nconst updateStats = () => {\n   const s = queue.getStats();\n   statsBar.textContent = `pending: ${s.pending} · running: ${s.running} · completed: ${s.completed} · failed: ${s.failed} · ${s.paused ? 'PAUSED' : 'ACTIVE'}`;\n};\nupdateStats();\nqueue.watch(updateStats);\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\n\nconst addNormal = await slice.build('Button', {\n   value: 'Enqueue Task',\n   variant: 'outlined',\n   onClick: () => {\n      queue.enqueue(() => new Promise((r) => setTimeout(r, 700)), { priority: 1 });\n   },\n});\n\nconst addUrgent = await slice.build('Button', {\n   value: 'Enqueue Urgent (P10)',\n   onClick: () => {\n      queue.enqueue(() => new Promise((r) => setTimeout(r, 500)), { priority: 10 });\n   },\n});\n\nconst togglePause = await slice.build('Button', {\n   value: 'Pause / Resume',\n   variant: 'outlined',\n   onClick: () => {\n      if (queue.paused) queue.resume();\n      else queue.pause();\n   },\n});\n\nrow.append(addNormal, addUrgent, togglePause);\nwrap.append(row, statsBar);\nreturn wrap;"}];
+     this.scriptScenarios = [
+    {
+      label: "Live prioritized queue runner",
+      expected: "Enqueue normal or high-priority tasks and watch concurrency, progress, and stats update in real time",
+      kind: "script",
+      content: "const queue = await slice.build('TaskQueueService', {\n   sliceId: 'demo-task-queue',\n   concurrency: 2,\n   maxRetries: 1,\n   retryDelay: 300,\n});\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;';\n\nconst statsBar = document.createElement('div');\nstatsBar.style.cssText = 'padding:10px 14px;border-radius:12px;border:1px solid var(--medium-color);background:var(--secondary-background-color);font-family:monospace;font-size:.82rem;';\n\nconst updateStats = () => {\n   const s = queue.getStats();\n   statsBar.textContent = `pending: ${s.pending} · running: ${s.running} · completed: ${s.completed} · failed: ${s.failed} · ${s.paused ? 'PAUSED' : 'ACTIVE'}`;\n};\nupdateStats();\nqueue.watch(updateStats);\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\n\nconst addNormal = await slice.build('Button', {\n   value: 'Enqueue Task',\n   variant: 'outlined',\n   onClick: () => {\n      queue.enqueue(() => new Promise((r) => setTimeout(r, 700)), { priority: 1 });\n   },\n});\n\nconst addUrgent = await slice.build('Button', {\n   value: 'Enqueue Urgent (P10)',\n   onClick: () => {\n      queue.enqueue(() => new Promise((r) => setTimeout(r, 500)), { priority: 10 });\n   },\n});\n\nconst togglePause = await slice.build('Button', {\n   value: 'Pause / Resume',\n   variant: 'outlined',\n   onClick: () => {\n      if (queue.paused) queue.resume();\n      else queue.pause();\n   },\n});\n\nrow.append(addNormal, addUrgent, togglePause);\nwrap.append(row, statsBar);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const queue = await slice.build('TaskQueueService', {
+   sliceId: 'demo-task-queue',
+   concurrency: 2,
+   maxRetries: 1,
+   retryDelay: 300,
+});
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;';
+
+const statsBar = document.createElement('div');
+statsBar.style.cssText = 'padding:10px 14px;border-radius:12px;border:1px solid var(--medium-color);background:var(--secondary-background-color);font-family:monospace;font-size:.82rem;';
+
+const updateStats = () => {
+   const s = queue.getStats();
+   statsBar.textContent = `pending: ${s.pending} · running: ${s.running} · completed: ${s.completed} · failed: ${s.failed} · ${s.paused ? 'PAUSED' : 'ACTIVE'}`;
+};
+updateStats();
+queue.watch(updateStats);
+
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';
+
+const addNormal = await slice.build('Button', {
+   value: 'Enqueue Task',
+   variant: 'outlined',
+   onClick: () => {
+      queue.enqueue(() => new Promise((r) => setTimeout(r, 700)), { priority: 1 });
+   },
+});
+
+const addUrgent = await slice.build('Button', {
+   value: 'Enqueue Urgent (P10)',
+   onClick: () => {
+      queue.enqueue(() => new Promise((r) => setTimeout(r, 500)), { priority: 10 });
+   },
+});
+
+const togglePause = await slice.build('Button', {
+   value: 'Pause / Resume',
+   variant: 'outlined',
+   onClick: () => {
+      if (queue.paused) queue.resume();
+      else queue.pause();
+   },
+});
+
+row.append(addNormal, addUrgent, togglePause);
+wrap.append(row, statsBar);
+return wrap;
+}
+    }
+  ];
   }
 
   async init() {
@@ -104,8 +163,6 @@ export default class TaskQueueServiceDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -197,7 +254,10 @@ export default class TaskQueueServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -223,8 +283,8 @@ export default class TaskQueueServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

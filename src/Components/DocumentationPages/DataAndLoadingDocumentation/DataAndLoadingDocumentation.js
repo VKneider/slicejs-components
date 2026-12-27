@@ -5,7 +5,145 @@ export default class DataAndLoadingDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Awaited or not: see the difference","expected":"two buttons; 'Wait for the data' shows nothing for about 1.5 seconds and then the whole record; 'Data after the structure' shows the record's labels with skeleton bars at once and fills them 1.5 seconds later; under each run, how long the first paint and the data took","kind":"script","content":"const fakeServer = () => new Promise((r) => setTimeout(() => r({ name: 'Ana López', email: 'ana@example.com', plan: 'Pro', since: '2023-03-14' }), 1500));\nconst fields = ['name', { key: 'email', type: 'email' }, 'plan', { key: 'since', label: 'Customer since', type: 'date' }];\n\nconst stage = document.createElement('div');\nstage.style.cssText = 'min-height:230px';\nconst timing = document.createElement('p');\ntiming.style.cssText = 'margin:0;font-size:.85rem;opacity:.8;font-variant-numeric:tabular-nums';\n\nconst clear = () => { slice.controller.destroyByContainer(stage); stage.replaceChildren(); timing.textContent = ''; };\n\nconst blocking = await slice.build('Button', {\n  value: 'Wait for the data', variant: 'outlined',\n  onClick: async () => {\n    clear();\n    const start = performance.now();\n    const item = await fakeServer();                      // ❌ awaited before building\n    const view = await slice.build('DescriptionList', { item, fields });\n    stage.append(view);\n    const ms = Math.round(performance.now() - start);\n    timing.textContent = `First paint: ${ms} ms · data: ${ms} ms`;\n  }\n});\nconst streaming = await slice.build('Button', {\n  value: 'Data after the structure', variant: 'filled',\n  onClick: async () => {\n    clear();\n    const start = performance.now();\n    const view = await slice.build('DescriptionList', {\n      fields,\n      load: async () => {                                  // ✅ asked for, not awaited\n        const item = await fakeServer();\n        timing.textContent += ` · data: ${Math.round(performance.now() - start)} ms`;\n        return item;\n      }\n    });\n    stage.append(view);\n    timing.textContent = `First paint: ${Math.round(performance.now() - start)} ms`;\n  }\n});\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';\nbar.append(blocking, streaming);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%;max-width:560px';\nbox.append(bar, timing, stage);\nreturn box;"},{"label":"One context, three components, stale-while-revalidate","expected":"a team list, a counter badge and a status line read the same context; on the first run the list shows its skeleton, then the people; Refresh keeps the list on screen and shows 'Refreshing…' in the status line; 'Fail next' makes the next refresh fail: an Alert says so with Try again, and the list keeps the data it had","kind":"script","content":"const wait = (ms) => new Promise((r) => setTimeout(r, ms));\nlet failNext = false;\nlet version = 0;\nconst fetchTeam = async () => {\n  await wait(900);\n  if (failNext) { failNext = false; throw new Error('The server did not answer.'); }\n  version += 1;\n  return [\n    { id: 1, name: 'Ana López', role: 'Design', online: true },\n    { id: 2, name: 'Lucas Molina', role: 'Security', online: version % 2 === 0 },\n    { id: 3, name: 'María Ruiz', role: 'Sales', online: true },\n    ...(version > 1 ? [{ id: 4, name: 'Sofía Rey', role: 'Engineering', online: true }] : [])\n  ];\n};\n\n// The resource (see the code above), in a few lines.\nconst name = 'guideTeam';\nif (!slice.context.has(name)) slice.context.create(name, { status: 'idle', data: null, error: null, updatedAt: 0 });\nlet pending = null;\nconst team = {\n  load({ force = false } = {}) {\n    const { updatedAt } = slice.context.getState(name);\n    if (!force && Date.now() - updatedAt < 30000) return Promise.resolve();\n    if (pending) return pending;\n    slice.context.setState(name, (s) => ({ ...s, status: s.data ? 'refreshing' : 'loading', error: null }));\n    pending = fetchTeam()\n      .then((data) => slice.context.setState(name, (s) => ({ ...s, status: 'ready', data, updatedAt: Date.now() })))\n      .catch((error) => slice.context.setState(name, (s) => ({ ...s, status: 'error', error: error.message })))\n      .finally(() => { pending = null; });\n    return pending;\n  }\n};\n\nconst list = await slice.build('DataList', {\n  context: name,\n  contextPath: 'data',\n  title: 'name',\n  description: 'role',\n  avatar: (p) => ({ name: p.name, status: p.online ? 'online' : 'offline' }),\n  loading: true\n});\nconst counter = await slice.build('Badge', { value: 0, tone: 'accent', showZero: true });\nconst status = document.createElement('span');\nstatus.style.cssText = 'font-size:.85rem;opacity:.8';\nconst alert = await slice.build('Alert', { open: false, tone: 'danger', size: 'sm' });\n\nconst paint = (s) => {\n  list.loading = s.status === 'loading';\n  counter.value = (s.data || []).length;\n  status.textContent = s.status === 'loading' ? 'Loading…'\n    : s.status === 'refreshing' ? 'Refreshing…'\n    : s.updatedAt ? `Updated at ${new Date(s.updatedAt).toLocaleTimeString()}` : '';\n  if (s.status === 'error') {\n    alert.show({ message: s.error, actions: [{ label: 'Try again', onClick: () => team.load({ force: true }) }] });\n  } else if (s.status !== 'refreshing') {\n    alert.hide();\n  }\n};\nslice.context.watch(name, list, (s) => paint(s));\npaint(slice.context.getState(name));\nteam.load();\n\nconst refresh = await slice.build('Button', { value: 'Refresh', variant: 'outlined', size: 'sm', onClick: () => team.load({ force: true }) });\nconst fail = await slice.build('Button', { value: 'Fail next', variant: 'ghost', size: 'sm', onClick: () => { failNext = true; } });\n\nconst head = document.createElement('div');\nhead.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';\nconst label = document.createElement('strong');\nlabel.textContent = 'Team';\nhead.append(label, counter, status, refresh, fail);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:560px';\nbox.append(head, alert, list);\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "Awaited or not: see the difference",
+      expected: "two buttons; 'Wait for the data' shows nothing for about 1.5 seconds and then the whole record; 'Data after the structure' shows the record's labels with skeleton bars at once and fills them 1.5 seconds later; under each run, how long the first paint and the data took",
+      kind: "script",
+      content: "const fakeServer = () => new Promise((r) => setTimeout(() => r({ name: 'Ana López', email: 'ana@example.com', plan: 'Pro', since: '2023-03-14' }), 1500));\nconst fields = ['name', { key: 'email', type: 'email' }, 'plan', { key: 'since', label: 'Customer since', type: 'date' }];\n\nconst stage = document.createElement('div');\nstage.style.cssText = 'min-height:230px';\nconst timing = document.createElement('p');\ntiming.style.cssText = 'margin:0;font-size:.85rem;opacity:.8;font-variant-numeric:tabular-nums';\n\nconst clear = () => { slice.controller.destroyByContainer(stage); stage.replaceChildren(); timing.textContent = ''; };\n\nconst blocking = await slice.build('Button', {\n  value: 'Wait for the data', variant: 'outlined',\n  onClick: async () => {\n    clear();\n    const start = performance.now();\n    const item = await fakeServer();                      // ❌ awaited before building\n    const view = await slice.build('DescriptionList', { item, fields });\n    stage.append(view);\n    const ms = Math.round(performance.now() - start);\n    timing.textContent = `First paint: ${ms} ms · data: ${ms} ms`;\n  }\n});\nconst streaming = await slice.build('Button', {\n  value: 'Data after the structure', variant: 'filled',\n  onClick: async () => {\n    clear();\n    const start = performance.now();\n    const view = await slice.build('DescriptionList', {\n      fields,\n      load: async () => {                                  // ✅ asked for, not awaited\n        const item = await fakeServer();\n        timing.textContent += ` · data: ${Math.round(performance.now() - start)} ms`;\n        return item;\n      }\n    });\n    stage.append(view);\n    timing.textContent = `First paint: ${Math.round(performance.now() - start)} ms`;\n  }\n});\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';\nbar.append(blocking, streaming);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%;max-width:560px';\nbox.append(bar, timing, stage);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const fakeServer = () => new Promise((r) => setTimeout(() => r({ name: 'Ana López', email: 'ana@example.com', plan: 'Pro', since: '2023-03-14' }), 1500));
+const fields = ['name', { key: 'email', type: 'email' }, 'plan', { key: 'since', label: 'Customer since', type: 'date' }];
+
+const stage = document.createElement('div');
+stage.style.cssText = 'min-height:230px';
+const timing = document.createElement('p');
+timing.style.cssText = 'margin:0;font-size:.85rem;opacity:.8;font-variant-numeric:tabular-nums';
+
+const clear = () => { slice.controller.destroyByContainer(stage); stage.replaceChildren(); timing.textContent = ''; };
+
+const blocking = await slice.build('Button', {
+  value: 'Wait for the data', variant: 'outlined',
+  onClick: async () => {
+    clear();
+    const start = performance.now();
+    const item = await fakeServer();                      // ❌ awaited before building
+    const view = await slice.build('DescriptionList', { item, fields });
+    stage.append(view);
+    const ms = Math.round(performance.now() - start);
+    timing.textContent = `First paint: ${ms} ms · data: ${ms} ms`;
+  }
+});
+const streaming = await slice.build('Button', {
+  value: 'Data after the structure', variant: 'filled',
+  onClick: async () => {
+    clear();
+    const start = performance.now();
+    const view = await slice.build('DescriptionList', {
+      fields,
+      load: async () => {                                  // ✅ asked for, not awaited
+        const item = await fakeServer();
+        timing.textContent += ` · data: ${Math.round(performance.now() - start)} ms`;
+        return item;
+      }
+    });
+    stage.append(view);
+    timing.textContent = `First paint: ${Math.round(performance.now() - start)} ms`;
+  }
+});
+
+const bar = document.createElement('div');
+bar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+bar.append(blocking, streaming);
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:12px;width:100%;max-width:560px';
+box.append(bar, timing, stage);
+return box;
+}
+    },
+    {
+      label: "One context, three components, stale-while-revalidate",
+      expected: "a team list, a counter badge and a status line read the same context; on the first run the list shows its skeleton, then the people; Refresh keeps the list on screen and shows 'Refreshing…' in the status line; 'Fail next' makes the next refresh fail: an Alert says so with Try again, and the list keeps the data it had",
+      kind: "script",
+      content: "const wait = (ms) => new Promise((r) => setTimeout(r, ms));\nlet failNext = false;\nlet version = 0;\nconst fetchTeam = async () => {\n  await wait(900);\n  if (failNext) { failNext = false; throw new Error('The server did not answer.'); }\n  version += 1;\n  return [\n    { id: 1, name: 'Ana López', role: 'Design', online: true },\n    { id: 2, name: 'Lucas Molina', role: 'Security', online: version % 2 === 0 },\n    { id: 3, name: 'María Ruiz', role: 'Sales', online: true },\n    ...(version > 1 ? [{ id: 4, name: 'Sofía Rey', role: 'Engineering', online: true }] : [])\n  ];\n};\n\n// The resource (see the code above), in a few lines.\nconst name = 'guideTeam';\nif (!slice.context.has(name)) slice.context.create(name, { status: 'idle', data: null, error: null, updatedAt: 0 });\nlet pending = null;\nconst team = {\n  load({ force = false } = {}) {\n    const { updatedAt } = slice.context.getState(name);\n    if (!force && Date.now() - updatedAt < 30000) return Promise.resolve();\n    if (pending) return pending;\n    slice.context.setState(name, (s) => ({ ...s, status: s.data ? 'refreshing' : 'loading', error: null }));\n    pending = fetchTeam()\n      .then((data) => slice.context.setState(name, (s) => ({ ...s, status: 'ready', data, updatedAt: Date.now() })))\n      .catch((error) => slice.context.setState(name, (s) => ({ ...s, status: 'error', error: error.message })))\n      .finally(() => { pending = null; });\n    return pending;\n  }\n};\n\nconst list = await slice.build('DataList', {\n  context: name,\n  contextPath: 'data',\n  title: 'name',\n  description: 'role',\n  avatar: (p) => ({ name: p.name, status: p.online ? 'online' : 'offline' }),\n  loading: true\n});\nconst counter = await slice.build('Badge', { value: 0, tone: 'accent', showZero: true });\nconst status = document.createElement('span');\nstatus.style.cssText = 'font-size:.85rem;opacity:.8';\nconst alert = await slice.build('Alert', { open: false, tone: 'danger', size: 'sm' });\n\nconst paint = (s) => {\n  list.loading = s.status === 'loading';\n  counter.value = (s.data || []).length;\n  status.textContent = s.status === 'loading' ? 'Loading…'\n    : s.status === 'refreshing' ? 'Refreshing…'\n    : s.updatedAt ? `Updated at ${new Date(s.updatedAt).toLocaleTimeString()}` : '';\n  if (s.status === 'error') {\n    alert.show({ message: s.error, actions: [{ label: 'Try again', onClick: () => team.load({ force: true }) }] });\n  } else if (s.status !== 'refreshing') {\n    alert.hide();\n  }\n};\nslice.context.watch(name, list, (s) => paint(s));\npaint(slice.context.getState(name));\nteam.load();\n\nconst refresh = await slice.build('Button', { value: 'Refresh', variant: 'outlined', size: 'sm', onClick: () => team.load({ force: true }) });\nconst fail = await slice.build('Button', { value: 'Fail next', variant: 'ghost', size: 'sm', onClick: () => { failNext = true; } });\n\nconst head = document.createElement('div');\nhead.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';\nconst label = document.createElement('strong');\nlabel.textContent = 'Team';\nhead.append(label, counter, status, refresh, fail);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:560px';\nbox.append(head, alert, list);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let failNext = false;
+let version = 0;
+const fetchTeam = async () => {
+  await wait(900);
+  if (failNext) { failNext = false; throw new Error('The server did not answer.'); }
+  version += 1;
+  return [
+    { id: 1, name: 'Ana López', role: 'Design', online: true },
+    { id: 2, name: 'Lucas Molina', role: 'Security', online: version % 2 === 0 },
+    { id: 3, name: 'María Ruiz', role: 'Sales', online: true },
+    ...(version > 1 ? [{ id: 4, name: 'Sofía Rey', role: 'Engineering', online: true }] : [])
+  ];
+};
+
+// The resource (see the code above), in a few lines.
+const name = 'guideTeam';
+if (!slice.context.has(name)) slice.context.create(name, { status: 'idle', data: null, error: null, updatedAt: 0 });
+let pending = null;
+const team = {
+  load({ force = false } = {}) {
+    const { updatedAt } = slice.context.getState(name);
+    if (!force && Date.now() - updatedAt < 30000) return Promise.resolve();
+    if (pending) return pending;
+    slice.context.setState(name, (s) => ({ ...s, status: s.data ? 'refreshing' : 'loading', error: null }));
+    pending = fetchTeam()
+      .then((data) => slice.context.setState(name, (s) => ({ ...s, status: 'ready', data, updatedAt: Date.now() })))
+      .catch((error) => slice.context.setState(name, (s) => ({ ...s, status: 'error', error: error.message })))
+      .finally(() => { pending = null; });
+    return pending;
+  }
+};
+
+const list = await slice.build('DataList', {
+  context: name,
+  contextPath: 'data',
+  title: 'name',
+  description: 'role',
+  avatar: (p) => ({ name: p.name, status: p.online ? 'online' : 'offline' }),
+  loading: true
+});
+const counter = await slice.build('Badge', { value: 0, tone: 'accent', showZero: true });
+const status = document.createElement('span');
+status.style.cssText = 'font-size:.85rem;opacity:.8';
+const alert = await slice.build('Alert', { open: false, tone: 'danger', size: 'sm' });
+
+const paint = (s) => {
+  list.loading = s.status === 'loading';
+  counter.value = (s.data || []).length;
+  status.textContent = s.status === 'loading' ? 'Loading…'
+    : s.status === 'refreshing' ? 'Refreshing…'
+    : s.updatedAt ? `Updated at ${new Date(s.updatedAt).toLocaleTimeString()}` : '';
+  if (s.status === 'error') {
+    alert.show({ message: s.error, actions: [{ label: 'Try again', onClick: () => team.load({ force: true }) }] });
+  } else if (s.status !== 'refreshing') {
+    alert.hide();
+  }
+};
+slice.context.watch(name, list, (s) => paint(s));
+paint(slice.context.getState(name));
+team.load();
+
+const refresh = await slice.build('Button', { value: 'Refresh', variant: 'outlined', size: 'sm', onClick: () => team.load({ force: true }) });
+const fail = await slice.build('Button', { value: 'Fail next', variant: 'ghost', size: 'sm', onClick: () => { failNext = true; } });
+
+const head = document.createElement('div');
+head.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';
+const label = document.createElement('strong');
+label.textContent = 'Team';
+head.append(label, counter, status, refresh, fail);
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:10px;width:100%;max-width:560px';
+box.append(head, alert, list);
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -231,8 +369,6 @@ export default class DataAndLoadingDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -324,7 +460,10 @@ export default class DataAndLoadingDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -350,8 +489,8 @@ export default class DataAndLoadingDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Alert", props),

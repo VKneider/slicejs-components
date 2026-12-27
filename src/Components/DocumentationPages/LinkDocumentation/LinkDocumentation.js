@@ -5,7 +5,41 @@ export default class LinkDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"basic route-aware link","expected":"clicking navigates through the router, href stays in the DOM","kind":"script","content":"const link = await slice.build('Link', { text: 'Components', path: '/docs' });\nmount(link);"},{"label":"icon + subtitle","expected":"a labelled link with an icon chip and a secondary line","kind":"script","content":"const row = document.createElement('div');\nrow.style.cssText = 'display:flex;flex-direction:column;gap:12px;font-family:system-ui,sans-serif;';\n\nconst docs = await slice.build('Link', {\n  text: 'Components',\n  sub: '42 items',\n  icon: 'rocket',\n  path: '/docs'\n});\n\nconst plain = await slice.build('Link', { text: 'Plain link', path: '/docs' });\n\nrow.appendChild(docs);\nrow.appendChild(plain);\nreturn row;"}];
+     this.scriptScenarios = [
+    {
+      label: "basic route-aware link",
+      expected: "clicking navigates through the router, href stays in the DOM",
+      kind: "script",
+      content: "const link = await slice.build('Link', { text: 'Components', path: '/docs' });\nmount(link);",
+      run: async function (component, slice, document, mount) {
+const link = await slice.build('Link', { text: 'Components', path: '/docs' });
+mount(link);
+}
+    },
+    {
+      label: "icon + subtitle",
+      expected: "a labelled link with an icon chip and a secondary line",
+      kind: "script",
+      content: "const row = document.createElement('div');\nrow.style.cssText = 'display:flex;flex-direction:column;gap:12px;font-family:system-ui,sans-serif;';\n\nconst docs = await slice.build('Link', {\n  text: 'Components',\n  sub: '42 items',\n  icon: 'rocket',\n  path: '/docs'\n});\n\nconst plain = await slice.build('Link', { text: 'Plain link', path: '/docs' });\n\nrow.appendChild(docs);\nrow.appendChild(plain);\nreturn row;",
+      run: async function (component, slice, document, mount) {
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;flex-direction:column;gap:12px;font-family:system-ui,sans-serif;';
+
+const docs = await slice.build('Link', {
+  text: 'Components',
+  sub: '42 items',
+  icon: 'rocket',
+  path: '/docs'
+});
+
+const plain = await slice.build('Link', { text: 'Plain link', path: '/docs' });
+
+row.appendChild(docs);
+row.appendChild(plain);
+return row;
+}
+    }
+  ];
   }
 
   async init() {
@@ -109,8 +143,6 @@ export default class LinkDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -202,7 +234,10 @@ export default class LinkDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -228,8 +263,8 @@ export default class LinkDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Link", props)

@@ -5,7 +5,79 @@ export default class CodeVisualizerDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"JavaScript highlighting","expected":"renders JS code with keyword and string colors","kind":"script","content":"const code = await slice.build('CodeVisualizer', {\n  value: `function greet(name) {\n  const message = \"Hello, \" + name;\n  console.log(message);\n  return message;\n}\n\ngreet(\"World\");`,\n  language: 'javascript'\n});\n\nreturn code;"},{"label":"HTML highlighting","expected":"renders HTML code with tag and attribute colors","kind":"script","content":"const code = await slice.build('CodeVisualizer', {\n  value: `<div class=\"container\">\n  <h1>Title</h1>\n  <p>Description here</p>\n</div>`,\n  language: 'html'\n});\n\nreturn code;"},{"label":"CSS highlighting","expected":"renders CSS with selector and property colors","kind":"script","content":"const code = await slice.build('CodeVisualizer', {\n  value: `.container {\n  display: flex;\n  gap: 1rem;\n  padding: 2rem;\n  background: #f9fafb;\n  border-radius: 8px;\n}`,\n  language: 'css'\n});\n\nreturn code;"},{"label":"Unknown language fallback","expected":"renders plain escaped code without colors","kind":"script","content":"const code = await slice.build('CodeVisualizer', {\n  value: 'some raw text without highlighting',\n  language: 'text'\n});\n\nreturn code;"}];
+     this.scriptScenarios = [
+    {
+      label: "JavaScript highlighting",
+      expected: "renders JS code with keyword and string colors",
+      kind: "script",
+      content: "const code = await slice.build('CodeVisualizer', {\n  value: `function greet(name) {\n  const message = \"Hello, \" + name;\n  console.log(message);\n  return message;\n}\n\ngreet(\"World\");`,\n  language: 'javascript'\n});\n\nreturn code;",
+      run: async function (component, slice, document, mount) {
+const code = await slice.build('CodeVisualizer', {
+  value: `function greet(name) {
+  const message = "Hello, " + name;
+  console.log(message);
+  return message;
+}
+
+greet("World");`,
+  language: 'javascript'
+});
+
+return code;
+}
+    },
+    {
+      label: "HTML highlighting",
+      expected: "renders HTML code with tag and attribute colors",
+      kind: "script",
+      content: "const code = await slice.build('CodeVisualizer', {\n  value: `<div class=\"container\">\n  <h1>Title</h1>\n  <p>Description here</p>\n</div>`,\n  language: 'html'\n});\n\nreturn code;",
+      run: async function (component, slice, document, mount) {
+const code = await slice.build('CodeVisualizer', {
+  value: `<div class="container">
+  <h1>Title</h1>
+  <p>Description here</p>
+</div>`,
+  language: 'html'
+});
+
+return code;
+}
+    },
+    {
+      label: "CSS highlighting",
+      expected: "renders CSS with selector and property colors",
+      kind: "script",
+      content: "const code = await slice.build('CodeVisualizer', {\n  value: `.container {\n  display: flex;\n  gap: 1rem;\n  padding: 2rem;\n  background: #f9fafb;\n  border-radius: 8px;\n}`,\n  language: 'css'\n});\n\nreturn code;",
+      run: async function (component, slice, document, mount) {
+const code = await slice.build('CodeVisualizer', {
+  value: `.container {
+  display: flex;
+  gap: 1rem;
+  padding: 2rem;
+  background: #f9fafb;
+  border-radius: 8px;
+}`,
+  language: 'css'
+});
+
+return code;
+}
+    },
+    {
+      label: "Unknown language fallback",
+      expected: "renders plain escaped code without colors",
+      kind: "script",
+      content: "const code = await slice.build('CodeVisualizer', {\n  value: 'some raw text without highlighting',\n  language: 'text'\n});\n\nreturn code;",
+      run: async function (component, slice, document, mount) {
+const code = await slice.build('CodeVisualizer', {
+  value: 'some raw text without highlighting',
+  language: 'text'
+});
+
+return code;
+}
+    }
+  ];
   }
 
   async init() {
@@ -124,8 +196,6 @@ export default class CodeVisualizerDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -217,7 +287,10 @@ export default class CodeVisualizerDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -243,8 +316,8 @@ export default class CodeVisualizerDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("CodeVisualizer", props)

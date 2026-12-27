@@ -5,7 +5,103 @@ export default class LightboxDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"An image gallery","expected":"a gallery fragment: a large image and four thumbnails under it; clicking the large image or a thumbnail opens the viewer at that image, with the caption, the count and the thumbnail strip","kind":"script","content":"// Illustrations generated on the spot, standing in for photos.\nconst shot = (bg, fg, label) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"900\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"${bg}\"/><stop offset=\"1\" stop-color=\"${fg}\"/></linearGradient></defs><rect width=\"1200\" height=\"900\" fill=\"url(#g)\"/><rect x=\"390\" y=\"150\" width=\"420\" height=\"600\" rx=\"24\" fill=\"#fff\" opacity=\".92\"/><rect x=\"390\" y=\"150\" width=\"46\" height=\"600\" fill=\"${fg}\" opacity=\".5\"/><text x=\"600\" y=\"470\" font-family=\"sans-serif\" font-size=\"44\" text-anchor=\"middle\" fill=\"${fg}\">${label}</text></svg>`)}`;\nconst photos = [\n  { src: shot('#f6d365', '#c2410c', 'Image 1'), alt: 'Image 1', caption: 'Image 1 · Description' },\n  { src: shot('#a1c4fd', '#1e40af', 'Image 2'), alt: 'Image 2', caption: 'Image 2 · Description' },\n  { src: shot('#d4fc79', '#15803d', 'Image 3'), alt: 'Image 3', caption: 'Image 3 · Description' },\n  { src: shot('#fbc2eb', '#9d174d', 'Image 4'), alt: 'Image 4', caption: 'Image 4 · Description' }\n];\nconst viewer = await slice.build('Lightbox', { items: photos });\n\nconst gallery = document.createElement('div');\ngallery.style.cssText = 'display:grid;gap:10px;width:100%;max-width:440px';\nconst main = document.createElement('a');\nmain.href = photos[0].src;\nmain.innerHTML = '';\nconst big = document.createElement('img');\nbig.src = photos[0].src;\nbig.alt = photos[0].alt;\nbig.style.cssText = 'display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:zoom-in';\nmain.append(big);\nmain.addEventListener('click', (e) => { e.preventDefault(); viewer.open(0); });\nconst strip = document.createElement('div');\nstrip.style.cssText = 'display:grid;grid-template-columns:repeat(4,1fr);gap:8px';\nphotos.forEach((photo, i) => {\n  const button = document.createElement('button');\n  button.type = 'button';\n  button.setAttribute('aria-label', `View ${photo.alt}`);\n  button.style.cssText = 'padding:0;border:0;border-radius:8px;overflow:hidden;cursor:pointer;background:none';\n  const img = document.createElement('img');\n  img.src = photo.src;\n  img.alt = '';\n  img.style.cssText = 'display:block;width:100%;aspect-ratio:1;object-fit:cover';\n  button.append(img);\n  button.addEventListener('click', () => viewer.open(i));\n  strip.append(button);\n});\ngallery.append(main, strip, viewer);\nreturn gallery;"},{"label":"Turning a grid into a lightbox with attach()","expected":"a grid of six images with captions under them; every image is a link, and clicking one opens the viewer at it with the caption taken from the page; the links still work with Ctrl/⌘-click","kind":"script","content":"const art = (hue, title) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1400\" height=\"1000\"><rect width=\"1400\" height=\"1000\" fill=\"hsl(${hue} 45% 22%)\"/><circle cx=\"${400 + hue}\" cy=\"420\" r=\"260\" fill=\"hsl(${hue} 70% 60%)\"/><rect x=\"760\" y=\"300\" width=\"380\" height=\"380\" rx=\"40\" fill=\"hsl(${(hue + 40) % 360} 75% 70%)\" opacity=\".85\"/><text x=\"90\" y=\"900\" font-family=\"sans-serif\" font-size=\"56\" fill=\"#fff\">${title}</text></svg>`)}`;\nconst projects = [[12, 'Project 1'], [40, 'Project 2'], [160, 'Project 3'], [200, 'Project 4'], [260, 'Project 5'], [320, 'Project 6']];\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;width:100%';\nfor (const [hue, title] of projects) {\n  const figure = document.createElement('figure');\n  figure.style.cssText = 'margin:0;display:grid;gap:6px';\n  const link = document.createElement('a');\n  link.href = art(hue, title);\n  link.target = '_blank';\n  const img = document.createElement('img');\n  img.src = link.href;\n  img.alt = title;\n  img.style.cssText = 'display:block;width:100%;aspect-ratio:7/5;object-fit:cover;border-radius:10px';\n  link.append(img);\n  const caption = document.createElement('figcaption');\n  caption.style.cssText = 'font-size:.85rem';\n  caption.textContent = title;\n  figure.append(link, caption);\n  grid.append(figure);\n}\nconst viewer = await slice.build('Lightbox', { loop: true });\nviewer.attach(grid);\ngrid.append(viewer);\nreturn grid;"},{"label":"A single image to zoom into","expected":"a 'View image' button; it opens a single image (no arrows, no count, no thumbnails) that zooms with a click or the zoom button and can be dragged around while zoomed","kind":"script","content":"const plan = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1600\" height=\"1100\"><rect width=\"1600\" height=\"1100\" fill=\"#f8fafc\"/><g fill=\"none\" stroke=\"#0f172a\" stroke-width=\"10\"><rect x=\"80\" y=\"80\" width=\"1440\" height=\"940\"/><path d=\"M700 80v520M700 760v260M80 600h460M680 600h840M1100 600v420\"/></g><g font-family=\"sans-serif\" font-size=\"40\" fill=\"#334155\"><text x=\"200\" y=\"340\">Area 1 · 24 m²</text><text x=\"900\" y=\"340\">Area 2 · 14 m²</text><text x=\"200\" y=\"830\">Area 3 · 12 m²</text><text x=\"760\" y=\"830\">Area 4 · 6 m²</text><text x=\"1180\" y=\"830\">Area 5 · 9 m²</text></g></svg>`)}`;\nconst viewer = await slice.build('Lightbox', {\n  items: [{ src: plan, alt: 'Plan with five areas: Area 1 to Area 5', caption: 'Plan 1 · 65 m² · Floor 2' }]\n});\nconst open = await slice.build('Button', { value: 'View image', variant: 'outlined', icon: { name: 'search' }, onClick: () => viewer.open(0) });\nconst box = document.createElement('div');\nbox.append(open, viewer);\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "An image gallery",
+      expected: "a gallery fragment: a large image and four thumbnails under it; clicking the large image or a thumbnail opens the viewer at that image, with the caption, the count and the thumbnail strip",
+      kind: "script",
+      content: "// Illustrations generated on the spot, standing in for photos.\nconst shot = (bg, fg, label) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"900\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"${bg}\"/><stop offset=\"1\" stop-color=\"${fg}\"/></linearGradient></defs><rect width=\"1200\" height=\"900\" fill=\"url(#g)\"/><rect x=\"390\" y=\"150\" width=\"420\" height=\"600\" rx=\"24\" fill=\"#fff\" opacity=\".92\"/><rect x=\"390\" y=\"150\" width=\"46\" height=\"600\" fill=\"${fg}\" opacity=\".5\"/><text x=\"600\" y=\"470\" font-family=\"sans-serif\" font-size=\"44\" text-anchor=\"middle\" fill=\"${fg}\">${label}</text></svg>`)}`;\nconst photos = [\n  { src: shot('#f6d365', '#c2410c', 'Image 1'), alt: 'Image 1', caption: 'Image 1 · Description' },\n  { src: shot('#a1c4fd', '#1e40af', 'Image 2'), alt: 'Image 2', caption: 'Image 2 · Description' },\n  { src: shot('#d4fc79', '#15803d', 'Image 3'), alt: 'Image 3', caption: 'Image 3 · Description' },\n  { src: shot('#fbc2eb', '#9d174d', 'Image 4'), alt: 'Image 4', caption: 'Image 4 · Description' }\n];\nconst viewer = await slice.build('Lightbox', { items: photos });\n\nconst gallery = document.createElement('div');\ngallery.style.cssText = 'display:grid;gap:10px;width:100%;max-width:440px';\nconst main = document.createElement('a');\nmain.href = photos[0].src;\nmain.innerHTML = '';\nconst big = document.createElement('img');\nbig.src = photos[0].src;\nbig.alt = photos[0].alt;\nbig.style.cssText = 'display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:zoom-in';\nmain.append(big);\nmain.addEventListener('click', (e) => { e.preventDefault(); viewer.open(0); });\nconst strip = document.createElement('div');\nstrip.style.cssText = 'display:grid;grid-template-columns:repeat(4,1fr);gap:8px';\nphotos.forEach((photo, i) => {\n  const button = document.createElement('button');\n  button.type = 'button';\n  button.setAttribute('aria-label', `View ${photo.alt}`);\n  button.style.cssText = 'padding:0;border:0;border-radius:8px;overflow:hidden;cursor:pointer;background:none';\n  const img = document.createElement('img');\n  img.src = photo.src;\n  img.alt = '';\n  img.style.cssText = 'display:block;width:100%;aspect-ratio:1;object-fit:cover';\n  button.append(img);\n  button.addEventListener('click', () => viewer.open(i));\n  strip.append(button);\n});\ngallery.append(main, strip, viewer);\nreturn gallery;",
+      run: async function (component, slice, document, mount) {
+// Illustrations generated on the spot, standing in for photos.
+const shot = (bg, fg, label) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="${fg}"/></linearGradient></defs><rect width="1200" height="900" fill="url(#g)"/><rect x="390" y="150" width="420" height="600" rx="24" fill="#fff" opacity=".92"/><rect x="390" y="150" width="46" height="600" fill="${fg}" opacity=".5"/><text x="600" y="470" font-family="sans-serif" font-size="44" text-anchor="middle" fill="${fg}">${label}</text></svg>`)}`;
+const photos = [
+  { src: shot('#f6d365', '#c2410c', 'Image 1'), alt: 'Image 1', caption: 'Image 1 · Description' },
+  { src: shot('#a1c4fd', '#1e40af', 'Image 2'), alt: 'Image 2', caption: 'Image 2 · Description' },
+  { src: shot('#d4fc79', '#15803d', 'Image 3'), alt: 'Image 3', caption: 'Image 3 · Description' },
+  { src: shot('#fbc2eb', '#9d174d', 'Image 4'), alt: 'Image 4', caption: 'Image 4 · Description' }
+];
+const viewer = await slice.build('Lightbox', { items: photos });
+
+const gallery = document.createElement('div');
+gallery.style.cssText = 'display:grid;gap:10px;width:100%;max-width:440px';
+const main = document.createElement('a');
+main.href = photos[0].src;
+main.innerHTML = '';
+const big = document.createElement('img');
+big.src = photos[0].src;
+big.alt = photos[0].alt;
+big.style.cssText = 'display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:zoom-in';
+main.append(big);
+main.addEventListener('click', (e) => { e.preventDefault(); viewer.open(0); });
+const strip = document.createElement('div');
+strip.style.cssText = 'display:grid;grid-template-columns:repeat(4,1fr);gap:8px';
+photos.forEach((photo, i) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', `View ${photo.alt}`);
+  button.style.cssText = 'padding:0;border:0;border-radius:8px;overflow:hidden;cursor:pointer;background:none';
+  const img = document.createElement('img');
+  img.src = photo.src;
+  img.alt = '';
+  img.style.cssText = 'display:block;width:100%;aspect-ratio:1;object-fit:cover';
+  button.append(img);
+  button.addEventListener('click', () => viewer.open(i));
+  strip.append(button);
+});
+gallery.append(main, strip, viewer);
+return gallery;
+}
+    },
+    {
+      label: "Turning a grid into a lightbox with attach()",
+      expected: "a grid of six images with captions under them; every image is a link, and clicking one opens the viewer at it with the caption taken from the page; the links still work with Ctrl/⌘-click",
+      kind: "script",
+      content: "const art = (hue, title) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1400\" height=\"1000\"><rect width=\"1400\" height=\"1000\" fill=\"hsl(${hue} 45% 22%)\"/><circle cx=\"${400 + hue}\" cy=\"420\" r=\"260\" fill=\"hsl(${hue} 70% 60%)\"/><rect x=\"760\" y=\"300\" width=\"380\" height=\"380\" rx=\"40\" fill=\"hsl(${(hue + 40) % 360} 75% 70%)\" opacity=\".85\"/><text x=\"90\" y=\"900\" font-family=\"sans-serif\" font-size=\"56\" fill=\"#fff\">${title}</text></svg>`)}`;\nconst projects = [[12, 'Project 1'], [40, 'Project 2'], [160, 'Project 3'], [200, 'Project 4'], [260, 'Project 5'], [320, 'Project 6']];\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;width:100%';\nfor (const [hue, title] of projects) {\n  const figure = document.createElement('figure');\n  figure.style.cssText = 'margin:0;display:grid;gap:6px';\n  const link = document.createElement('a');\n  link.href = art(hue, title);\n  link.target = '_blank';\n  const img = document.createElement('img');\n  img.src = link.href;\n  img.alt = title;\n  img.style.cssText = 'display:block;width:100%;aspect-ratio:7/5;object-fit:cover;border-radius:10px';\n  link.append(img);\n  const caption = document.createElement('figcaption');\n  caption.style.cssText = 'font-size:.85rem';\n  caption.textContent = title;\n  figure.append(link, caption);\n  grid.append(figure);\n}\nconst viewer = await slice.build('Lightbox', { loop: true });\nviewer.attach(grid);\ngrid.append(viewer);\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const art = (hue, title) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000"><rect width="1400" height="1000" fill="hsl(${hue} 45% 22%)"/><circle cx="${400 + hue}" cy="420" r="260" fill="hsl(${hue} 70% 60%)"/><rect x="760" y="300" width="380" height="380" rx="40" fill="hsl(${(hue + 40) % 360} 75% 70%)" opacity=".85"/><text x="90" y="900" font-family="sans-serif" font-size="56" fill="#fff">${title}</text></svg>`)}`;
+const projects = [[12, 'Project 1'], [40, 'Project 2'], [160, 'Project 3'], [200, 'Project 4'], [260, 'Project 5'], [320, 'Project 6']];
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;width:100%';
+for (const [hue, title] of projects) {
+  const figure = document.createElement('figure');
+  figure.style.cssText = 'margin:0;display:grid;gap:6px';
+  const link = document.createElement('a');
+  link.href = art(hue, title);
+  link.target = '_blank';
+  const img = document.createElement('img');
+  img.src = link.href;
+  img.alt = title;
+  img.style.cssText = 'display:block;width:100%;aspect-ratio:7/5;object-fit:cover;border-radius:10px';
+  link.append(img);
+  const caption = document.createElement('figcaption');
+  caption.style.cssText = 'font-size:.85rem';
+  caption.textContent = title;
+  figure.append(link, caption);
+  grid.append(figure);
+}
+const viewer = await slice.build('Lightbox', { loop: true });
+viewer.attach(grid);
+grid.append(viewer);
+return grid;
+}
+    },
+    {
+      label: "A single image to zoom into",
+      expected: "a 'View image' button; it opens a single image (no arrows, no count, no thumbnails) that zooms with a click or the zoom button and can be dragged around while zoomed",
+      kind: "script",
+      content: "const plan = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1600\" height=\"1100\"><rect width=\"1600\" height=\"1100\" fill=\"#f8fafc\"/><g fill=\"none\" stroke=\"#0f172a\" stroke-width=\"10\"><rect x=\"80\" y=\"80\" width=\"1440\" height=\"940\"/><path d=\"M700 80v520M700 760v260M80 600h460M680 600h840M1100 600v420\"/></g><g font-family=\"sans-serif\" font-size=\"40\" fill=\"#334155\"><text x=\"200\" y=\"340\">Area 1 · 24 m²</text><text x=\"900\" y=\"340\">Area 2 · 14 m²</text><text x=\"200\" y=\"830\">Area 3 · 12 m²</text><text x=\"760\" y=\"830\">Area 4 · 6 m²</text><text x=\"1180\" y=\"830\">Area 5 · 9 m²</text></g></svg>`)}`;\nconst viewer = await slice.build('Lightbox', {\n  items: [{ src: plan, alt: 'Plan with five areas: Area 1 to Area 5', caption: 'Plan 1 · 65 m² · Floor 2' }]\n});\nconst open = await slice.build('Button', { value: 'View image', variant: 'outlined', icon: { name: 'search' }, onClick: () => viewer.open(0) });\nconst box = document.createElement('div');\nbox.append(open, viewer);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const plan = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100"><rect width="1600" height="1100" fill="#f8fafc"/><g fill="none" stroke="#0f172a" stroke-width="10"><rect x="80" y="80" width="1440" height="940"/><path d="M700 80v520M700 760v260M80 600h460M680 600h840M1100 600v420"/></g><g font-family="sans-serif" font-size="40" fill="#334155"><text x="200" y="340">Area 1 · 24 m²</text><text x="900" y="340">Area 2 · 14 m²</text><text x="200" y="830">Area 3 · 12 m²</text><text x="760" y="830">Area 4 · 6 m²</text><text x="1180" y="830">Area 5 · 9 m²</text></g></svg>`)}`;
+const viewer = await slice.build('Lightbox', {
+  items: [{ src: plan, alt: 'Plan with five areas: Area 1 to Area 5', caption: 'Plan 1 · 65 m² · Floor 2' }]
+});
+const open = await slice.build('Button', { value: 'View image', variant: 'outlined', icon: { name: 'search' }, onClick: () => viewer.open(0) });
+const box = document.createElement('div');
+box.append(open, viewer);
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -165,8 +261,6 @@ export default class LightboxDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -258,7 +352,10 @@ export default class LightboxDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -284,8 +381,8 @@ export default class LightboxDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

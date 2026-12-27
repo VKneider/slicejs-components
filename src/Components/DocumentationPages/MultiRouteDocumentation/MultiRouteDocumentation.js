@@ -5,7 +5,127 @@ export default class MultiRouteDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"app shell sections","expected":"route list models section switching in a persistent shell","kind":"script","content":"const multi = await slice.build('MultiRoute', {\n  routes: [\n    { path: '/docs', component: 'DocumentationLibraryHome' },\n    { path: '/docs/input/button', component: 'ButtonDocumentation' },\n    { path: '/docs/layout/card', component: 'CardDocumentation' }\n  ]\n});\n\nconst summary = document.createElement('p');\nsummary.textContent = `Configured route entries: ${multi.props.routes.length}`;\nreturn summary;"},{"label":"dynamic route matching","expected":"matchRoute resolves params for ${param} patterns","kind":"script","content":"const multi = await slice.build('MultiRoute', {\n  routes: [\n    { path: '/projects/${projectId}', component: 'CardDocumentation' },\n    { path: '/teams/${teamId}', component: 'CardDocumentation' }\n  ]\n});\n\nconst result = multi.matchRoute('/projects/alpha-42');\nconst output = document.createElement('p');\noutput.textContent = result.route\n  ? `Matched ${result.route.path} with projectId=${result.params.projectId}`\n  : 'No route matched';\nreturn output;"},{"label":"metadata per route","expected":"each route can carry metadata for guards and UI","kind":"script","content":"const multi = await slice.build('MultiRoute', {\n  routes: [\n    { path: '/admin', component: 'CardDocumentation', metadata: { private: true, title: 'Admin' } },\n    { path: '/public', component: 'CardDocumentation', metadata: { private: false, title: 'Public' } }\n  ]\n});\n\nconst route = multi.props.routes.find((entry) => entry.path === '/admin');\nconst note = document.createElement('p');\nnote.textContent = `Admin route private=${route.metadata.private}`;\nreturn note;"},{"label":"fallback for a path nobody claims","expected":"a URL that matches no entry renders the fallback component inside the container","kind":"script","content":"// The page's own URL is not in this list, so nothing matches.\nconst multi = await slice.build('MultiRoute', {\n  routes: [{ path: '/only/this', component: 'Card' }],\n  fallback: 'EmptyState'\n});\n\nawait multi.render();\n\nconst rendered = multi.firstElementChild?.tagName.toLowerCase() ?? 'nothing';\nconst note = document.createElement('p');\nnote.textContent = `Rendered: <${rendered}> (without fallback the slot would be empty)`;\nreturn note;"},{"label":"tabs navigation showcase","expected":"tabs/buttons call await slice.router.navigate and MultiRoute switches content","kind":"script","content":"const tabs = document.createElement('div');\ntabs.style.display = 'flex';\ntabs.style.gap = '8px';\ntabs.style.marginBottom = '12px';\n\nconst routes = [\n  { path: '/docs/multiroute-showcase/overview', component: 'DemoRouteHome', metadata: { title: 'Overview' } },\n  { path: '/docs/multiroute-showcase/form', component: 'DemoRouteDetails', metadata: { title: 'Form' } },\n  { path: '/docs/multiroute-showcase/state', component: 'DemoRouteState', metadata: { title: 'State' } }\n];\n\nconst multi = await slice.build('MultiRoute', {\n  routes\n});\n\nfor (const entry of routes) {\n  const button = await slice.build('Button', {\n    value: entry.metadata.title,\n    onClick: async () => {\n      await slice.router.navigate(entry.path);\n    }\n  });\n  tabs.appendChild(button);\n}\n\nconst host = document.createElement('div');\nconst note = document.createElement('p');\nnote.textContent = 'Use buttons to navigate between MultiRoute paths.';\nhost.appendChild(note);\nhost.appendChild(tabs);\nhost.appendChild(multi);\nreturn host;"}];
+     this.scriptScenarios = [
+    {
+      label: "app shell sections",
+      expected: "route list models section switching in a persistent shell",
+      kind: "script",
+      content: "const multi = await slice.build('MultiRoute', {\n  routes: [\n    { path: '/docs', component: 'DocumentationLibraryHome' },\n    { path: '/docs/input/button', component: 'ButtonDocumentation' },\n    { path: '/docs/layout/card', component: 'CardDocumentation' }\n  ]\n});\n\nconst summary = document.createElement('p');\nsummary.textContent = `Configured route entries: ${multi.props.routes.length}`;\nreturn summary;",
+      run: async function (component, slice, document, mount) {
+const multi = await slice.build('MultiRoute', {
+  routes: [
+    { path: '/docs', component: 'DocumentationLibraryHome' },
+    { path: '/docs/input/button', component: 'ButtonDocumentation' },
+    { path: '/docs/layout/card', component: 'CardDocumentation' }
+  ]
+});
+
+const summary = document.createElement('p');
+summary.textContent = `Configured route entries: ${multi.props.routes.length}`;
+return summary;
+}
+    },
+    {
+      label: "dynamic route matching",
+      expected: "matchRoute resolves params for ${param} patterns",
+      kind: "script",
+      content: "const multi = await slice.build('MultiRoute', {\n  routes: [\n    { path: '/projects/${projectId}', component: 'CardDocumentation' },\n    { path: '/teams/${teamId}', component: 'CardDocumentation' }\n  ]\n});\n\nconst result = multi.matchRoute('/projects/alpha-42');\nconst output = document.createElement('p');\noutput.textContent = result.route\n  ? `Matched ${result.route.path} with projectId=${result.params.projectId}`\n  : 'No route matched';\nreturn output;",
+      run: async function (component, slice, document, mount) {
+const multi = await slice.build('MultiRoute', {
+  routes: [
+    { path: '/projects/${projectId}', component: 'CardDocumentation' },
+    { path: '/teams/${teamId}', component: 'CardDocumentation' }
+  ]
+});
+
+const result = multi.matchRoute('/projects/alpha-42');
+const output = document.createElement('p');
+output.textContent = result.route
+  ? `Matched ${result.route.path} with projectId=${result.params.projectId}`
+  : 'No route matched';
+return output;
+}
+    },
+    {
+      label: "metadata per route",
+      expected: "each route can carry metadata for guards and UI",
+      kind: "script",
+      content: "const multi = await slice.build('MultiRoute', {\n  routes: [\n    { path: '/admin', component: 'CardDocumentation', metadata: { private: true, title: 'Admin' } },\n    { path: '/public', component: 'CardDocumentation', metadata: { private: false, title: 'Public' } }\n  ]\n});\n\nconst route = multi.props.routes.find((entry) => entry.path === '/admin');\nconst note = document.createElement('p');\nnote.textContent = `Admin route private=${route.metadata.private}`;\nreturn note;",
+      run: async function (component, slice, document, mount) {
+const multi = await slice.build('MultiRoute', {
+  routes: [
+    { path: '/admin', component: 'CardDocumentation', metadata: { private: true, title: 'Admin' } },
+    { path: '/public', component: 'CardDocumentation', metadata: { private: false, title: 'Public' } }
+  ]
+});
+
+const route = multi.props.routes.find((entry) => entry.path === '/admin');
+const note = document.createElement('p');
+note.textContent = `Admin route private=${route.metadata.private}`;
+return note;
+}
+    },
+    {
+      label: "fallback for a path nobody claims",
+      expected: "a URL that matches no entry renders the fallback component inside the container",
+      kind: "script",
+      content: "// The page's own URL is not in this list, so nothing matches.\nconst multi = await slice.build('MultiRoute', {\n  routes: [{ path: '/only/this', component: 'Card' }],\n  fallback: 'EmptyState'\n});\n\nawait multi.render();\n\nconst rendered = multi.firstElementChild?.tagName.toLowerCase() ?? 'nothing';\nconst note = document.createElement('p');\nnote.textContent = `Rendered: <${rendered}> (without fallback the slot would be empty)`;\nreturn note;",
+      run: async function (component, slice, document, mount) {
+// The page's own URL is not in this list, so nothing matches.
+const multi = await slice.build('MultiRoute', {
+  routes: [{ path: '/only/this', component: 'Card' }],
+  fallback: 'EmptyState'
+});
+
+await multi.render();
+
+const rendered = multi.firstElementChild?.tagName.toLowerCase() ?? 'nothing';
+const note = document.createElement('p');
+note.textContent = `Rendered: <${rendered}> (without fallback the slot would be empty)`;
+return note;
+}
+    },
+    {
+      label: "tabs navigation showcase",
+      expected: "tabs/buttons call await slice.router.navigate and MultiRoute switches content",
+      kind: "script",
+      content: "const tabs = document.createElement('div');\ntabs.style.display = 'flex';\ntabs.style.gap = '8px';\ntabs.style.marginBottom = '12px';\n\nconst routes = [\n  { path: '/docs/multiroute-showcase/overview', component: 'DemoRouteHome', metadata: { title: 'Overview' } },\n  { path: '/docs/multiroute-showcase/form', component: 'DemoRouteDetails', metadata: { title: 'Form' } },\n  { path: '/docs/multiroute-showcase/state', component: 'DemoRouteState', metadata: { title: 'State' } }\n];\n\nconst multi = await slice.build('MultiRoute', {\n  routes\n});\n\nfor (const entry of routes) {\n  const button = await slice.build('Button', {\n    value: entry.metadata.title,\n    onClick: async () => {\n      await slice.router.navigate(entry.path);\n    }\n  });\n  tabs.appendChild(button);\n}\n\nconst host = document.createElement('div');\nconst note = document.createElement('p');\nnote.textContent = 'Use buttons to navigate between MultiRoute paths.';\nhost.appendChild(note);\nhost.appendChild(tabs);\nhost.appendChild(multi);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const tabs = document.createElement('div');
+tabs.style.display = 'flex';
+tabs.style.gap = '8px';
+tabs.style.marginBottom = '12px';
+
+const routes = [
+  { path: '/docs/multiroute-showcase/overview', component: 'DemoRouteHome', metadata: { title: 'Overview' } },
+  { path: '/docs/multiroute-showcase/form', component: 'DemoRouteDetails', metadata: { title: 'Form' } },
+  { path: '/docs/multiroute-showcase/state', component: 'DemoRouteState', metadata: { title: 'State' } }
+];
+
+const multi = await slice.build('MultiRoute', {
+  routes
+});
+
+for (const entry of routes) {
+  const button = await slice.build('Button', {
+    value: entry.metadata.title,
+    onClick: async () => {
+      await slice.router.navigate(entry.path);
+    }
+  });
+  tabs.appendChild(button);
+}
+
+const host = document.createElement('div');
+const note = document.createElement('p');
+note.textContent = 'Use buttons to navigate between MultiRoute paths.';
+host.appendChild(note);
+host.appendChild(tabs);
+host.appendChild(multi);
+return host;
+}
+    }
+  ];
   }
 
   async init() {
@@ -109,8 +229,6 @@ export default class MultiRouteDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -202,7 +320,10 @@ export default class MultiRouteDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -228,8 +349,8 @@ export default class MultiRouteDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

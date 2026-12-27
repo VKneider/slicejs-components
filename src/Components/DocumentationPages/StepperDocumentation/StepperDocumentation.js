@@ -5,7 +5,91 @@ export default class StepperDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"How enrollment works — static","expected":"A section header followed by three ordered horizontal stages, stacked vertically in a narrow container.","kind":"script","content":"const box = document.createElement('section'); box.style.cssText = 'display:grid;gap:24px;width:100%';\nbox.append(await slice.build('SectionHeader', { eyebrow: 'Your next chapter', title: 'From curiosity to your first class', align: 'center', description: 'A simple path to start learning.' }),\n   await slice.build('Stepper', { mode: 'static', orientation: 'horizontal', variant: 'filled', items: [\n      { id: 'account', title: 'Create your account', text: 'Use your university email to join the learning community.' },\n      { id: 'course', title: 'Find your course', text: 'Choose a subject and a schedule that fit your goals.' },\n      { id: 'learn', title: 'Start learning', text: 'Meet your instructor and work on your first challenge.' },\n   ] }));\nreturn box;"},{"label":"A task with panels — interactive and linear","expected":"A three-stage course setup with a real Input and Select. Save and continue marks the stage complete and unlocks the next. Completed stages remain available, and the progress bar tracks completion.","kind":"script","content":"const panels = new Map();\nconst contact = document.createElement('div'); contact.append(await slice.build('Input', { label: 'Contact email', type: 'email', placeholder: 'you@example.com' })); panels.set('contact', contact);\nconst course = document.createElement('div'); course.append(await slice.build('Select', { label: 'Choose your course', options: [{ label: 'Web components', value: 'web' }, { label: 'Programming foundations', value: 'programming' }] })); panels.set('course', course);\nconst review = await slice.build('Card', { title: 'Ready for your next chapter', text: 'Review your choices with your advisor before confirming enrollment.', variant: 'outlined' }); panels.set('review', review);\nconst steps = [{ id: 'contact', title: 'Your details' }, { id: 'course', title: 'Your course' }, { id: 'review', title: 'Review' }];\nconst progress = await slice.build('ProgressBar', { label: 'Setup completion', max: 3, showValue: true, size: 'sm', format: (v, max) => `${v} of ${max} stages saved` });\nconst status = document.createElement('p'); status.setAttribute('role', 'status');\nconst show = id => { for (const [key, panel] of panels) panel.hidden = key !== id; };\nconst stepper = await slice.build('Stepper', { mode: 'interactive', orientation: 'horizontal', active: 'contact', linear: true, items: steps, onChange: id => show(id) });\nconst next = await slice.build('Button', { value: 'Save and continue', size: 'sm', onClick: () => {\n   const index = steps.findIndex(item => item.id === stepper.active);\n   steps[index] = { ...steps[index], status: 'done' }; stepper.items = [...steps];\n   progress.value = steps.filter(item => item.status === 'done').length;\n   if (index < steps.length - 1) { stepper.active = steps[index + 1].id; show(stepper.active); }\n   else { status.textContent = 'Setup saved. You can revisit each stage.'; progress.tone = 'success'; }\n} });\nconst content = document.createElement('div'); content.style.cssText = 'display:grid;gap:18px;width:100%';\ncontent.append(stepper, ...panels.values(), progress, next, status); show('contact');\nreturn content;"},{"label":"Instructions with icons and extra content","expected":"Three vertical setup instructions with icons, a command and a final success callout.","kind":"script","content":"const command = document.createElement('code'); command.textContent = 'pnpm run dev';\nreturn await slice.build('Stepper', { marker: 'icon', items: [\n   { id: 'install', title: 'Install dependencies', text: 'Use the package manager declared by your project.', icon: 'download' },\n   { id: 'run', title: 'Start the development server', content: command, icon: 'terminal' },\n   { id: 'visit', title: 'Open your application', icon: 'globe', content: await slice.build('Callout', { tone: 'success', text: 'Your local preview is ready for your next change.' }) },\n] });"},{"label":"A review needs attention","expected":"An interactive vertical sequence showing completed, error, current and disabled upcoming states.","kind":"script","content":"return await slice.build('Stepper', { mode: 'interactive', active: 'review', variant: 'outlined', items: [\n   { id: 'details', title: 'Contact details', status: 'done', text: 'Your contact information is saved.' },\n   { id: 'payment', title: 'Payment method', status: 'error', text: 'The saved card needs an updated expiry date.' },\n   { id: 'review', title: 'Review order', text: 'Check your items before submitting.' },\n   { id: 'confirm', title: 'Confirmation', disabled: true, text: 'Available after the order is submitted.' },\n] });"},{"label":"A compact procedure continuing another list","expected":"Three compact static steps with dot markers, then the same procedure numbered from four.","kind":"script","content":"const box = document.createElement('div'); box.style.cssText = 'display:grid;gap:24px;width:100%';\nconst items = [{ title: 'Check your materials', text: 'Have everything ready before you start.' }, { title: 'Follow the instructions', text: 'Work through the procedure carefully.' }, { title: 'Review the result', text: 'Make sure the outcome meets your goal.' }];\nbox.append(await slice.build('Stepper', { items, marker: 'dot', size: 'sm' }), await slice.build('Stepper', { items, start: 4, size: 'sm', tone: 'success', variant: 'outlined' }));\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "How enrollment works — static",
+      expected: "A section header followed by three ordered horizontal stages, stacked vertically in a narrow container.",
+      kind: "script",
+      content: "const box = document.createElement('section'); box.style.cssText = 'display:grid;gap:24px;width:100%';\nbox.append(await slice.build('SectionHeader', { eyebrow: 'Your next chapter', title: 'From curiosity to your first class', align: 'center', description: 'A simple path to start learning.' }),\n   await slice.build('Stepper', { mode: 'static', orientation: 'horizontal', variant: 'filled', items: [\n      { id: 'account', title: 'Create your account', text: 'Use your university email to join the learning community.' },\n      { id: 'course', title: 'Find your course', text: 'Choose a subject and a schedule that fit your goals.' },\n      { id: 'learn', title: 'Start learning', text: 'Meet your instructor and work on your first challenge.' },\n   ] }));\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const box = document.createElement('section'); box.style.cssText = 'display:grid;gap:24px;width:100%';
+box.append(await slice.build('SectionHeader', { eyebrow: 'Your next chapter', title: 'From curiosity to your first class', align: 'center', description: 'A simple path to start learning.' }),
+   await slice.build('Stepper', { mode: 'static', orientation: 'horizontal', variant: 'filled', items: [
+      { id: 'account', title: 'Create your account', text: 'Use your university email to join the learning community.' },
+      { id: 'course', title: 'Find your course', text: 'Choose a subject and a schedule that fit your goals.' },
+      { id: 'learn', title: 'Start learning', text: 'Meet your instructor and work on your first challenge.' },
+   ] }));
+return box;
+}
+    },
+    {
+      label: "A task with panels — interactive and linear",
+      expected: "A three-stage course setup with a real Input and Select. Save and continue marks the stage complete and unlocks the next. Completed stages remain available, and the progress bar tracks completion.",
+      kind: "script",
+      content: "const panels = new Map();\nconst contact = document.createElement('div'); contact.append(await slice.build('Input', { label: 'Contact email', type: 'email', placeholder: 'you@example.com' })); panels.set('contact', contact);\nconst course = document.createElement('div'); course.append(await slice.build('Select', { label: 'Choose your course', options: [{ label: 'Web components', value: 'web' }, { label: 'Programming foundations', value: 'programming' }] })); panels.set('course', course);\nconst review = await slice.build('Card', { title: 'Ready for your next chapter', text: 'Review your choices with your advisor before confirming enrollment.', variant: 'outlined' }); panels.set('review', review);\nconst steps = [{ id: 'contact', title: 'Your details' }, { id: 'course', title: 'Your course' }, { id: 'review', title: 'Review' }];\nconst progress = await slice.build('ProgressBar', { label: 'Setup completion', max: 3, showValue: true, size: 'sm', format: (v, max) => `${v} of ${max} stages saved` });\nconst status = document.createElement('p'); status.setAttribute('role', 'status');\nconst show = id => { for (const [key, panel] of panels) panel.hidden = key !== id; };\nconst stepper = await slice.build('Stepper', { mode: 'interactive', orientation: 'horizontal', active: 'contact', linear: true, items: steps, onChange: id => show(id) });\nconst next = await slice.build('Button', { value: 'Save and continue', size: 'sm', onClick: () => {\n   const index = steps.findIndex(item => item.id === stepper.active);\n   steps[index] = { ...steps[index], status: 'done' }; stepper.items = [...steps];\n   progress.value = steps.filter(item => item.status === 'done').length;\n   if (index < steps.length - 1) { stepper.active = steps[index + 1].id; show(stepper.active); }\n   else { status.textContent = 'Setup saved. You can revisit each stage.'; progress.tone = 'success'; }\n} });\nconst content = document.createElement('div'); content.style.cssText = 'display:grid;gap:18px;width:100%';\ncontent.append(stepper, ...panels.values(), progress, next, status); show('contact');\nreturn content;",
+      run: async function (component, slice, document, mount) {
+const panels = new Map();
+const contact = document.createElement('div'); contact.append(await slice.build('Input', { label: 'Contact email', type: 'email', placeholder: 'you@example.com' })); panels.set('contact', contact);
+const course = document.createElement('div'); course.append(await slice.build('Select', { label: 'Choose your course', options: [{ label: 'Web components', value: 'web' }, { label: 'Programming foundations', value: 'programming' }] })); panels.set('course', course);
+const review = await slice.build('Card', { title: 'Ready for your next chapter', text: 'Review your choices with your advisor before confirming enrollment.', variant: 'outlined' }); panels.set('review', review);
+const steps = [{ id: 'contact', title: 'Your details' }, { id: 'course', title: 'Your course' }, { id: 'review', title: 'Review' }];
+const progress = await slice.build('ProgressBar', { label: 'Setup completion', max: 3, showValue: true, size: 'sm', format: (v, max) => `${v} of ${max} stages saved` });
+const status = document.createElement('p'); status.setAttribute('role', 'status');
+const show = id => { for (const [key, panel] of panels) panel.hidden = key !== id; };
+const stepper = await slice.build('Stepper', { mode: 'interactive', orientation: 'horizontal', active: 'contact', linear: true, items: steps, onChange: id => show(id) });
+const next = await slice.build('Button', { value: 'Save and continue', size: 'sm', onClick: () => {
+   const index = steps.findIndex(item => item.id === stepper.active);
+   steps[index] = { ...steps[index], status: 'done' }; stepper.items = [...steps];
+   progress.value = steps.filter(item => item.status === 'done').length;
+   if (index < steps.length - 1) { stepper.active = steps[index + 1].id; show(stepper.active); }
+   else { status.textContent = 'Setup saved. You can revisit each stage.'; progress.tone = 'success'; }
+} });
+const content = document.createElement('div'); content.style.cssText = 'display:grid;gap:18px;width:100%';
+content.append(stepper, ...panels.values(), progress, next, status); show('contact');
+return content;
+}
+    },
+    {
+      label: "Instructions with icons and extra content",
+      expected: "Three vertical setup instructions with icons, a command and a final success callout.",
+      kind: "script",
+      content: "const command = document.createElement('code'); command.textContent = 'pnpm run dev';\nreturn await slice.build('Stepper', { marker: 'icon', items: [\n   { id: 'install', title: 'Install dependencies', text: 'Use the package manager declared by your project.', icon: 'download' },\n   { id: 'run', title: 'Start the development server', content: command, icon: 'terminal' },\n   { id: 'visit', title: 'Open your application', icon: 'globe', content: await slice.build('Callout', { tone: 'success', text: 'Your local preview is ready for your next change.' }) },\n] });",
+      run: async function (component, slice, document, mount) {
+const command = document.createElement('code'); command.textContent = 'pnpm run dev';
+return await slice.build('Stepper', { marker: 'icon', items: [
+   { id: 'install', title: 'Install dependencies', text: 'Use the package manager declared by your project.', icon: 'download' },
+   { id: 'run', title: 'Start the development server', content: command, icon: 'terminal' },
+   { id: 'visit', title: 'Open your application', icon: 'globe', content: await slice.build('Callout', { tone: 'success', text: 'Your local preview is ready for your next change.' }) },
+] });
+}
+    },
+    {
+      label: "A review needs attention",
+      expected: "An interactive vertical sequence showing completed, error, current and disabled upcoming states.",
+      kind: "script",
+      content: "return await slice.build('Stepper', { mode: 'interactive', active: 'review', variant: 'outlined', items: [\n   { id: 'details', title: 'Contact details', status: 'done', text: 'Your contact information is saved.' },\n   { id: 'payment', title: 'Payment method', status: 'error', text: 'The saved card needs an updated expiry date.' },\n   { id: 'review', title: 'Review order', text: 'Check your items before submitting.' },\n   { id: 'confirm', title: 'Confirmation', disabled: true, text: 'Available after the order is submitted.' },\n] });",
+      run: async function (component, slice, document, mount) {
+return await slice.build('Stepper', { mode: 'interactive', active: 'review', variant: 'outlined', items: [
+   { id: 'details', title: 'Contact details', status: 'done', text: 'Your contact information is saved.' },
+   { id: 'payment', title: 'Payment method', status: 'error', text: 'The saved card needs an updated expiry date.' },
+   { id: 'review', title: 'Review order', text: 'Check your items before submitting.' },
+   { id: 'confirm', title: 'Confirmation', disabled: true, text: 'Available after the order is submitted.' },
+] });
+}
+    },
+    {
+      label: "A compact procedure continuing another list",
+      expected: "Three compact static steps with dot markers, then the same procedure numbered from four.",
+      kind: "script",
+      content: "const box = document.createElement('div'); box.style.cssText = 'display:grid;gap:24px;width:100%';\nconst items = [{ title: 'Check your materials', text: 'Have everything ready before you start.' }, { title: 'Follow the instructions', text: 'Work through the procedure carefully.' }, { title: 'Review the result', text: 'Make sure the outcome meets your goal.' }];\nbox.append(await slice.build('Stepper', { items, marker: 'dot', size: 'sm' }), await slice.build('Stepper', { items, start: 4, size: 'sm', tone: 'success', variant: 'outlined' }));\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const box = document.createElement('div'); box.style.cssText = 'display:grid;gap:24px;width:100%';
+const items = [{ title: 'Check your materials', text: 'Have everything ready before you start.' }, { title: 'Follow the instructions', text: 'Work through the procedure carefully.' }, { title: 'Review the result', text: 'Make sure the outcome meets your goal.' }];
+box.append(await slice.build('Stepper', { items, marker: 'dot', size: 'sm' }), await slice.build('Stepper', { items, start: 4, size: 'sm', tone: 'success', variant: 'outlined' }));
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -110,8 +194,6 @@ export default class StepperDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -203,7 +285,10 @@ export default class StepperDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -229,8 +314,8 @@ export default class StepperDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

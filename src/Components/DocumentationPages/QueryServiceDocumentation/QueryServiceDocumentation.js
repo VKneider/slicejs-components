@@ -5,7 +5,126 @@ export default class QueryServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Orders: a list, a counter and a change","expected":"a list of five orders with a badge 'open' or 'paid' and a 'Mark paid' action on the open ones; above, an 'Open' counter badge and a status line; the list shows a skeleton first, then the orders; 'Mark paid' on an order makes the list and the counter update (after a short busy state); the request line counts what the pretend server answered","kind":"script","content":"// A pretend server: 400 ms per answer, counting the requests it gets.\nconst wait = (ms) => new Promise((r) => setTimeout(r, ms));\nconst orders = [\n  { id: 1041, customer: 'Ana López', total: 120, paid: false },\n  { id: 1042, customer: 'Lucas Molina', total: 75.5, paid: true },\n  { id: 1043, customer: 'María Ruiz', total: 310, paid: false },\n  { id: 1044, customer: 'Sofía Rey', total: 48, paid: false },\n  { id: 1045, customer: 'Pedro Díaz', total: 199, paid: true },\n];\nconst log = document.createElement('small');\nlog.style.cssText = 'opacity:.7';\nlet requests = 0;\nconst counted = () => { requests += 1; log.textContent = `The server got ${requests} request${requests === 1 ? '' : 's'}.`; };\nconst server = {\n  async list({ signal }) { counted(); await wait(400); signal?.throwIfAborted(); return { items: orders.map((o) => ({ ...o })), total: orders.length }; },\n  async summary() { counted(); await wait(400); return { open: orders.filter((o) => !o.paid).length }; },\n  async markPaid(id) { await wait(400); orders.find((o) => o.id === id).paid = true; return { ok: true }; },\n};\n\n// The service, once for the whole app. Each run of this example starts clean.\nconst queries = await slice.build('QueryService', { singleton: true, sliceId: 'docsQueries' });\nqueries.remove(['docs-orders']);\n\n// The list: each page or search is a query under ['docs-orders', 'list'].\nconst list = await slice.build('DataList', {\n  load: queries.loader(['docs-orders', 'list'], (params, { signal }) => server.list({ signal })),\n  itemKey: 'id',\n  title: 'customer',\n  description: (o) => `Order #${o.id} · $${o.total.toFixed(2)}`,\n  badge: (o) => (o.paid ? { label: 'Paid', tone: 'success' } : { label: 'Open', tone: 'warning' }),\n  actions: [{\n    label: 'Mark paid', icon: 'check-circle', inline: true, hidden: (o) => o.paid,\n    onClick: ({ item }) => queries.mutate(() => server.markPaid(item.id), { invalidates: [['docs-orders']] }).catch(() => {}),\n  }],\n});\n\n// The counter and the status line watch another query.\nconst counter = await slice.build('Badge', { value: 0, tone: 'warning', showZero: true });\nconst status = document.createElement('span');\nstatus.style.cssText = 'font-size:.85rem;opacity:.8';\nconst summary = queries.query(['docs-orders', 'summary'], () => server.summary());\nsummary.watch(counter, (s) => {\n  counter.value = s.data?.open ?? 0;\n  status.textContent = s.status === 'idle' ? ''\n    : s.status === 'loading' ? 'Loading…'\n    : s.fetching ? 'Refreshing…'\n    : s.status === 'error' ? s.error.message\n    : `Updated at ${new Date(s.updatedAt).toLocaleTimeString()}`;\n});\nsummary.load();\n\nconst head = document.createElement('div');\nhead.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';\nconst label = document.createElement('strong');\nlabel.textContent = 'Open';\nhead.append(label, counter, status);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:560px';\nbox.append(head, list, log);\nreturn box;"},{"label":"Prefetch on hover","expected":"three customer buttons and an empty panel; resting the pointer on a button for a moment, then clicking it, shows the customer's details at once; clicking without resting first shows a short skeleton (about 700 ms) before them","kind":"script","content":"const wait = (ms) => new Promise((r) => setTimeout(r, ms));\nconst people = {\n  7: { name: 'Ana López', email: 'ana@example.com', city: 'Maracaibo', since: '2021-03-14' },\n  8: { name: 'Lucas Molina', email: 'lucas@example.com', city: 'Caracas', since: '2022-11-02' },\n  9: { name: 'María Ruiz', email: 'maria@example.com', city: 'Valencia', since: '2020-06-21' },\n};\nconst fetchCustomer = async (id, signal) => { await wait(700); signal?.throwIfAborted(); return { id, ...people[id] }; };\n\nconst queries = await slice.build('QueryService', { singleton: true, sliceId: 'docsQueries' });\nqueries.remove(['docs-customer']);\nconst customer = (id) => queries.query(['docs-customer', id], ({ signal }) => fetchCustomer(id, signal));\n\nconst panel = document.createElement('div');\nlet detail = null;\nconst open = async (id) => {\n  if (detail) slice.controller.destroyComponent(detail);\n  detail = await slice.build('DescriptionList', {\n    title: 'Customer',\n    load: customer(id).load,     // the query's load: from memory, shared, or asked\n    fields: [\n      { key: 'name', label: 'Name' },\n      { key: 'email', label: 'Email', type: 'email', copy: true },\n      { key: 'city', label: 'City' },\n      { key: 'since', label: 'Customer since', type: 'date' },\n    ],\n  });\n  panel.replaceChildren(detail);\n};\n\nconst buttons = document.createElement('div');\nbuttons.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';\nfor (const id of [7, 8, 9]) {\n  const button = await slice.build('Button', { value: people[id].name, variant: 'outlined', size: 'sm', onClick: () => open(id) });\n  let timer;\n  button.addEventListener('pointerenter', () => { timer = setTimeout(() => customer(id).load().catch(() => {}), 150); });\n  button.addEventListener('pointerleave', () => clearTimeout(timer));\n  buttons.append(button);\n}\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%;max-width:520px';\nbox.append(buttons, panel);\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "Orders: a list, a counter and a change",
+      expected: "a list of five orders with a badge 'open' or 'paid' and a 'Mark paid' action on the open ones; above, an 'Open' counter badge and a status line; the list shows a skeleton first, then the orders; 'Mark paid' on an order makes the list and the counter update (after a short busy state); the request line counts what the pretend server answered",
+      kind: "script",
+      content: "// A pretend server: 400 ms per answer, counting the requests it gets.\nconst wait = (ms) => new Promise((r) => setTimeout(r, ms));\nconst orders = [\n  { id: 1041, customer: 'Ana López', total: 120, paid: false },\n  { id: 1042, customer: 'Lucas Molina', total: 75.5, paid: true },\n  { id: 1043, customer: 'María Ruiz', total: 310, paid: false },\n  { id: 1044, customer: 'Sofía Rey', total: 48, paid: false },\n  { id: 1045, customer: 'Pedro Díaz', total: 199, paid: true },\n];\nconst log = document.createElement('small');\nlog.style.cssText = 'opacity:.7';\nlet requests = 0;\nconst counted = () => { requests += 1; log.textContent = `The server got ${requests} request${requests === 1 ? '' : 's'}.`; };\nconst server = {\n  async list({ signal }) { counted(); await wait(400); signal?.throwIfAborted(); return { items: orders.map((o) => ({ ...o })), total: orders.length }; },\n  async summary() { counted(); await wait(400); return { open: orders.filter((o) => !o.paid).length }; },\n  async markPaid(id) { await wait(400); orders.find((o) => o.id === id).paid = true; return { ok: true }; },\n};\n\n// The service, once for the whole app. Each run of this example starts clean.\nconst queries = await slice.build('QueryService', { singleton: true, sliceId: 'docsQueries' });\nqueries.remove(['docs-orders']);\n\n// The list: each page or search is a query under ['docs-orders', 'list'].\nconst list = await slice.build('DataList', {\n  load: queries.loader(['docs-orders', 'list'], (params, { signal }) => server.list({ signal })),\n  itemKey: 'id',\n  title: 'customer',\n  description: (o) => `Order #${o.id} · $${o.total.toFixed(2)}`,\n  badge: (o) => (o.paid ? { label: 'Paid', tone: 'success' } : { label: 'Open', tone: 'warning' }),\n  actions: [{\n    label: 'Mark paid', icon: 'check-circle', inline: true, hidden: (o) => o.paid,\n    onClick: ({ item }) => queries.mutate(() => server.markPaid(item.id), { invalidates: [['docs-orders']] }).catch(() => {}),\n  }],\n});\n\n// The counter and the status line watch another query.\nconst counter = await slice.build('Badge', { value: 0, tone: 'warning', showZero: true });\nconst status = document.createElement('span');\nstatus.style.cssText = 'font-size:.85rem;opacity:.8';\nconst summary = queries.query(['docs-orders', 'summary'], () => server.summary());\nsummary.watch(counter, (s) => {\n  counter.value = s.data?.open ?? 0;\n  status.textContent = s.status === 'idle' ? ''\n    : s.status === 'loading' ? 'Loading…'\n    : s.fetching ? 'Refreshing…'\n    : s.status === 'error' ? s.error.message\n    : `Updated at ${new Date(s.updatedAt).toLocaleTimeString()}`;\n});\nsummary.load();\n\nconst head = document.createElement('div');\nhead.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';\nconst label = document.createElement('strong');\nlabel.textContent = 'Open';\nhead.append(label, counter, status);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:560px';\nbox.append(head, list, log);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+// A pretend server: 400 ms per answer, counting the requests it gets.
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const orders = [
+  { id: 1041, customer: 'Ana López', total: 120, paid: false },
+  { id: 1042, customer: 'Lucas Molina', total: 75.5, paid: true },
+  { id: 1043, customer: 'María Ruiz', total: 310, paid: false },
+  { id: 1044, customer: 'Sofía Rey', total: 48, paid: false },
+  { id: 1045, customer: 'Pedro Díaz', total: 199, paid: true },
+];
+const log = document.createElement('small');
+log.style.cssText = 'opacity:.7';
+let requests = 0;
+const counted = () => { requests += 1; log.textContent = `The server got ${requests} request${requests === 1 ? '' : 's'}.`; };
+const server = {
+  async list({ signal }) { counted(); await wait(400); signal?.throwIfAborted(); return { items: orders.map((o) => ({ ...o })), total: orders.length }; },
+  async summary() { counted(); await wait(400); return { open: orders.filter((o) => !o.paid).length }; },
+  async markPaid(id) { await wait(400); orders.find((o) => o.id === id).paid = true; return { ok: true }; },
+};
+
+// The service, once for the whole app. Each run of this example starts clean.
+const queries = await slice.build('QueryService', { singleton: true, sliceId: 'docsQueries' });
+queries.remove(['docs-orders']);
+
+// The list: each page or search is a query under ['docs-orders', 'list'].
+const list = await slice.build('DataList', {
+  load: queries.loader(['docs-orders', 'list'], (params, { signal }) => server.list({ signal })),
+  itemKey: 'id',
+  title: 'customer',
+  description: (o) => `Order #${o.id} · $${o.total.toFixed(2)}`,
+  badge: (o) => (o.paid ? { label: 'Paid', tone: 'success' } : { label: 'Open', tone: 'warning' }),
+  actions: [{
+    label: 'Mark paid', icon: 'check-circle', inline: true, hidden: (o) => o.paid,
+    onClick: ({ item }) => queries.mutate(() => server.markPaid(item.id), { invalidates: [['docs-orders']] }).catch(() => {}),
+  }],
+});
+
+// The counter and the status line watch another query.
+const counter = await slice.build('Badge', { value: 0, tone: 'warning', showZero: true });
+const status = document.createElement('span');
+status.style.cssText = 'font-size:.85rem;opacity:.8';
+const summary = queries.query(['docs-orders', 'summary'], () => server.summary());
+summary.watch(counter, (s) => {
+  counter.value = s.data?.open ?? 0;
+  status.textContent = s.status === 'idle' ? ''
+    : s.status === 'loading' ? 'Loading…'
+    : s.fetching ? 'Refreshing…'
+    : s.status === 'error' ? s.error.message
+    : `Updated at ${new Date(s.updatedAt).toLocaleTimeString()}`;
+});
+summary.load();
+
+const head = document.createElement('div');
+head.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap';
+const label = document.createElement('strong');
+label.textContent = 'Open';
+head.append(label, counter, status);
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:10px;width:100%;max-width:560px';
+box.append(head, list, log);
+return box;
+}
+    },
+    {
+      label: "Prefetch on hover",
+      expected: "three customer buttons and an empty panel; resting the pointer on a button for a moment, then clicking it, shows the customer's details at once; clicking without resting first shows a short skeleton (about 700 ms) before them",
+      kind: "script",
+      content: "const wait = (ms) => new Promise((r) => setTimeout(r, ms));\nconst people = {\n  7: { name: 'Ana López', email: 'ana@example.com', city: 'Maracaibo', since: '2021-03-14' },\n  8: { name: 'Lucas Molina', email: 'lucas@example.com', city: 'Caracas', since: '2022-11-02' },\n  9: { name: 'María Ruiz', email: 'maria@example.com', city: 'Valencia', since: '2020-06-21' },\n};\nconst fetchCustomer = async (id, signal) => { await wait(700); signal?.throwIfAborted(); return { id, ...people[id] }; };\n\nconst queries = await slice.build('QueryService', { singleton: true, sliceId: 'docsQueries' });\nqueries.remove(['docs-customer']);\nconst customer = (id) => queries.query(['docs-customer', id], ({ signal }) => fetchCustomer(id, signal));\n\nconst panel = document.createElement('div');\nlet detail = null;\nconst open = async (id) => {\n  if (detail) slice.controller.destroyComponent(detail);\n  detail = await slice.build('DescriptionList', {\n    title: 'Customer',\n    load: customer(id).load,     // the query's load: from memory, shared, or asked\n    fields: [\n      { key: 'name', label: 'Name' },\n      { key: 'email', label: 'Email', type: 'email', copy: true },\n      { key: 'city', label: 'City' },\n      { key: 'since', label: 'Customer since', type: 'date' },\n    ],\n  });\n  panel.replaceChildren(detail);\n};\n\nconst buttons = document.createElement('div');\nbuttons.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';\nfor (const id of [7, 8, 9]) {\n  const button = await slice.build('Button', { value: people[id].name, variant: 'outlined', size: 'sm', onClick: () => open(id) });\n  let timer;\n  button.addEventListener('pointerenter', () => { timer = setTimeout(() => customer(id).load().catch(() => {}), 150); });\n  button.addEventListener('pointerleave', () => clearTimeout(timer));\n  buttons.append(button);\n}\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%;max-width:520px';\nbox.append(buttons, panel);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const people = {
+  7: { name: 'Ana López', email: 'ana@example.com', city: 'Maracaibo', since: '2021-03-14' },
+  8: { name: 'Lucas Molina', email: 'lucas@example.com', city: 'Caracas', since: '2022-11-02' },
+  9: { name: 'María Ruiz', email: 'maria@example.com', city: 'Valencia', since: '2020-06-21' },
+};
+const fetchCustomer = async (id, signal) => { await wait(700); signal?.throwIfAborted(); return { id, ...people[id] }; };
+
+const queries = await slice.build('QueryService', { singleton: true, sliceId: 'docsQueries' });
+queries.remove(['docs-customer']);
+const customer = (id) => queries.query(['docs-customer', id], ({ signal }) => fetchCustomer(id, signal));
+
+const panel = document.createElement('div');
+let detail = null;
+const open = async (id) => {
+  if (detail) slice.controller.destroyComponent(detail);
+  detail = await slice.build('DescriptionList', {
+    title: 'Customer',
+    load: customer(id).load,     // the query's load: from memory, shared, or asked
+    fields: [
+      { key: 'name', label: 'Name' },
+      { key: 'email', label: 'Email', type: 'email', copy: true },
+      { key: 'city', label: 'City' },
+      { key: 'since', label: 'Customer since', type: 'date' },
+    ],
+  });
+  panel.replaceChildren(detail);
+};
+
+const buttons = document.createElement('div');
+buttons.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+for (const id of [7, 8, 9]) {
+  const button = await slice.build('Button', { value: people[id].name, variant: 'outlined', size: 'sm', onClick: () => open(id) });
+  let timer;
+  button.addEventListener('pointerenter', () => { timer = setTimeout(() => customer(id).load().catch(() => {}), 150); });
+  button.addEventListener('pointerleave', () => clearTimeout(timer));
+  buttons.append(button);
+}
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:12px;width:100%;max-width:520px';
+box.append(buttons, panel);
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -550,8 +669,6 @@ export default class QueryServiceDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -643,7 +760,10 @@ export default class QueryServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -669,8 +789,8 @@ export default class QueryServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Badge", props),

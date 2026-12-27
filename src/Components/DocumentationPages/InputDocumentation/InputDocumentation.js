@@ -5,7 +5,231 @@ export default class InputDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Sign in","expected":"Sign in validates both fields (the first problem gets the focus); Enter in the password signs in too","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst card = document.createElement('div');\ncard.style.cssText = 'display:flex;flex-direction:column;gap:18px;width:100%;max-width:380px;padding:24px;border:1px solid var(--slice-border-raised);border-radius:16px;background:var(--slice-surface-raised)';\n\nconst title = document.createElement('h3');\ntitle.textContent = 'Welcome back';\ntitle.style.margin = '0';\n\nconst email = await slice.build('Input', {\n  label: 'Email', type: 'email', name: 'email', autocomplete: 'email', icon: 'user', required: true\n});\nconst password = await slice.build('Input', {\n  label: 'Password', type: 'password', name: 'password', autocomplete: 'current-password',\n  secret: true, required: true, minlength: 8,\n  onEnter: () => signIn()\n});\nconst remember = await slice.build('Checkbox', { label: 'Keep me signed in', checked: true });\n\nconst signIn = () => {\n  // validate() each field; focus the first one that fails.\n  const fields = [email, password];\n  const results = fields.map((f) => f.validate());\n  const first = fields[results.indexOf(false)];\n  if (first) return first.focus();\n  toasts.show(`Signed in as ${email.value}`, { type: 'success' });\n};\nconst button = await slice.build('Button', { value: 'Sign in', onClick: signIn });\nbutton.style.alignSelf = 'stretch';\n\ncard.append(title, email, password, remember, button);\nreturn card;"},{"label":"Search that filters a Table","expected":"typing filters the table after a short pause; the badge counts the matches; ✕ or Escape clears","kind":"script","content":"const people = [\n  { name: 'Ana López', role: 'Designer', city: 'Maracaibo' },\n  { name: 'José Pérez', role: 'Engineer', city: 'Caracas' },\n  { name: 'Lucas Molina', role: 'Engineer', city: 'Valencia' },\n  { name: 'María Ruiz', role: 'Product', city: 'Mérida' },\n  { name: 'Carlos Díaz', role: 'Support', city: 'Maracaibo' },\n  { name: 'Elena Mora', role: 'Designer', city: 'Caracas' }\n];\nconst table = await slice.build('Table', {\n  columns: [{ key: 'name', label: 'Name' }, { key: 'role', label: 'Role' }, { key: 'city', label: 'City' }],\n  rows: people\n});\ntable.style.width = '100%';\nconst count = await slice.build('Badge', { label: `${people.length} people`, tone: 'accent' });\n\nconst search = await slice.build('Input', {\n  ariaLabel: 'Search people',\n  placeholder: 'Search by name, role or city…',\n  labelPlacement: 'above',\n  icon: 'search',\n  clearable: true,\n  debounce: 250,\n  onChange: (q) => {\n    const query = q.trim().toLowerCase();\n    const rows = people.filter((p) => Object.values(p).some((v) => v.toLowerCase().includes(query)));\n    table.rows = rows;\n    count.label = `${rows.length} ${rows.length === 1 ? 'person' : 'people'}`;\n  }\n});\nsearch.style.flex = '1';\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:12px;align-items:center;margin-bottom:12px';\nbar.append(search, count);\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(bar, table);\nreturn box;"},{"label":"Order line with a total","expected":"quantity and price fields with prefix and suffix; the total updates live; out-of-range values explain themselves","kind":"script","content":"const qty = await slice.build('Input', {\n  label: 'Quantity', type: 'number', value: '2', min: 1, max: 50, suffix: 'units', validateOn: 'input'\n});\nconst price = await slice.build('Input', {\n  label: 'Unit price', type: 'number', value: '19.90', step: '0.01', min: 0, prefix: '$', suffix: 'USD'\n});\nconst discount = await slice.build('Select', {\n  label: 'Discount', options: [{ label: 'None', value: 0 }, { label: '10%', value: 0.1 }, { label: '25%', value: 0.25 }], selected: 0\n});\nconst total = document.createElement('div');\ntotal.style.cssText = 'font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums';\n\nconst update = () => {\n  if (!qty.isValid || !price.isValid) { total.textContent = '—'; return; }\n  const sum = Number(qty.value) * Number(price.value) * (1 - Number(discount.selected || 0));\n  total.textContent = `$${sum.toFixed(2)}`;\n};\nqty.onChange = update;\nprice.onChange = update;\ndiscount.onChange = update;\nupdate();\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;align-items:end;width:100%';\nconst sumBox = document.createElement('div');\nsumBox.append(Object.assign(document.createElement('div'), { textContent: 'Total', style: 'font-size:.8rem;opacity:.7' }), total);\ngrid.append(qty, price, discount, sumBox);\nreturn grid;"},{"label":"Username with an availability check","expected":"the format is checked locally; after a pause the 'server' answers: taken names show an error, free ones a confirmation","kind":"script","content":"const taken = ['admin', 'ana', 'slice', 'root'];\nlet request = 0;\nconst username = await slice.build('Input', {\n  label: 'Username',\n  prefix: '@',\n  maxlength: 20,\n  showCount: true,\n  help: 'Letters, numbers and _ only',\n  validateOn: 'input',\n  validator: (v) => (/^[a-z0-9_]+$/i.test(v) ? null : 'Only letters, numbers and _'),\n  debounce: 400,\n  onChange: async (value) => {\n    username.error = '';\n    if (!value || !username.isValid) { username.help = 'Letters, numbers and _ only'; return; }\n    const mine = ++request;\n    username.help = 'Checking…';\n    await new Promise((r) => setTimeout(r, 500));   // pretend to ask the server\n    if (mine !== request) return;                    // an older answer arrived late\n    if (taken.includes(value.toLowerCase())) username.error = `@${value} is taken`;\n    else username.help = `✓ @${value} is available`;\n  }\n});\nusername.style.maxWidth = '360px';\nreturn username;"},{"label":"Invite by email","expected":"Enter adds an email as a chip; invalid ones are refused with a message; Send invites confirms","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst emails = new Set();\nconst chips = document.createElement('div');\nchips.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;min-height:28px';\n\nconst input = await slice.build('Input', {\n  label: 'Invite people',\n  type: 'email',\n  icon: 'user-add',\n  placeholder: 'name@company.com, then Enter',\n  help: 'Press Enter after each address',\n  onEnter: async (value) => {\n    const email = value.trim().toLowerCase();\n    if (!email || !input.validate()) return;\n    if (emails.has(email)) { input.error = 'Already on the list'; return; }\n    emails.add(email);\n    const chip = await slice.build('Chip', {\n      label: email, size: 'sm', removable: true,\n      onRemove: () => { emails.delete(email); slice.controller.destroyComponent(chip); chip.remove(); }\n    });\n    chips.appendChild(chip);\n    input.clear();\n  }\n});\nconst send = await slice.build('Button', {\n  value: 'Send invites',\n  icon: 'user-add',\n  onClick: () => {\n    if (emails.size === 0) { input.error = 'Add at least one address'; input.focus(); return; }\n    toasts.show(`Sent ${emails.size} invite${emails.size === 1 ? '' : 's'}`, { type: 'success' });\n    emails.clear();\n    slice.controller.destroyByContainer(chips);\n    chips.replaceChildren();\n  }\n});\nconst box = document.createElement('div');\nbox.style.cssText = 'display:flex;flex-direction:column;gap:14px;width:100%;max-width:460px';\nbox.append(input, chips, send);\nreturn box;"},{"label":"Looks at a glance","expected":"the three variants, the three sizes, and the label above","kind":"script","content":"const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 18px;width:100%';\nconst specs = [\n  { label: 'Outlined', value: 'Default look' },\n  { label: 'Filled', variant: 'filled', value: 'Tinted, no border' },\n  { label: 'Ghost', variant: 'ghost', placeholder: 'Shows on hover' },\n  { label: 'Small', size: 'sm' },\n  { label: 'Medium' },\n  { label: 'Large', size: 'lg' },\n  { label: 'Label above', labelPlacement: 'above', placeholder: 'Static label' },\n  { label: 'Disabled', disabled: true, value: 'Not editable' },\n  { label: 'Read-only', readonly: true, value: 'Copy me' }\n];\nfor (const props of specs) grid.appendChild(await slice.build('Input', props));\nreturn grid;"}];
+     this.scriptScenarios = [
+    {
+      label: "Sign in",
+      expected: "Sign in validates both fields (the first problem gets the focus); Enter in the password signs in too",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst card = document.createElement('div');\ncard.style.cssText = 'display:flex;flex-direction:column;gap:18px;width:100%;max-width:380px;padding:24px;border:1px solid var(--slice-border-raised);border-radius:16px;background:var(--slice-surface-raised)';\n\nconst title = document.createElement('h3');\ntitle.textContent = 'Welcome back';\ntitle.style.margin = '0';\n\nconst email = await slice.build('Input', {\n  label: 'Email', type: 'email', name: 'email', autocomplete: 'email', icon: 'user', required: true\n});\nconst password = await slice.build('Input', {\n  label: 'Password', type: 'password', name: 'password', autocomplete: 'current-password',\n  secret: true, required: true, minlength: 8,\n  onEnter: () => signIn()\n});\nconst remember = await slice.build('Checkbox', { label: 'Keep me signed in', checked: true });\n\nconst signIn = () => {\n  // validate() each field; focus the first one that fails.\n  const fields = [email, password];\n  const results = fields.map((f) => f.validate());\n  const first = fields[results.indexOf(false)];\n  if (first) return first.focus();\n  toasts.show(`Signed in as ${email.value}`, { type: 'success' });\n};\nconst button = await slice.build('Button', { value: 'Sign in', onClick: signIn });\nbutton.style.alignSelf = 'stretch';\n\ncard.append(title, email, password, remember, button);\nreturn card;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const card = document.createElement('div');
+card.style.cssText = 'display:flex;flex-direction:column;gap:18px;width:100%;max-width:380px;padding:24px;border:1px solid var(--slice-border-raised);border-radius:16px;background:var(--slice-surface-raised)';
+
+const title = document.createElement('h3');
+title.textContent = 'Welcome back';
+title.style.margin = '0';
+
+const email = await slice.build('Input', {
+  label: 'Email', type: 'email', name: 'email', autocomplete: 'email', icon: 'user', required: true
+});
+const password = await slice.build('Input', {
+  label: 'Password', type: 'password', name: 'password', autocomplete: 'current-password',
+  secret: true, required: true, minlength: 8,
+  onEnter: () => signIn()
+});
+const remember = await slice.build('Checkbox', { label: 'Keep me signed in', checked: true });
+
+const signIn = () => {
+  // validate() each field; focus the first one that fails.
+  const fields = [email, password];
+  const results = fields.map((f) => f.validate());
+  const first = fields[results.indexOf(false)];
+  if (first) return first.focus();
+  toasts.show(`Signed in as ${email.value}`, { type: 'success' });
+};
+const button = await slice.build('Button', { value: 'Sign in', onClick: signIn });
+button.style.alignSelf = 'stretch';
+
+card.append(title, email, password, remember, button);
+return card;
+}
+    },
+    {
+      label: "Search that filters a Table",
+      expected: "typing filters the table after a short pause; the badge counts the matches; ✕ or Escape clears",
+      kind: "script",
+      content: "const people = [\n  { name: 'Ana López', role: 'Designer', city: 'Maracaibo' },\n  { name: 'José Pérez', role: 'Engineer', city: 'Caracas' },\n  { name: 'Lucas Molina', role: 'Engineer', city: 'Valencia' },\n  { name: 'María Ruiz', role: 'Product', city: 'Mérida' },\n  { name: 'Carlos Díaz', role: 'Support', city: 'Maracaibo' },\n  { name: 'Elena Mora', role: 'Designer', city: 'Caracas' }\n];\nconst table = await slice.build('Table', {\n  columns: [{ key: 'name', label: 'Name' }, { key: 'role', label: 'Role' }, { key: 'city', label: 'City' }],\n  rows: people\n});\ntable.style.width = '100%';\nconst count = await slice.build('Badge', { label: `${people.length} people`, tone: 'accent' });\n\nconst search = await slice.build('Input', {\n  ariaLabel: 'Search people',\n  placeholder: 'Search by name, role or city…',\n  labelPlacement: 'above',\n  icon: 'search',\n  clearable: true,\n  debounce: 250,\n  onChange: (q) => {\n    const query = q.trim().toLowerCase();\n    const rows = people.filter((p) => Object.values(p).some((v) => v.toLowerCase().includes(query)));\n    table.rows = rows;\n    count.label = `${rows.length} ${rows.length === 1 ? 'person' : 'people'}`;\n  }\n});\nsearch.style.flex = '1';\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:12px;align-items:center;margin-bottom:12px';\nbar.append(search, count);\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(bar, table);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const people = [
+  { name: 'Ana López', role: 'Designer', city: 'Maracaibo' },
+  { name: 'José Pérez', role: 'Engineer', city: 'Caracas' },
+  { name: 'Lucas Molina', role: 'Engineer', city: 'Valencia' },
+  { name: 'María Ruiz', role: 'Product', city: 'Mérida' },
+  { name: 'Carlos Díaz', role: 'Support', city: 'Maracaibo' },
+  { name: 'Elena Mora', role: 'Designer', city: 'Caracas' }
+];
+const table = await slice.build('Table', {
+  columns: [{ key: 'name', label: 'Name' }, { key: 'role', label: 'Role' }, { key: 'city', label: 'City' }],
+  rows: people
+});
+table.style.width = '100%';
+const count = await slice.build('Badge', { label: `${people.length} people`, tone: 'accent' });
+
+const search = await slice.build('Input', {
+  ariaLabel: 'Search people',
+  placeholder: 'Search by name, role or city…',
+  labelPlacement: 'above',
+  icon: 'search',
+  clearable: true,
+  debounce: 250,
+  onChange: (q) => {
+    const query = q.trim().toLowerCase();
+    const rows = people.filter((p) => Object.values(p).some((v) => v.toLowerCase().includes(query)));
+    table.rows = rows;
+    count.label = `${rows.length} ${rows.length === 1 ? 'person' : 'people'}`;
+  }
+});
+search.style.flex = '1';
+
+const bar = document.createElement('div');
+bar.style.cssText = 'display:flex;gap:12px;align-items:center;margin-bottom:12px';
+bar.append(search, count);
+const box = document.createElement('div');
+box.style.width = '100%';
+box.append(bar, table);
+return box;
+}
+    },
+    {
+      label: "Order line with a total",
+      expected: "quantity and price fields with prefix and suffix; the total updates live; out-of-range values explain themselves",
+      kind: "script",
+      content: "const qty = await slice.build('Input', {\n  label: 'Quantity', type: 'number', value: '2', min: 1, max: 50, suffix: 'units', validateOn: 'input'\n});\nconst price = await slice.build('Input', {\n  label: 'Unit price', type: 'number', value: '19.90', step: '0.01', min: 0, prefix: '$', suffix: 'USD'\n});\nconst discount = await slice.build('Select', {\n  label: 'Discount', options: [{ label: 'None', value: 0 }, { label: '10%', value: 0.1 }, { label: '25%', value: 0.25 }], selected: 0\n});\nconst total = document.createElement('div');\ntotal.style.cssText = 'font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums';\n\nconst update = () => {\n  if (!qty.isValid || !price.isValid) { total.textContent = '—'; return; }\n  const sum = Number(qty.value) * Number(price.value) * (1 - Number(discount.selected || 0));\n  total.textContent = `$${sum.toFixed(2)}`;\n};\nqty.onChange = update;\nprice.onChange = update;\ndiscount.onChange = update;\nupdate();\n\nconst grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;align-items:end;width:100%';\nconst sumBox = document.createElement('div');\nsumBox.append(Object.assign(document.createElement('div'), { textContent: 'Total', style: 'font-size:.8rem;opacity:.7' }), total);\ngrid.append(qty, price, discount, sumBox);\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const qty = await slice.build('Input', {
+  label: 'Quantity', type: 'number', value: '2', min: 1, max: 50, suffix: 'units', validateOn: 'input'
+});
+const price = await slice.build('Input', {
+  label: 'Unit price', type: 'number', value: '19.90', step: '0.01', min: 0, prefix: '$', suffix: 'USD'
+});
+const discount = await slice.build('Select', {
+  label: 'Discount', options: [{ label: 'None', value: 0 }, { label: '10%', value: 0.1 }, { label: '25%', value: 0.25 }], selected: 0
+});
+const total = document.createElement('div');
+total.style.cssText = 'font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums';
+
+const update = () => {
+  if (!qty.isValid || !price.isValid) { total.textContent = '—'; return; }
+  const sum = Number(qty.value) * Number(price.value) * (1 - Number(discount.selected || 0));
+  total.textContent = `$${sum.toFixed(2)}`;
+};
+qty.onChange = update;
+price.onChange = update;
+discount.onChange = update;
+update();
+
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;align-items:end;width:100%';
+const sumBox = document.createElement('div');
+sumBox.append(Object.assign(document.createElement('div'), { textContent: 'Total', style: 'font-size:.8rem;opacity:.7' }), total);
+grid.append(qty, price, discount, sumBox);
+return grid;
+}
+    },
+    {
+      label: "Username with an availability check",
+      expected: "the format is checked locally; after a pause the 'server' answers: taken names show an error, free ones a confirmation",
+      kind: "script",
+      content: "const taken = ['admin', 'ana', 'slice', 'root'];\nlet request = 0;\nconst username = await slice.build('Input', {\n  label: 'Username',\n  prefix: '@',\n  maxlength: 20,\n  showCount: true,\n  help: 'Letters, numbers and _ only',\n  validateOn: 'input',\n  validator: (v) => (/^[a-z0-9_]+$/i.test(v) ? null : 'Only letters, numbers and _'),\n  debounce: 400,\n  onChange: async (value) => {\n    username.error = '';\n    if (!value || !username.isValid) { username.help = 'Letters, numbers and _ only'; return; }\n    const mine = ++request;\n    username.help = 'Checking…';\n    await new Promise((r) => setTimeout(r, 500));   // pretend to ask the server\n    if (mine !== request) return;                    // an older answer arrived late\n    if (taken.includes(value.toLowerCase())) username.error = `@${value} is taken`;\n    else username.help = `✓ @${value} is available`;\n  }\n});\nusername.style.maxWidth = '360px';\nreturn username;",
+      run: async function (component, slice, document, mount) {
+const taken = ['admin', 'ana', 'slice', 'root'];
+let request = 0;
+const username = await slice.build('Input', {
+  label: 'Username',
+  prefix: '@',
+  maxlength: 20,
+  showCount: true,
+  help: 'Letters, numbers and _ only',
+  validateOn: 'input',
+  validator: (v) => (/^[a-z0-9_]+$/i.test(v) ? null : 'Only letters, numbers and _'),
+  debounce: 400,
+  onChange: async (value) => {
+    username.error = '';
+    if (!value || !username.isValid) { username.help = 'Letters, numbers and _ only'; return; }
+    const mine = ++request;
+    username.help = 'Checking…';
+    await new Promise((r) => setTimeout(r, 500));   // pretend to ask the server
+    if (mine !== request) return;                    // an older answer arrived late
+    if (taken.includes(value.toLowerCase())) username.error = `@${value} is taken`;
+    else username.help = `✓ @${value} is available`;
+  }
+});
+username.style.maxWidth = '360px';
+return username;
+}
+    },
+    {
+      label: "Invite by email",
+      expected: "Enter adds an email as a chip; invalid ones are refused with a message; Send invites confirms",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst emails = new Set();\nconst chips = document.createElement('div');\nchips.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;min-height:28px';\n\nconst input = await slice.build('Input', {\n  label: 'Invite people',\n  type: 'email',\n  icon: 'user-add',\n  placeholder: 'name@company.com, then Enter',\n  help: 'Press Enter after each address',\n  onEnter: async (value) => {\n    const email = value.trim().toLowerCase();\n    if (!email || !input.validate()) return;\n    if (emails.has(email)) { input.error = 'Already on the list'; return; }\n    emails.add(email);\n    const chip = await slice.build('Chip', {\n      label: email, size: 'sm', removable: true,\n      onRemove: () => { emails.delete(email); slice.controller.destroyComponent(chip); chip.remove(); }\n    });\n    chips.appendChild(chip);\n    input.clear();\n  }\n});\nconst send = await slice.build('Button', {\n  value: 'Send invites',\n  icon: 'user-add',\n  onClick: () => {\n    if (emails.size === 0) { input.error = 'Add at least one address'; input.focus(); return; }\n    toasts.show(`Sent ${emails.size} invite${emails.size === 1 ? '' : 's'}`, { type: 'success' });\n    emails.clear();\n    slice.controller.destroyByContainer(chips);\n    chips.replaceChildren();\n  }\n});\nconst box = document.createElement('div');\nbox.style.cssText = 'display:flex;flex-direction:column;gap:14px;width:100%;max-width:460px';\nbox.append(input, chips, send);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const emails = new Set();
+const chips = document.createElement('div');
+chips.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;min-height:28px';
+
+const input = await slice.build('Input', {
+  label: 'Invite people',
+  type: 'email',
+  icon: 'user-add',
+  placeholder: 'name@company.com, then Enter',
+  help: 'Press Enter after each address',
+  onEnter: async (value) => {
+    const email = value.trim().toLowerCase();
+    if (!email || !input.validate()) return;
+    if (emails.has(email)) { input.error = 'Already on the list'; return; }
+    emails.add(email);
+    const chip = await slice.build('Chip', {
+      label: email, size: 'sm', removable: true,
+      onRemove: () => { emails.delete(email); slice.controller.destroyComponent(chip); chip.remove(); }
+    });
+    chips.appendChild(chip);
+    input.clear();
+  }
+});
+const send = await slice.build('Button', {
+  value: 'Send invites',
+  icon: 'user-add',
+  onClick: () => {
+    if (emails.size === 0) { input.error = 'Add at least one address'; input.focus(); return; }
+    toasts.show(`Sent ${emails.size} invite${emails.size === 1 ? '' : 's'}`, { type: 'success' });
+    emails.clear();
+    slice.controller.destroyByContainer(chips);
+    chips.replaceChildren();
+  }
+});
+const box = document.createElement('div');
+box.style.cssText = 'display:flex;flex-direction:column;gap:14px;width:100%;max-width:460px';
+box.append(input, chips, send);
+return box;
+}
+    },
+    {
+      label: "Looks at a glance",
+      expected: "the three variants, the three sizes, and the label above",
+      kind: "script",
+      content: "const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 18px;width:100%';\nconst specs = [\n  { label: 'Outlined', value: 'Default look' },\n  { label: 'Filled', variant: 'filled', value: 'Tinted, no border' },\n  { label: 'Ghost', variant: 'ghost', placeholder: 'Shows on hover' },\n  { label: 'Small', size: 'sm' },\n  { label: 'Medium' },\n  { label: 'Large', size: 'lg' },\n  { label: 'Label above', labelPlacement: 'above', placeholder: 'Static label' },\n  { label: 'Disabled', disabled: true, value: 'Not editable' },\n  { label: 'Read-only', readonly: true, value: 'Copy me' }\n];\nfor (const props of specs) grid.appendChild(await slice.build('Input', props));\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 18px;width:100%';
+const specs = [
+  { label: 'Outlined', value: 'Default look' },
+  { label: 'Filled', variant: 'filled', value: 'Tinted, no border' },
+  { label: 'Ghost', variant: 'ghost', placeholder: 'Shows on hover' },
+  { label: 'Small', size: 'sm' },
+  { label: 'Medium' },
+  { label: 'Large', size: 'lg' },
+  { label: 'Label above', labelPlacement: 'above', placeholder: 'Static label' },
+  { label: 'Disabled', disabled: true, value: 'Not editable' },
+  { label: 'Read-only', readonly: true, value: 'Copy me' }
+];
+for (const props of specs) grid.appendChild(await slice.build('Input', props));
+return grid;
+}
+    }
+  ];
   }
 
   async init() {
@@ -192,8 +416,6 @@ export default class InputDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -285,7 +507,10 @@ export default class InputDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -311,8 +536,8 @@ export default class InputDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Badge", props),

@@ -5,7 +5,71 @@ export default class IndexedDbManagerDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Offline notes","expected":"a title field, a tags field and an Add button, a tag filter, and a list of notes newest first with their tags; adding a note puts it on top; typing a tag in the filter shows only notes with that tag; Delete removes a note; reloading the page keeps the notes","kind":"script","content":"const db = await slice.build('IndexedDbManager', {\n  singleton: true,\n  sliceId: 'docsNotesDb',\n  databaseName: 'slice-docs-notes',\n  stores: { notes: { indexes: { byUpdated: 'updatedAt', byTag: { keyPath: 'tags', multiEntry: true } } } }\n});\nconst notes = db.store('notes');\n\nconst list = await slice.build('DataList', {\n  itemKey: 'id',\n  title: 'title',\n  description: (n) => new Date(n.updatedAt).toLocaleString(),\n  tags: (n) => n.tags,\n  actions: [{ label: 'Delete', icon: 'trash-bin', inline: true, danger: true, onClick: async ({ item }) => { await notes.delete(item.id); refresh(); } }]\n});\n\nconst filter = await slice.build('Input', { label: 'Only tag', size: 'sm', clearable: true, onChange: () => refresh() });\nconst refresh = async () => {\n  const tag = filter.value.trim().toLowerCase();\n  list.items = tag\n    ? await notes.query({ index: 'byTag', equals: tag })\n    : await notes.query({ index: 'byUpdated', direction: 'prev', limit: 50 });\n};\n\nconst title = await slice.build('Input', { label: 'Title', size: 'sm' });\nconst tags = await slice.build('Input', { label: 'Tags (comma separated)', size: 'sm' });\nconst add = await slice.build('Button', {\n  value: 'Add', size: 'sm',\n  onClick: async () => {\n    if (!title.value.trim()) return;\n    await notes.add({\n      title: title.value.trim(),\n      tags: tags.value.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean),\n      updatedAt: Date.now()\n    });\n    title.value = '';\n    tags.value = '';\n    refresh();\n  }\n});\nif (!(await notes.count())) {\n  await db.transaction('notes', 'readwrite', async (store) => {\n    await store.add({ title: 'Plan the release', tags: ['work'], updatedAt: Date.now() - 3600_000 });\n    await store.add({ title: 'Buy paint for the shop', tags: ['home', 'shop'], updatedAt: Date.now() - 60_000 });\n  });\n}\nrefresh();\n\nconst form = document.createElement('div');\nform.style.cssText = 'display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end';\nform.append(title, tags, add);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:620px';\nbox.append(form, filter, list);\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "Offline notes",
+      expected: "a title field, a tags field and an Add button, a tag filter, and a list of notes newest first with their tags; adding a note puts it on top; typing a tag in the filter shows only notes with that tag; Delete removes a note; reloading the page keeps the notes",
+      kind: "script",
+      content: "const db = await slice.build('IndexedDbManager', {\n  singleton: true,\n  sliceId: 'docsNotesDb',\n  databaseName: 'slice-docs-notes',\n  stores: { notes: { indexes: { byUpdated: 'updatedAt', byTag: { keyPath: 'tags', multiEntry: true } } } }\n});\nconst notes = db.store('notes');\n\nconst list = await slice.build('DataList', {\n  itemKey: 'id',\n  title: 'title',\n  description: (n) => new Date(n.updatedAt).toLocaleString(),\n  tags: (n) => n.tags,\n  actions: [{ label: 'Delete', icon: 'trash-bin', inline: true, danger: true, onClick: async ({ item }) => { await notes.delete(item.id); refresh(); } }]\n});\n\nconst filter = await slice.build('Input', { label: 'Only tag', size: 'sm', clearable: true, onChange: () => refresh() });\nconst refresh = async () => {\n  const tag = filter.value.trim().toLowerCase();\n  list.items = tag\n    ? await notes.query({ index: 'byTag', equals: tag })\n    : await notes.query({ index: 'byUpdated', direction: 'prev', limit: 50 });\n};\n\nconst title = await slice.build('Input', { label: 'Title', size: 'sm' });\nconst tags = await slice.build('Input', { label: 'Tags (comma separated)', size: 'sm' });\nconst add = await slice.build('Button', {\n  value: 'Add', size: 'sm',\n  onClick: async () => {\n    if (!title.value.trim()) return;\n    await notes.add({\n      title: title.value.trim(),\n      tags: tags.value.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean),\n      updatedAt: Date.now()\n    });\n    title.value = '';\n    tags.value = '';\n    refresh();\n  }\n});\nif (!(await notes.count())) {\n  await db.transaction('notes', 'readwrite', async (store) => {\n    await store.add({ title: 'Plan the release', tags: ['work'], updatedAt: Date.now() - 3600_000 });\n    await store.add({ title: 'Buy paint for the shop', tags: ['home', 'shop'], updatedAt: Date.now() - 60_000 });\n  });\n}\nrefresh();\n\nconst form = document.createElement('div');\nform.style.cssText = 'display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end';\nform.append(title, tags, add);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:620px';\nbox.append(form, filter, list);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const db = await slice.build('IndexedDbManager', {
+  singleton: true,
+  sliceId: 'docsNotesDb',
+  databaseName: 'slice-docs-notes',
+  stores: { notes: { indexes: { byUpdated: 'updatedAt', byTag: { keyPath: 'tags', multiEntry: true } } } }
+});
+const notes = db.store('notes');
+
+const list = await slice.build('DataList', {
+  itemKey: 'id',
+  title: 'title',
+  description: (n) => new Date(n.updatedAt).toLocaleString(),
+  tags: (n) => n.tags,
+  actions: [{ label: 'Delete', icon: 'trash-bin', inline: true, danger: true, onClick: async ({ item }) => { await notes.delete(item.id); refresh(); } }]
+});
+
+const filter = await slice.build('Input', { label: 'Only tag', size: 'sm', clearable: true, onChange: () => refresh() });
+const refresh = async () => {
+  const tag = filter.value.trim().toLowerCase();
+  list.items = tag
+    ? await notes.query({ index: 'byTag', equals: tag })
+    : await notes.query({ index: 'byUpdated', direction: 'prev', limit: 50 });
+};
+
+const title = await slice.build('Input', { label: 'Title', size: 'sm' });
+const tags = await slice.build('Input', { label: 'Tags (comma separated)', size: 'sm' });
+const add = await slice.build('Button', {
+  value: 'Add', size: 'sm',
+  onClick: async () => {
+    if (!title.value.trim()) return;
+    await notes.add({
+      title: title.value.trim(),
+      tags: tags.value.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean),
+      updatedAt: Date.now()
+    });
+    title.value = '';
+    tags.value = '';
+    refresh();
+  }
+});
+if (!(await notes.count())) {
+  await db.transaction('notes', 'readwrite', async (store) => {
+    await store.add({ title: 'Plan the release', tags: ['work'], updatedAt: Date.now() - 3600_000 });
+    await store.add({ title: 'Buy paint for the shop', tags: ['home', 'shop'], updatedAt: Date.now() - 60_000 });
+  });
+}
+refresh();
+
+const form = document.createElement('div');
+form.style.cssText = 'display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end';
+form.append(title, tags, add);
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:10px;width:100%;max-width:620px';
+box.append(form, filter, list);
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -650,8 +714,6 @@ export default class IndexedDbManagerDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -743,7 +805,10 @@ export default class IndexedDbManagerDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -769,8 +834,8 @@ export default class IndexedDbManagerDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

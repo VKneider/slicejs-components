@@ -5,7 +5,55 @@ export default class SignaturePadDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Interactive signature pad with SVG & PNG export","expected":"Draw with mouse or touch, undo strokes, or export the signature as SVG","kind":"script","content":"const output = document.createElement('p');\noutput.style.cssText = 'margin:10px 0 0;font-size:.82rem;color:var(--font-secondary-color);font-family:monospace;';\noutput.textContent = 'Empty — draw inside the box above.';\n\nconst pad = await slice.build('SignaturePad', {\n   label: 'Delivery Confirmation',\n   required: true,\n   height: 170,\n   onChange: ({ empty, strokeCount }) => {\n      output.textContent = empty\n         ? 'Empty — draw inside the box above.'\n         : `Signed (${strokeCount} stroke${strokeCount === 1 ? '' : 's'})`;\n   },\n});\n\nconst actions = document.createElement('div');\nactions.style.cssText = 'display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;';\n\nactions.appendChild(await slice.build('Button', {\n   value: 'Validate',\n   variant: 'outlined',\n   onClick: () => {\n      const ok = pad.validate();\n      output.textContent = ok ? 'Valid signature!' : 'Signature is required.';\n   },\n}));\n\nactions.appendChild(await slice.build('Button', {\n   value: 'Inspect SVG length',\n   onClick: () => {\n      const svg = pad.toSVG();\n      output.textContent = `SVG ready (${svg.length} chars)`;\n   },\n}));\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'width:100%;max-width:500px;';\nwrap.append(pad, actions, output);\nreturn wrap;"}];
+     this.scriptScenarios = [
+    {
+      label: "Interactive signature pad with SVG & PNG export",
+      expected: "Draw with mouse or touch, undo strokes, or export the signature as SVG",
+      kind: "script",
+      content: "const output = document.createElement('p');\noutput.style.cssText = 'margin:10px 0 0;font-size:.82rem;color:var(--font-secondary-color);font-family:monospace;';\noutput.textContent = 'Empty — draw inside the box above.';\n\nconst pad = await slice.build('SignaturePad', {\n   label: 'Delivery Confirmation',\n   required: true,\n   height: 170,\n   onChange: ({ empty, strokeCount }) => {\n      output.textContent = empty\n         ? 'Empty — draw inside the box above.'\n         : `Signed (${strokeCount} stroke${strokeCount === 1 ? '' : 's'})`;\n   },\n});\n\nconst actions = document.createElement('div');\nactions.style.cssText = 'display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;';\n\nactions.appendChild(await slice.build('Button', {\n   value: 'Validate',\n   variant: 'outlined',\n   onClick: () => {\n      const ok = pad.validate();\n      output.textContent = ok ? 'Valid signature!' : 'Signature is required.';\n   },\n}));\n\nactions.appendChild(await slice.build('Button', {\n   value: 'Inspect SVG length',\n   onClick: () => {\n      const svg = pad.toSVG();\n      output.textContent = `SVG ready (${svg.length} chars)`;\n   },\n}));\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'width:100%;max-width:500px;';\nwrap.append(pad, actions, output);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const output = document.createElement('p');
+output.style.cssText = 'margin:10px 0 0;font-size:.82rem;color:var(--font-secondary-color);font-family:monospace;';
+output.textContent = 'Empty — draw inside the box above.';
+
+const pad = await slice.build('SignaturePad', {
+   label: 'Delivery Confirmation',
+   required: true,
+   height: 170,
+   onChange: ({ empty, strokeCount }) => {
+      output.textContent = empty
+         ? 'Empty — draw inside the box above.'
+         : `Signed (${strokeCount} stroke${strokeCount === 1 ? '' : 's'})`;
+   },
+});
+
+const actions = document.createElement('div');
+actions.style.cssText = 'display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;';
+
+actions.appendChild(await slice.build('Button', {
+   value: 'Validate',
+   variant: 'outlined',
+   onClick: () => {
+      const ok = pad.validate();
+      output.textContent = ok ? 'Valid signature!' : 'Signature is required.';
+   },
+}));
+
+actions.appendChild(await slice.build('Button', {
+   value: 'Inspect SVG length',
+   onClick: () => {
+      const svg = pad.toSVG();
+      output.textContent = `SVG ready (${svg.length} chars)`;
+   },
+}));
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'width:100%;max-width:500px;';
+wrap.append(pad, actions, output);
+return wrap;
+}
+    }
+  ];
   }
 
   async init() {
@@ -78,8 +126,6 @@ export default class SignaturePadDocumentation extends HTMLElement {
     if (!Array.isArray(this.scriptScenarios) || this.scriptScenarios.length === 0) return;
     const host = this.querySelector('.documentation-content');
     if (!host) return;
-
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
       // Render where the author put the :::script blocks.
       //
@@ -172,7 +218,10 @@ export default class SignaturePadDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -198,8 +247,8 @@ export default class SignaturePadDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

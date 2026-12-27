@@ -5,7 +5,185 @@ export default class ToastProviderDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Run scenario","expected":"","kind":"script","content":"const provider = await slice.build('ToastProvider', { singleton: true });\nconst btn = await slice.build('Button', {\n  value: 'Show toast',\n  onClick: () => provider.show('Hello from ToastProvider!', { type: 'success' })\n});\nmount(btn);"},{"label":"Run scenario","expected":"","kind":"script","content":"const provider = await slice.build('ToastProvider', { singleton: true });\nconst container = document.createElement('div');\ncontainer.style.display = 'flex';\ncontainer.style.flexWrap = 'wrap';\ncontainer.style.gap = '0.5rem';\n\nconst types = [\n  { value: 'Success', type: 'success', message: 'Operation completed successfully' },\n  { value: 'Error', type: 'error', message: 'Something went wrong' },\n  { value: 'Warning', type: 'warning', message: 'Check your input' },\n  { value: 'Info', type: 'info', message: 'New version available' },\n  { value: 'Default', type: 'default', message: 'Plain notification' }\n];\n\nfor (const t of types) {\n  const btn = await slice.build('Button', {\n    value: t.value, onClick: () => provider.show(t.message, { type: t.type })\n  });\n  container.appendChild(btn);\n}\nmount(container);"},{"label":"Run scenario","expected":"","kind":"script","content":"const provider = await slice.build('ToastProvider', { singleton: true });\nconst container = document.createElement('div');\ncontainer.style.display = 'flex';\ncontainer.style.flexWrap = 'wrap';\ncontainer.style.gap = '0.5rem';\n\nconst stickyBtn = await slice.build('Button', {\n  value: 'Sticky (stays open)', onClick: () => provider.show('Close me manually', { duration: 0 })\n});\ncontainer.appendChild(stickyBtn);\n\nconst shortBtn = await slice.build('Button', {\n  value: 'Short (1s)', onClick: () => provider.show('Quick toast!', { duration: 1000 })\n});\ncontainer.appendChild(shortBtn);\n\nmount(container);"},{"label":"Run scenario","expected":"","kind":"script","content":"const provider = await slice.build('ToastProvider', { singleton: true });\nconst btn = await slice.build('Button', {\n  value: 'Non-dismissable toast',\n  onClick: () => provider.show('Auto-dismiss only — no close button', { dismissable: false, duration: 3000 })\n});\nmount(btn);"},{"label":"Run scenario","expected":"","kind":"script","content":"const provider = await slice.build('ToastProvider', { singleton: true });\nconst btn = await slice.build('Button', {\n  value: 'Custom styled toast',\n  onClick: () => provider.show('Dark blue custom theme', {\n    type: 'info', duration: 0,\n    customColor: { background: '#1e3a5f', text: '#e0f2fe', accent: '#38bdf8' }\n  })\n});\nmount(btn);"},{"label":"Run scenario","expected":"","kind":"script","content":"const provider = await slice.build('ToastProvider', { singleton: true });\nlet lastId = null;\nconst showBtn = await slice.build('Button', {\n  value: 'Show toast',\n  onClick: async () => { lastId = await provider.show('Dismiss me with the button below', { duration: 0 }); }\n});\nconst dismissBtn = await slice.build('Button', {\n  value: 'Dismiss it',\n  onClick: () => { if (lastId) provider.dismiss(lastId); }\n});\nconst container = document.createElement('div');\ncontainer.style.display = 'flex';\ncontainer.style.gap = '0.5rem';\ncontainer.appendChild(showBtn);\ncontainer.appendChild(dismissBtn);\nmount(container);"},{"label":"Run scenario","expected":"","kind":"script","content":"const provider = await slice.build('ToastProvider', { singleton: true });\nconst container = document.createElement('div');\ncontainer.style.display = 'flex';\ncontainer.style.flexWrap = 'wrap';\ncontainer.style.gap = '0.5rem';\n\nconst showManyBtn = await slice.build('Button', {\n  value: 'Stack 3 toasts',\n  onClick: async () => {\n    await provider.show('Toast A', { type: 'info', duration: 0 });\n    await provider.show('Toast B', { type: 'warning', duration: 0 });\n    await provider.show('Toast C', { type: 'error', duration: 0 });\n  }\n});\ncontainer.appendChild(showManyBtn);\n\nconst clearBtn = await slice.build('Button', {\n  value: 'Clear all',\n  onClick: () => provider.clear()\n});\ncontainer.appendChild(clearBtn);\n\nmount(container);"},{"label":"Run scenario","expected":"","kind":"script","content":"const provider = await slice.build('ToastProvider', { singleton: true });\nconst container = document.createElement('div');\ncontainer.style.display = 'flex';\ncontainer.style.flexWrap = 'wrap';\ncontainer.style.gap = '0.5rem';\n\nconst positions = ['top-right', 'top-left', 'bottom-right', 'bottom-left', 'top-center', 'bottom-center'];\nfor (const pos of positions) {\n  const btn = await slice.build('Button', {\n    value: pos,\n    onClick: () => { provider.setPosition(pos); provider.show('Position: ' + pos, { type: 'info', duration: 1500 }); }\n  });\n  container.appendChild(btn);\n}\nmount(container);"}];
+     this.scriptScenarios = [
+    {
+      label: "Run scenario",
+      expected: "",
+      kind: "script",
+      content: "const provider = await slice.build('ToastProvider', { singleton: true });\nconst btn = await slice.build('Button', {\n  value: 'Show toast',\n  onClick: () => provider.show('Hello from ToastProvider!', { type: 'success' })\n});\nmount(btn);",
+      run: async function (component, slice, document, mount) {
+const provider = await slice.build('ToastProvider', { singleton: true });
+const btn = await slice.build('Button', {
+  value: 'Show toast',
+  onClick: () => provider.show('Hello from ToastProvider!', { type: 'success' })
+});
+mount(btn);
+}
+    },
+    {
+      label: "Run scenario",
+      expected: "",
+      kind: "script",
+      content: "const provider = await slice.build('ToastProvider', { singleton: true });\nconst container = document.createElement('div');\ncontainer.style.display = 'flex';\ncontainer.style.flexWrap = 'wrap';\ncontainer.style.gap = '0.5rem';\n\nconst types = [\n  { value: 'Success', type: 'success', message: 'Operation completed successfully' },\n  { value: 'Error', type: 'error', message: 'Something went wrong' },\n  { value: 'Warning', type: 'warning', message: 'Check your input' },\n  { value: 'Info', type: 'info', message: 'New version available' },\n  { value: 'Default', type: 'default', message: 'Plain notification' }\n];\n\nfor (const t of types) {\n  const btn = await slice.build('Button', {\n    value: t.value, onClick: () => provider.show(t.message, { type: t.type })\n  });\n  container.appendChild(btn);\n}\nmount(container);",
+      run: async function (component, slice, document, mount) {
+const provider = await slice.build('ToastProvider', { singleton: true });
+const container = document.createElement('div');
+container.style.display = 'flex';
+container.style.flexWrap = 'wrap';
+container.style.gap = '0.5rem';
+
+const types = [
+  { value: 'Success', type: 'success', message: 'Operation completed successfully' },
+  { value: 'Error', type: 'error', message: 'Something went wrong' },
+  { value: 'Warning', type: 'warning', message: 'Check your input' },
+  { value: 'Info', type: 'info', message: 'New version available' },
+  { value: 'Default', type: 'default', message: 'Plain notification' }
+];
+
+for (const t of types) {
+  const btn = await slice.build('Button', {
+    value: t.value, onClick: () => provider.show(t.message, { type: t.type })
+  });
+  container.appendChild(btn);
+}
+mount(container);
+}
+    },
+    {
+      label: "Run scenario",
+      expected: "",
+      kind: "script",
+      content: "const provider = await slice.build('ToastProvider', { singleton: true });\nconst container = document.createElement('div');\ncontainer.style.display = 'flex';\ncontainer.style.flexWrap = 'wrap';\ncontainer.style.gap = '0.5rem';\n\nconst stickyBtn = await slice.build('Button', {\n  value: 'Sticky (stays open)', onClick: () => provider.show('Close me manually', { duration: 0 })\n});\ncontainer.appendChild(stickyBtn);\n\nconst shortBtn = await slice.build('Button', {\n  value: 'Short (1s)', onClick: () => provider.show('Quick toast!', { duration: 1000 })\n});\ncontainer.appendChild(shortBtn);\n\nmount(container);",
+      run: async function (component, slice, document, mount) {
+const provider = await slice.build('ToastProvider', { singleton: true });
+const container = document.createElement('div');
+container.style.display = 'flex';
+container.style.flexWrap = 'wrap';
+container.style.gap = '0.5rem';
+
+const stickyBtn = await slice.build('Button', {
+  value: 'Sticky (stays open)', onClick: () => provider.show('Close me manually', { duration: 0 })
+});
+container.appendChild(stickyBtn);
+
+const shortBtn = await slice.build('Button', {
+  value: 'Short (1s)', onClick: () => provider.show('Quick toast!', { duration: 1000 })
+});
+container.appendChild(shortBtn);
+
+mount(container);
+}
+    },
+    {
+      label: "Run scenario",
+      expected: "",
+      kind: "script",
+      content: "const provider = await slice.build('ToastProvider', { singleton: true });\nconst btn = await slice.build('Button', {\n  value: 'Non-dismissable toast',\n  onClick: () => provider.show('Auto-dismiss only — no close button', { dismissable: false, duration: 3000 })\n});\nmount(btn);",
+      run: async function (component, slice, document, mount) {
+const provider = await slice.build('ToastProvider', { singleton: true });
+const btn = await slice.build('Button', {
+  value: 'Non-dismissable toast',
+  onClick: () => provider.show('Auto-dismiss only — no close button', { dismissable: false, duration: 3000 })
+});
+mount(btn);
+}
+    },
+    {
+      label: "Run scenario",
+      expected: "",
+      kind: "script",
+      content: "const provider = await slice.build('ToastProvider', { singleton: true });\nconst btn = await slice.build('Button', {\n  value: 'Custom styled toast',\n  onClick: () => provider.show('Dark blue custom theme', {\n    type: 'info', duration: 0,\n    customColor: { background: '#1e3a5f', text: '#e0f2fe', accent: '#38bdf8' }\n  })\n});\nmount(btn);",
+      run: async function (component, slice, document, mount) {
+const provider = await slice.build('ToastProvider', { singleton: true });
+const btn = await slice.build('Button', {
+  value: 'Custom styled toast',
+  onClick: () => provider.show('Dark blue custom theme', {
+    type: 'info', duration: 0,
+    customColor: { background: '#1e3a5f', text: '#e0f2fe', accent: '#38bdf8' }
+  })
+});
+mount(btn);
+}
+    },
+    {
+      label: "Run scenario",
+      expected: "",
+      kind: "script",
+      content: "const provider = await slice.build('ToastProvider', { singleton: true });\nlet lastId = null;\nconst showBtn = await slice.build('Button', {\n  value: 'Show toast',\n  onClick: async () => { lastId = await provider.show('Dismiss me with the button below', { duration: 0 }); }\n});\nconst dismissBtn = await slice.build('Button', {\n  value: 'Dismiss it',\n  onClick: () => { if (lastId) provider.dismiss(lastId); }\n});\nconst container = document.createElement('div');\ncontainer.style.display = 'flex';\ncontainer.style.gap = '0.5rem';\ncontainer.appendChild(showBtn);\ncontainer.appendChild(dismissBtn);\nmount(container);",
+      run: async function (component, slice, document, mount) {
+const provider = await slice.build('ToastProvider', { singleton: true });
+let lastId = null;
+const showBtn = await slice.build('Button', {
+  value: 'Show toast',
+  onClick: async () => { lastId = await provider.show('Dismiss me with the button below', { duration: 0 }); }
+});
+const dismissBtn = await slice.build('Button', {
+  value: 'Dismiss it',
+  onClick: () => { if (lastId) provider.dismiss(lastId); }
+});
+const container = document.createElement('div');
+container.style.display = 'flex';
+container.style.gap = '0.5rem';
+container.appendChild(showBtn);
+container.appendChild(dismissBtn);
+mount(container);
+}
+    },
+    {
+      label: "Run scenario",
+      expected: "",
+      kind: "script",
+      content: "const provider = await slice.build('ToastProvider', { singleton: true });\nconst container = document.createElement('div');\ncontainer.style.display = 'flex';\ncontainer.style.flexWrap = 'wrap';\ncontainer.style.gap = '0.5rem';\n\nconst showManyBtn = await slice.build('Button', {\n  value: 'Stack 3 toasts',\n  onClick: async () => {\n    await provider.show('Toast A', { type: 'info', duration: 0 });\n    await provider.show('Toast B', { type: 'warning', duration: 0 });\n    await provider.show('Toast C', { type: 'error', duration: 0 });\n  }\n});\ncontainer.appendChild(showManyBtn);\n\nconst clearBtn = await slice.build('Button', {\n  value: 'Clear all',\n  onClick: () => provider.clear()\n});\ncontainer.appendChild(clearBtn);\n\nmount(container);",
+      run: async function (component, slice, document, mount) {
+const provider = await slice.build('ToastProvider', { singleton: true });
+const container = document.createElement('div');
+container.style.display = 'flex';
+container.style.flexWrap = 'wrap';
+container.style.gap = '0.5rem';
+
+const showManyBtn = await slice.build('Button', {
+  value: 'Stack 3 toasts',
+  onClick: async () => {
+    await provider.show('Toast A', { type: 'info', duration: 0 });
+    await provider.show('Toast B', { type: 'warning', duration: 0 });
+    await provider.show('Toast C', { type: 'error', duration: 0 });
+  }
+});
+container.appendChild(showManyBtn);
+
+const clearBtn = await slice.build('Button', {
+  value: 'Clear all',
+  onClick: () => provider.clear()
+});
+container.appendChild(clearBtn);
+
+mount(container);
+}
+    },
+    {
+      label: "Run scenario",
+      expected: "",
+      kind: "script",
+      content: "const provider = await slice.build('ToastProvider', { singleton: true });\nconst container = document.createElement('div');\ncontainer.style.display = 'flex';\ncontainer.style.flexWrap = 'wrap';\ncontainer.style.gap = '0.5rem';\n\nconst positions = ['top-right', 'top-left', 'bottom-right', 'bottom-left', 'top-center', 'bottom-center'];\nfor (const pos of positions) {\n  const btn = await slice.build('Button', {\n    value: pos,\n    onClick: () => { provider.setPosition(pos); provider.show('Position: ' + pos, { type: 'info', duration: 1500 }); }\n  });\n  container.appendChild(btn);\n}\nmount(container);",
+      run: async function (component, slice, document, mount) {
+const provider = await slice.build('ToastProvider', { singleton: true });
+const container = document.createElement('div');
+container.style.display = 'flex';
+container.style.flexWrap = 'wrap';
+container.style.gap = '0.5rem';
+
+const positions = ['top-right', 'top-left', 'bottom-right', 'bottom-left', 'top-center', 'bottom-center'];
+for (const pos of positions) {
+  const btn = await slice.build('Button', {
+    value: pos,
+    onClick: () => { provider.setPosition(pos); provider.show('Position: ' + pos, { type: 'info', duration: 1500 }); }
+  });
+  container.appendChild(btn);
+}
+mount(container);
+}
+    }
+  ];
   }
 
   async init() {
@@ -357,8 +535,6 @@ export default class ToastProviderDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -450,7 +626,10 @@ export default class ToastProviderDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -476,8 +655,8 @@ export default class ToastProviderDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

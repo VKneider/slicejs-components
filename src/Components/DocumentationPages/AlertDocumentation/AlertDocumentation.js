@@ -5,7 +5,122 @@ export default class AlertDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"After saving a form","expected":"a short profile form; Save shows a soft success alert above it for 4 seconds ('Profile saved'); with an empty name it shows a danger alert with the problem instead, which stays until it is closed","kind":"script","content":"const status = await slice.build('Alert', { open: false, dismissible: true });\nconst name = await slice.build('Input', { label: 'Name', value: 'Ana López' });\nconst email = await slice.build('Input', { label: 'Email', value: 'ana@example.com', type: 'email' });\nconst save = await slice.build('Button', {\n  value: 'Save',\n  variant: 'filled',\n  onClick: () => {\n    if (!name.value.trim()) {\n      status.show({ tone: 'danger', title: 'The profile was not saved', message: 'Write a name first.', timeout: 0 });\n      return;\n    }\n    status.show({ tone: 'success', title: 'Profile saved', message: '', timeout: 4000 });\n  }\n});\nconst form = document.createElement('div');\nform.style.cssText = 'display:grid;gap:12px;width:100%;max-width:420px';\nform.append(status, name, email, save);\nreturn form;"},{"label":"Undo over a list","expected":"a list of three files with a Delete button each; Delete removes the file and a dark alert says 'report.pdf removed' with Undo for five seconds; Undo brings it back; if the time runs out the line below says it was deleted for good","kind":"script","content":"let files = ['report.pdf', 'budget.xlsx', 'photo.png'];\nconst list = document.createElement('ul');\nlist.style.cssText = 'display:grid;gap:6px;margin:0;padding:0;list-style:none';\nconst log = document.createElement('p');\nlog.style.cssText = 'margin:0;font-size:.85rem;opacity:.75';\nconst notice = await slice.build('Alert', { open: false, size: 'sm' });\n\nconst paint = async () => {\n  slice.controller.destroyByContainer(list);\n  list.replaceChildren();\n  for (const file of files) {\n    const li = document.createElement('li');\n    li.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--primary-color) 6%,transparent)';\n    li.textContent = file;\n    li.append(await slice.build('Button', { value: 'Delete', variant: 'ghost', size: 'sm', onClick: () => remove(file) }));\n    list.append(li);\n  }\n};\nconst remove = (file) => {\n  const before = files;\n  files = files.filter((f) => f !== file);\n  paint();\n  notice.show({\n    tone: 'neutral', variant: 'filled', message: `${file} removed`, timeout: 5000, dismissible: true,\n    actions: [{ label: 'Undo', onClick: () => { files = before; paint(); } }],\n    onDismiss: ({ reason }) => { if (reason !== 'action') log.textContent = `${file} was deleted for good.`; }\n  });\n};\nawait paint();\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:420px';\nbox.append(notice, list, log);\nreturn box;"},{"label":"Account notices","expected":"three alerts stacked: an outlined warning 'Your trial ends in 3 days' with an Upgrade button, an info alert about scheduled maintenance that can be closed, and a filled danger alert 'Payment failed' with Update card and Contact support buttons","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:640px';\nbox.append(\n  await slice.build('Alert', {\n    tone: 'warning', variant: 'outlined', title: 'Your trial ends in 3 days',\n    message: 'Upgrade to keep your projects and your team.',\n    actions: [{ label: 'Upgrade', variant: 'filled', keepOpen: true, onClick: () => toasts.show('Opening plans…') }]\n  }),\n  await slice.build('Alert', {\n    tone: 'info', dismissible: true,\n    message: 'Maintenance on Sunday from 02:00 to 03:00 (UTC-4). The app will be read-only.'\n  }),\n  await slice.build('Alert', {\n    tone: 'danger', variant: 'filled', title: 'Payment failed',\n    message: 'We could not charge the card ending in 4242.',\n    actions: [\n      { label: 'Update card', keepOpen: true, onClick: () => toasts.show('Card form') },\n      { label: 'Contact support', keepOpen: true, onClick: () => toasts.show('Support chat') }\n    ]\n  })\n);\nreturn box;"},{"label":"Tones and variants","expected":"a grid of five tones in soft, filled and outlined, each with a title and a message","kind":"script","content":"const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;width:100%';\nfor (const variant of ['soft', 'filled', 'outlined']) {\n  for (const tone of ['neutral', 'info', 'success', 'warning', 'danger']) {\n    grid.append(await slice.build('Alert', { tone, variant, size: 'sm', title: `${tone} · ${variant}`, message: 'A short message.' }));\n  }\n}\nreturn grid;"}];
+     this.scriptScenarios = [
+    {
+      label: "After saving a form",
+      expected: "a short profile form; Save shows a soft success alert above it for 4 seconds ('Profile saved'); with an empty name it shows a danger alert with the problem instead, which stays until it is closed",
+      kind: "script",
+      content: "const status = await slice.build('Alert', { open: false, dismissible: true });\nconst name = await slice.build('Input', { label: 'Name', value: 'Ana López' });\nconst email = await slice.build('Input', { label: 'Email', value: 'ana@example.com', type: 'email' });\nconst save = await slice.build('Button', {\n  value: 'Save',\n  variant: 'filled',\n  onClick: () => {\n    if (!name.value.trim()) {\n      status.show({ tone: 'danger', title: 'The profile was not saved', message: 'Write a name first.', timeout: 0 });\n      return;\n    }\n    status.show({ tone: 'success', title: 'Profile saved', message: '', timeout: 4000 });\n  }\n});\nconst form = document.createElement('div');\nform.style.cssText = 'display:grid;gap:12px;width:100%;max-width:420px';\nform.append(status, name, email, save);\nreturn form;",
+      run: async function (component, slice, document, mount) {
+const status = await slice.build('Alert', { open: false, dismissible: true });
+const name = await slice.build('Input', { label: 'Name', value: 'Ana López' });
+const email = await slice.build('Input', { label: 'Email', value: 'ana@example.com', type: 'email' });
+const save = await slice.build('Button', {
+  value: 'Save',
+  variant: 'filled',
+  onClick: () => {
+    if (!name.value.trim()) {
+      status.show({ tone: 'danger', title: 'The profile was not saved', message: 'Write a name first.', timeout: 0 });
+      return;
+    }
+    status.show({ tone: 'success', title: 'Profile saved', message: '', timeout: 4000 });
+  }
+});
+const form = document.createElement('div');
+form.style.cssText = 'display:grid;gap:12px;width:100%;max-width:420px';
+form.append(status, name, email, save);
+return form;
+}
+    },
+    {
+      label: "Undo over a list",
+      expected: "a list of three files with a Delete button each; Delete removes the file and a dark alert says 'report.pdf removed' with Undo for five seconds; Undo brings it back; if the time runs out the line below says it was deleted for good",
+      kind: "script",
+      content: "let files = ['report.pdf', 'budget.xlsx', 'photo.png'];\nconst list = document.createElement('ul');\nlist.style.cssText = 'display:grid;gap:6px;margin:0;padding:0;list-style:none';\nconst log = document.createElement('p');\nlog.style.cssText = 'margin:0;font-size:.85rem;opacity:.75';\nconst notice = await slice.build('Alert', { open: false, size: 'sm' });\n\nconst paint = async () => {\n  slice.controller.destroyByContainer(list);\n  list.replaceChildren();\n  for (const file of files) {\n    const li = document.createElement('li');\n    li.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--primary-color) 6%,transparent)';\n    li.textContent = file;\n    li.append(await slice.build('Button', { value: 'Delete', variant: 'ghost', size: 'sm', onClick: () => remove(file) }));\n    list.append(li);\n  }\n};\nconst remove = (file) => {\n  const before = files;\n  files = files.filter((f) => f !== file);\n  paint();\n  notice.show({\n    tone: 'neutral', variant: 'filled', message: `${file} removed`, timeout: 5000, dismissible: true,\n    actions: [{ label: 'Undo', onClick: () => { files = before; paint(); } }],\n    onDismiss: ({ reason }) => { if (reason !== 'action') log.textContent = `${file} was deleted for good.`; }\n  });\n};\nawait paint();\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:420px';\nbox.append(notice, list, log);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+let files = ['report.pdf', 'budget.xlsx', 'photo.png'];
+const list = document.createElement('ul');
+list.style.cssText = 'display:grid;gap:6px;margin:0;padding:0;list-style:none';
+const log = document.createElement('p');
+log.style.cssText = 'margin:0;font-size:.85rem;opacity:.75';
+const notice = await slice.build('Alert', { open: false, size: 'sm' });
+
+const paint = async () => {
+  slice.controller.destroyByContainer(list);
+  list.replaceChildren();
+  for (const file of files) {
+    const li = document.createElement('li');
+    li.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--primary-color) 6%,transparent)';
+    li.textContent = file;
+    li.append(await slice.build('Button', { value: 'Delete', variant: 'ghost', size: 'sm', onClick: () => remove(file) }));
+    list.append(li);
+  }
+};
+const remove = (file) => {
+  const before = files;
+  files = files.filter((f) => f !== file);
+  paint();
+  notice.show({
+    tone: 'neutral', variant: 'filled', message: `${file} removed`, timeout: 5000, dismissible: true,
+    actions: [{ label: 'Undo', onClick: () => { files = before; paint(); } }],
+    onDismiss: ({ reason }) => { if (reason !== 'action') log.textContent = `${file} was deleted for good.`; }
+  });
+};
+await paint();
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:10px;width:100%;max-width:420px';
+box.append(notice, list, log);
+return box;
+}
+    },
+    {
+      label: "Account notices",
+      expected: "three alerts stacked: an outlined warning 'Your trial ends in 3 days' with an Upgrade button, an info alert about scheduled maintenance that can be closed, and a filled danger alert 'Payment failed' with Update card and Contact support buttons",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:10px;width:100%;max-width:640px';\nbox.append(\n  await slice.build('Alert', {\n    tone: 'warning', variant: 'outlined', title: 'Your trial ends in 3 days',\n    message: 'Upgrade to keep your projects and your team.',\n    actions: [{ label: 'Upgrade', variant: 'filled', keepOpen: true, onClick: () => toasts.show('Opening plans…') }]\n  }),\n  await slice.build('Alert', {\n    tone: 'info', dismissible: true,\n    message: 'Maintenance on Sunday from 02:00 to 03:00 (UTC-4). The app will be read-only.'\n  }),\n  await slice.build('Alert', {\n    tone: 'danger', variant: 'filled', title: 'Payment failed',\n    message: 'We could not charge the card ending in 4242.',\n    actions: [\n      { label: 'Update card', keepOpen: true, onClick: () => toasts.show('Card form') },\n      { label: 'Contact support', keepOpen: true, onClick: () => toasts.show('Support chat') }\n    ]\n  })\n);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:10px;width:100%;max-width:640px';
+box.append(
+  await slice.build('Alert', {
+    tone: 'warning', variant: 'outlined', title: 'Your trial ends in 3 days',
+    message: 'Upgrade to keep your projects and your team.',
+    actions: [{ label: 'Upgrade', variant: 'filled', keepOpen: true, onClick: () => toasts.show('Opening plans…') }]
+  }),
+  await slice.build('Alert', {
+    tone: 'info', dismissible: true,
+    message: 'Maintenance on Sunday from 02:00 to 03:00 (UTC-4). The app will be read-only.'
+  }),
+  await slice.build('Alert', {
+    tone: 'danger', variant: 'filled', title: 'Payment failed',
+    message: 'We could not charge the card ending in 4242.',
+    actions: [
+      { label: 'Update card', keepOpen: true, onClick: () => toasts.show('Card form') },
+      { label: 'Contact support', keepOpen: true, onClick: () => toasts.show('Support chat') }
+    ]
+  })
+);
+return box;
+}
+    },
+    {
+      label: "Tones and variants",
+      expected: "a grid of five tones in soft, filled and outlined, each with a title and a message",
+      kind: "script",
+      content: "const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;width:100%';\nfor (const variant of ['soft', 'filled', 'outlined']) {\n  for (const tone of ['neutral', 'info', 'success', 'warning', 'danger']) {\n    grid.append(await slice.build('Alert', { tone, variant, size: 'sm', title: `${tone} · ${variant}`, message: 'A short message.' }));\n  }\n}\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;width:100%';
+for (const variant of ['soft', 'filled', 'outlined']) {
+  for (const tone of ['neutral', 'info', 'success', 'warning', 'danger']) {
+    grid.append(await slice.build('Alert', { tone, variant, size: 'sm', title: `${tone} · ${variant}`, message: 'A short message.' }));
+  }
+}
+return grid;
+}
+    }
+  ];
   }
 
   async init() {
@@ -165,8 +280,6 @@ export default class AlertDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -258,7 +371,10 @@ export default class AlertDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -284,8 +400,8 @@ export default class AlertDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Alert", props),

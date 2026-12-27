@@ -5,7 +5,219 @@ export default class ImageCompareDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Horizontal before/after with programmatic quick-jump controls","expected":"Drag the divider, press Arrow keys, double-click to center, or click any quick-jump preset button","kind":"script","content":"const daySvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\"><defs><linearGradient id=\"g1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#38bdf8\"/><stop offset=\"100%\" stop-color=\"#e0f2fe\"/></linearGradient></defs><rect width=\"640\" height=\"360\" fill=\"url(#g1)\"/><circle cx=\"510\" cy=\"84\" r=\"38\" fill=\"#fde047\"/><path d=\"M0 280 L180 150 L340 260 L480 160 L640 270 L640 360 L0 360 Z\" fill=\"#0284c7\"/><path d=\"M0 315 L140 230 L290 300 L440 220 L640 310 L640 360 L0 360 Z\" fill=\"#0369a1\"/></svg>'\n);\n\nconst nightSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\"><defs><linearGradient id=\"g2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#0f172a\"/><stop offset=\"100%\" stop-color=\"#1e293b\"/></linearGradient></defs><rect width=\"640\" height=\"360\" fill=\"url(#g2)\"/><circle cx=\"510\" cy=\"84\" r=\"32\" fill=\"#e2e8f0\"/><circle cx=\"120\" cy=\"60\" r=\"2\" fill=\"#fff\"/><circle cx=\"240\" cy=\"90\" r=\"2\" fill=\"#fff\"/><circle cx=\"360\" cy=\"45\" r=\"2.5\" fill=\"#fff\"/><path d=\"M0 280 L180 150 L340 260 L480 160 L640 270 L640 360 L0 360 Z\" fill=\"#1e1b4b\"/><path d=\"M0 315 L140 230 L290 300 L440 220 L640 310 L640 360 L0 360 Z\" fill=\"#0f172a\"/></svg>'\n);\n\nconst readout = document.createElement('span');\nreadout.style.cssText = 'font-size:.82rem;font-family:var(--slice-font-mono,monospace);color:var(--font-secondary-color);';\nreadout.textContent = 'Divider: 50%';\n\nconst cmp = await slice.build('ImageCompare', {\n   beforeSrc: daySvg,\n   afterSrc: nightSvg,\n   beforeLabel: 'Daylight',\n   afterLabel: 'Nightfall',\n   position: 50,\n   onPositionChange: (pos) => {\n      readout.textContent = `Divider: ${Math.round(pos)}%`;\n   },\n});\n\nconst controls = document.createElement('div');\ncontrols.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;';\nfor (const pct of [0, 25, 50, 75, 100]) {\n   controls.appendChild(await slice.build('Button', {\n      value: `${pct}%`,\n      size: 'sm',\n      variant: pct === 50 ? 'soft' : 'outlined',\n      onClick: () => cmp.setPosition(pct),\n   }));\n}\ncontrols.appendChild(readout);\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'width:100%;max-width:600px;';\nwrap.append(cmp, controls);\nreturn wrap;"},{"label":"Vertical split — Wireframe vs Production UI","expected":"Drag the handle vertically (top to bottom) to compare a low-fidelity wireframe against the styled interface","kind":"script","content":"const wireframeSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 420\">\n      <rect width=\"640\" height=\"420\" fill=\"#f8fafc\"/>\n      <rect x=\"28\" y=\"24\" width=\"584\" height=\"52\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-dasharray=\"6 4\" stroke-width=\"2\"/>\n      <rect x=\"44\" y=\"40\" width=\"110\" height=\"20\" rx=\"4\" fill=\"#cbd5e1\"/>\n      <rect x=\"480\" y=\"38\" width=\"116\" height=\"24\" rx=\"12\" fill=\"#cbd5e1\"/>\n      <rect x=\"28\" y=\"96\" width=\"176\" height=\"296\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n      <rect x=\"44\" y=\"118\" width=\"120\" height=\"14\" rx=\"4\" fill=\"#cbd5e1\"/>\n      <rect x=\"44\" y=\"148\" width=\"140\" height=\"14\" rx=\"4\" fill=\"#e2e8f0\"/>\n      <rect x=\"44\" y=\"178\" width=\"100\" height=\"14\" rx=\"4\" fill=\"#e2e8f0\"/>\n      <rect x=\"224\" y=\"96\" width=\"388\" height=\"136\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-dasharray=\"6 4\" stroke-width=\"2\"/>\n      <rect x=\"244\" y=\"120\" width=\"180\" height=\"22\" rx=\"4\" fill=\"#cbd5e1\"/>\n      <rect x=\"244\" y=\"156\" width=\"320\" height=\"14\" rx=\"4\" fill=\"#e2e8f0\"/>\n      <rect x=\"244\" y=\"182\" width=\"240\" height=\"14\" rx=\"4\" fill=\"#e2e8f0\"/>\n      <rect x=\"224\" y=\"252\" width=\"186\" height=\"140\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n      <rect x=\"426\" y=\"252\" width=\"186\" height=\"140\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n   </svg>`\n);\n\nconst polishedSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 420\">\n      <defs>\n         <linearGradient id=\"hero\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#6366f1\"/><stop offset=\"100%\" stop-color=\"#ec4899\"/></linearGradient>\n      </defs>\n      <rect width=\"640\" height=\"420\" fill=\"#0b1120\"/>\n      <rect x=\"28\" y=\"24\" width=\"584\" height=\"52\" rx=\"12\" fill=\"#162032\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n      <rect x=\"44\" y=\"40\" width=\"110\" height=\"20\" rx=\"6\" fill=\"#a78bfa\"/>\n      <rect x=\"480\" y=\"36\" width=\"116\" height=\"28\" rx=\"14\" fill=\"#6366f1\"/>\n      <rect x=\"28\" y=\"96\" width=\"176\" height=\"296\" rx=\"12\" fill=\"#111827\" stroke=\"#1f2937\" stroke-width=\"1.5\"/>\n      <rect x=\"44\" y=\"118\" width=\"120\" height=\"14\" rx=\"4\" fill=\"#38bdf8\"/>\n      <rect x=\"44\" y=\"148\" width=\"140\" height=\"14\" rx=\"4\" fill=\"#334155\"/>\n      <rect x=\"44\" y=\"178\" width=\"100\" height=\"14\" rx=\"4\" fill=\"#334155\"/>\n      <rect x=\"224\" y=\"96\" width=\"388\" height=\"136\" rx=\"14\" fill=\"url(#hero)\"/>\n      <rect x=\"244\" y=\"120\" width=\"180\" height=\"22\" rx=\"6\" fill=\"#ffffff\"/>\n      <rect x=\"244\" y=\"156\" width=\"320\" height=\"14\" rx=\"4\" fill=\"rgba(255,255,255,0.72)\"/>\n      <rect x=\"244\" y=\"182\" width=\"240\" height=\"14\" rx=\"4\" fill=\"rgba(255,255,255,0.52)\"/>\n      <rect x=\"224\" y=\"252\" width=\"186\" height=\"140\" rx=\"12\" fill=\"#162032\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n      <rect x=\"426\" y=\"252\" width=\"186\" height=\"140\" rx=\"12\" fill=\"#162032\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n      <circle cx=\"272\" cy=\"306\" r=\"24\" fill=\"#10b981\"/>\n      <circle cx=\"474\" cy=\"306\" r=\"24\" fill=\"#f59e0b\"/>\n   </svg>`\n);\n\nconst cmp = await slice.build('ImageCompare', {\n   beforeSrc: wireframeSvg,\n   afterSrc: polishedSvg,\n   beforeLabel: 'Wireframe',\n   afterLabel: 'Production UI',\n   orientation: 'vertical',\n   aspectRatio: '16 / 10',\n   position: 45,\n});\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'width:100%;max-width:580px;';\nwrap.appendChild(cmp);\nreturn wrap;"},{"label":"Photo color grading (RAW vs HDR) with 10% keyboard step","expected":"Compare flat RAW exposure against color-graded output; focus the handle and press ArrowLeft/ArrowRight to step by 10%","kind":"script","content":"const rawSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 400\">\n      <defs><linearGradient id=\"r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#94a3b8\"/><stop offset=\"100%\" stop-color=\"#cbd5e1\"/></linearGradient></defs>\n      <rect width=\"640\" height=\"400\" fill=\"url(#r)\"/>\n      <circle cx=\"460\" cy=\"110\" r=\"56\" fill=\"#e2e8f0\"/>\n      <path d=\"M0 300 L170 175 L340 285 L500 165 L640 265 L640 400 L0 400 Z\" fill=\"#64748b\"/>\n      <path d=\"M0 340 L220 245 L430 335 L640 250 L640 400 L0 400 Z\" fill=\"#475569\"/>\n   </svg>`\n);\n\nconst gradedSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 400\">\n      <defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#312e81\"/><stop offset=\"52%\" stop-color=\"#db2777\"/><stop offset=\"100%\" stop-color=\"#f97316\"/></linearGradient></defs>\n      <rect width=\"640\" height=\"400\" fill=\"url(#g)\"/>\n      <circle cx=\"460\" cy=\"110\" r=\"56\" fill=\"#fef08a\"/>\n      <circle cx=\"460\" cy=\"110\" r=\"88\" fill=\"#fef08a\" opacity=\"0.22\"/>\n      <path d=\"M0 300 L170 175 L340 285 L500 165 L640 265 L640 400 L0 400 Z\" fill=\"#1e1b4b\"/>\n      <path d=\"M0 340 L220 245 L430 335 L640 250 L640 400 L0 400 Z\" fill=\"#0f172a\"/>\n   </svg>`\n);\n\nconst cmp = await slice.build('ImageCompare', {\n   beforeSrc: rawSvg,\n   afterSrc: gradedSvg,\n   beforeLabel: 'RAW Flat',\n   afterLabel: 'Color Graded',\n   aspectRatio: '16 / 10',\n   position: 35,\n   step: 10,\n});\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'width:100%;max-width:580px;';\nwrap.appendChild(cmp);\nreturn wrap;"},{"label":"Design system skin comparison & locked (disabled) state","expected":"Compare two token skins side by side (Default vs Sticker Book), and toggle the disabled state to lock the divider","kind":"script","content":"const cleanSkin = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\">\n      <rect width=\"640\" height=\"360\" fill=\"#fefbff\"/>\n      <rect x=\"64\" y=\"48\" width=\"512\" height=\"264\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/>\n      <rect x=\"96\" y=\"84\" width=\"180\" height=\"24\" rx=\"6\" fill=\"#1a0b2e\"/>\n      <rect x=\"96\" y=\"122\" width=\"380\" height=\"14\" rx=\"4\" fill=\"#94a3b8\"/>\n      <rect x=\"96\" y=\"150\" width=\"320\" height=\"14\" rx=\"4\" fill=\"#cbd5e1\"/>\n      <rect x=\"96\" y=\"218\" width=\"150\" height=\"44\" rx=\"10\" fill=\"#9333ea\"/>\n      <rect x=\"262\" y=\"218\" width=\"150\" height=\"44\" rx=\"10\" fill=\"#f3e8ff\" stroke=\"#d8b4fe\" stroke-width=\"1.5\"/>\n   </svg>`\n);\n\nconst stickerSkin = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\">\n      <rect width=\"640\" height=\"360\" fill=\"#fffdf7\"/>\n      <rect x=\"70\" y=\"54\" width=\"512\" height=\"264\" rx=\"16\" fill=\"#1e293b\"/>\n      <rect x=\"64\" y=\"48\" width=\"512\" height=\"264\" rx=\"16\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n      <rect x=\"96\" y=\"84\" width=\"180\" height=\"24\" rx=\"6\" fill=\"#1e293b\"/>\n      <rect x=\"96\" y=\"122\" width=\"380\" height=\"14\" rx=\"4\" fill=\"#475569\"/>\n      <rect x=\"96\" y=\"150\" width=\"320\" height=\"14\" rx=\"4\" fill=\"#64748b\"/>\n      <rect x=\"100\" y=\"222\" width=\"150\" height=\"44\" rx=\"12\" fill=\"#1e293b\"/>\n      <rect x=\"96\" y=\"218\" width=\"150\" height=\"44\" rx=\"12\" fill=\"#ff6b4a\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n      <rect x=\"266\" y=\"222\" width=\"150\" height=\"44\" rx=\"12\" fill=\"#1e293b\"/>\n      <rect x=\"262\" y=\"218\" width=\"150\" height=\"44\" rx=\"12\" fill=\"#fde047\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n   </svg>`\n);\n\nconst cmp = await slice.build('ImageCompare', {\n   beforeSrc: cleanSkin,\n   afterSrc: stickerSkin,\n   beforeLabel: 'Default Theme',\n   afterLabel: 'Sticker Book Skin',\n   position: 52,\n});\n\nconst toggle = await slice.build('Switch', {\n   label: 'Lock divider (disabled)',\n   checked: false,\n   onChange: (checked) => {\n      cmp.disabled = checked;\n      cmp.querySelector('.slice_image_compare')?.classList.toggle('is-disabled', checked);\n   },\n});\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;width:100%;max-width:600px;';\nwrap.append(cmp, toggle);\nreturn wrap;"}];
+     this.scriptScenarios = [
+    {
+      label: "Horizontal before/after with programmatic quick-jump controls",
+      expected: "Drag the divider, press Arrow keys, double-click to center, or click any quick-jump preset button",
+      kind: "script",
+      content: "const daySvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\"><defs><linearGradient id=\"g1\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#38bdf8\"/><stop offset=\"100%\" stop-color=\"#e0f2fe\"/></linearGradient></defs><rect width=\"640\" height=\"360\" fill=\"url(#g1)\"/><circle cx=\"510\" cy=\"84\" r=\"38\" fill=\"#fde047\"/><path d=\"M0 280 L180 150 L340 260 L480 160 L640 270 L640 360 L0 360 Z\" fill=\"#0284c7\"/><path d=\"M0 315 L140 230 L290 300 L440 220 L640 310 L640 360 L0 360 Z\" fill=\"#0369a1\"/></svg>'\n);\n\nconst nightSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\"><defs><linearGradient id=\"g2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#0f172a\"/><stop offset=\"100%\" stop-color=\"#1e293b\"/></linearGradient></defs><rect width=\"640\" height=\"360\" fill=\"url(#g2)\"/><circle cx=\"510\" cy=\"84\" r=\"32\" fill=\"#e2e8f0\"/><circle cx=\"120\" cy=\"60\" r=\"2\" fill=\"#fff\"/><circle cx=\"240\" cy=\"90\" r=\"2\" fill=\"#fff\"/><circle cx=\"360\" cy=\"45\" r=\"2.5\" fill=\"#fff\"/><path d=\"M0 280 L180 150 L340 260 L480 160 L640 270 L640 360 L0 360 Z\" fill=\"#1e1b4b\"/><path d=\"M0 315 L140 230 L290 300 L440 220 L640 310 L640 360 L0 360 Z\" fill=\"#0f172a\"/></svg>'\n);\n\nconst readout = document.createElement('span');\nreadout.style.cssText = 'font-size:.82rem;font-family:var(--slice-font-mono,monospace);color:var(--font-secondary-color);';\nreadout.textContent = 'Divider: 50%';\n\nconst cmp = await slice.build('ImageCompare', {\n   beforeSrc: daySvg,\n   afterSrc: nightSvg,\n   beforeLabel: 'Daylight',\n   afterLabel: 'Nightfall',\n   position: 50,\n   onPositionChange: (pos) => {\n      readout.textContent = `Divider: ${Math.round(pos)}%`;\n   },\n});\n\nconst controls = document.createElement('div');\ncontrols.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;';\nfor (const pct of [0, 25, 50, 75, 100]) {\n   controls.appendChild(await slice.build('Button', {\n      value: `${pct}%`,\n      size: 'sm',\n      variant: pct === 50 ? 'soft' : 'outlined',\n      onClick: () => cmp.setPosition(pct),\n   }));\n}\ncontrols.appendChild(readout);\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'width:100%;max-width:600px;';\nwrap.append(cmp, controls);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const daySvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient></defs><rect width="640" height="360" fill="url(#g1)"/><circle cx="510" cy="84" r="38" fill="#fde047"/><path d="M0 280 L180 150 L340 260 L480 160 L640 270 L640 360 L0 360 Z" fill="#0284c7"/><path d="M0 315 L140 230 L290 300 L440 220 L640 310 L640 360 L0 360 Z" fill="#0369a1"/></svg>'
+);
+
+const nightSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs><rect width="640" height="360" fill="url(#g2)"/><circle cx="510" cy="84" r="32" fill="#e2e8f0"/><circle cx="120" cy="60" r="2" fill="#fff"/><circle cx="240" cy="90" r="2" fill="#fff"/><circle cx="360" cy="45" r="2.5" fill="#fff"/><path d="M0 280 L180 150 L340 260 L480 160 L640 270 L640 360 L0 360 Z" fill="#1e1b4b"/><path d="M0 315 L140 230 L290 300 L440 220 L640 310 L640 360 L0 360 Z" fill="#0f172a"/></svg>'
+);
+
+const readout = document.createElement('span');
+readout.style.cssText = 'font-size:.82rem;font-family:var(--slice-font-mono,monospace);color:var(--font-secondary-color);';
+readout.textContent = 'Divider: 50%';
+
+const cmp = await slice.build('ImageCompare', {
+   beforeSrc: daySvg,
+   afterSrc: nightSvg,
+   beforeLabel: 'Daylight',
+   afterLabel: 'Nightfall',
+   position: 50,
+   onPositionChange: (pos) => {
+      readout.textContent = `Divider: ${Math.round(pos)}%`;
+   },
+});
+
+const controls = document.createElement('div');
+controls.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;';
+for (const pct of [0, 25, 50, 75, 100]) {
+   controls.appendChild(await slice.build('Button', {
+      value: `${pct}%`,
+      size: 'sm',
+      variant: pct === 50 ? 'soft' : 'outlined',
+      onClick: () => cmp.setPosition(pct),
+   }));
+}
+controls.appendChild(readout);
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'width:100%;max-width:600px;';
+wrap.append(cmp, controls);
+return wrap;
+}
+    },
+    {
+      label: "Vertical split — Wireframe vs Production UI",
+      expected: "Drag the handle vertically (top to bottom) to compare a low-fidelity wireframe against the styled interface",
+      kind: "script",
+      content: "const wireframeSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 420\">\n      <rect width=\"640\" height=\"420\" fill=\"#f8fafc\"/>\n      <rect x=\"28\" y=\"24\" width=\"584\" height=\"52\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-dasharray=\"6 4\" stroke-width=\"2\"/>\n      <rect x=\"44\" y=\"40\" width=\"110\" height=\"20\" rx=\"4\" fill=\"#cbd5e1\"/>\n      <rect x=\"480\" y=\"38\" width=\"116\" height=\"24\" rx=\"12\" fill=\"#cbd5e1\"/>\n      <rect x=\"28\" y=\"96\" width=\"176\" height=\"296\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n      <rect x=\"44\" y=\"118\" width=\"120\" height=\"14\" rx=\"4\" fill=\"#cbd5e1\"/>\n      <rect x=\"44\" y=\"148\" width=\"140\" height=\"14\" rx=\"4\" fill=\"#e2e8f0\"/>\n      <rect x=\"44\" y=\"178\" width=\"100\" height=\"14\" rx=\"4\" fill=\"#e2e8f0\"/>\n      <rect x=\"224\" y=\"96\" width=\"388\" height=\"136\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-dasharray=\"6 4\" stroke-width=\"2\"/>\n      <rect x=\"244\" y=\"120\" width=\"180\" height=\"22\" rx=\"4\" fill=\"#cbd5e1\"/>\n      <rect x=\"244\" y=\"156\" width=\"320\" height=\"14\" rx=\"4\" fill=\"#e2e8f0\"/>\n      <rect x=\"244\" y=\"182\" width=\"240\" height=\"14\" rx=\"4\" fill=\"#e2e8f0\"/>\n      <rect x=\"224\" y=\"252\" width=\"186\" height=\"140\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n      <rect x=\"426\" y=\"252\" width=\"186\" height=\"140\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n   </svg>`\n);\n\nconst polishedSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 420\">\n      <defs>\n         <linearGradient id=\"hero\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#6366f1\"/><stop offset=\"100%\" stop-color=\"#ec4899\"/></linearGradient>\n      </defs>\n      <rect width=\"640\" height=\"420\" fill=\"#0b1120\"/>\n      <rect x=\"28\" y=\"24\" width=\"584\" height=\"52\" rx=\"12\" fill=\"#162032\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n      <rect x=\"44\" y=\"40\" width=\"110\" height=\"20\" rx=\"6\" fill=\"#a78bfa\"/>\n      <rect x=\"480\" y=\"36\" width=\"116\" height=\"28\" rx=\"14\" fill=\"#6366f1\"/>\n      <rect x=\"28\" y=\"96\" width=\"176\" height=\"296\" rx=\"12\" fill=\"#111827\" stroke=\"#1f2937\" stroke-width=\"1.5\"/>\n      <rect x=\"44\" y=\"118\" width=\"120\" height=\"14\" rx=\"4\" fill=\"#38bdf8\"/>\n      <rect x=\"44\" y=\"148\" width=\"140\" height=\"14\" rx=\"4\" fill=\"#334155\"/>\n      <rect x=\"44\" y=\"178\" width=\"100\" height=\"14\" rx=\"4\" fill=\"#334155\"/>\n      <rect x=\"224\" y=\"96\" width=\"388\" height=\"136\" rx=\"14\" fill=\"url(#hero)\"/>\n      <rect x=\"244\" y=\"120\" width=\"180\" height=\"22\" rx=\"6\" fill=\"#ffffff\"/>\n      <rect x=\"244\" y=\"156\" width=\"320\" height=\"14\" rx=\"4\" fill=\"rgba(255,255,255,0.72)\"/>\n      <rect x=\"244\" y=\"182\" width=\"240\" height=\"14\" rx=\"4\" fill=\"rgba(255,255,255,0.52)\"/>\n      <rect x=\"224\" y=\"252\" width=\"186\" height=\"140\" rx=\"12\" fill=\"#162032\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n      <rect x=\"426\" y=\"252\" width=\"186\" height=\"140\" rx=\"12\" fill=\"#162032\" stroke=\"#334155\" stroke-width=\"1.5\"/>\n      <circle cx=\"272\" cy=\"306\" r=\"24\" fill=\"#10b981\"/>\n      <circle cx=\"474\" cy=\"306\" r=\"24\" fill=\"#f59e0b\"/>\n   </svg>`\n);\n\nconst cmp = await slice.build('ImageCompare', {\n   beforeSrc: wireframeSvg,\n   afterSrc: polishedSvg,\n   beforeLabel: 'Wireframe',\n   afterLabel: 'Production UI',\n   orientation: 'vertical',\n   aspectRatio: '16 / 10',\n   position: 45,\n});\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'width:100%;max-width:580px;';\nwrap.appendChild(cmp);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const wireframeSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+      <rect width="640" height="420" fill="#f8fafc"/>
+      <rect x="28" y="24" width="584" height="52" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-dasharray="6 4" stroke-width="2"/>
+      <rect x="44" y="40" width="110" height="20" rx="4" fill="#cbd5e1"/>
+      <rect x="480" y="38" width="116" height="24" rx="12" fill="#cbd5e1"/>
+      <rect x="28" y="96" width="176" height="296" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="44" y="118" width="120" height="14" rx="4" fill="#cbd5e1"/>
+      <rect x="44" y="148" width="140" height="14" rx="4" fill="#e2e8f0"/>
+      <rect x="44" y="178" width="100" height="14" rx="4" fill="#e2e8f0"/>
+      <rect x="224" y="96" width="388" height="136" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="6 4" stroke-width="2"/>
+      <rect x="244" y="120" width="180" height="22" rx="4" fill="#cbd5e1"/>
+      <rect x="244" y="156" width="320" height="14" rx="4" fill="#e2e8f0"/>
+      <rect x="244" y="182" width="240" height="14" rx="4" fill="#e2e8f0"/>
+      <rect x="224" y="252" width="186" height="140" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="426" y="252" width="186" height="140" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+   </svg>`
+);
+
+const polishedSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+      <defs>
+         <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+      </defs>
+      <rect width="640" height="420" fill="#0b1120"/>
+      <rect x="28" y="24" width="584" height="52" rx="12" fill="#162032" stroke="#334155" stroke-width="1.5"/>
+      <rect x="44" y="40" width="110" height="20" rx="6" fill="#a78bfa"/>
+      <rect x="480" y="36" width="116" height="28" rx="14" fill="#6366f1"/>
+      <rect x="28" y="96" width="176" height="296" rx="12" fill="#111827" stroke="#1f2937" stroke-width="1.5"/>
+      <rect x="44" y="118" width="120" height="14" rx="4" fill="#38bdf8"/>
+      <rect x="44" y="148" width="140" height="14" rx="4" fill="#334155"/>
+      <rect x="44" y="178" width="100" height="14" rx="4" fill="#334155"/>
+      <rect x="224" y="96" width="388" height="136" rx="14" fill="url(#hero)"/>
+      <rect x="244" y="120" width="180" height="22" rx="6" fill="#ffffff"/>
+      <rect x="244" y="156" width="320" height="14" rx="4" fill="rgba(255,255,255,0.72)"/>
+      <rect x="244" y="182" width="240" height="14" rx="4" fill="rgba(255,255,255,0.52)"/>
+      <rect x="224" y="252" width="186" height="140" rx="12" fill="#162032" stroke="#334155" stroke-width="1.5"/>
+      <rect x="426" y="252" width="186" height="140" rx="12" fill="#162032" stroke="#334155" stroke-width="1.5"/>
+      <circle cx="272" cy="306" r="24" fill="#10b981"/>
+      <circle cx="474" cy="306" r="24" fill="#f59e0b"/>
+   </svg>`
+);
+
+const cmp = await slice.build('ImageCompare', {
+   beforeSrc: wireframeSvg,
+   afterSrc: polishedSvg,
+   beforeLabel: 'Wireframe',
+   afterLabel: 'Production UI',
+   orientation: 'vertical',
+   aspectRatio: '16 / 10',
+   position: 45,
+});
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'width:100%;max-width:580px;';
+wrap.appendChild(cmp);
+return wrap;
+}
+    },
+    {
+      label: "Photo color grading (RAW vs HDR) with 10% keyboard step",
+      expected: "Compare flat RAW exposure against color-graded output; focus the handle and press ArrowLeft/ArrowRight to step by 10%",
+      kind: "script",
+      content: "const rawSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 400\">\n      <defs><linearGradient id=\"r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#94a3b8\"/><stop offset=\"100%\" stop-color=\"#cbd5e1\"/></linearGradient></defs>\n      <rect width=\"640\" height=\"400\" fill=\"url(#r)\"/>\n      <circle cx=\"460\" cy=\"110\" r=\"56\" fill=\"#e2e8f0\"/>\n      <path d=\"M0 300 L170 175 L340 285 L500 165 L640 265 L640 400 L0 400 Z\" fill=\"#64748b\"/>\n      <path d=\"M0 340 L220 245 L430 335 L640 250 L640 400 L0 400 Z\" fill=\"#475569\"/>\n   </svg>`\n);\n\nconst gradedSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 400\">\n      <defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#312e81\"/><stop offset=\"52%\" stop-color=\"#db2777\"/><stop offset=\"100%\" stop-color=\"#f97316\"/></linearGradient></defs>\n      <rect width=\"640\" height=\"400\" fill=\"url(#g)\"/>\n      <circle cx=\"460\" cy=\"110\" r=\"56\" fill=\"#fef08a\"/>\n      <circle cx=\"460\" cy=\"110\" r=\"88\" fill=\"#fef08a\" opacity=\"0.22\"/>\n      <path d=\"M0 300 L170 175 L340 285 L500 165 L640 265 L640 400 L0 400 Z\" fill=\"#1e1b4b\"/>\n      <path d=\"M0 340 L220 245 L430 335 L640 250 L640 400 L0 400 Z\" fill=\"#0f172a\"/>\n   </svg>`\n);\n\nconst cmp = await slice.build('ImageCompare', {\n   beforeSrc: rawSvg,\n   afterSrc: gradedSvg,\n   beforeLabel: 'RAW Flat',\n   afterLabel: 'Color Graded',\n   aspectRatio: '16 / 10',\n   position: 35,\n   step: 10,\n});\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'width:100%;max-width:580px;';\nwrap.appendChild(cmp);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const rawSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+      <defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient></defs>
+      <rect width="640" height="400" fill="url(#r)"/>
+      <circle cx="460" cy="110" r="56" fill="#e2e8f0"/>
+      <path d="M0 300 L170 175 L340 285 L500 165 L640 265 L640 400 L0 400 Z" fill="#64748b"/>
+      <path d="M0 340 L220 245 L430 335 L640 250 L640 400 L0 400 Z" fill="#475569"/>
+   </svg>`
+);
+
+const gradedSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#312e81"/><stop offset="52%" stop-color="#db2777"/><stop offset="100%" stop-color="#f97316"/></linearGradient></defs>
+      <rect width="640" height="400" fill="url(#g)"/>
+      <circle cx="460" cy="110" r="56" fill="#fef08a"/>
+      <circle cx="460" cy="110" r="88" fill="#fef08a" opacity="0.22"/>
+      <path d="M0 300 L170 175 L340 285 L500 165 L640 265 L640 400 L0 400 Z" fill="#1e1b4b"/>
+      <path d="M0 340 L220 245 L430 335 L640 250 L640 400 L0 400 Z" fill="#0f172a"/>
+   </svg>`
+);
+
+const cmp = await slice.build('ImageCompare', {
+   beforeSrc: rawSvg,
+   afterSrc: gradedSvg,
+   beforeLabel: 'RAW Flat',
+   afterLabel: 'Color Graded',
+   aspectRatio: '16 / 10',
+   position: 35,
+   step: 10,
+});
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'width:100%;max-width:580px;';
+wrap.appendChild(cmp);
+return wrap;
+}
+    },
+    {
+      label: "Design system skin comparison & locked (disabled) state",
+      expected: "Compare two token skins side by side (Default vs Sticker Book), and toggle the disabled state to lock the divider",
+      kind: "script",
+      content: "const cleanSkin = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\">\n      <rect width=\"640\" height=\"360\" fill=\"#fefbff\"/>\n      <rect x=\"64\" y=\"48\" width=\"512\" height=\"264\" rx=\"18\" fill=\"#ffffff\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/>\n      <rect x=\"96\" y=\"84\" width=\"180\" height=\"24\" rx=\"6\" fill=\"#1a0b2e\"/>\n      <rect x=\"96\" y=\"122\" width=\"380\" height=\"14\" rx=\"4\" fill=\"#94a3b8\"/>\n      <rect x=\"96\" y=\"150\" width=\"320\" height=\"14\" rx=\"4\" fill=\"#cbd5e1\"/>\n      <rect x=\"96\" y=\"218\" width=\"150\" height=\"44\" rx=\"10\" fill=\"#9333ea\"/>\n      <rect x=\"262\" y=\"218\" width=\"150\" height=\"44\" rx=\"10\" fill=\"#f3e8ff\" stroke=\"#d8b4fe\" stroke-width=\"1.5\"/>\n   </svg>`\n);\n\nconst stickerSkin = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\">\n      <rect width=\"640\" height=\"360\" fill=\"#fffdf7\"/>\n      <rect x=\"70\" y=\"54\" width=\"512\" height=\"264\" rx=\"16\" fill=\"#1e293b\"/>\n      <rect x=\"64\" y=\"48\" width=\"512\" height=\"264\" rx=\"16\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"3\"/>\n      <rect x=\"96\" y=\"84\" width=\"180\" height=\"24\" rx=\"6\" fill=\"#1e293b\"/>\n      <rect x=\"96\" y=\"122\" width=\"380\" height=\"14\" rx=\"4\" fill=\"#475569\"/>\n      <rect x=\"96\" y=\"150\" width=\"320\" height=\"14\" rx=\"4\" fill=\"#64748b\"/>\n      <rect x=\"100\" y=\"222\" width=\"150\" height=\"44\" rx=\"12\" fill=\"#1e293b\"/>\n      <rect x=\"96\" y=\"218\" width=\"150\" height=\"44\" rx=\"12\" fill=\"#ff6b4a\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n      <rect x=\"266\" y=\"222\" width=\"150\" height=\"44\" rx=\"12\" fill=\"#1e293b\"/>\n      <rect x=\"262\" y=\"218\" width=\"150\" height=\"44\" rx=\"12\" fill=\"#fde047\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n   </svg>`\n);\n\nconst cmp = await slice.build('ImageCompare', {\n   beforeSrc: cleanSkin,\n   afterSrc: stickerSkin,\n   beforeLabel: 'Default Theme',\n   afterLabel: 'Sticker Book Skin',\n   position: 52,\n});\n\nconst toggle = await slice.build('Switch', {\n   label: 'Lock divider (disabled)',\n   checked: false,\n   onChange: (checked) => {\n      cmp.disabled = checked;\n      cmp.querySelector('.slice_image_compare')?.classList.toggle('is-disabled', checked);\n   },\n});\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;width:100%;max-width:600px;';\nwrap.append(cmp, toggle);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const cleanSkin = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+      <rect width="640" height="360" fill="#fefbff"/>
+      <rect x="64" y="48" width="512" height="264" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <rect x="96" y="84" width="180" height="24" rx="6" fill="#1a0b2e"/>
+      <rect x="96" y="122" width="380" height="14" rx="4" fill="#94a3b8"/>
+      <rect x="96" y="150" width="320" height="14" rx="4" fill="#cbd5e1"/>
+      <rect x="96" y="218" width="150" height="44" rx="10" fill="#9333ea"/>
+      <rect x="262" y="218" width="150" height="44" rx="10" fill="#f3e8ff" stroke="#d8b4fe" stroke-width="1.5"/>
+   </svg>`
+);
+
+const stickerSkin = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+      <rect width="640" height="360" fill="#fffdf7"/>
+      <rect x="70" y="54" width="512" height="264" rx="16" fill="#1e293b"/>
+      <rect x="64" y="48" width="512" height="264" rx="16" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+      <rect x="96" y="84" width="180" height="24" rx="6" fill="#1e293b"/>
+      <rect x="96" y="122" width="380" height="14" rx="4" fill="#475569"/>
+      <rect x="96" y="150" width="320" height="14" rx="4" fill="#64748b"/>
+      <rect x="100" y="222" width="150" height="44" rx="12" fill="#1e293b"/>
+      <rect x="96" y="218" width="150" height="44" rx="12" fill="#ff6b4a" stroke="#1e293b" stroke-width="2.5"/>
+      <rect x="266" y="222" width="150" height="44" rx="12" fill="#1e293b"/>
+      <rect x="262" y="218" width="150" height="44" rx="12" fill="#fde047" stroke="#1e293b" stroke-width="2.5"/>
+   </svg>`
+);
+
+const cmp = await slice.build('ImageCompare', {
+   beforeSrc: cleanSkin,
+   afterSrc: stickerSkin,
+   beforeLabel: 'Default Theme',
+   afterLabel: 'Sticker Book Skin',
+   position: 52,
+});
+
+const toggle = await slice.build('Switch', {
+   label: 'Lock divider (disabled)',
+   checked: false,
+   onChange: (checked) => {
+      cmp.disabled = checked;
+      cmp.querySelector('.slice_image_compare')?.classList.toggle('is-disabled', checked);
+   },
+});
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;width:100%;max-width:600px;';
+wrap.append(cmp, toggle);
+return wrap;
+}
+    }
+  ];
   }
 
   async init() {
@@ -110,8 +322,6 @@ export default class ImageCompareDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -203,7 +413,10 @@ export default class ImageCompareDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -229,8 +442,8 @@ export default class ImageCompareDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

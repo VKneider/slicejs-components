@@ -5,7 +5,79 @@ export default class ScrollStoryDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A complete live product story","expected":"Three real Slice previews retain state while chapter selection changes","kind":"script","content":"const field = await slice.build('Input', { label: 'Project name', value: 'Northwind' });\nconst start = document.createElement('div');\nstart.style.cssText = 'display:grid;gap:16px;align-content:start';\nstart.append(\n  await slice.build('Badge', { label: 'Step 1', tone: 'accent', variant: 'soft' }),\n  field,\n);\nconst startCard = await slice.build('Card', {\n  title: 'Define the project',\n  text: 'Start with one useful input and a short, concrete goal.',\n  content: start,\n  variant: 'elevated',\n});\n\nlet progress = 35;\nconst progressBar = await slice.build('ProgressBar', { value: progress, max: 100, label: 'Project setup' });\nconst progressStatus = document.createElement('output');\nprogressStatus.textContent = `${progress}% complete`;\nprogressStatus.setAttribute('aria-live', 'polite');\nconst next = await slice.build('Button', {\n  value: 'Complete the next step',\n  icon: 'check',\n  variant: 'soft',\n  onClick: () => {\n    progress = Math.min(100, progress + 20);\n    progressBar.value = progress;\n    progressStatus.textContent = `${progress}% complete`;\n  },\n});\nconst build = document.createElement('div');\nbuild.style.cssText = 'display:grid;gap:16px;align-content:start';\nbuild.append(progressBar, progressStatus, next);\nconst buildCard = await slice.build('Card', {\n  title: 'Build in small increments',\n  text: 'The story can show working controls while the narrative moves forward.',\n  content: build,\n  badge: { label: 'Interactive', tone: 'success', variant: 'soft' },\n  variant: 'elevated',\n});\n\nconst finish = await slice.build('Card', {\n  title: 'Ready for the next action',\n  subtitle: 'A complete, reusable composition',\n  text: 'Cards, forms and feedback components keep their state inside a readable sequence.',\n  image: '/images/mega-menu/outdoors.svg',\n  imageAlt: 'Mountain landscape',\n  badge: { label: 'Ready', tone: 'success', variant: 'filled' },\n  actions: [{ value: 'Open the overview', variant: 'outlined', onClick: () => {} }],\n  variant: 'elevated',\n});\n\nreturn slice.build('ScrollStory', {\n  ariaLabel: 'From a component to a complete flow',\n  mediaPosition: 'start',\n  animation: 'slide',\n  stickyOffset: 88,\n  stepHeight: '60vh',\n  items: [\n    { id: 'define', title: 'Define one useful outcome', text: 'The first preview is a real form. Type a name before moving to another chapter.', content: startCard, caption: 'The typed value survives chapter selection.' },\n    { id: 'build', title: 'Build with visible progress', text: 'Advance the progress component, then continue. The preview does not reset.', content: buildCard, caption: 'Interactive state belongs to the supplied component.' },\n    { id: 'deliver', title: 'Finish with a clear action', text: 'End on a polished result using the same components your application already knows.', content: finish, caption: 'One sequence, real components, no placeholder dashboard.' },\n  ],\n});"}];
+     this.scriptScenarios = [
+    {
+      label: "A complete live product story",
+      expected: "Three real Slice previews retain state while chapter selection changes",
+      kind: "script",
+      content: "const field = await slice.build('Input', { label: 'Project name', value: 'Northwind' });\nconst start = document.createElement('div');\nstart.style.cssText = 'display:grid;gap:16px;align-content:start';\nstart.append(\n  await slice.build('Badge', { label: 'Step 1', tone: 'accent', variant: 'soft' }),\n  field,\n);\nconst startCard = await slice.build('Card', {\n  title: 'Define the project',\n  text: 'Start with one useful input and a short, concrete goal.',\n  content: start,\n  variant: 'elevated',\n});\n\nlet progress = 35;\nconst progressBar = await slice.build('ProgressBar', { value: progress, max: 100, label: 'Project setup' });\nconst progressStatus = document.createElement('output');\nprogressStatus.textContent = `${progress}% complete`;\nprogressStatus.setAttribute('aria-live', 'polite');\nconst next = await slice.build('Button', {\n  value: 'Complete the next step',\n  icon: 'check',\n  variant: 'soft',\n  onClick: () => {\n    progress = Math.min(100, progress + 20);\n    progressBar.value = progress;\n    progressStatus.textContent = `${progress}% complete`;\n  },\n});\nconst build = document.createElement('div');\nbuild.style.cssText = 'display:grid;gap:16px;align-content:start';\nbuild.append(progressBar, progressStatus, next);\nconst buildCard = await slice.build('Card', {\n  title: 'Build in small increments',\n  text: 'The story can show working controls while the narrative moves forward.',\n  content: build,\n  badge: { label: 'Interactive', tone: 'success', variant: 'soft' },\n  variant: 'elevated',\n});\n\nconst finish = await slice.build('Card', {\n  title: 'Ready for the next action',\n  subtitle: 'A complete, reusable composition',\n  text: 'Cards, forms and feedback components keep their state inside a readable sequence.',\n  image: '/images/mega-menu/outdoors.svg',\n  imageAlt: 'Mountain landscape',\n  badge: { label: 'Ready', tone: 'success', variant: 'filled' },\n  actions: [{ value: 'Open the overview', variant: 'outlined', onClick: () => {} }],\n  variant: 'elevated',\n});\n\nreturn slice.build('ScrollStory', {\n  ariaLabel: 'From a component to a complete flow',\n  mediaPosition: 'start',\n  animation: 'slide',\n  stickyOffset: 88,\n  stepHeight: '60vh',\n  items: [\n    { id: 'define', title: 'Define one useful outcome', text: 'The first preview is a real form. Type a name before moving to another chapter.', content: startCard, caption: 'The typed value survives chapter selection.' },\n    { id: 'build', title: 'Build with visible progress', text: 'Advance the progress component, then continue. The preview does not reset.', content: buildCard, caption: 'Interactive state belongs to the supplied component.' },\n    { id: 'deliver', title: 'Finish with a clear action', text: 'End on a polished result using the same components your application already knows.', content: finish, caption: 'One sequence, real components, no placeholder dashboard.' },\n  ],\n});",
+      run: async function (component, slice, document, mount) {
+const field = await slice.build('Input', { label: 'Project name', value: 'Northwind' });
+const start = document.createElement('div');
+start.style.cssText = 'display:grid;gap:16px;align-content:start';
+start.append(
+  await slice.build('Badge', { label: 'Step 1', tone: 'accent', variant: 'soft' }),
+  field,
+);
+const startCard = await slice.build('Card', {
+  title: 'Define the project',
+  text: 'Start with one useful input and a short, concrete goal.',
+  content: start,
+  variant: 'elevated',
+});
+
+let progress = 35;
+const progressBar = await slice.build('ProgressBar', { value: progress, max: 100, label: 'Project setup' });
+const progressStatus = document.createElement('output');
+progressStatus.textContent = `${progress}% complete`;
+progressStatus.setAttribute('aria-live', 'polite');
+const next = await slice.build('Button', {
+  value: 'Complete the next step',
+  icon: 'check',
+  variant: 'soft',
+  onClick: () => {
+    progress = Math.min(100, progress + 20);
+    progressBar.value = progress;
+    progressStatus.textContent = `${progress}% complete`;
+  },
+});
+const build = document.createElement('div');
+build.style.cssText = 'display:grid;gap:16px;align-content:start';
+build.append(progressBar, progressStatus, next);
+const buildCard = await slice.build('Card', {
+  title: 'Build in small increments',
+  text: 'The story can show working controls while the narrative moves forward.',
+  content: build,
+  badge: { label: 'Interactive', tone: 'success', variant: 'soft' },
+  variant: 'elevated',
+});
+
+const finish = await slice.build('Card', {
+  title: 'Ready for the next action',
+  subtitle: 'A complete, reusable composition',
+  text: 'Cards, forms and feedback components keep their state inside a readable sequence.',
+  image: '/images/mega-menu/outdoors.svg',
+  imageAlt: 'Mountain landscape',
+  badge: { label: 'Ready', tone: 'success', variant: 'filled' },
+  actions: [{ value: 'Open the overview', variant: 'outlined', onClick: () => {} }],
+  variant: 'elevated',
+});
+
+return slice.build('ScrollStory', {
+  ariaLabel: 'From a component to a complete flow',
+  mediaPosition: 'start',
+  animation: 'slide',
+  stickyOffset: 88,
+  stepHeight: '60vh',
+  items: [
+    { id: 'define', title: 'Define one useful outcome', text: 'The first preview is a real form. Type a name before moving to another chapter.', content: startCard, caption: 'The typed value survives chapter selection.' },
+    { id: 'build', title: 'Build with visible progress', text: 'Advance the progress component, then continue. The preview does not reset.', content: buildCard, caption: 'Interactive state belongs to the supplied component.' },
+    { id: 'deliver', title: 'Finish with a clear action', text: 'End on a polished result using the same components your application already knows.', content: finish, caption: 'One sequence, real components, no placeholder dashboard.' },
+  ],
+});
+}
+    }
+  ];
   }
 
   async init() {
@@ -77,8 +149,6 @@ export default class ScrollStoryDocumentation extends HTMLElement {
     if (!Array.isArray(this.scriptScenarios) || this.scriptScenarios.length === 0) return;
     const host = this.querySelector('.documentation-content');
     if (!host) return;
-
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
       // Render where the author put the :::script blocks.
       //
@@ -171,7 +241,10 @@ export default class ScrollStoryDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -197,8 +270,8 @@ export default class ScrollStoryDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Badge", props),

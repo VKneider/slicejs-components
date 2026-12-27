@@ -5,7 +5,56 @@ export default class ProgressBarDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A batch import, one file at a time","expected":"A card with a progress bar, Import next and Reset; each import advances the formatted count from zero to eight files.","kind":"script","content":"const progress = await slice.build('ProgressBar', { label: 'Contact import', max: 8, showValue: true, format: (v, max) => `${v} of ${max} files` });\nconst next = await slice.build('Button', { value: 'Import next file', size: 'sm', onClick: () => { progress.value += 1; progress.tone = progress.value === progress.max ? 'success' : 'accent'; next.disabled = progress.value === progress.max; } });\nconst reset = await slice.build('Button', { value: 'Reset', variant: 'outlined', size: 'sm', onClick: () => { progress.value = 0; progress.tone = 'accent'; next.disabled = false; } });\nconst actions = document.createElement('div'); actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:16px'; actions.append(next, reset);\nconst content = document.createElement('div'); content.append(progress, actions);\nreturn await slice.build('Card', { title: 'Import your address book', text: 'Bring your contacts together without losing sight of progress.', content, variant: 'outlined' });"},{"label":"Storage quota with a semantic warning","expected":"A large warning bar showing 84 of 100 GB in a card.","kind":"script","content":"return await slice.build('Card', {\n   title: 'Workspace storage', text: 'Archive older files or upgrade when you need more space.',\n   content: await slice.build('ProgressBar', { label: 'Storage used', value: 84, max: 100, tone: 'warning', size: 'lg', showValue: true, format: (v, max) => `${v} / ${max} GB` }),\n});"},{"label":"Unknown total, then measurable progress","expected":"An indeterminate track that stays still under reduced motion; Use known total switches it to a 42 percent info bar.","kind":"script","content":"const progress = await slice.build('ProgressBar', { label: 'Preparing your export', indeterminate: true, showValue: true, tone: 'info' });\nconst toggle = await slice.build('Button', { value: 'Use known total', variant: 'outlined', size: 'sm', onClick: () => { progress.indeterminate = !progress.indeterminate; progress.value = 42; toggle.value = progress.indeterminate ? 'Use known total' : 'Use unknown total'; } });\nconst box = document.createElement('div'); box.style.cssText = 'display:grid;gap:16px;width:100%'; box.append(progress, toggle); return box;"},{"label":"Compact semantic tones","expected":"Six small progress bars, each named and colored by its tone.","kind":"script","content":"const box = document.createElement('div'); box.style.cssText = 'display:grid;gap:16px;width:100%';\nfor (const tone of ['neutral', 'accent', 'info', 'success', 'warning', 'danger']) box.append(await slice.build('ProgressBar', { label: tone, value: 65, tone, size: 'sm', showValue: true }));\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "A batch import, one file at a time",
+      expected: "A card with a progress bar, Import next and Reset; each import advances the formatted count from zero to eight files.",
+      kind: "script",
+      content: "const progress = await slice.build('ProgressBar', { label: 'Contact import', max: 8, showValue: true, format: (v, max) => `${v} of ${max} files` });\nconst next = await slice.build('Button', { value: 'Import next file', size: 'sm', onClick: () => { progress.value += 1; progress.tone = progress.value === progress.max ? 'success' : 'accent'; next.disabled = progress.value === progress.max; } });\nconst reset = await slice.build('Button', { value: 'Reset', variant: 'outlined', size: 'sm', onClick: () => { progress.value = 0; progress.tone = 'accent'; next.disabled = false; } });\nconst actions = document.createElement('div'); actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:16px'; actions.append(next, reset);\nconst content = document.createElement('div'); content.append(progress, actions);\nreturn await slice.build('Card', { title: 'Import your address book', text: 'Bring your contacts together without losing sight of progress.', content, variant: 'outlined' });",
+      run: async function (component, slice, document, mount) {
+const progress = await slice.build('ProgressBar', { label: 'Contact import', max: 8, showValue: true, format: (v, max) => `${v} of ${max} files` });
+const next = await slice.build('Button', { value: 'Import next file', size: 'sm', onClick: () => { progress.value += 1; progress.tone = progress.value === progress.max ? 'success' : 'accent'; next.disabled = progress.value === progress.max; } });
+const reset = await slice.build('Button', { value: 'Reset', variant: 'outlined', size: 'sm', onClick: () => { progress.value = 0; progress.tone = 'accent'; next.disabled = false; } });
+const actions = document.createElement('div'); actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:16px'; actions.append(next, reset);
+const content = document.createElement('div'); content.append(progress, actions);
+return await slice.build('Card', { title: 'Import your address book', text: 'Bring your contacts together without losing sight of progress.', content, variant: 'outlined' });
+}
+    },
+    {
+      label: "Storage quota with a semantic warning",
+      expected: "A large warning bar showing 84 of 100 GB in a card.",
+      kind: "script",
+      content: "return await slice.build('Card', {\n   title: 'Workspace storage', text: 'Archive older files or upgrade when you need more space.',\n   content: await slice.build('ProgressBar', { label: 'Storage used', value: 84, max: 100, tone: 'warning', size: 'lg', showValue: true, format: (v, max) => `${v} / ${max} GB` }),\n});",
+      run: async function (component, slice, document, mount) {
+return await slice.build('Card', {
+   title: 'Workspace storage', text: 'Archive older files or upgrade when you need more space.',
+   content: await slice.build('ProgressBar', { label: 'Storage used', value: 84, max: 100, tone: 'warning', size: 'lg', showValue: true, format: (v, max) => `${v} / ${max} GB` }),
+});
+}
+    },
+    {
+      label: "Unknown total, then measurable progress",
+      expected: "An indeterminate track that stays still under reduced motion; Use known total switches it to a 42 percent info bar.",
+      kind: "script",
+      content: "const progress = await slice.build('ProgressBar', { label: 'Preparing your export', indeterminate: true, showValue: true, tone: 'info' });\nconst toggle = await slice.build('Button', { value: 'Use known total', variant: 'outlined', size: 'sm', onClick: () => { progress.indeterminate = !progress.indeterminate; progress.value = 42; toggle.value = progress.indeterminate ? 'Use known total' : 'Use unknown total'; } });\nconst box = document.createElement('div'); box.style.cssText = 'display:grid;gap:16px;width:100%'; box.append(progress, toggle); return box;",
+      run: async function (component, slice, document, mount) {
+const progress = await slice.build('ProgressBar', { label: 'Preparing your export', indeterminate: true, showValue: true, tone: 'info' });
+const toggle = await slice.build('Button', { value: 'Use known total', variant: 'outlined', size: 'sm', onClick: () => { progress.indeterminate = !progress.indeterminate; progress.value = 42; toggle.value = progress.indeterminate ? 'Use known total' : 'Use unknown total'; } });
+const box = document.createElement('div'); box.style.cssText = 'display:grid;gap:16px;width:100%'; box.append(progress, toggle); return box;
+}
+    },
+    {
+      label: "Compact semantic tones",
+      expected: "Six small progress bars, each named and colored by its tone.",
+      kind: "script",
+      content: "const box = document.createElement('div'); box.style.cssText = 'display:grid;gap:16px;width:100%';\nfor (const tone of ['neutral', 'accent', 'info', 'success', 'warning', 'danger']) box.append(await slice.build('ProgressBar', { label: tone, value: 65, tone, size: 'sm', showValue: true }));\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const box = document.createElement('div'); box.style.cssText = 'display:grid;gap:16px;width:100%';
+for (const tone of ['neutral', 'accent', 'info', 'success', 'warning', 'danger']) box.append(await slice.build('ProgressBar', { label: tone, value: 65, tone, size: 'sm', showValue: true }));
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -110,8 +159,6 @@ export default class ProgressBarDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -203,7 +250,10 @@ export default class ProgressBarDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -229,8 +279,8 @@ export default class ProgressBarDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

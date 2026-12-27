@@ -5,7 +5,149 @@ export default class MegaMenuDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Store category strip","expected":"Six departments in one wide disclosure, with a delivery note and an offers link","kind":"script","content":"const stage = document.createElement('div');\nstage.style.cssText = 'width:100%;padding:20px 0;';\nconst status = document.createElement('p');\nstatus.textContent = 'Browse a department to see its selection.';\nconst menu = await slice.build('MegaMenu', {\n  label: 'All categories', columns: 6,\n  items: [\n    { text: 'Technology', icon: { name: 'desktop-pc' }, items: [{ text: 'Power and batteries', path: '/catalog/power' }, { text: 'Electronics', path: '/catalog/electronics' }, { text: 'Laptops', path: '/catalog/laptops' }] },\n    { text: 'Accessories', icon: { name: 'clock' }, items: [{ text: 'Mobile accessories', path: '/catalog/mobile' }, { text: 'Headphones', path: '/catalog/headphones' }, { text: 'Watches', path: '/catalog/watches' }] },\n    { text: 'Food and drinks', icon: { name: 'shopping-bag' }, items: [{ text: 'Pantry', path: '/catalog/pantry' }, { text: 'Drinks', path: '/catalog/drinks' }, { text: 'Pet supplies', path: '/catalog/pets' }] },\n    { text: 'Home and kitchen', icon: { name: 'home' }, items: [{ text: 'Furniture', path: '/catalog/furniture' }, { text: 'Kitchen', path: '/catalog/kitchen' }, { text: 'Decor', path: '/catalog/decor' }] },\n    { text: 'Sports', icon: { name: 'star' }, items: [{ text: 'Sports accessories', path: '/catalog/sports' }, { text: 'Outdoor', path: '/catalog/outdoor' }] },\n    { text: 'Personal care', icon: { name: 'heart' }, items: [{ text: 'Beauty', path: '/catalog/beauty' }, { text: 'Daily care', path: '/catalog/care' }] },\n  ],\n  footer: { description: 'Store pickup · home delivery based on your location', text: 'View offers →', path: '/offers' },\n  onSelect: (item, { event }) => { event.preventDefault(); status.textContent = `Selection: ${item.text}`; },\n});\n// Demo only: record the selection without leaving the documentation.\nmenu.addEventListener('click', (event) => { if (event.target.closest('a')) event.preventDefault(); }, true);\nstage.append(menu, status);\nreturn stage;"},{"label":"Product header with grouped navigation","expected":"Navbar composes a Solutions MegaMenu and a sign-in Button; both remain available in its mobile drawer","kind":"script","content":"const solutions = await slice.build('MegaMenu', {\n  label: 'Solutions', width: '720px', columns: 3,\n  items: [\n    { text: 'Build', icon: { name: 'code' }, items: [{ text: 'Web applications', href: 'https://slicejs.com' }, { text: 'Component library', href: 'https://components.slicejs.com' }] },\n    { text: 'Learn', icon: { name: 'book' }, items: [{ text: 'Getting started', path: '/docs/navigation/navbar' }, { text: 'Navigation patterns', path: '/docs/navigation/dropdown' }] },\n    { text: 'Connect', icon: { name: 'users' }, items: [{ text: 'Source code', href: 'https://github.com/VKneider/slicejs-components', target: '_blank' }] },\n  ],\n});\nconst nav = await slice.build('Navbar', {\n  variant: 'surface', brand: { text: 'Northwind', path: '/' },\n  items: [{ text: 'Overview', path: '/' }],\n  actions: [solutions, { value: 'Sign in', variant: 'outlined' }],\n});\nreturn nav;"},{"label":"Choose a workspace without navigating","expected":"Choose a workspace; an existing Button changes which groups are available","kind":"script","content":"const stage = document.createElement('div');\nstage.style.cssText = 'display:flex;align-items:start;gap:12px;flex-wrap:wrap';\nconst output = document.createElement('p');\noutput.textContent = 'Choose a workspace';\nconst menu = await slice.build('MegaMenu', {\n  label: 'Workspaces', width: '520px', columns: 2, variant: 'outlined',\n  items: [{ id: 'personal', text: 'Personal', items: [{ text: 'My projects', onClick: () => { output.textContent = 'Personal workspace selected'; } }] }],\n});\nconst add = await slice.build('Button', {\n  value: 'Show team workspace', variant: 'soft',\n  onClick: () => { menu.items = [...menu.items, { id: 'team', text: 'Team', items: [{ text: 'Design team', onClick: () => { output.textContent = 'Team workspace selected'; } }] }]; },\n});\nstage.append(menu, add, output);\nreturn stage;"},{"label":"Categories with image headers","expected":"Three image-led groups, descriptions and link badges","kind":"script","content":"const menu = await slice.build('MegaMenu', {\n  label: 'Explore departments', variant: 'soft', columns: 3, width: '960px',\n  items: [\n    { id: 'tech', text: 'Technology', image: '/images/mega-menu/technology.svg', imageAlt: 'Laptop illustration', description: 'For work and play', items: [\n      { text: 'Laptops', path: '/catalog/laptops', description: 'Find your everyday computer', badge: 'New' },\n      { text: 'Accessories', path: '/catalog/accessories' },\n    ] },\n    { id: 'home', text: 'Home', image: '/images/mega-menu/home.svg', imageAlt: 'House illustration', items: [\n      { text: 'Furniture', path: '/catalog/furniture' }, { text: 'Kitchen', path: '/catalog/kitchen' },\n    ] },\n    { id: 'outdoors', text: 'Outdoors', image: '/images/mega-menu/outdoors.svg', imageAlt: 'Mountain illustration', items: [\n      { text: 'Camping', path: '/catalog/camping' }, { text: 'Sports', path: '/catalog/sports' },\n    ] },\n  ],\n});\nreturn menu;"},{"label":"Featured layout reuses Card","expected":"Navigation groups on the left and a real Card with its own image and action on the right","kind":"script","content":"const campaign = await slice.build('Card', {\n  title: 'A place for your next idea', text: 'Discover the new creative collection.',\n  image: '/images/mega-menu/technology.svg', imageAlt: 'Laptop illustration',\n  actions: [{ value: 'Explore collection', onClick: () => {} }],\n});\nconst menu = await slice.build('MegaMenu', {\n  label: 'Discover', layout: 'featured', featured: campaign, width: '960px', columns: 2,\n  items: [\n    { text: 'Products', items: [{ text: 'New arrivals', path: '/products/new', badge: 'New' }, { text: 'Best sellers', path: '/products/popular', description: 'The favourites of our community' }] },\n    { text: 'Resources', items: [{ text: 'Buying guides', path: '/guides' }, { text: 'Support', path: '/support' }] },\n  ],\n  footer: { description: 'New collections every season', text: 'View everything →', path: '/products' },\n});\nreturn menu;"},{"label":"Always-visible sidebar categories with nested navigation","expected":"The inline panel is visible without a trigger click; category and nested navigation changes keep the same panel height","kind":"script","content":"return await slice.build('MegaMenu', {\n  label: 'Browse catalogue', mode: 'inline', layout: 'sidebar', width: '100%', activeGroup: 'tech',\n  items: [\n    { id: 'tech', text: 'Technology', description: 'Choose a category to explore', image: '/images/mega-menu/technology.svg', imageAlt: '', items: [\n      { id: 'computers', text: 'Computers', description: 'Explore by format', items: [\n        { id: 'laptops', text: 'Laptops', items: [{ text: 'Ultrabooks', path: '/catalog/ultrabooks' }, { text: 'Gaming laptops', path: '/catalog/gaming' }] },\n        { text: 'Desktops', path: '/catalog/desktops' },\n      ] },\n      { text: 'Phones', path: '/catalog/phones', badge: 'Popular' },\n    ] },\n    { id: 'home', text: 'Home', image: '/images/mega-menu/home.svg', imageAlt: '', items: [{ text: 'Furniture', path: '/catalog/furniture' }, { text: 'Kitchen', path: '/catalog/kitchen' }] },\n    { id: 'outdoors', text: 'Outdoors', image: '/images/mega-menu/outdoors.svg', imageAlt: '', items: [{ text: 'Camping', path: '/catalog/camping' }] },\n  ],\n});"}];
+     this.scriptScenarios = [
+    {
+      label: "Store category strip",
+      expected: "Six departments in one wide disclosure, with a delivery note and an offers link",
+      kind: "script",
+      content: "const stage = document.createElement('div');\nstage.style.cssText = 'width:100%;padding:20px 0;';\nconst status = document.createElement('p');\nstatus.textContent = 'Browse a department to see its selection.';\nconst menu = await slice.build('MegaMenu', {\n  label: 'All categories', columns: 6,\n  items: [\n    { text: 'Technology', icon: { name: 'desktop-pc' }, items: [{ text: 'Power and batteries', path: '/catalog/power' }, { text: 'Electronics', path: '/catalog/electronics' }, { text: 'Laptops', path: '/catalog/laptops' }] },\n    { text: 'Accessories', icon: { name: 'clock' }, items: [{ text: 'Mobile accessories', path: '/catalog/mobile' }, { text: 'Headphones', path: '/catalog/headphones' }, { text: 'Watches', path: '/catalog/watches' }] },\n    { text: 'Food and drinks', icon: { name: 'shopping-bag' }, items: [{ text: 'Pantry', path: '/catalog/pantry' }, { text: 'Drinks', path: '/catalog/drinks' }, { text: 'Pet supplies', path: '/catalog/pets' }] },\n    { text: 'Home and kitchen', icon: { name: 'home' }, items: [{ text: 'Furniture', path: '/catalog/furniture' }, { text: 'Kitchen', path: '/catalog/kitchen' }, { text: 'Decor', path: '/catalog/decor' }] },\n    { text: 'Sports', icon: { name: 'star' }, items: [{ text: 'Sports accessories', path: '/catalog/sports' }, { text: 'Outdoor', path: '/catalog/outdoor' }] },\n    { text: 'Personal care', icon: { name: 'heart' }, items: [{ text: 'Beauty', path: '/catalog/beauty' }, { text: 'Daily care', path: '/catalog/care' }] },\n  ],\n  footer: { description: 'Store pickup · home delivery based on your location', text: 'View offers →', path: '/offers' },\n  onSelect: (item, { event }) => { event.preventDefault(); status.textContent = `Selection: ${item.text}`; },\n});\n// Demo only: record the selection without leaving the documentation.\nmenu.addEventListener('click', (event) => { if (event.target.closest('a')) event.preventDefault(); }, true);\nstage.append(menu, status);\nreturn stage;",
+      run: async function (component, slice, document, mount) {
+const stage = document.createElement('div');
+stage.style.cssText = 'width:100%;padding:20px 0;';
+const status = document.createElement('p');
+status.textContent = 'Browse a department to see its selection.';
+const menu = await slice.build('MegaMenu', {
+  label: 'All categories', columns: 6,
+  items: [
+    { text: 'Technology', icon: { name: 'desktop-pc' }, items: [{ text: 'Power and batteries', path: '/catalog/power' }, { text: 'Electronics', path: '/catalog/electronics' }, { text: 'Laptops', path: '/catalog/laptops' }] },
+    { text: 'Accessories', icon: { name: 'clock' }, items: [{ text: 'Mobile accessories', path: '/catalog/mobile' }, { text: 'Headphones', path: '/catalog/headphones' }, { text: 'Watches', path: '/catalog/watches' }] },
+    { text: 'Food and drinks', icon: { name: 'shopping-bag' }, items: [{ text: 'Pantry', path: '/catalog/pantry' }, { text: 'Drinks', path: '/catalog/drinks' }, { text: 'Pet supplies', path: '/catalog/pets' }] },
+    { text: 'Home and kitchen', icon: { name: 'home' }, items: [{ text: 'Furniture', path: '/catalog/furniture' }, { text: 'Kitchen', path: '/catalog/kitchen' }, { text: 'Decor', path: '/catalog/decor' }] },
+    { text: 'Sports', icon: { name: 'star' }, items: [{ text: 'Sports accessories', path: '/catalog/sports' }, { text: 'Outdoor', path: '/catalog/outdoor' }] },
+    { text: 'Personal care', icon: { name: 'heart' }, items: [{ text: 'Beauty', path: '/catalog/beauty' }, { text: 'Daily care', path: '/catalog/care' }] },
+  ],
+  footer: { description: 'Store pickup · home delivery based on your location', text: 'View offers →', path: '/offers' },
+  onSelect: (item, { event }) => { event.preventDefault(); status.textContent = `Selection: ${item.text}`; },
+});
+// Demo only: record the selection without leaving the documentation.
+menu.addEventListener('click', (event) => { if (event.target.closest('a')) event.preventDefault(); }, true);
+stage.append(menu, status);
+return stage;
+}
+    },
+    {
+      label: "Product header with grouped navigation",
+      expected: "Navbar composes a Solutions MegaMenu and a sign-in Button; both remain available in its mobile drawer",
+      kind: "script",
+      content: "const solutions = await slice.build('MegaMenu', {\n  label: 'Solutions', width: '720px', columns: 3,\n  items: [\n    { text: 'Build', icon: { name: 'code' }, items: [{ text: 'Web applications', href: 'https://slicejs.com' }, { text: 'Component library', href: 'https://components.slicejs.com' }] },\n    { text: 'Learn', icon: { name: 'book' }, items: [{ text: 'Getting started', path: '/docs/navigation/navbar' }, { text: 'Navigation patterns', path: '/docs/navigation/dropdown' }] },\n    { text: 'Connect', icon: { name: 'users' }, items: [{ text: 'Source code', href: 'https://github.com/VKneider/slicejs-components', target: '_blank' }] },\n  ],\n});\nconst nav = await slice.build('Navbar', {\n  variant: 'surface', brand: { text: 'Northwind', path: '/' },\n  items: [{ text: 'Overview', path: '/' }],\n  actions: [solutions, { value: 'Sign in', variant: 'outlined' }],\n});\nreturn nav;",
+      run: async function (component, slice, document, mount) {
+const solutions = await slice.build('MegaMenu', {
+  label: 'Solutions', width: '720px', columns: 3,
+  items: [
+    { text: 'Build', icon: { name: 'code' }, items: [{ text: 'Web applications', href: 'https://slicejs.com' }, { text: 'Component library', href: 'https://components.slicejs.com' }] },
+    { text: 'Learn', icon: { name: 'book' }, items: [{ text: 'Getting started', path: '/docs/navigation/navbar' }, { text: 'Navigation patterns', path: '/docs/navigation/dropdown' }] },
+    { text: 'Connect', icon: { name: 'users' }, items: [{ text: 'Source code', href: 'https://github.com/VKneider/slicejs-components', target: '_blank' }] },
+  ],
+});
+const nav = await slice.build('Navbar', {
+  variant: 'surface', brand: { text: 'Northwind', path: '/' },
+  items: [{ text: 'Overview', path: '/' }],
+  actions: [solutions, { value: 'Sign in', variant: 'outlined' }],
+});
+return nav;
+}
+    },
+    {
+      label: "Choose a workspace without navigating",
+      expected: "Choose a workspace; an existing Button changes which groups are available",
+      kind: "script",
+      content: "const stage = document.createElement('div');\nstage.style.cssText = 'display:flex;align-items:start;gap:12px;flex-wrap:wrap';\nconst output = document.createElement('p');\noutput.textContent = 'Choose a workspace';\nconst menu = await slice.build('MegaMenu', {\n  label: 'Workspaces', width: '520px', columns: 2, variant: 'outlined',\n  items: [{ id: 'personal', text: 'Personal', items: [{ text: 'My projects', onClick: () => { output.textContent = 'Personal workspace selected'; } }] }],\n});\nconst add = await slice.build('Button', {\n  value: 'Show team workspace', variant: 'soft',\n  onClick: () => { menu.items = [...menu.items, { id: 'team', text: 'Team', items: [{ text: 'Design team', onClick: () => { output.textContent = 'Team workspace selected'; } }] }]; },\n});\nstage.append(menu, add, output);\nreturn stage;",
+      run: async function (component, slice, document, mount) {
+const stage = document.createElement('div');
+stage.style.cssText = 'display:flex;align-items:start;gap:12px;flex-wrap:wrap';
+const output = document.createElement('p');
+output.textContent = 'Choose a workspace';
+const menu = await slice.build('MegaMenu', {
+  label: 'Workspaces', width: '520px', columns: 2, variant: 'outlined',
+  items: [{ id: 'personal', text: 'Personal', items: [{ text: 'My projects', onClick: () => { output.textContent = 'Personal workspace selected'; } }] }],
+});
+const add = await slice.build('Button', {
+  value: 'Show team workspace', variant: 'soft',
+  onClick: () => { menu.items = [...menu.items, { id: 'team', text: 'Team', items: [{ text: 'Design team', onClick: () => { output.textContent = 'Team workspace selected'; } }] }]; },
+});
+stage.append(menu, add, output);
+return stage;
+}
+    },
+    {
+      label: "Categories with image headers",
+      expected: "Three image-led groups, descriptions and link badges",
+      kind: "script",
+      content: "const menu = await slice.build('MegaMenu', {\n  label: 'Explore departments', variant: 'soft', columns: 3, width: '960px',\n  items: [\n    { id: 'tech', text: 'Technology', image: '/images/mega-menu/technology.svg', imageAlt: 'Laptop illustration', description: 'For work and play', items: [\n      { text: 'Laptops', path: '/catalog/laptops', description: 'Find your everyday computer', badge: 'New' },\n      { text: 'Accessories', path: '/catalog/accessories' },\n    ] },\n    { id: 'home', text: 'Home', image: '/images/mega-menu/home.svg', imageAlt: 'House illustration', items: [\n      { text: 'Furniture', path: '/catalog/furniture' }, { text: 'Kitchen', path: '/catalog/kitchen' },\n    ] },\n    { id: 'outdoors', text: 'Outdoors', image: '/images/mega-menu/outdoors.svg', imageAlt: 'Mountain illustration', items: [\n      { text: 'Camping', path: '/catalog/camping' }, { text: 'Sports', path: '/catalog/sports' },\n    ] },\n  ],\n});\nreturn menu;",
+      run: async function (component, slice, document, mount) {
+const menu = await slice.build('MegaMenu', {
+  label: 'Explore departments', variant: 'soft', columns: 3, width: '960px',
+  items: [
+    { id: 'tech', text: 'Technology', image: '/images/mega-menu/technology.svg', imageAlt: 'Laptop illustration', description: 'For work and play', items: [
+      { text: 'Laptops', path: '/catalog/laptops', description: 'Find your everyday computer', badge: 'New' },
+      { text: 'Accessories', path: '/catalog/accessories' },
+    ] },
+    { id: 'home', text: 'Home', image: '/images/mega-menu/home.svg', imageAlt: 'House illustration', items: [
+      { text: 'Furniture', path: '/catalog/furniture' }, { text: 'Kitchen', path: '/catalog/kitchen' },
+    ] },
+    { id: 'outdoors', text: 'Outdoors', image: '/images/mega-menu/outdoors.svg', imageAlt: 'Mountain illustration', items: [
+      { text: 'Camping', path: '/catalog/camping' }, { text: 'Sports', path: '/catalog/sports' },
+    ] },
+  ],
+});
+return menu;
+}
+    },
+    {
+      label: "Featured layout reuses Card",
+      expected: "Navigation groups on the left and a real Card with its own image and action on the right",
+      kind: "script",
+      content: "const campaign = await slice.build('Card', {\n  title: 'A place for your next idea', text: 'Discover the new creative collection.',\n  image: '/images/mega-menu/technology.svg', imageAlt: 'Laptop illustration',\n  actions: [{ value: 'Explore collection', onClick: () => {} }],\n});\nconst menu = await slice.build('MegaMenu', {\n  label: 'Discover', layout: 'featured', featured: campaign, width: '960px', columns: 2,\n  items: [\n    { text: 'Products', items: [{ text: 'New arrivals', path: '/products/new', badge: 'New' }, { text: 'Best sellers', path: '/products/popular', description: 'The favourites of our community' }] },\n    { text: 'Resources', items: [{ text: 'Buying guides', path: '/guides' }, { text: 'Support', path: '/support' }] },\n  ],\n  footer: { description: 'New collections every season', text: 'View everything →', path: '/products' },\n});\nreturn menu;",
+      run: async function (component, slice, document, mount) {
+const campaign = await slice.build('Card', {
+  title: 'A place for your next idea', text: 'Discover the new creative collection.',
+  image: '/images/mega-menu/technology.svg', imageAlt: 'Laptop illustration',
+  actions: [{ value: 'Explore collection', onClick: () => {} }],
+});
+const menu = await slice.build('MegaMenu', {
+  label: 'Discover', layout: 'featured', featured: campaign, width: '960px', columns: 2,
+  items: [
+    { text: 'Products', items: [{ text: 'New arrivals', path: '/products/new', badge: 'New' }, { text: 'Best sellers', path: '/products/popular', description: 'The favourites of our community' }] },
+    { text: 'Resources', items: [{ text: 'Buying guides', path: '/guides' }, { text: 'Support', path: '/support' }] },
+  ],
+  footer: { description: 'New collections every season', text: 'View everything →', path: '/products' },
+});
+return menu;
+}
+    },
+    {
+      label: "Always-visible sidebar categories with nested navigation",
+      expected: "The inline panel is visible without a trigger click; category and nested navigation changes keep the same panel height",
+      kind: "script",
+      content: "return await slice.build('MegaMenu', {\n  label: 'Browse catalogue', mode: 'inline', layout: 'sidebar', width: '100%', activeGroup: 'tech',\n  items: [\n    { id: 'tech', text: 'Technology', description: 'Choose a category to explore', image: '/images/mega-menu/technology.svg', imageAlt: '', items: [\n      { id: 'computers', text: 'Computers', description: 'Explore by format', items: [\n        { id: 'laptops', text: 'Laptops', items: [{ text: 'Ultrabooks', path: '/catalog/ultrabooks' }, { text: 'Gaming laptops', path: '/catalog/gaming' }] },\n        { text: 'Desktops', path: '/catalog/desktops' },\n      ] },\n      { text: 'Phones', path: '/catalog/phones', badge: 'Popular' },\n    ] },\n    { id: 'home', text: 'Home', image: '/images/mega-menu/home.svg', imageAlt: '', items: [{ text: 'Furniture', path: '/catalog/furniture' }, { text: 'Kitchen', path: '/catalog/kitchen' }] },\n    { id: 'outdoors', text: 'Outdoors', image: '/images/mega-menu/outdoors.svg', imageAlt: '', items: [{ text: 'Camping', path: '/catalog/camping' }] },\n  ],\n});",
+      run: async function (component, slice, document, mount) {
+return await slice.build('MegaMenu', {
+  label: 'Browse catalogue', mode: 'inline', layout: 'sidebar', width: '100%', activeGroup: 'tech',
+  items: [
+    { id: 'tech', text: 'Technology', description: 'Choose a category to explore', image: '/images/mega-menu/technology.svg', imageAlt: '', items: [
+      { id: 'computers', text: 'Computers', description: 'Explore by format', items: [
+        { id: 'laptops', text: 'Laptops', items: [{ text: 'Ultrabooks', path: '/catalog/ultrabooks' }, { text: 'Gaming laptops', path: '/catalog/gaming' }] },
+        { text: 'Desktops', path: '/catalog/desktops' },
+      ] },
+      { text: 'Phones', path: '/catalog/phones', badge: 'Popular' },
+    ] },
+    { id: 'home', text: 'Home', image: '/images/mega-menu/home.svg', imageAlt: '', items: [{ text: 'Furniture', path: '/catalog/furniture' }, { text: 'Kitchen', path: '/catalog/kitchen' }] },
+    { id: 'outdoors', text: 'Outdoors', image: '/images/mega-menu/outdoors.svg', imageAlt: '', items: [{ text: 'Camping', path: '/catalog/camping' }] },
+  ],
+});
+}
+    }
+  ];
   }
 
   async init() {
@@ -137,8 +279,6 @@ export default class MegaMenuDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -230,7 +370,10 @@ export default class MegaMenuDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -256,8 +399,8 @@ export default class MegaMenuDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

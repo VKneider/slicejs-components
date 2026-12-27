@@ -5,7 +5,204 @@ export default class FileUploadDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Job application","expected":"a Form with name, email, a required CV (PDF or Word, up to 5 MB) and a cover letter; Submit without a CV says so; a wrong file type is turned away with the reason","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst form = await slice.build('Form', {\n  columns: 2,\n  submitText: 'Send application',\n  schema: [\n    { kind: 'field', name: 'name', label: 'Full name', component: 'Input', required: true },\n    { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true, props: { type: 'email' } },\n    { kind: 'field', name: 'cv', label: 'CV', component: 'FileUpload', required: true, full: true,\n      props: { accept: '.pdf,.doc,.docx', maxSize: '5 MB', variant: 'compact' } },\n    { kind: 'field', name: 'letter', label: 'Cover letter', component: 'Textarea', full: true, props: { rows: 4 } }\n  ],\n  onSubmit: (values) => toasts.show(`Thanks, ${values.name}. We got ${values.cv[0].name}.`, { type: 'success' })\n});\nreturn form;"},{"label":"Photo gallery","expected":"drop or pick up to 8 images; each one uploads with progress (some fail and can be retried); uploaded photos appear as Cards, and removing a Card frees its image","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\n\n// A pretend server: progress in steps, and one upload in four fails.\nconst send = async (file, { signal, onProgress }) => {\n  for (let p = 0.2; p <= 1; p += 0.2) {\n    await new Promise((r) => setTimeout(r, 120));\n    if (signal.aborted) throw new Error('aborted');\n    onProgress(p);\n  }\n  if (Math.random() < 0.25) throw new Error('The server was busy');\n  return { url: URL.createObjectURL(file), name: file.name };\n};\n\nconst gallery = document.createElement('div');\ngallery.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px';\n\nconst uploader = await slice.build('FileUpload', {\n  multiple: true,\n  accept: 'image/*',\n  maxFiles: 8,\n  maxSize: '10 MB',\n  prompt: 'Drop photos here, or {browse}',\n  upload: send,\n  onUpload: async (file, result) => {\n    const card = await slice.build('Card', {\n      image: result.url,\n      imageAlt: '',\n      title: result.name,\n      size: 'sm',\n      mediaRatio: '4 / 3',\n      actions: [{\n        value: 'Remove', variant: 'ghost', icon: 'trash-bin',\n        onClick: ({ card }) => {\n          // The photo's object URL holds the file in memory: free it with the Card.\n          URL.revokeObjectURL(result.url);\n          slice.controller.destroyComponent(card);\n          card.remove();\n          uploader.removeFile(file);\n        }\n      }]\n    });\n    gallery.appendChild(card);\n  },\n  onUploadError: (file, error) => toasts.show(`${file.name}: ${error.message}`, { type: 'error' })\n});\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:16px;width:100%';\nbox.append(uploader, gallery);\nreturn box;"},{"label":"Import a CSV into a Table","expected":"a compact picker that only takes .csv; the file is read in the page and its rows fill a Table; Clear empties both","kind":"script","content":"const table = await slice.build('Table', { columns: [], rows: [] });\ntable.style.width = '100%';\nconst status = document.createElement('p');\nstatus.style.cssText = 'margin:0;font-size:.9rem;opacity:.8';\nstatus.textContent = 'No file yet. Try a CSV with a header row.';\n\nconst parse = (text) => {\n  const lines = text.trim().split(/\\r?\\n/).filter(Boolean);\n  const split = (line) => line.split(',').map((cell) => cell.trim().replace(/^\"|\"$/g, ''));\n  const headers = split(lines.shift() || '');\n  return {\n    columns: headers.map((label, i) => ({ key: `c${i}`, label, sortable: true })),\n    rows: lines.map((line, n) => Object.fromEntries([['id', n], ...split(line).map((cell, i) => [`c${i}`, cell])]))\n  };\n};\n\nconst picker = await slice.build('FileUpload', {\n  variant: 'compact',\n  accept: '.csv,text/csv',\n  maxSize: '2 MB',\n  prompt: 'Choose a CSV',\n  onChange: async (files) => {\n    if (!files.length) {\n      table.columns = []; table.rows = [];\n      status.textContent = 'No file yet. Try a CSV with a header row.';\n      return;\n    }\n    const { columns, rows } = parse(await files[0].text());\n    table.columns = columns;\n    table.rows = rows;\n    status.textContent = `${rows.length} rows from ${files[0].name}`;\n  }\n});\n\n// A sample, for trying it without a file at hand.\nconst sample = await slice.build('Button', {\n  value: 'Use a sample file', variant: 'ghost', size: 'sm',\n  onClick: () => picker.addFiles([new File(\n    ['name,city,orders\\nAna Pérez,Maracaibo,12\\nLuis Gómez,Caracas,7\\nMaría Rojas,Mérida,21'],\n    'customers.csv', { type: 'text/csv' }\n  )])\n});\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap';\nbar.append(picker, sample);\npicker.style.flex = '1 1 280px';\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%';\nbox.append(bar, status, table);\nreturn box;"},{"label":"Profile picture","expected":"a round preview beside a compact picker that takes one image up to 2 MB; picking one shows it; Remove puts the initials back","kind":"script","content":"const preview = document.createElement('div');\npreview.style.cssText = 'width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;font-weight:700;color:var(--primary-color-contrast);background:var(--primary-color);background-size:cover;background-position:center;flex:none';\npreview.textContent = 'AP';\nlet url = '';\n\nconst picker = await slice.build('FileUpload', {\n  variant: 'compact',\n  accept: 'image/*',\n  maxSize: '2 MB',\n  list: false,\n  prompt: 'Upload a photo',\n  icon: 'image',\n  onChange: (files) => {\n    // One URL at a time: the old one is freed before the new one is made.\n    if (url) URL.revokeObjectURL(url);\n    url = files[0] ? URL.createObjectURL(files[0]) : '';\n    preview.style.backgroundImage = url ? `url(\"${url}\")` : '';\n    preview.textContent = url ? '' : 'AP';\n    remove.hidden = !url;\n  }\n});\nconst remove = await slice.build('Button', { value: 'Remove', variant: 'ghost', size: 'sm', onClick: () => picker.clear() });\nremove.hidden = true;\n\nconst side = document.createElement('div');\nside.style.cssText = 'display:grid;gap:8px;flex:1 1 220px';\nside.append(picker, remove);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:flex;gap:20px;align-items:center;flex-wrap:wrap;width:100%;max-width:520px';\nbox.append(preview, side);\nreturn box;"},{"label":"Looks at a glance","expected":"the dropzone in three sizes, the compact variant, a disabled one and one with an error","kind":"script","content":"const box = document.createElement('div');\nbox.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;width:100%';\nfor (const size of ['sm', 'md', 'lg']) {\n  box.appendChild(await slice.build('FileUpload', { label: `Size ${size}`, size, multiple: true }));\n}\nbox.appendChild(await slice.build('FileUpload', { label: 'Compact', variant: 'compact', multiple: true, accept: '.pdf' }));\nbox.appendChild(await slice.build('FileUpload', { label: 'Disabled', disabled: true }));\nbox.appendChild(await slice.build('FileUpload', { label: 'With an error', error: 'The contract is missing', variant: 'compact' }));\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "Job application",
+      expected: "a Form with name, email, a required CV (PDF or Word, up to 5 MB) and a cover letter; Submit without a CV says so; a wrong file type is turned away with the reason",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst form = await slice.build('Form', {\n  columns: 2,\n  submitText: 'Send application',\n  schema: [\n    { kind: 'field', name: 'name', label: 'Full name', component: 'Input', required: true },\n    { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true, props: { type: 'email' } },\n    { kind: 'field', name: 'cv', label: 'CV', component: 'FileUpload', required: true, full: true,\n      props: { accept: '.pdf,.doc,.docx', maxSize: '5 MB', variant: 'compact' } },\n    { kind: 'field', name: 'letter', label: 'Cover letter', component: 'Textarea', full: true, props: { rows: 4 } }\n  ],\n  onSubmit: (values) => toasts.show(`Thanks, ${values.name}. We got ${values.cv[0].name}.`, { type: 'success' })\n});\nreturn form;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const form = await slice.build('Form', {
+  columns: 2,
+  submitText: 'Send application',
+  schema: [
+    { kind: 'field', name: 'name', label: 'Full name', component: 'Input', required: true },
+    { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true, props: { type: 'email' } },
+    { kind: 'field', name: 'cv', label: 'CV', component: 'FileUpload', required: true, full: true,
+      props: { accept: '.pdf,.doc,.docx', maxSize: '5 MB', variant: 'compact' } },
+    { kind: 'field', name: 'letter', label: 'Cover letter', component: 'Textarea', full: true, props: { rows: 4 } }
+  ],
+  onSubmit: (values) => toasts.show(`Thanks, ${values.name}. We got ${values.cv[0].name}.`, { type: 'success' })
+});
+return form;
+}
+    },
+    {
+      label: "Photo gallery",
+      expected: "drop or pick up to 8 images; each one uploads with progress (some fail and can be retried); uploaded photos appear as Cards, and removing a Card frees its image",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\n\n// A pretend server: progress in steps, and one upload in four fails.\nconst send = async (file, { signal, onProgress }) => {\n  for (let p = 0.2; p <= 1; p += 0.2) {\n    await new Promise((r) => setTimeout(r, 120));\n    if (signal.aborted) throw new Error('aborted');\n    onProgress(p);\n  }\n  if (Math.random() < 0.25) throw new Error('The server was busy');\n  return { url: URL.createObjectURL(file), name: file.name };\n};\n\nconst gallery = document.createElement('div');\ngallery.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px';\n\nconst uploader = await slice.build('FileUpload', {\n  multiple: true,\n  accept: 'image/*',\n  maxFiles: 8,\n  maxSize: '10 MB',\n  prompt: 'Drop photos here, or {browse}',\n  upload: send,\n  onUpload: async (file, result) => {\n    const card = await slice.build('Card', {\n      image: result.url,\n      imageAlt: '',\n      title: result.name,\n      size: 'sm',\n      mediaRatio: '4 / 3',\n      actions: [{\n        value: 'Remove', variant: 'ghost', icon: 'trash-bin',\n        onClick: ({ card }) => {\n          // The photo's object URL holds the file in memory: free it with the Card.\n          URL.revokeObjectURL(result.url);\n          slice.controller.destroyComponent(card);\n          card.remove();\n          uploader.removeFile(file);\n        }\n      }]\n    });\n    gallery.appendChild(card);\n  },\n  onUploadError: (file, error) => toasts.show(`${file.name}: ${error.message}`, { type: 'error' })\n});\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:16px;width:100%';\nbox.append(uploader, gallery);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+
+// A pretend server: progress in steps, and one upload in four fails.
+const send = async (file, { signal, onProgress }) => {
+  for (let p = 0.2; p <= 1; p += 0.2) {
+    await new Promise((r) => setTimeout(r, 120));
+    if (signal.aborted) throw new Error('aborted');
+    onProgress(p);
+  }
+  if (Math.random() < 0.25) throw new Error('The server was busy');
+  return { url: URL.createObjectURL(file), name: file.name };
+};
+
+const gallery = document.createElement('div');
+gallery.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px';
+
+const uploader = await slice.build('FileUpload', {
+  multiple: true,
+  accept: 'image/*',
+  maxFiles: 8,
+  maxSize: '10 MB',
+  prompt: 'Drop photos here, or {browse}',
+  upload: send,
+  onUpload: async (file, result) => {
+    const card = await slice.build('Card', {
+      image: result.url,
+      imageAlt: '',
+      title: result.name,
+      size: 'sm',
+      mediaRatio: '4 / 3',
+      actions: [{
+        value: 'Remove', variant: 'ghost', icon: 'trash-bin',
+        onClick: ({ card }) => {
+          // The photo's object URL holds the file in memory: free it with the Card.
+          URL.revokeObjectURL(result.url);
+          slice.controller.destroyComponent(card);
+          card.remove();
+          uploader.removeFile(file);
+        }
+      }]
+    });
+    gallery.appendChild(card);
+  },
+  onUploadError: (file, error) => toasts.show(`${file.name}: ${error.message}`, { type: 'error' })
+});
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:16px;width:100%';
+box.append(uploader, gallery);
+return box;
+}
+    },
+    {
+      label: "Import a CSV into a Table",
+      expected: "a compact picker that only takes .csv; the file is read in the page and its rows fill a Table; Clear empties both",
+      kind: "script",
+      content: "const table = await slice.build('Table', { columns: [], rows: [] });\ntable.style.width = '100%';\nconst status = document.createElement('p');\nstatus.style.cssText = 'margin:0;font-size:.9rem;opacity:.8';\nstatus.textContent = 'No file yet. Try a CSV with a header row.';\n\nconst parse = (text) => {\n  const lines = text.trim().split(/\\r?\\n/).filter(Boolean);\n  const split = (line) => line.split(',').map((cell) => cell.trim().replace(/^\"|\"$/g, ''));\n  const headers = split(lines.shift() || '');\n  return {\n    columns: headers.map((label, i) => ({ key: `c${i}`, label, sortable: true })),\n    rows: lines.map((line, n) => Object.fromEntries([['id', n], ...split(line).map((cell, i) => [`c${i}`, cell])]))\n  };\n};\n\nconst picker = await slice.build('FileUpload', {\n  variant: 'compact',\n  accept: '.csv,text/csv',\n  maxSize: '2 MB',\n  prompt: 'Choose a CSV',\n  onChange: async (files) => {\n    if (!files.length) {\n      table.columns = []; table.rows = [];\n      status.textContent = 'No file yet. Try a CSV with a header row.';\n      return;\n    }\n    const { columns, rows } = parse(await files[0].text());\n    table.columns = columns;\n    table.rows = rows;\n    status.textContent = `${rows.length} rows from ${files[0].name}`;\n  }\n});\n\n// A sample, for trying it without a file at hand.\nconst sample = await slice.build('Button', {\n  value: 'Use a sample file', variant: 'ghost', size: 'sm',\n  onClick: () => picker.addFiles([new File(\n    ['name,city,orders\\nAna Pérez,Maracaibo,12\\nLuis Gómez,Caracas,7\\nMaría Rojas,Mérida,21'],\n    'customers.csv', { type: 'text/csv' }\n  )])\n});\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap';\nbar.append(picker, sample);\npicker.style.flex = '1 1 280px';\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%';\nbox.append(bar, status, table);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const table = await slice.build('Table', { columns: [], rows: [] });
+table.style.width = '100%';
+const status = document.createElement('p');
+status.style.cssText = 'margin:0;font-size:.9rem;opacity:.8';
+status.textContent = 'No file yet. Try a CSV with a header row.';
+
+const parse = (text) => {
+  const lines = text.trim().split(/\r?\n/).filter(Boolean);
+  const split = (line) => line.split(',').map((cell) => cell.trim().replace(/^"|"$/g, ''));
+  const headers = split(lines.shift() || '');
+  return {
+    columns: headers.map((label, i) => ({ key: `c${i}`, label, sortable: true })),
+    rows: lines.map((line, n) => Object.fromEntries([['id', n], ...split(line).map((cell, i) => [`c${i}`, cell])]))
+  };
+};
+
+const picker = await slice.build('FileUpload', {
+  variant: 'compact',
+  accept: '.csv,text/csv',
+  maxSize: '2 MB',
+  prompt: 'Choose a CSV',
+  onChange: async (files) => {
+    if (!files.length) {
+      table.columns = []; table.rows = [];
+      status.textContent = 'No file yet. Try a CSV with a header row.';
+      return;
+    }
+    const { columns, rows } = parse(await files[0].text());
+    table.columns = columns;
+    table.rows = rows;
+    status.textContent = `${rows.length} rows from ${files[0].name}`;
+  }
+});
+
+// A sample, for trying it without a file at hand.
+const sample = await slice.build('Button', {
+  value: 'Use a sample file', variant: 'ghost', size: 'sm',
+  onClick: () => picker.addFiles([new File(
+    ['name,city,orders\nAna Pérez,Maracaibo,12\nLuis Gómez,Caracas,7\nMaría Rojas,Mérida,21'],
+    'customers.csv', { type: 'text/csv' }
+  )])
+});
+
+const bar = document.createElement('div');
+bar.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+bar.append(picker, sample);
+picker.style.flex = '1 1 280px';
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:12px;width:100%';
+box.append(bar, status, table);
+return box;
+}
+    },
+    {
+      label: "Profile picture",
+      expected: "a round preview beside a compact picker that takes one image up to 2 MB; picking one shows it; Remove puts the initials back",
+      kind: "script",
+      content: "const preview = document.createElement('div');\npreview.style.cssText = 'width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;font-weight:700;color:var(--primary-color-contrast);background:var(--primary-color);background-size:cover;background-position:center;flex:none';\npreview.textContent = 'AP';\nlet url = '';\n\nconst picker = await slice.build('FileUpload', {\n  variant: 'compact',\n  accept: 'image/*',\n  maxSize: '2 MB',\n  list: false,\n  prompt: 'Upload a photo',\n  icon: 'image',\n  onChange: (files) => {\n    // One URL at a time: the old one is freed before the new one is made.\n    if (url) URL.revokeObjectURL(url);\n    url = files[0] ? URL.createObjectURL(files[0]) : '';\n    preview.style.backgroundImage = url ? `url(\"${url}\")` : '';\n    preview.textContent = url ? '' : 'AP';\n    remove.hidden = !url;\n  }\n});\nconst remove = await slice.build('Button', { value: 'Remove', variant: 'ghost', size: 'sm', onClick: () => picker.clear() });\nremove.hidden = true;\n\nconst side = document.createElement('div');\nside.style.cssText = 'display:grid;gap:8px;flex:1 1 220px';\nside.append(picker, remove);\nconst box = document.createElement('div');\nbox.style.cssText = 'display:flex;gap:20px;align-items:center;flex-wrap:wrap;width:100%;max-width:520px';\nbox.append(preview, side);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const preview = document.createElement('div');
+preview.style.cssText = 'width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;font-weight:700;color:var(--primary-color-contrast);background:var(--primary-color);background-size:cover;background-position:center;flex:none';
+preview.textContent = 'AP';
+let url = '';
+
+const picker = await slice.build('FileUpload', {
+  variant: 'compact',
+  accept: 'image/*',
+  maxSize: '2 MB',
+  list: false,
+  prompt: 'Upload a photo',
+  icon: 'image',
+  onChange: (files) => {
+    // One URL at a time: the old one is freed before the new one is made.
+    if (url) URL.revokeObjectURL(url);
+    url = files[0] ? URL.createObjectURL(files[0]) : '';
+    preview.style.backgroundImage = url ? `url("${url}")` : '';
+    preview.textContent = url ? '' : 'AP';
+    remove.hidden = !url;
+  }
+});
+const remove = await slice.build('Button', { value: 'Remove', variant: 'ghost', size: 'sm', onClick: () => picker.clear() });
+remove.hidden = true;
+
+const side = document.createElement('div');
+side.style.cssText = 'display:grid;gap:8px;flex:1 1 220px';
+side.append(picker, remove);
+const box = document.createElement('div');
+box.style.cssText = 'display:flex;gap:20px;align-items:center;flex-wrap:wrap;width:100%;max-width:520px';
+box.append(preview, side);
+return box;
+}
+    },
+    {
+      label: "Looks at a glance",
+      expected: "the dropzone in three sizes, the compact variant, a disabled one and one with an error",
+      kind: "script",
+      content: "const box = document.createElement('div');\nbox.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;width:100%';\nfor (const size of ['sm', 'md', 'lg']) {\n  box.appendChild(await slice.build('FileUpload', { label: `Size ${size}`, size, multiple: true }));\n}\nbox.appendChild(await slice.build('FileUpload', { label: 'Compact', variant: 'compact', multiple: true, accept: '.pdf' }));\nbox.appendChild(await slice.build('FileUpload', { label: 'Disabled', disabled: true }));\nbox.appendChild(await slice.build('FileUpload', { label: 'With an error', error: 'The contract is missing', variant: 'compact' }));\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;width:100%';
+for (const size of ['sm', 'md', 'lg']) {
+  box.appendChild(await slice.build('FileUpload', { label: `Size ${size}`, size, multiple: true }));
+}
+box.appendChild(await slice.build('FileUpload', { label: 'Compact', variant: 'compact', multiple: true, accept: '.pdf' }));
+box.appendChild(await slice.build('FileUpload', { label: 'Disabled', disabled: true }));
+box.appendChild(await slice.build('FileUpload', { label: 'With an error', error: 'The contract is missing', variant: 'compact' }));
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -167,8 +364,6 @@ export default class FileUploadDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -260,7 +455,10 @@ export default class FileUploadDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -286,8 +484,8 @@ export default class FileUploadDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

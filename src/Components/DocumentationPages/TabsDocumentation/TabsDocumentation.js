@@ -5,7 +5,281 @@ export default class TabsDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A project page","expected":"Overview, Issues (a Table whose ⋯ menu closes issues and updates the badge), Activity (loads on first open) and Settings (a Form)","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nlet issues = [\n  { id: 101, title: 'Login button misaligned on Safari', label: 'bug', opened: '2 days ago' },\n  { id: 102, title: 'Add dark mode to the export dialog', label: 'feature', opened: 'yesterday' },\n  { id: 103, title: 'Table sort resets after filtering', label: 'bug', opened: '5 hours ago' }\n];\n\nconst overview = document.createElement('div');\noverview.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px';\nconst stat = (label, value) => {\n  const box = document.createElement('div');\n  box.style.cssText = 'padding:14px 16px;border:1px solid var(--slice-border-raised);border-radius:12px';\n  box.innerHTML = '<div style=\"font-size:.8rem;opacity:.7\"></div><div style=\"font-size:1.5rem;font-weight:700\"></div>';\n  box.children[0].textContent = label;\n  box.children[1].textContent = value;\n  return box;\n};\nconst openCount = stat('Open issues', issues.length);\noverview.append(openCount, stat('Contributors', 8), stat('Last release', 'v2.4.1'));\n\nconst issueTable = await slice.build('Table', {\n  columns: [\n    { key: 'id', label: '#', render: (row) => `#${row.id}` },\n    { key: 'title', label: 'Title' },\n    { key: 'label', label: 'Label' },\n    { key: 'opened', label: 'Opened' }\n  ],\n  rows: issues,\n  rowKey: 'id',\n  rowActions: [{\n    label: 'Close issue',\n    onClick: ({ row }) => {\n      issues = issues.filter((i) => i.id !== row.id);\n      issueTable.rows = issues;\n      tabs.setBadge('issues', issues.length || null);\n      openCount.children[1].textContent = issues.length;\n      toasts.show(`Closed #${row.id}`, { type: 'success' });\n    }\n  }]\n});\nissueTable.style.width = '100%';\n\nconst settings = await slice.build('Form', {\n  variant: 'plain',\n  columns: 2,\n  submitText: 'Save settings',\n  schema: [\n    { kind: 'field', name: 'name', label: 'Project name', component: 'Input', required: true, value: 'website-redesign' },\n    { kind: 'field', name: 'visibility', label: 'Visibility', component: 'Select', props: { options: ['Private', 'Team', 'Public'] }, value: 'Team' },\n    { kind: 'field', name: 'description', label: 'Description', component: 'Textarea', full: true, value: 'The new marketing site.' }\n  ],\n  onSubmit: () => toasts.show('Settings saved', { type: 'success' })\n});\n\nconst tabs = await slice.build('Tabs', {\n  items: [\n    { id: 'overview', label: 'Overview', icon: 'home', panel: overview },\n    { id: 'issues', label: 'Issues', icon: 'exclamation-circle', badge: issues.length, panel: issueTable },\n    {\n      id: 'activity', label: 'Activity', icon: 'bell',\n      // Lazy: runs the first time the tab opens (the shimmer shows meanwhile).\n      panel: async () => {\n        await new Promise((r) => setTimeout(r, 900));\n        const list = document.createElement('ul');\n        list.style.cssText = 'margin:0;padding-left:18px;line-height:1.9';\n        for (const line of ['Ana merged #98 into main', 'José opened #103', 'Luis released v2.4.1', 'María commented on #101']) {\n          list.appendChild(Object.assign(document.createElement('li'), { textContent: line }));\n        }\n        return list;\n      }\n    },\n    { id: 'settings', label: 'Settings', icon: 'cog', panel: settings }\n  ]\n});\ntabs.style.width = '100%';\nreturn tabs;"},{"label":"An editor with file tabs","expected":"New file adds a tab; editing marks it with a dot; closing an edited tab asks first in a Modal","kind":"script","content":"const files = new Map();   // id -> { name, saved, editor }\nlet count = 0;\n\nconst discard = async (name) => {\n  const modal = await slice.build('Modal', {\n    title: `Close ${name} without saving?`,\n    description: 'Your changes will be lost.',\n    tone: 'warning',\n    size: 'sm',\n    destroyOnClose: true,\n    actions: [{ value: 'Keep editing', variant: 'ghost', autofocus: true }, { value: 'Discard', variant: 'danger', close: 'discard' }]\n  });\n  document.body.appendChild(modal);\n  return (await modal.show()).returnValue === 'discard';\n};\n\nconst newFile = async (name = `untitled-${++count}.md`, text = '') => {\n  const id = `file-${Date.now()}-${count}`;\n  const editor = await slice.build('Textarea', {\n    ariaLabel: name, value: text, rows: 8, autoGrow: true, maxRows: 14, resize: 'none',\n    placeholder: 'Start writing…'\n  });\n  const file = { name, saved: text, editor };\n  editor.onChange = (value) => tabs.setBadge(id, value === file.saved ? null : true);\n  files.set(id, file);\n  tabs.addTab({ id, label: name, icon: 'file-lines', closable: true, panel: editor });\n  tabs.select(id);\n};\n\nconst tabs = await slice.build('Tabs', {\n  items: [],\n  size: 'sm',\n  onClose: (id) => {\n    const file = files.get(id);\n    if (file.editor.value === file.saved) { files.delete(id); return true; }\n    // Ask first; close for real only if they agree.\n    discard(file.name).then((ok) => { if (ok) { files.delete(id); tabs.removeTab(id); } });\n    return false;\n  }\n});\ntabs.style.width = '100%';\n\nconst save = await slice.build('Button', {\n  value: 'Save', size: 'sm', variant: 'outlined',\n  onClick: () => {\n    const file = files.get(tabs.activeTab);\n    if (!file) return;\n    file.saved = file.editor.value;\n    tabs.setBadge(tabs.activeTab, null);\n  }\n});\nconst add = await slice.build('Button', { value: 'New file', icon: 'plus', size: 'sm', onClick: () => newFile() });\nawait newFile('README.md', '# Website redesign\\n\\nThe new marketing site.');\nawait newFile('notes.md', '- Ask Ana about the hero image');\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px';\nbar.append(save, add);\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(bar, tabs);\nreturn box;"},{"label":"Pricing with a segmented switch","expected":"Monthly / Yearly switches every price; Yearly carries a -20% badge","kind":"script","content":"const plans = [\n  { name: 'Starter', monthly: 9, features: ['3 projects', 'Email support'] },\n  { name: 'Team', monthly: 29, features: ['Unlimited projects', 'Shared workspaces', 'Priority support'], featured: true },\n  { name: 'Business', monthly: 79, features: ['SSO', 'Audit log', 'Dedicated manager'] }\n];\nconst cards = document.createElement('div');\ncards.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:6px';\nconst prices = [];\nfor (const plan of plans) {\n  const card = document.createElement('div');\n  card.style.cssText = `display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:14px;border:${plan.featured ? '2px solid var(--primary-color)' : '1px solid var(--slice-border-raised)'}`;\n  const name = Object.assign(document.createElement('div'), { textContent: plan.name });\n  name.style.fontWeight = '700';\n  const price = document.createElement('div');\n  price.style.cssText = 'font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums';\n  prices.push({ price, plan });\n  const list = document.createElement('ul');\n  list.style.cssText = 'margin:0;padding-left:18px;line-height:1.8;font-size:.9rem';\n  for (const f of plan.features) list.appendChild(Object.assign(document.createElement('li'), { textContent: f }));\n  const cta = await slice.build('Button', { value: `Choose ${plan.name}`, variant: plan.featured ? 'filled' : 'outlined', size: 'sm' });\n  card.append(name, price, list, cta);\n  cards.appendChild(card);\n}\nconst paint = (period) => {\n  for (const { price, plan } of prices) {\n    const value = period === 'yearly' ? Math.round(plan.monthly * 12 * 0.8) : plan.monthly;\n    price.textContent = `$${value}`;\n    price.appendChild(Object.assign(document.createElement('span'), {\n      textContent: period === 'yearly' ? ' / year' : ' / month',\n      style: 'font-size:.85rem;font-weight:500;opacity:.7'\n    }));\n  }\n};\nconst period = await slice.build('Tabs', {\n  variant: 'segmented',\n  align: 'center',\n  ariaLabel: 'Billing period',\n  items: [{ id: 'monthly', label: 'Monthly' }, { id: 'yearly', label: 'Yearly', badge: '-20%' }],\n  onChange: paint\n});\npaint('monthly');\nconst box = document.createElement('div');\nbox.style.cssText = 'display:flex;flex-direction:column;gap:16px;align-items:center;width:100%';\ncards.style.width = '100%';\nbox.append(period, cards);\nreturn box;"},{"label":"Settings with a vertical menu","expected":"a vertical pill menu beside the panels; the section is kept in the address as ?section=…","kind":"script","content":"const field = (props) => slice.build('Input', props);\nconst profile = document.createElement('div');\nprofile.style.cssText = 'display:grid;gap:18px;max-width:420px';\nprofile.append(\n  await field({ label: 'Full name', value: 'Ana López' }),\n  await field({ label: 'Email', type: 'email', icon: 'user', value: 'ana@example.com' })\n);\nconst notifications = document.createElement('div');\nnotifications.style.cssText = 'display:flex;flex-direction:column;gap:12px';\nfor (const [label, checked] of [['Comments', true], ['Mentions', true], ['Weekly digest', false]]) {\n  notifications.appendChild(await slice.build('Switch', { label, checked, labelPlacement: 'left' }));\n}\nconst security = document.createElement('div');\nsecurity.style.cssText = 'display:grid;gap:18px;max-width:420px';\nsecurity.append(\n  await field({ label: 'Current password', type: 'password', secret: true }),\n  await field({ label: 'New password', type: 'password', secret: true, minlength: 8, help: 'At least 8 characters' })\n);\nconst tabs = await slice.build('Tabs', {\n  orientation: 'vertical',\n  variant: 'pill',\n  urlParam: 'section',\n  ariaLabel: 'Settings',\n  items: [\n    { id: 'profile', label: 'Profile', icon: 'user', panel: profile },\n    { id: 'notifications', label: 'Notifications', icon: 'bell', badge: 2, panel: notifications },\n    { id: 'security', label: 'Security', icon: 'shield', panel: security },\n    { id: 'billing', label: 'Billing', icon: 'file-invoice', disabled: true }\n  ]\n});\ntabs.style.width = '100%';\nreturn tabs;"},{"label":"Looks at a glance","expected":"the four variants, the three sizes and a strip that overflows","kind":"script","content":"const items = [\n  { id: 'a', label: 'Overview', icon: 'home' },\n  { id: 'b', label: 'Inbox', icon: 'inbox', badge: 12 },\n  { id: 'c', label: 'Team', icon: 'users', badge: true },\n  { id: 'd', label: 'Archived', disabled: true }\n];\nconst box = document.createElement('div');\nbox.style.cssText = 'display:flex;flex-direction:column;gap:26px;width:100%';\nfor (const variant of ['underline', 'pill', 'segmented', 'enclosed']) {\n  box.appendChild(await slice.build('Tabs', { variant, items: items.map((i) => ({ ...i, panel: `${variant} — ${i.label}` })) }));\n}\nfor (const size of ['sm', 'lg']) box.appendChild(await slice.build('Tabs', { size, variant: 'pill', items }));\nbox.appendChild(await slice.build('Tabs', {\n  closable: true,\n  items: Array.from({ length: 14 }, (_, i) => ({ id: `f${i}`, label: `report-${i + 1}.csv` }))\n}));\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "A project page",
+      expected: "Overview, Issues (a Table whose ⋯ menu closes issues and updates the badge), Activity (loads on first open) and Settings (a Form)",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nlet issues = [\n  { id: 101, title: 'Login button misaligned on Safari', label: 'bug', opened: '2 days ago' },\n  { id: 102, title: 'Add dark mode to the export dialog', label: 'feature', opened: 'yesterday' },\n  { id: 103, title: 'Table sort resets after filtering', label: 'bug', opened: '5 hours ago' }\n];\n\nconst overview = document.createElement('div');\noverview.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px';\nconst stat = (label, value) => {\n  const box = document.createElement('div');\n  box.style.cssText = 'padding:14px 16px;border:1px solid var(--slice-border-raised);border-radius:12px';\n  box.innerHTML = '<div style=\"font-size:.8rem;opacity:.7\"></div><div style=\"font-size:1.5rem;font-weight:700\"></div>';\n  box.children[0].textContent = label;\n  box.children[1].textContent = value;\n  return box;\n};\nconst openCount = stat('Open issues', issues.length);\noverview.append(openCount, stat('Contributors', 8), stat('Last release', 'v2.4.1'));\n\nconst issueTable = await slice.build('Table', {\n  columns: [\n    { key: 'id', label: '#', render: (row) => `#${row.id}` },\n    { key: 'title', label: 'Title' },\n    { key: 'label', label: 'Label' },\n    { key: 'opened', label: 'Opened' }\n  ],\n  rows: issues,\n  rowKey: 'id',\n  rowActions: [{\n    label: 'Close issue',\n    onClick: ({ row }) => {\n      issues = issues.filter((i) => i.id !== row.id);\n      issueTable.rows = issues;\n      tabs.setBadge('issues', issues.length || null);\n      openCount.children[1].textContent = issues.length;\n      toasts.show(`Closed #${row.id}`, { type: 'success' });\n    }\n  }]\n});\nissueTable.style.width = '100%';\n\nconst settings = await slice.build('Form', {\n  variant: 'plain',\n  columns: 2,\n  submitText: 'Save settings',\n  schema: [\n    { kind: 'field', name: 'name', label: 'Project name', component: 'Input', required: true, value: 'website-redesign' },\n    { kind: 'field', name: 'visibility', label: 'Visibility', component: 'Select', props: { options: ['Private', 'Team', 'Public'] }, value: 'Team' },\n    { kind: 'field', name: 'description', label: 'Description', component: 'Textarea', full: true, value: 'The new marketing site.' }\n  ],\n  onSubmit: () => toasts.show('Settings saved', { type: 'success' })\n});\n\nconst tabs = await slice.build('Tabs', {\n  items: [\n    { id: 'overview', label: 'Overview', icon: 'home', panel: overview },\n    { id: 'issues', label: 'Issues', icon: 'exclamation-circle', badge: issues.length, panel: issueTable },\n    {\n      id: 'activity', label: 'Activity', icon: 'bell',\n      // Lazy: runs the first time the tab opens (the shimmer shows meanwhile).\n      panel: async () => {\n        await new Promise((r) => setTimeout(r, 900));\n        const list = document.createElement('ul');\n        list.style.cssText = 'margin:0;padding-left:18px;line-height:1.9';\n        for (const line of ['Ana merged #98 into main', 'José opened #103', 'Luis released v2.4.1', 'María commented on #101']) {\n          list.appendChild(Object.assign(document.createElement('li'), { textContent: line }));\n        }\n        return list;\n      }\n    },\n    { id: 'settings', label: 'Settings', icon: 'cog', panel: settings }\n  ]\n});\ntabs.style.width = '100%';\nreturn tabs;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+let issues = [
+  { id: 101, title: 'Login button misaligned on Safari', label: 'bug', opened: '2 days ago' },
+  { id: 102, title: 'Add dark mode to the export dialog', label: 'feature', opened: 'yesterday' },
+  { id: 103, title: 'Table sort resets after filtering', label: 'bug', opened: '5 hours ago' }
+];
+
+const overview = document.createElement('div');
+overview.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px';
+const stat = (label, value) => {
+  const box = document.createElement('div');
+  box.style.cssText = 'padding:14px 16px;border:1px solid var(--slice-border-raised);border-radius:12px';
+  box.innerHTML = '<div style="font-size:.8rem;opacity:.7"></div><div style="font-size:1.5rem;font-weight:700"></div>';
+  box.children[0].textContent = label;
+  box.children[1].textContent = value;
+  return box;
+};
+const openCount = stat('Open issues', issues.length);
+overview.append(openCount, stat('Contributors', 8), stat('Last release', 'v2.4.1'));
+
+const issueTable = await slice.build('Table', {
+  columns: [
+    { key: 'id', label: '#', render: (row) => `#${row.id}` },
+    { key: 'title', label: 'Title' },
+    { key: 'label', label: 'Label' },
+    { key: 'opened', label: 'Opened' }
+  ],
+  rows: issues,
+  rowKey: 'id',
+  rowActions: [{
+    label: 'Close issue',
+    onClick: ({ row }) => {
+      issues = issues.filter((i) => i.id !== row.id);
+      issueTable.rows = issues;
+      tabs.setBadge('issues', issues.length || null);
+      openCount.children[1].textContent = issues.length;
+      toasts.show(`Closed #${row.id}`, { type: 'success' });
+    }
+  }]
+});
+issueTable.style.width = '100%';
+
+const settings = await slice.build('Form', {
+  variant: 'plain',
+  columns: 2,
+  submitText: 'Save settings',
+  schema: [
+    { kind: 'field', name: 'name', label: 'Project name', component: 'Input', required: true, value: 'website-redesign' },
+    { kind: 'field', name: 'visibility', label: 'Visibility', component: 'Select', props: { options: ['Private', 'Team', 'Public'] }, value: 'Team' },
+    { kind: 'field', name: 'description', label: 'Description', component: 'Textarea', full: true, value: 'The new marketing site.' }
+  ],
+  onSubmit: () => toasts.show('Settings saved', { type: 'success' })
+});
+
+const tabs = await slice.build('Tabs', {
+  items: [
+    { id: 'overview', label: 'Overview', icon: 'home', panel: overview },
+    { id: 'issues', label: 'Issues', icon: 'exclamation-circle', badge: issues.length, panel: issueTable },
+    {
+      id: 'activity', label: 'Activity', icon: 'bell',
+      // Lazy: runs the first time the tab opens (the shimmer shows meanwhile).
+      panel: async () => {
+        await new Promise((r) => setTimeout(r, 900));
+        const list = document.createElement('ul');
+        list.style.cssText = 'margin:0;padding-left:18px;line-height:1.9';
+        for (const line of ['Ana merged #98 into main', 'José opened #103', 'Luis released v2.4.1', 'María commented on #101']) {
+          list.appendChild(Object.assign(document.createElement('li'), { textContent: line }));
+        }
+        return list;
+      }
+    },
+    { id: 'settings', label: 'Settings', icon: 'cog', panel: settings }
+  ]
+});
+tabs.style.width = '100%';
+return tabs;
+}
+    },
+    {
+      label: "An editor with file tabs",
+      expected: "New file adds a tab; editing marks it with a dot; closing an edited tab asks first in a Modal",
+      kind: "script",
+      content: "const files = new Map();   // id -> { name, saved, editor }\nlet count = 0;\n\nconst discard = async (name) => {\n  const modal = await slice.build('Modal', {\n    title: `Close ${name} without saving?`,\n    description: 'Your changes will be lost.',\n    tone: 'warning',\n    size: 'sm',\n    destroyOnClose: true,\n    actions: [{ value: 'Keep editing', variant: 'ghost', autofocus: true }, { value: 'Discard', variant: 'danger', close: 'discard' }]\n  });\n  document.body.appendChild(modal);\n  return (await modal.show()).returnValue === 'discard';\n};\n\nconst newFile = async (name = `untitled-${++count}.md`, text = '') => {\n  const id = `file-${Date.now()}-${count}`;\n  const editor = await slice.build('Textarea', {\n    ariaLabel: name, value: text, rows: 8, autoGrow: true, maxRows: 14, resize: 'none',\n    placeholder: 'Start writing…'\n  });\n  const file = { name, saved: text, editor };\n  editor.onChange = (value) => tabs.setBadge(id, value === file.saved ? null : true);\n  files.set(id, file);\n  tabs.addTab({ id, label: name, icon: 'file-lines', closable: true, panel: editor });\n  tabs.select(id);\n};\n\nconst tabs = await slice.build('Tabs', {\n  items: [],\n  size: 'sm',\n  onClose: (id) => {\n    const file = files.get(id);\n    if (file.editor.value === file.saved) { files.delete(id); return true; }\n    // Ask first; close for real only if they agree.\n    discard(file.name).then((ok) => { if (ok) { files.delete(id); tabs.removeTab(id); } });\n    return false;\n  }\n});\ntabs.style.width = '100%';\n\nconst save = await slice.build('Button', {\n  value: 'Save', size: 'sm', variant: 'outlined',\n  onClick: () => {\n    const file = files.get(tabs.activeTab);\n    if (!file) return;\n    file.saved = file.editor.value;\n    tabs.setBadge(tabs.activeTab, null);\n  }\n});\nconst add = await slice.build('Button', { value: 'New file', icon: 'plus', size: 'sm', onClick: () => newFile() });\nawait newFile('README.md', '# Website redesign\\n\\nThe new marketing site.');\nawait newFile('notes.md', '- Ask Ana about the hero image');\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px';\nbar.append(save, add);\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(bar, tabs);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const files = new Map();   // id -> { name, saved, editor }
+let count = 0;
+
+const discard = async (name) => {
+  const modal = await slice.build('Modal', {
+    title: `Close ${name} without saving?`,
+    description: 'Your changes will be lost.',
+    tone: 'warning',
+    size: 'sm',
+    destroyOnClose: true,
+    actions: [{ value: 'Keep editing', variant: 'ghost', autofocus: true }, { value: 'Discard', variant: 'danger', close: 'discard' }]
+  });
+  document.body.appendChild(modal);
+  return (await modal.show()).returnValue === 'discard';
+};
+
+const newFile = async (name = `untitled-${++count}.md`, text = '') => {
+  const id = `file-${Date.now()}-${count}`;
+  const editor = await slice.build('Textarea', {
+    ariaLabel: name, value: text, rows: 8, autoGrow: true, maxRows: 14, resize: 'none',
+    placeholder: 'Start writing…'
+  });
+  const file = { name, saved: text, editor };
+  editor.onChange = (value) => tabs.setBadge(id, value === file.saved ? null : true);
+  files.set(id, file);
+  tabs.addTab({ id, label: name, icon: 'file-lines', closable: true, panel: editor });
+  tabs.select(id);
+};
+
+const tabs = await slice.build('Tabs', {
+  items: [],
+  size: 'sm',
+  onClose: (id) => {
+    const file = files.get(id);
+    if (file.editor.value === file.saved) { files.delete(id); return true; }
+    // Ask first; close for real only if they agree.
+    discard(file.name).then((ok) => { if (ok) { files.delete(id); tabs.removeTab(id); } });
+    return false;
+  }
+});
+tabs.style.width = '100%';
+
+const save = await slice.build('Button', {
+  value: 'Save', size: 'sm', variant: 'outlined',
+  onClick: () => {
+    const file = files.get(tabs.activeTab);
+    if (!file) return;
+    file.saved = file.editor.value;
+    tabs.setBadge(tabs.activeTab, null);
+  }
+});
+const add = await slice.build('Button', { value: 'New file', icon: 'plus', size: 'sm', onClick: () => newFile() });
+await newFile('README.md', '# Website redesign\n\nThe new marketing site.');
+await newFile('notes.md', '- Ask Ana about the hero image');
+
+const bar = document.createElement('div');
+bar.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px';
+bar.append(save, add);
+const box = document.createElement('div');
+box.style.width = '100%';
+box.append(bar, tabs);
+return box;
+}
+    },
+    {
+      label: "Pricing with a segmented switch",
+      expected: "Monthly / Yearly switches every price; Yearly carries a -20% badge",
+      kind: "script",
+      content: "const plans = [\n  { name: 'Starter', monthly: 9, features: ['3 projects', 'Email support'] },\n  { name: 'Team', monthly: 29, features: ['Unlimited projects', 'Shared workspaces', 'Priority support'], featured: true },\n  { name: 'Business', monthly: 79, features: ['SSO', 'Audit log', 'Dedicated manager'] }\n];\nconst cards = document.createElement('div');\ncards.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:6px';\nconst prices = [];\nfor (const plan of plans) {\n  const card = document.createElement('div');\n  card.style.cssText = `display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:14px;border:${plan.featured ? '2px solid var(--primary-color)' : '1px solid var(--slice-border-raised)'}`;\n  const name = Object.assign(document.createElement('div'), { textContent: plan.name });\n  name.style.fontWeight = '700';\n  const price = document.createElement('div');\n  price.style.cssText = 'font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums';\n  prices.push({ price, plan });\n  const list = document.createElement('ul');\n  list.style.cssText = 'margin:0;padding-left:18px;line-height:1.8;font-size:.9rem';\n  for (const f of plan.features) list.appendChild(Object.assign(document.createElement('li'), { textContent: f }));\n  const cta = await slice.build('Button', { value: `Choose ${plan.name}`, variant: plan.featured ? 'filled' : 'outlined', size: 'sm' });\n  card.append(name, price, list, cta);\n  cards.appendChild(card);\n}\nconst paint = (period) => {\n  for (const { price, plan } of prices) {\n    const value = period === 'yearly' ? Math.round(plan.monthly * 12 * 0.8) : plan.monthly;\n    price.textContent = `$${value}`;\n    price.appendChild(Object.assign(document.createElement('span'), {\n      textContent: period === 'yearly' ? ' / year' : ' / month',\n      style: 'font-size:.85rem;font-weight:500;opacity:.7'\n    }));\n  }\n};\nconst period = await slice.build('Tabs', {\n  variant: 'segmented',\n  align: 'center',\n  ariaLabel: 'Billing period',\n  items: [{ id: 'monthly', label: 'Monthly' }, { id: 'yearly', label: 'Yearly', badge: '-20%' }],\n  onChange: paint\n});\npaint('monthly');\nconst box = document.createElement('div');\nbox.style.cssText = 'display:flex;flex-direction:column;gap:16px;align-items:center;width:100%';\ncards.style.width = '100%';\nbox.append(period, cards);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const plans = [
+  { name: 'Starter', monthly: 9, features: ['3 projects', 'Email support'] },
+  { name: 'Team', monthly: 29, features: ['Unlimited projects', 'Shared workspaces', 'Priority support'], featured: true },
+  { name: 'Business', monthly: 79, features: ['SSO', 'Audit log', 'Dedicated manager'] }
+];
+const cards = document.createElement('div');
+cards.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:6px';
+const prices = [];
+for (const plan of plans) {
+  const card = document.createElement('div');
+  card.style.cssText = `display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:14px;border:${plan.featured ? '2px solid var(--primary-color)' : '1px solid var(--slice-border-raised)'}`;
+  const name = Object.assign(document.createElement('div'), { textContent: plan.name });
+  name.style.fontWeight = '700';
+  const price = document.createElement('div');
+  price.style.cssText = 'font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums';
+  prices.push({ price, plan });
+  const list = document.createElement('ul');
+  list.style.cssText = 'margin:0;padding-left:18px;line-height:1.8;font-size:.9rem';
+  for (const f of plan.features) list.appendChild(Object.assign(document.createElement('li'), { textContent: f }));
+  const cta = await slice.build('Button', { value: `Choose ${plan.name}`, variant: plan.featured ? 'filled' : 'outlined', size: 'sm' });
+  card.append(name, price, list, cta);
+  cards.appendChild(card);
+}
+const paint = (period) => {
+  for (const { price, plan } of prices) {
+    const value = period === 'yearly' ? Math.round(plan.monthly * 12 * 0.8) : plan.monthly;
+    price.textContent = `$${value}`;
+    price.appendChild(Object.assign(document.createElement('span'), {
+      textContent: period === 'yearly' ? ' / year' : ' / month',
+      style: 'font-size:.85rem;font-weight:500;opacity:.7'
+    }));
+  }
+};
+const period = await slice.build('Tabs', {
+  variant: 'segmented',
+  align: 'center',
+  ariaLabel: 'Billing period',
+  items: [{ id: 'monthly', label: 'Monthly' }, { id: 'yearly', label: 'Yearly', badge: '-20%' }],
+  onChange: paint
+});
+paint('monthly');
+const box = document.createElement('div');
+box.style.cssText = 'display:flex;flex-direction:column;gap:16px;align-items:center;width:100%';
+cards.style.width = '100%';
+box.append(period, cards);
+return box;
+}
+    },
+    {
+      label: "Settings with a vertical menu",
+      expected: "a vertical pill menu beside the panels; the section is kept in the address as ?section=…",
+      kind: "script",
+      content: "const field = (props) => slice.build('Input', props);\nconst profile = document.createElement('div');\nprofile.style.cssText = 'display:grid;gap:18px;max-width:420px';\nprofile.append(\n  await field({ label: 'Full name', value: 'Ana López' }),\n  await field({ label: 'Email', type: 'email', icon: 'user', value: 'ana@example.com' })\n);\nconst notifications = document.createElement('div');\nnotifications.style.cssText = 'display:flex;flex-direction:column;gap:12px';\nfor (const [label, checked] of [['Comments', true], ['Mentions', true], ['Weekly digest', false]]) {\n  notifications.appendChild(await slice.build('Switch', { label, checked, labelPlacement: 'left' }));\n}\nconst security = document.createElement('div');\nsecurity.style.cssText = 'display:grid;gap:18px;max-width:420px';\nsecurity.append(\n  await field({ label: 'Current password', type: 'password', secret: true }),\n  await field({ label: 'New password', type: 'password', secret: true, minlength: 8, help: 'At least 8 characters' })\n);\nconst tabs = await slice.build('Tabs', {\n  orientation: 'vertical',\n  variant: 'pill',\n  urlParam: 'section',\n  ariaLabel: 'Settings',\n  items: [\n    { id: 'profile', label: 'Profile', icon: 'user', panel: profile },\n    { id: 'notifications', label: 'Notifications', icon: 'bell', badge: 2, panel: notifications },\n    { id: 'security', label: 'Security', icon: 'shield', panel: security },\n    { id: 'billing', label: 'Billing', icon: 'file-invoice', disabled: true }\n  ]\n});\ntabs.style.width = '100%';\nreturn tabs;",
+      run: async function (component, slice, document, mount) {
+const field = (props) => slice.build('Input', props);
+const profile = document.createElement('div');
+profile.style.cssText = 'display:grid;gap:18px;max-width:420px';
+profile.append(
+  await field({ label: 'Full name', value: 'Ana López' }),
+  await field({ label: 'Email', type: 'email', icon: 'user', value: 'ana@example.com' })
+);
+const notifications = document.createElement('div');
+notifications.style.cssText = 'display:flex;flex-direction:column;gap:12px';
+for (const [label, checked] of [['Comments', true], ['Mentions', true], ['Weekly digest', false]]) {
+  notifications.appendChild(await slice.build('Switch', { label, checked, labelPlacement: 'left' }));
+}
+const security = document.createElement('div');
+security.style.cssText = 'display:grid;gap:18px;max-width:420px';
+security.append(
+  await field({ label: 'Current password', type: 'password', secret: true }),
+  await field({ label: 'New password', type: 'password', secret: true, minlength: 8, help: 'At least 8 characters' })
+);
+const tabs = await slice.build('Tabs', {
+  orientation: 'vertical',
+  variant: 'pill',
+  urlParam: 'section',
+  ariaLabel: 'Settings',
+  items: [
+    { id: 'profile', label: 'Profile', icon: 'user', panel: profile },
+    { id: 'notifications', label: 'Notifications', icon: 'bell', badge: 2, panel: notifications },
+    { id: 'security', label: 'Security', icon: 'shield', panel: security },
+    { id: 'billing', label: 'Billing', icon: 'file-invoice', disabled: true }
+  ]
+});
+tabs.style.width = '100%';
+return tabs;
+}
+    },
+    {
+      label: "Looks at a glance",
+      expected: "the four variants, the three sizes and a strip that overflows",
+      kind: "script",
+      content: "const items = [\n  { id: 'a', label: 'Overview', icon: 'home' },\n  { id: 'b', label: 'Inbox', icon: 'inbox', badge: 12 },\n  { id: 'c', label: 'Team', icon: 'users', badge: true },\n  { id: 'd', label: 'Archived', disabled: true }\n];\nconst box = document.createElement('div');\nbox.style.cssText = 'display:flex;flex-direction:column;gap:26px;width:100%';\nfor (const variant of ['underline', 'pill', 'segmented', 'enclosed']) {\n  box.appendChild(await slice.build('Tabs', { variant, items: items.map((i) => ({ ...i, panel: `${variant} — ${i.label}` })) }));\n}\nfor (const size of ['sm', 'lg']) box.appendChild(await slice.build('Tabs', { size, variant: 'pill', items }));\nbox.appendChild(await slice.build('Tabs', {\n  closable: true,\n  items: Array.from({ length: 14 }, (_, i) => ({ id: `f${i}`, label: `report-${i + 1}.csv` }))\n}));\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const items = [
+  { id: 'a', label: 'Overview', icon: 'home' },
+  { id: 'b', label: 'Inbox', icon: 'inbox', badge: 12 },
+  { id: 'c', label: 'Team', icon: 'users', badge: true },
+  { id: 'd', label: 'Archived', disabled: true }
+];
+const box = document.createElement('div');
+box.style.cssText = 'display:flex;flex-direction:column;gap:26px;width:100%';
+for (const variant of ['underline', 'pill', 'segmented', 'enclosed']) {
+  box.appendChild(await slice.build('Tabs', { variant, items: items.map((i) => ({ ...i, panel: `${variant} — ${i.label}` })) }));
+}
+for (const size of ['sm', 'lg']) box.appendChild(await slice.build('Tabs', { size, variant: 'pill', items }));
+box.appendChild(await slice.build('Tabs', {
+  closable: true,
+  items: Array.from({ length: 14 }, (_, i) => ({ id: `f${i}`, label: `report-${i + 1}.csv` }))
+}));
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -192,8 +466,6 @@ export default class TabsDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -285,7 +557,10 @@ export default class TabsDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -311,8 +586,8 @@ export default class TabsDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

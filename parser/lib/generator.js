@@ -29,6 +29,8 @@ ${html}
 `;
 };
 
+const NodeAsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+
 const buildScriptScenario = (attrs, content) => {
   const label = attrs.label || attrs.name || attrs.prop || 'Run scenario';
   const expected = attrs.expected || '';
@@ -39,6 +41,38 @@ const buildScriptScenario = (attrs, content) => {
     kind,
     content
   };
+};
+
+// Precompile :::script scenarios into real async functions at build time so
+// production docs pages run cleanly under strict CSP (script-src 'self', no
+// 'unsafe-eval'). Validate each body in Node strict mode first so a broken
+// snippet still emits a syntactically valid ESM module and surfaces its error
+// inside the demo's Live preview error box.
+const compileScenarioRunner = (content) => {
+  const source = typeof content === 'string' ? content : '';
+  try {
+    new NodeAsyncFunction('component', 'slice', 'document', 'mount', `'use strict';\n${source}\n`);
+    return `async function (component, slice, document, mount) {\n${source}\n}`;
+  } catch (error) {
+    return `async function () {\n  throw new SyntaxError(${JSON.stringify(error.message)});\n}`;
+  }
+};
+
+const serializeScriptScenarios = (scriptScenarios) => {
+  if (!Array.isArray(scriptScenarios) || scriptScenarios.length === 0) {
+    return '[]';
+  }
+  const items = scriptScenarios.map((scenario) => {
+    const runner = compileScenarioRunner(scenario.content);
+    return `{
+      label: ${JSON.stringify(scenario.label)},
+      expected: ${JSON.stringify(scenario.expected)},
+      kind: ${JSON.stringify(scenario.kind)},
+      content: ${JSON.stringify(scenario.content)},
+      run: ${runner}
+    }`;
+  });
+  return `[\n    ${items.join(',\n    ')}\n  ]`;
 };
 
 // Collect static `slice.build('Name', ...)` targets from :::script blocks so
@@ -64,8 +98,8 @@ const generateJs = (componentClass, jsBlocks, tagName, markdownPath = '', markdo
   const scriptBundleHints = scriptBuildDeps.length > 0
     ? `
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
 ${scriptBuildDeps.map((name) => `      () => slice.build(${JSON.stringify(name)}, props)`).join(',\n')}
@@ -340,7 +374,7 @@ ${scriptBuildDeps.map((name) => `      () => slice.build(${JSON.stringify(name)}
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = ${JSON.stringify(scriptScenarios)};
+     this.scriptScenarios = ${serializeScriptScenarios(scriptScenarios)};
   }
 
   async init() {
@@ -383,8 +417,6 @@ ${buildCodeBlocks || '    // No dynamic blocks'}
     if (!Array.isArray(this.scriptScenarios) || this.scriptScenarios.length === 0) return;
     const host = this.querySelector('.documentation-content');
     if (!host) return;
-
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
       // Render where the author put the :::script blocks.
       //
@@ -477,7 +509,10 @@ ${buildCodeBlocks || '    // No dynamic blocks'}
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {

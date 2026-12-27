@@ -5,7 +5,70 @@ export default class ErrorStateDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Page-level fetch failure with retry","expected":"a danger error state with code pill, async loading retry button and secondary action","kind":"script","content":"let attempts = 0;\nconst status = document.createElement('p');\nstatus.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8rem;color:var(--font-secondary-color);margin-top:8px;text-align:center;';\nstatus.textContent = 'Click Retry to see the built-in loading and reentrancy guard.';\n\nconst err = await slice.build('ErrorState', {\n  tone: 'danger',\n  surface: 'card',\n  title: 'Could not load invoices',\n  description: 'The billing service timed out before responding. Your data is safe — try again in a moment.',\n  code: 'HTTP 504 · TIMEOUT',\n  retryLabel: 'Retry now',\n  onRetry: async () => {\n    attempts += 1;\n    await new Promise((r) => setTimeout(r, 450));\n    status.textContent = `Retry completed (attempt ${attempts}).`;\n  },\n  secondaryLabel: 'Back to dashboard',\n  onSecondary: () => { status.textContent = 'Secondary escape action triggered.'; },\n});\n\nmount(err);\nmount(status);"},{"label":"Inline widget warning","expected":"a compact horizontal warning bar with an inline retry button","kind":"script","content":"return await slice.build('ErrorState', {\n  tone: 'warning',\n  surface: 'inline',\n  size: 'sm',\n  title: 'Live metrics unavailable',\n  description: 'Showing cached snapshot from 5 minutes ago.',\n  retryLabel: 'Refresh',\n  onRetry: async () => new Promise((r) => setTimeout(r, 300)),\n});"},{"label":"Neutral fallback without code","expected":"a quiet neutral error block","kind":"script","content":"return await slice.build('ErrorState', {\n  tone: 'neutral',\n  size: 'sm',\n  title: 'Preview unavailable',\n  description: 'This file format cannot be rendered in the browser.',\n});"}];
+     this.scriptScenarios = [
+    {
+      label: "Page-level fetch failure with retry",
+      expected: "a danger error state with code pill, async loading retry button and secondary action",
+      kind: "script",
+      content: "let attempts = 0;\nconst status = document.createElement('p');\nstatus.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8rem;color:var(--font-secondary-color);margin-top:8px;text-align:center;';\nstatus.textContent = 'Click Retry to see the built-in loading and reentrancy guard.';\n\nconst err = await slice.build('ErrorState', {\n  tone: 'danger',\n  surface: 'card',\n  title: 'Could not load invoices',\n  description: 'The billing service timed out before responding. Your data is safe — try again in a moment.',\n  code: 'HTTP 504 · TIMEOUT',\n  retryLabel: 'Retry now',\n  onRetry: async () => {\n    attempts += 1;\n    await new Promise((r) => setTimeout(r, 450));\n    status.textContent = `Retry completed (attempt ${attempts}).`;\n  },\n  secondaryLabel: 'Back to dashboard',\n  onSecondary: () => { status.textContent = 'Secondary escape action triggered.'; },\n});\n\nmount(err);\nmount(status);",
+      run: async function (component, slice, document, mount) {
+let attempts = 0;
+const status = document.createElement('p');
+status.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8rem;color:var(--font-secondary-color);margin-top:8px;text-align:center;';
+status.textContent = 'Click Retry to see the built-in loading and reentrancy guard.';
+
+const err = await slice.build('ErrorState', {
+  tone: 'danger',
+  surface: 'card',
+  title: 'Could not load invoices',
+  description: 'The billing service timed out before responding. Your data is safe — try again in a moment.',
+  code: 'HTTP 504 · TIMEOUT',
+  retryLabel: 'Retry now',
+  onRetry: async () => {
+    attempts += 1;
+    await new Promise((r) => setTimeout(r, 450));
+    status.textContent = `Retry completed (attempt ${attempts}).`;
+  },
+  secondaryLabel: 'Back to dashboard',
+  onSecondary: () => { status.textContent = 'Secondary escape action triggered.'; },
+});
+
+mount(err);
+mount(status);
+}
+    },
+    {
+      label: "Inline widget warning",
+      expected: "a compact horizontal warning bar with an inline retry button",
+      kind: "script",
+      content: "return await slice.build('ErrorState', {\n  tone: 'warning',\n  surface: 'inline',\n  size: 'sm',\n  title: 'Live metrics unavailable',\n  description: 'Showing cached snapshot from 5 minutes ago.',\n  retryLabel: 'Refresh',\n  onRetry: async () => new Promise((r) => setTimeout(r, 300)),\n});",
+      run: async function (component, slice, document, mount) {
+return await slice.build('ErrorState', {
+  tone: 'warning',
+  surface: 'inline',
+  size: 'sm',
+  title: 'Live metrics unavailable',
+  description: 'Showing cached snapshot from 5 minutes ago.',
+  retryLabel: 'Refresh',
+  onRetry: async () => new Promise((r) => setTimeout(r, 300)),
+});
+}
+    },
+    {
+      label: "Neutral fallback without code",
+      expected: "a quiet neutral error block",
+      kind: "script",
+      content: "return await slice.build('ErrorState', {\n  tone: 'neutral',\n  size: 'sm',\n  title: 'Preview unavailable',\n  description: 'This file format cannot be rendered in the browser.',\n});",
+      run: async function (component, slice, document, mount) {
+return await slice.build('ErrorState', {
+  tone: 'neutral',
+  size: 'sm',
+  title: 'Preview unavailable',
+  description: 'This file format cannot be rendered in the browser.',
+});
+}
+    }
+  ];
   }
 
   async init() {
@@ -134,8 +197,6 @@ export default class ErrorStateDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -227,7 +288,10 @@ export default class ErrorStateDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -253,8 +317,8 @@ export default class ErrorStateDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("ErrorState", props)

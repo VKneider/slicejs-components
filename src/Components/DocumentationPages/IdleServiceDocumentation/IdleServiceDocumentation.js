@@ -5,7 +5,54 @@ export default class IdleServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Live 5-second inactivity detector","expected":"Stop moving the pointer over the page for 3s to enter Warning, and 5s to enter Idle. Click Reset or interact to return to Active.","kind":"script","content":"const svc = await slice.build('IdleService', {\n   sliceId: 'demo-idle-live',\n   timeout: 5000,\n   warningBefore: 2000,\n   throttle: 250,\n});\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:12px;border:1px solid var(--medium-color);background:var(--secondary-background-color);max-width:500px;width:100%;';\n\nconst pill = document.createElement('span');\npill.style.cssText = 'padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--success-color, #16a34a);color:#fff;';\npill.textContent = 'ACTIVE';\n\nconst info = document.createElement('span');\ninfo.style.cssText = 'font-size:.85rem;color:var(--font-secondary-color);flex:1;';\ninfo.textContent = 'Timeout: 5s (warning at 3s)';\n\nconst syncUI = (status) => {\n   const colors = {\n      active: 'var(--success-color, #16a34a)',\n      warning: 'var(--warning-color, #d97706)',\n      idle: 'var(--danger-color, #dc2626)',\n   };\n   pill.style.background = colors[status.state] || colors.active;\n   pill.textContent = status.state.toUpperCase();\n};\n\nsvc.watch(syncUI);\n\nconst resetBtn = await slice.build('Button', {\n   value: 'Reset Timer',\n   variant: 'outlined',\n   onClick: () => svc.reset(),\n});\n\nwrap.append(pill, info, resetBtn);\nreturn wrap;"}];
+     this.scriptScenarios = [
+    {
+      label: "Live 5-second inactivity detector",
+      expected: "Stop moving the pointer over the page for 3s to enter Warning, and 5s to enter Idle. Click Reset or interact to return to Active.",
+      kind: "script",
+      content: "const svc = await slice.build('IdleService', {\n   sliceId: 'demo-idle-live',\n   timeout: 5000,\n   warningBefore: 2000,\n   throttle: 250,\n});\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:12px;border:1px solid var(--medium-color);background:var(--secondary-background-color);max-width:500px;width:100%;';\n\nconst pill = document.createElement('span');\npill.style.cssText = 'padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--success-color, #16a34a);color:#fff;';\npill.textContent = 'ACTIVE';\n\nconst info = document.createElement('span');\ninfo.style.cssText = 'font-size:.85rem;color:var(--font-secondary-color);flex:1;';\ninfo.textContent = 'Timeout: 5s (warning at 3s)';\n\nconst syncUI = (status) => {\n   const colors = {\n      active: 'var(--success-color, #16a34a)',\n      warning: 'var(--warning-color, #d97706)',\n      idle: 'var(--danger-color, #dc2626)',\n   };\n   pill.style.background = colors[status.state] || colors.active;\n   pill.textContent = status.state.toUpperCase();\n};\n\nsvc.watch(syncUI);\n\nconst resetBtn = await slice.build('Button', {\n   value: 'Reset Timer',\n   variant: 'outlined',\n   onClick: () => svc.reset(),\n});\n\nwrap.append(pill, info, resetBtn);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const svc = await slice.build('IdleService', {
+   sliceId: 'demo-idle-live',
+   timeout: 5000,
+   warningBefore: 2000,
+   throttle: 250,
+});
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:12px;border:1px solid var(--medium-color);background:var(--secondary-background-color);max-width:500px;width:100%;';
+
+const pill = document.createElement('span');
+pill.style.cssText = 'padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--success-color, #16a34a);color:#fff;';
+pill.textContent = 'ACTIVE';
+
+const info = document.createElement('span');
+info.style.cssText = 'font-size:.85rem;color:var(--font-secondary-color);flex:1;';
+info.textContent = 'Timeout: 5s (warning at 3s)';
+
+const syncUI = (status) => {
+   const colors = {
+      active: 'var(--success-color, #16a34a)',
+      warning: 'var(--warning-color, #d97706)',
+      idle: 'var(--danger-color, #dc2626)',
+   };
+   pill.style.background = colors[status.state] || colors.active;
+   pill.textContent = status.state.toUpperCase();
+};
+
+svc.watch(syncUI);
+
+const resetBtn = await slice.build('Button', {
+   value: 'Reset Timer',
+   variant: 'outlined',
+   onClick: () => svc.reset(),
+});
+
+wrap.append(pill, info, resetBtn);
+return wrap;
+}
+    }
+  ];
   }
 
   async init() {
@@ -78,8 +125,6 @@ export default class IdleServiceDocumentation extends HTMLElement {
     if (!Array.isArray(this.scriptScenarios) || this.scriptScenarios.length === 0) return;
     const host = this.querySelector('.documentation-content');
     if (!host) return;
-
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
       // Render where the author put the :::script blocks.
       //
@@ -172,7 +217,10 @@ export default class IdleServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -198,8 +246,8 @@ export default class IdleServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

@@ -5,7 +5,94 @@ export default class AvatarDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Comments","expected":"a comment thread: each comment has the author's avatar (a picture, initials when the picture is missing or broken), their name, the time and the text","kind":"script","content":"const PHOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><rect width=\"40\" height=\"40\" fill=\"#0ea5e9\"/><circle cx=\"20\" cy=\"16\" r=\"7\" fill=\"#e0f2fe\"/><rect x=\"8\" y=\"26\" width=\"24\" height=\"14\" rx=\"7\" fill=\"#e0f2fe\"/></svg>');\nconst comments = [\n  { name: 'Ana López', photo: PHOTO, time: '9:12', text: 'I moved the release to Thursday so QA has a full day.' },\n  { name: 'Lucas Molina', photo: '/missing/lucas.png', time: '9:20', text: 'Works for me. The migration is ready.' },\n  { name: 'María Ruiz', photo: '', time: '9:31', text: 'I will write the release notes tonight.' }\n];\n\nconst thread = document.createElement('div');\nthread.style.cssText = 'display:grid;gap:14px;width:100%;max-width:520px';\nfor (const comment of comments) {\n  const row = document.createElement('div');\n  row.style.cssText = 'display:flex;gap:12px;align-items:flex-start';\n  const avatar = await slice.build('Avatar', { src: comment.photo, name: comment.name });\n  const body = document.createElement('div');\n  body.innerHTML = `<div><strong>${comment.name}</strong> <span style=\"opacity:.6;font-size:.85rem\">${comment.time}</span></div>\n    <p style=\"margin:4px 0 0\">${comment.text}</p>`;\n  row.append(avatar, body);\n  thread.append(row);\n}\nreturn thread;"},{"label":"Account button in a top bar","expected":"a top bar with the app name on the left and, on the right, the signed-in user's avatar with a green online dot and a badge of 3; clicking it opens a menu","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst menu = await slice.build('DropDown', {\n  label: '',\n  caret: false,\n  variant: 'ghost',\n  ariaLabel: 'Account',\n  items: [\n    { type: 'label', label: 'Ana López' },\n    { label: 'Profile', icon: 'user', onClick: () => toasts.show('Profile') },\n    { label: 'Notifications', icon: 'bell', onClick: () => toasts.show('3 new notifications') },\n    'separator',\n    { label: 'Sign out', icon: 'arrow-right-to-bracket', danger: true, onClick: () => toasts.show('Signed out') }\n  ]\n});\nconst avatar = await slice.build('Avatar', { name: 'Ana López', status: 'online', badge: 3, size: 'sm' });\navatar.style.pointerEvents = 'none';\nmenu.querySelector('button')?.prepend(avatar);\n\nconst bar = document.createElement('header');\nbar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--primary-color) 7%,transparent)';\nbar.innerHTML = '<strong>Northwind</strong>';\nbar.append(menu);\nreturn bar;"},{"label":"Sizes, shapes and statuses","expected":"five sizes from xs to xl; a row of rounded team avatars; the four statuses; the icon fallback","kind":"script","content":"const row = (label) => {\n  const r = document.createElement('div');\n  r.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap';\n  r.innerHTML = `<span style=\"width:70px;font-size:.8rem;opacity:.7\">${label}</span>`;\n  return r;\n};\nconst sizes = row('Sizes');\nfor (const size of ['xs', 'sm', 'md', 'lg', 'xl']) sizes.append(await slice.build('Avatar', { name: 'Ana López', size }));\nconst teams = row('Teams');\nfor (const name of ['Design', 'Platform', 'Sales']) teams.append(await slice.build('Avatar', { name, shape: 'rounded' }));\nconst statuses = row('Status');\nfor (const status of ['online', 'away', 'busy', 'offline']) statuses.append(await slice.build('Avatar', { name: 'Lucas Molina', status }));\nconst fallback = row('No name');\nfallback.append(await slice.build('Avatar', {}), await slice.build('Avatar', { icon: 'users', shape: 'rounded' }));\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:14px';\nbox.append(sizes, teams, statuses, fallback);\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "Comments",
+      expected: "a comment thread: each comment has the author's avatar (a picture, initials when the picture is missing or broken), their name, the time and the text",
+      kind: "script",
+      content: "const PHOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><rect width=\"40\" height=\"40\" fill=\"#0ea5e9\"/><circle cx=\"20\" cy=\"16\" r=\"7\" fill=\"#e0f2fe\"/><rect x=\"8\" y=\"26\" width=\"24\" height=\"14\" rx=\"7\" fill=\"#e0f2fe\"/></svg>');\nconst comments = [\n  { name: 'Ana López', photo: PHOTO, time: '9:12', text: 'I moved the release to Thursday so QA has a full day.' },\n  { name: 'Lucas Molina', photo: '/missing/lucas.png', time: '9:20', text: 'Works for me. The migration is ready.' },\n  { name: 'María Ruiz', photo: '', time: '9:31', text: 'I will write the release notes tonight.' }\n];\n\nconst thread = document.createElement('div');\nthread.style.cssText = 'display:grid;gap:14px;width:100%;max-width:520px';\nfor (const comment of comments) {\n  const row = document.createElement('div');\n  row.style.cssText = 'display:flex;gap:12px;align-items:flex-start';\n  const avatar = await slice.build('Avatar', { src: comment.photo, name: comment.name });\n  const body = document.createElement('div');\n  body.innerHTML = `<div><strong>${comment.name}</strong> <span style=\"opacity:.6;font-size:.85rem\">${comment.time}</span></div>\n    <p style=\"margin:4px 0 0\">${comment.text}</p>`;\n  row.append(avatar, body);\n  thread.append(row);\n}\nreturn thread;",
+      run: async function (component, slice, document, mount) {
+const PHOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#0ea5e9"/><circle cx="20" cy="16" r="7" fill="#e0f2fe"/><rect x="8" y="26" width="24" height="14" rx="7" fill="#e0f2fe"/></svg>');
+const comments = [
+  { name: 'Ana López', photo: PHOTO, time: '9:12', text: 'I moved the release to Thursday so QA has a full day.' },
+  { name: 'Lucas Molina', photo: '/missing/lucas.png', time: '9:20', text: 'Works for me. The migration is ready.' },
+  { name: 'María Ruiz', photo: '', time: '9:31', text: 'I will write the release notes tonight.' }
+];
+
+const thread = document.createElement('div');
+thread.style.cssText = 'display:grid;gap:14px;width:100%;max-width:520px';
+for (const comment of comments) {
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;gap:12px;align-items:flex-start';
+  const avatar = await slice.build('Avatar', { src: comment.photo, name: comment.name });
+  const body = document.createElement('div');
+  body.innerHTML = `<div><strong>${comment.name}</strong> <span style="opacity:.6;font-size:.85rem">${comment.time}</span></div>
+    <p style="margin:4px 0 0">${comment.text}</p>`;
+  row.append(avatar, body);
+  thread.append(row);
+}
+return thread;
+}
+    },
+    {
+      label: "Account button in a top bar",
+      expected: "a top bar with the app name on the left and, on the right, the signed-in user's avatar with a green online dot and a badge of 3; clicking it opens a menu",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst menu = await slice.build('DropDown', {\n  label: '',\n  caret: false,\n  variant: 'ghost',\n  ariaLabel: 'Account',\n  items: [\n    { type: 'label', label: 'Ana López' },\n    { label: 'Profile', icon: 'user', onClick: () => toasts.show('Profile') },\n    { label: 'Notifications', icon: 'bell', onClick: () => toasts.show('3 new notifications') },\n    'separator',\n    { label: 'Sign out', icon: 'arrow-right-to-bracket', danger: true, onClick: () => toasts.show('Signed out') }\n  ]\n});\nconst avatar = await slice.build('Avatar', { name: 'Ana López', status: 'online', badge: 3, size: 'sm' });\navatar.style.pointerEvents = 'none';\nmenu.querySelector('button')?.prepend(avatar);\n\nconst bar = document.createElement('header');\nbar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--primary-color) 7%,transparent)';\nbar.innerHTML = '<strong>Northwind</strong>';\nbar.append(menu);\nreturn bar;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const menu = await slice.build('DropDown', {
+  label: '',
+  caret: false,
+  variant: 'ghost',
+  ariaLabel: 'Account',
+  items: [
+    { type: 'label', label: 'Ana López' },
+    { label: 'Profile', icon: 'user', onClick: () => toasts.show('Profile') },
+    { label: 'Notifications', icon: 'bell', onClick: () => toasts.show('3 new notifications') },
+    'separator',
+    { label: 'Sign out', icon: 'arrow-right-to-bracket', danger: true, onClick: () => toasts.show('Signed out') }
+  ]
+});
+const avatar = await slice.build('Avatar', { name: 'Ana López', status: 'online', badge: 3, size: 'sm' });
+avatar.style.pointerEvents = 'none';
+menu.querySelector('button')?.prepend(avatar);
+
+const bar = document.createElement('header');
+bar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--primary-color) 7%,transparent)';
+bar.innerHTML = '<strong>Northwind</strong>';
+bar.append(menu);
+return bar;
+}
+    },
+    {
+      label: "Sizes, shapes and statuses",
+      expected: "five sizes from xs to xl; a row of rounded team avatars; the four statuses; the icon fallback",
+      kind: "script",
+      content: "const row = (label) => {\n  const r = document.createElement('div');\n  r.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap';\n  r.innerHTML = `<span style=\"width:70px;font-size:.8rem;opacity:.7\">${label}</span>`;\n  return r;\n};\nconst sizes = row('Sizes');\nfor (const size of ['xs', 'sm', 'md', 'lg', 'xl']) sizes.append(await slice.build('Avatar', { name: 'Ana López', size }));\nconst teams = row('Teams');\nfor (const name of ['Design', 'Platform', 'Sales']) teams.append(await slice.build('Avatar', { name, shape: 'rounded' }));\nconst statuses = row('Status');\nfor (const status of ['online', 'away', 'busy', 'offline']) statuses.append(await slice.build('Avatar', { name: 'Lucas Molina', status }));\nconst fallback = row('No name');\nfallback.append(await slice.build('Avatar', {}), await slice.build('Avatar', { icon: 'users', shape: 'rounded' }));\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:14px';\nbox.append(sizes, teams, statuses, fallback);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const row = (label) => {
+  const r = document.createElement('div');
+  r.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap';
+  r.innerHTML = `<span style="width:70px;font-size:.8rem;opacity:.7">${label}</span>`;
+  return r;
+};
+const sizes = row('Sizes');
+for (const size of ['xs', 'sm', 'md', 'lg', 'xl']) sizes.append(await slice.build('Avatar', { name: 'Ana López', size }));
+const teams = row('Teams');
+for (const name of ['Design', 'Platform', 'Sales']) teams.append(await slice.build('Avatar', { name, shape: 'rounded' }));
+const statuses = row('Status');
+for (const status of ['online', 'away', 'busy', 'offline']) statuses.append(await slice.build('Avatar', { name: 'Lucas Molina', status }));
+const fallback = row('No name');
+fallback.append(await slice.build('Avatar', {}), await slice.build('Avatar', { icon: 'users', shape: 'rounded' }));
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:14px';
+box.append(sizes, teams, statuses, fallback);
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -164,8 +251,6 @@ export default class AvatarDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -257,7 +342,10 @@ export default class AvatarDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -283,8 +371,8 @@ export default class AvatarDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Avatar", props),

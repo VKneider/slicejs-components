@@ -5,7 +5,56 @@ export default class PullToRefreshServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Scrollable feed with pull-to-refresh","expected":"Drag down from the top of the feed (or click Simulate Refresh) to reload items with rubber-band physics","kind":"script","content":"const ptr = await slice.build('PullToRefreshService', { sliceId: 'demo-ptr-feed', threshold: 60 });\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;max-width:440px;width:100%;';\n\nconst feed = document.createElement('div');\nfeed.style.cssText = 'height:220px;overflow-y:auto;border-radius:14px;border:1px solid var(--medium-color);background:var(--primary-background-color);touch-action:pan-y;user-select:none;cursor:grab;';\n\nlet count = 1;\nconst renderItems = () => {\n   const list = feed.querySelector('.ptr-demo-items') || document.createElement('div');\n   list.className = 'ptr-demo-items';\n   list.style.cssText = 'display:flex;flex-direction:column;gap:8px;padding:12px;';\n   list.textContent = '';\n   for (let i = 0; i < 4; i++) {\n      const item = document.createElement('div');\n      item.style.cssText = 'padding:10px 12px;border-radius:10px;background:var(--secondary-background-color);border:1px solid var(--medium-color);font-size:.86rem;';\n      item.textContent = `Feed batch #${count} · Update ${i + 1}`;\n      list.appendChild(item);\n   }\n   if (!list.parentNode) feed.appendChild(list);\n};\nrenderItems();\n\nconst handle = ptr.attach(feed, {\n   onRefresh: async () => {\n      await new Promise((r) => setTimeout(r, 600));\n      count += 1;\n      renderItems();\n   },\n});\n\nconst simBtn = await slice.build('Button', {\n   value: 'Trigger refresh()',\n   variant: 'outlined',\n   onClick: () => handle.refresh(),\n});\n\nwrap.append(feed, simBtn);\nreturn wrap;"}];
+     this.scriptScenarios = [
+    {
+      label: "Scrollable feed with pull-to-refresh",
+      expected: "Drag down from the top of the feed (or click Simulate Refresh) to reload items with rubber-band physics",
+      kind: "script",
+      content: "const ptr = await slice.build('PullToRefreshService', { sliceId: 'demo-ptr-feed', threshold: 60 });\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;max-width:440px;width:100%;';\n\nconst feed = document.createElement('div');\nfeed.style.cssText = 'height:220px;overflow-y:auto;border-radius:14px;border:1px solid var(--medium-color);background:var(--primary-background-color);touch-action:pan-y;user-select:none;cursor:grab;';\n\nlet count = 1;\nconst renderItems = () => {\n   const list = feed.querySelector('.ptr-demo-items') || document.createElement('div');\n   list.className = 'ptr-demo-items';\n   list.style.cssText = 'display:flex;flex-direction:column;gap:8px;padding:12px;';\n   list.textContent = '';\n   for (let i = 0; i < 4; i++) {\n      const item = document.createElement('div');\n      item.style.cssText = 'padding:10px 12px;border-radius:10px;background:var(--secondary-background-color);border:1px solid var(--medium-color);font-size:.86rem;';\n      item.textContent = `Feed batch #${count} · Update ${i + 1}`;\n      list.appendChild(item);\n   }\n   if (!list.parentNode) feed.appendChild(list);\n};\nrenderItems();\n\nconst handle = ptr.attach(feed, {\n   onRefresh: async () => {\n      await new Promise((r) => setTimeout(r, 600));\n      count += 1;\n      renderItems();\n   },\n});\n\nconst simBtn = await slice.build('Button', {\n   value: 'Trigger refresh()',\n   variant: 'outlined',\n   onClick: () => handle.refresh(),\n});\n\nwrap.append(feed, simBtn);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const ptr = await slice.build('PullToRefreshService', { sliceId: 'demo-ptr-feed', threshold: 60 });
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;max-width:440px;width:100%;';
+
+const feed = document.createElement('div');
+feed.style.cssText = 'height:220px;overflow-y:auto;border-radius:14px;border:1px solid var(--medium-color);background:var(--primary-background-color);touch-action:pan-y;user-select:none;cursor:grab;';
+
+let count = 1;
+const renderItems = () => {
+   const list = feed.querySelector('.ptr-demo-items') || document.createElement('div');
+   list.className = 'ptr-demo-items';
+   list.style.cssText = 'display:flex;flex-direction:column;gap:8px;padding:12px;';
+   list.textContent = '';
+   for (let i = 0; i < 4; i++) {
+      const item = document.createElement('div');
+      item.style.cssText = 'padding:10px 12px;border-radius:10px;background:var(--secondary-background-color);border:1px solid var(--medium-color);font-size:.86rem;';
+      item.textContent = `Feed batch #${count} · Update ${i + 1}`;
+      list.appendChild(item);
+   }
+   if (!list.parentNode) feed.appendChild(list);
+};
+renderItems();
+
+const handle = ptr.attach(feed, {
+   onRefresh: async () => {
+      await new Promise((r) => setTimeout(r, 600));
+      count += 1;
+      renderItems();
+   },
+});
+
+const simBtn = await slice.build('Button', {
+   value: 'Trigger refresh()',
+   variant: 'outlined',
+   onClick: () => handle.refresh(),
+});
+
+wrap.append(feed, simBtn);
+return wrap;
+}
+    }
+  ];
   }
 
   async init() {
@@ -78,8 +127,6 @@ export default class PullToRefreshServiceDocumentation extends HTMLElement {
     if (!Array.isArray(this.scriptScenarios) || this.scriptScenarios.length === 0) return;
     const host = this.querySelector('.documentation-content');
     if (!host) return;
-
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
       // Render where the author put the :::script blocks.
       //
@@ -172,7 +219,10 @@ export default class PullToRefreshServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -198,8 +248,8 @@ export default class PullToRefreshServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

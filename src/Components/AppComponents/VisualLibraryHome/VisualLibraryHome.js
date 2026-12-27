@@ -54,7 +54,7 @@ const orders = await queries.fetch(
 const CATEGORY_META = {
    Display: {
       icon: 'eye',
-      description: 'Cards, badges, callouts, timelines, quotes, and visual presentation primitives.'
+      description: 'Badges, avatars, callouts, timelines, quotes, and visual presentation primitives.'
    },
    InputComponents: {
       icon: 'edit',
@@ -62,7 +62,7 @@ const CATEGORY_META = {
    },
    Layout: {
       icon: 'grid',
-      description: 'App shells, responsive grids, split panes, drawers, and structural containers.'
+      description: 'Cards, app shells, responsive grids, split panes, drawers, and structural containers.'
    },
    Navigation: {
       icon: 'bars-from-left',
@@ -414,7 +414,7 @@ export default class VisualLibraryHome extends HTMLElement {
          value: 'View Card docs',
          variant: 'soft',
          size: 'sm',
-         onClick: () => slice.router.navigate('/docs/display/card')
+         onClick: () => slice.router.navigate('/docs/layout/card')
       });
 
       const card = await slice.build('Card', {

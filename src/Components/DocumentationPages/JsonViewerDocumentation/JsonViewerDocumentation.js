@@ -5,7 +5,97 @@ export default class JsonViewerDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"An API response in the docs","expected":"a request line 'GET /api/example/1 · 200 OK' over a JSON viewer with search and a root named 'response'; searching 'sku' highlights both SKUs and opens the items; c and p copy from the focused row","kind":"script","content":"const response = {\n  id: 1,\n  status: 'status-1',\n  createdAt: '2026-01-15T10:00:00Z',\n  total: 10,\n  currency: 'USD',\n  owner: { id: 'user-1', name: 'User 1', email: 'user1@example.com', 'phone number': '000-000-0000' },\n  shipping: { method: 'standard', address: { line1: 'Address line 1', city: 'City 1', country: 'US' }, trackingCode: null },\n  items: [\n    { sku: 'SKU-1', name: 'Item 1', qty: 1, price: 10 },\n    { sku: 'SKU-2', name: 'Item 2', qty: 2, price: 20 }\n  ],\n  active: false,\n  metadata: { source: 'source-1', campaign: 'campaign-1' }\n};\nconst line = document.createElement('p');\nline.style.cssText = 'margin:0 0 8px;font-family:var(--font-family-code, monospace);font-size:.85rem';\nline.textContent = 'GET /api/example/1 · 200 OK';\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%';\nbox.append(line, await slice.build('JsonViewer', { data: response, rootName: 'response', expandDepth: 2, search: true }));\nreturn box;"},{"label":"View the raw record from an admin panel","expected":"a small summary of a record with a 'View JSON' button; the button opens a modal with the full record in a JsonViewer limited to 360px of height; selecting a value shows its path under the viewer","kind":"script","content":"const record = {\n  id: 'record-1',\n  name: 'Record 1',\n  roles: ['role-1', 'role-2'],\n  preferences: { theme: 'light', language: 'en', notifications: { email: true, push: false } },\n  lastLogin: '2026-01-15T10:00:00Z',\n  sessions: Array.from({ length: 140 }, (_, i) => ({ id: `session-${1000 + i}`, ip: `10.0.${i % 255}.${(i * 7) % 255}`, device: i % 3 ? 'web' : 'mobile' }))\n};\nconst picked = document.createElement('p');\npicked.style.cssText = 'margin:8px 0 0;font-size:.85rem;opacity:.8';\npicked.textContent = 'Select a value to see its path.';\nconst viewer = await slice.build('JsonViewer', {\n  data: record, rootName: 'record', maxHeight: '360px', size: 'sm', search: true,\n  onSelect: ({ pathText, value }) => { picked.textContent = `${pathText} = ${JSON.stringify(value)}`; }\n});\nconst body = document.createElement('div');\nbody.append(viewer, picked);\nconst modal = await slice.build('Modal', { title: 'Raw record', size: 'lg', content: body, open: false });\n\nconst card = await slice.build('Card', {\n  title: record.name, subtitle: `${record.roles.join(', ')} · ${record.sessions.length} sessions`, variant: 'outlined',\n  actions: [{ label: 'View JSON', variant: 'outlined', onClick: () => { modal.open = true; } }]\n});\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%;max-width:420px';\nbox.append(card, modal);\nreturn box;"},{"label":"A webhook log","expected":"a list of three events; each has its type and time in a small header and a compact JsonViewer below with only the top level shown and no toolbar","kind":"script","content":"const events = [\n  { type: 'event.one', at: '10:00:00', data: { id: 'event-1', value: 100, active: true } },\n  { type: 'event.two', at: '11:00:00', data: { id: 'event-2', value: 200, label: 'Item 2' } },\n  { type: 'event.three', at: '12:00:00', data: { id: 'event-3', changes: { field: ['old', 'new'] } } }\n];\nconst list = document.createElement('div');\nlist.style.cssText = 'display:grid;gap:12px;width:100%';\nfor (const event of events) {\n  const head = document.createElement('p');\n  head.style.cssText = 'margin:0 0 6px;font-size:.82rem;font-weight:600';\n  head.textContent = `${event.type} · ${event.at}`;\n  const item = document.createElement('div');\n  item.append(head, await slice.build('JsonViewer', { data: event.data, size: 'sm', toolbar: false }));\n  list.append(item);\n}\nreturn list;"}];
+     this.scriptScenarios = [
+    {
+      label: "An API response in the docs",
+      expected: "a request line 'GET /api/example/1 · 200 OK' over a JSON viewer with search and a root named 'response'; searching 'sku' highlights both SKUs and opens the items; c and p copy from the focused row",
+      kind: "script",
+      content: "const response = {\n  id: 1,\n  status: 'status-1',\n  createdAt: '2026-01-15T10:00:00Z',\n  total: 10,\n  currency: 'USD',\n  owner: { id: 'user-1', name: 'User 1', email: 'user1@example.com', 'phone number': '000-000-0000' },\n  shipping: { method: 'standard', address: { line1: 'Address line 1', city: 'City 1', country: 'US' }, trackingCode: null },\n  items: [\n    { sku: 'SKU-1', name: 'Item 1', qty: 1, price: 10 },\n    { sku: 'SKU-2', name: 'Item 2', qty: 2, price: 20 }\n  ],\n  active: false,\n  metadata: { source: 'source-1', campaign: 'campaign-1' }\n};\nconst line = document.createElement('p');\nline.style.cssText = 'margin:0 0 8px;font-family:var(--font-family-code, monospace);font-size:.85rem';\nline.textContent = 'GET /api/example/1 · 200 OK';\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%';\nbox.append(line, await slice.build('JsonViewer', { data: response, rootName: 'response', expandDepth: 2, search: true }));\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const response = {
+  id: 1,
+  status: 'status-1',
+  createdAt: '2026-01-15T10:00:00Z',
+  total: 10,
+  currency: 'USD',
+  owner: { id: 'user-1', name: 'User 1', email: 'user1@example.com', 'phone number': '000-000-0000' },
+  shipping: { method: 'standard', address: { line1: 'Address line 1', city: 'City 1', country: 'US' }, trackingCode: null },
+  items: [
+    { sku: 'SKU-1', name: 'Item 1', qty: 1, price: 10 },
+    { sku: 'SKU-2', name: 'Item 2', qty: 2, price: 20 }
+  ],
+  active: false,
+  metadata: { source: 'source-1', campaign: 'campaign-1' }
+};
+const line = document.createElement('p');
+line.style.cssText = 'margin:0 0 8px;font-family:var(--font-family-code, monospace);font-size:.85rem';
+line.textContent = 'GET /api/example/1 · 200 OK';
+const box = document.createElement('div');
+box.style.cssText = 'width:100%';
+box.append(line, await slice.build('JsonViewer', { data: response, rootName: 'response', expandDepth: 2, search: true }));
+return box;
+}
+    },
+    {
+      label: "View the raw record from an admin panel",
+      expected: "a small summary of a record with a 'View JSON' button; the button opens a modal with the full record in a JsonViewer limited to 360px of height; selecting a value shows its path under the viewer",
+      kind: "script",
+      content: "const record = {\n  id: 'record-1',\n  name: 'Record 1',\n  roles: ['role-1', 'role-2'],\n  preferences: { theme: 'light', language: 'en', notifications: { email: true, push: false } },\n  lastLogin: '2026-01-15T10:00:00Z',\n  sessions: Array.from({ length: 140 }, (_, i) => ({ id: `session-${1000 + i}`, ip: `10.0.${i % 255}.${(i * 7) % 255}`, device: i % 3 ? 'web' : 'mobile' }))\n};\nconst picked = document.createElement('p');\npicked.style.cssText = 'margin:8px 0 0;font-size:.85rem;opacity:.8';\npicked.textContent = 'Select a value to see its path.';\nconst viewer = await slice.build('JsonViewer', {\n  data: record, rootName: 'record', maxHeight: '360px', size: 'sm', search: true,\n  onSelect: ({ pathText, value }) => { picked.textContent = `${pathText} = ${JSON.stringify(value)}`; }\n});\nconst body = document.createElement('div');\nbody.append(viewer, picked);\nconst modal = await slice.build('Modal', { title: 'Raw record', size: 'lg', content: body, open: false });\n\nconst card = await slice.build('Card', {\n  title: record.name, subtitle: `${record.roles.join(', ')} · ${record.sessions.length} sessions`, variant: 'outlined',\n  actions: [{ label: 'View JSON', variant: 'outlined', onClick: () => { modal.open = true; } }]\n});\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%;max-width:420px';\nbox.append(card, modal);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const record = {
+  id: 'record-1',
+  name: 'Record 1',
+  roles: ['role-1', 'role-2'],
+  preferences: { theme: 'light', language: 'en', notifications: { email: true, push: false } },
+  lastLogin: '2026-01-15T10:00:00Z',
+  sessions: Array.from({ length: 140 }, (_, i) => ({ id: `session-${1000 + i}`, ip: `10.0.${i % 255}.${(i * 7) % 255}`, device: i % 3 ? 'web' : 'mobile' }))
+};
+const picked = document.createElement('p');
+picked.style.cssText = 'margin:8px 0 0;font-size:.85rem;opacity:.8';
+picked.textContent = 'Select a value to see its path.';
+const viewer = await slice.build('JsonViewer', {
+  data: record, rootName: 'record', maxHeight: '360px', size: 'sm', search: true,
+  onSelect: ({ pathText, value }) => { picked.textContent = `${pathText} = ${JSON.stringify(value)}`; }
+});
+const body = document.createElement('div');
+body.append(viewer, picked);
+const modal = await slice.build('Modal', { title: 'Raw record', size: 'lg', content: body, open: false });
+
+const card = await slice.build('Card', {
+  title: record.name, subtitle: `${record.roles.join(', ')} · ${record.sessions.length} sessions`, variant: 'outlined',
+  actions: [{ label: 'View JSON', variant: 'outlined', onClick: () => { modal.open = true; } }]
+});
+const box = document.createElement('div');
+box.style.cssText = 'width:100%;max-width:420px';
+box.append(card, modal);
+return box;
+}
+    },
+    {
+      label: "A webhook log",
+      expected: "a list of three events; each has its type and time in a small header and a compact JsonViewer below with only the top level shown and no toolbar",
+      kind: "script",
+      content: "const events = [\n  { type: 'event.one', at: '10:00:00', data: { id: 'event-1', value: 100, active: true } },\n  { type: 'event.two', at: '11:00:00', data: { id: 'event-2', value: 200, label: 'Item 2' } },\n  { type: 'event.three', at: '12:00:00', data: { id: 'event-3', changes: { field: ['old', 'new'] } } }\n];\nconst list = document.createElement('div');\nlist.style.cssText = 'display:grid;gap:12px;width:100%';\nfor (const event of events) {\n  const head = document.createElement('p');\n  head.style.cssText = 'margin:0 0 6px;font-size:.82rem;font-weight:600';\n  head.textContent = `${event.type} · ${event.at}`;\n  const item = document.createElement('div');\n  item.append(head, await slice.build('JsonViewer', { data: event.data, size: 'sm', toolbar: false }));\n  list.append(item);\n}\nreturn list;",
+      run: async function (component, slice, document, mount) {
+const events = [
+  { type: 'event.one', at: '10:00:00', data: { id: 'event-1', value: 100, active: true } },
+  { type: 'event.two', at: '11:00:00', data: { id: 'event-2', value: 200, label: 'Item 2' } },
+  { type: 'event.three', at: '12:00:00', data: { id: 'event-3', changes: { field: ['old', 'new'] } } }
+];
+const list = document.createElement('div');
+list.style.cssText = 'display:grid;gap:12px;width:100%';
+for (const event of events) {
+  const head = document.createElement('p');
+  head.style.cssText = 'margin:0 0 6px;font-size:.82rem;font-weight:600';
+  head.textContent = `${event.type} · ${event.at}`;
+  const item = document.createElement('div');
+  item.append(head, await slice.build('JsonViewer', { data: event.data, size: 'sm', toolbar: false }));
+  list.append(item);
+}
+return list;
+}
+    }
+  ];
   }
 
   async init() {
@@ -164,8 +254,6 @@ export default class JsonViewerDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -257,7 +345,10 @@ export default class JsonViewerDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -283,8 +374,8 @@ export default class JsonViewerDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Card", props),

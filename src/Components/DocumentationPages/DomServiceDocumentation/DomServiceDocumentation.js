@@ -5,7 +5,79 @@ export default class DomServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A reconciled list","expected":"three badges; add, reverse or remove with the buttons below","kind":"script","content":"// singleton: true is what you want for a stateless service like this one —\n// every script on the page shares the same instance instead of registering a\n// new one each time.\nconst dom = await slice.build('DomService', { singleton: true });\n\nconst store = [\n  { id: 'design', label: 'Design' },\n  { id: 'build', label: 'Build' },\n  { id: 'ship', label: 'Ship' },\n];\n\nconst list = document.createElement('div');\nlist.id = 'reconcile-demo-list';\nlist.style.cssText = 'display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-family:system-ui,sans-serif;';\n\nconst render = () => dom.reconcile(list, store, {\n  keyOf: (item) => `demo-chip-${item.id}`,\n  component: 'Badge',\n  props: (item) => ({ label: item.label, tone: 'accent' }),\n});\n\nconst controls = document.createElement('div');\ncontrols.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;';\n\nconst add = await slice.build('Button', {\n  value: 'Add item',\n  size: 'sm',\n  onClick: async () => {\n    store.push({ id: `n${Date.now()}`, label: `Item ${store.length + 1}` });\n    await render();\n  },\n});\n\nconst reverse = await slice.build('Button', {\n  value: 'Reverse',\n  size: 'sm',\n  variant: 'outlined',\n  onClick: async () => {\n    store.reverse();\n    await render();\n  },\n});\n\nconst drop = await slice.build('Button', {\n  value: 'Remove first',\n  size: 'sm',\n  variant: 'danger',\n  onClick: async () => {\n    store.shift();\n    await render();\n  },\n});\n\ncontrols.appendChild(add);\ncontrols.appendChild(reverse);\ncontrols.appendChild(drop);\n\nconst wrap = document.createElement('div');\nwrap.appendChild(controls);\nwrap.appendChild(list);\n\nawait render();\nmount(wrap);"}];
+     this.scriptScenarios = [
+    {
+      label: "A reconciled list",
+      expected: "three badges; add, reverse or remove with the buttons below",
+      kind: "script",
+      content: "// singleton: true is what you want for a stateless service like this one —\n// every script on the page shares the same instance instead of registering a\n// new one each time.\nconst dom = await slice.build('DomService', { singleton: true });\n\nconst store = [\n  { id: 'design', label: 'Design' },\n  { id: 'build', label: 'Build' },\n  { id: 'ship', label: 'Ship' },\n];\n\nconst list = document.createElement('div');\nlist.id = 'reconcile-demo-list';\nlist.style.cssText = 'display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-family:system-ui,sans-serif;';\n\nconst render = () => dom.reconcile(list, store, {\n  keyOf: (item) => `demo-chip-${item.id}`,\n  component: 'Badge',\n  props: (item) => ({ label: item.label, tone: 'accent' }),\n});\n\nconst controls = document.createElement('div');\ncontrols.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;';\n\nconst add = await slice.build('Button', {\n  value: 'Add item',\n  size: 'sm',\n  onClick: async () => {\n    store.push({ id: `n${Date.now()}`, label: `Item ${store.length + 1}` });\n    await render();\n  },\n});\n\nconst reverse = await slice.build('Button', {\n  value: 'Reverse',\n  size: 'sm',\n  variant: 'outlined',\n  onClick: async () => {\n    store.reverse();\n    await render();\n  },\n});\n\nconst drop = await slice.build('Button', {\n  value: 'Remove first',\n  size: 'sm',\n  variant: 'danger',\n  onClick: async () => {\n    store.shift();\n    await render();\n  },\n});\n\ncontrols.appendChild(add);\ncontrols.appendChild(reverse);\ncontrols.appendChild(drop);\n\nconst wrap = document.createElement('div');\nwrap.appendChild(controls);\nwrap.appendChild(list);\n\nawait render();\nmount(wrap);",
+      run: async function (component, slice, document, mount) {
+// singleton: true is what you want for a stateless service like this one —
+// every script on the page shares the same instance instead of registering a
+// new one each time.
+const dom = await slice.build('DomService', { singleton: true });
+
+const store = [
+  { id: 'design', label: 'Design' },
+  { id: 'build', label: 'Build' },
+  { id: 'ship', label: 'Ship' },
+];
+
+const list = document.createElement('div');
+list.id = 'reconcile-demo-list';
+list.style.cssText = 'display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-family:system-ui,sans-serif;';
+
+const render = () => dom.reconcile(list, store, {
+  keyOf: (item) => `demo-chip-${item.id}`,
+  component: 'Badge',
+  props: (item) => ({ label: item.label, tone: 'accent' }),
+});
+
+const controls = document.createElement('div');
+controls.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;';
+
+const add = await slice.build('Button', {
+  value: 'Add item',
+  size: 'sm',
+  onClick: async () => {
+    store.push({ id: `n${Date.now()}`, label: `Item ${store.length + 1}` });
+    await render();
+  },
+});
+
+const reverse = await slice.build('Button', {
+  value: 'Reverse',
+  size: 'sm',
+  variant: 'outlined',
+  onClick: async () => {
+    store.reverse();
+    await render();
+  },
+});
+
+const drop = await slice.build('Button', {
+  value: 'Remove first',
+  size: 'sm',
+  variant: 'danger',
+  onClick: async () => {
+    store.shift();
+    await render();
+  },
+});
+
+controls.appendChild(add);
+controls.appendChild(reverse);
+controls.appendChild(drop);
+
+const wrap = document.createElement('div');
+wrap.appendChild(controls);
+wrap.appendChild(list);
+
+await render();
+mount(wrap);
+}
+    }
+  ];
   }
 
   async init() {
@@ -166,8 +238,6 @@ export default class DomServiceDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -259,7 +329,10 @@ export default class DomServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -285,8 +358,8 @@ export default class DomServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

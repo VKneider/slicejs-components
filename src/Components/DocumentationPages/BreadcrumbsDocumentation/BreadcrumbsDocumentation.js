@@ -5,7 +5,175 @@ export default class BreadcrumbsDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Docs hierarchy trail","expected":"parent sections are links and current page is highlighted","kind":"script","content":"const breadcrumbs = await slice.build('Breadcrumbs', {\n  items: [\n    { text: 'Docs', path: '/docs' },\n    { text: 'Navigation', path: '/docs/navigation' },\n    { text: 'Breadcrumbs', path: '/docs/navigation/breadcrumbs' }\n  ]\n});\n\nreturn breadcrumbs;"},{"label":"Collapsed long trail","expected":"middle segments collapse into ellipsis","kind":"script","content":"const breadcrumbs = await slice.build('Breadcrumbs', {\n  maxItems: 3,\n  items: [\n    { text: 'Docs', path: '/docs' },\n    { text: 'Navigation', path: '/docs/navigation' },\n    { text: 'Routing', path: '/docs/routing' },\n    { text: 'Guards', path: '/docs/routing/guards' }\n  ]\n});\n\nreturn breadcrumbs;"},{"label":"Route tree + currentPath (MultiRoute style)","expected":"trail resolves from children tree","kind":"script","content":"const routeChildren = [\n  {\n    path: '/docs',\n    text: 'Docs',\n    children: [\n      {\n        path: '/navigation',\n        text: 'Navigation',\n        children: [\n          { path: '/breadcrumbs', text: 'Breadcrumbs' }\n        ]\n      }\n    ]\n  }\n];\n\nconst breadcrumbs = await slice.build('Breadcrumbs', {\n  children: routeChildren,\n  currentPath: '/docs/navigation/breadcrumbs'\n});\n\nreturn breadcrumbs;"},{"label":"Functional MultiRoute + Demo components","expected":"breadcrumbs and view swap together","kind":"script","content":"const container = document.createElement('section');\ncontainer.style.display = 'grid';\ncontainer.style.gap = '10px';\n\nconst controls = document.createElement('div');\ncontrols.style.display = 'flex';\ncontrols.style.gap = '8px';\ncontrols.style.flexWrap = 'wrap';\n\nconst frame = document.createElement('div');\nframe.style.border = '1px solid color-mix(in srgb, var(--primary-color-shade) 55%, transparent)';\nframe.style.borderRadius = '10px';\nframe.style.padding = '10px';\n\nconst routes = [\n  { path: '/demo/home', component: 'DemoRouteHome' },\n  { path: '/demo/details', component: 'DemoRouteDetails' },\n  { path: '/demo/state', component: 'DemoRouteState' }\n];\n\nconst children = [\n  {\n    path: '/demo',\n    text: 'Demo',\n    children: [\n      {\n        path: '/home',\n        text: 'Home'\n      },\n      {\n        path: '/details',\n        text: 'Details'\n      },\n      {\n        path: '/state',\n        text: 'State'\n      }\n    ]\n  }\n];\n\nconst breadcrumbs = await slice.build('Breadcrumbs', {\n  children,\n  currentPath: '/demo/home'\n});\n\nconst multi = await slice.build('MultiRoute', { routes });\n\nlet demoPath = '/demo/home';\nconst originalMatchRoute = multi.matchRoute.bind(multi);\nmulti.matchRoute = () => originalMatchRoute(demoPath);\n\nconst setDemoPath = async (path) => {\n  demoPath = path;\n  breadcrumbs.currentPath = path;\n  await multi.render();\n};\n\nfor (const route of routes) {\n  const button = await slice.build('Button', {\n    value: route.path.split('/').pop(),\n    onClick: () => setDemoPath(route.path)\n  });\n  controls.appendChild(button);\n}\n\nframe.appendChild(multi);\ncontainer.appendChild(breadcrumbs);\ncontainer.appendChild(controls);\ncontainer.appendChild(frame);\n\nawait setDemoPath('/demo/home');\n\nreturn container;"},{"label":"Parent links only","expected":"current page is hidden for compact headers","kind":"script","content":"const breadcrumbs = await slice.build('Breadcrumbs', {\n  includeCurrent: false,\n  separator: '>',\n  items: [\n    { text: 'Docs', path: '/docs' },\n    { text: 'Navigation', path: '/docs/navigation' },\n    { text: 'Breadcrumbs', path: '/docs/navigation/breadcrumbs' }\n  ]\n});\n\nreturn breadcrumbs;"}];
+     this.scriptScenarios = [
+    {
+      label: "Docs hierarchy trail",
+      expected: "parent sections are links and current page is highlighted",
+      kind: "script",
+      content: "const breadcrumbs = await slice.build('Breadcrumbs', {\n  items: [\n    { text: 'Docs', path: '/docs' },\n    { text: 'Navigation', path: '/docs/navigation' },\n    { text: 'Breadcrumbs', path: '/docs/navigation/breadcrumbs' }\n  ]\n});\n\nreturn breadcrumbs;",
+      run: async function (component, slice, document, mount) {
+const breadcrumbs = await slice.build('Breadcrumbs', {
+  items: [
+    { text: 'Docs', path: '/docs' },
+    { text: 'Navigation', path: '/docs/navigation' },
+    { text: 'Breadcrumbs', path: '/docs/navigation/breadcrumbs' }
+  ]
+});
+
+return breadcrumbs;
+}
+    },
+    {
+      label: "Collapsed long trail",
+      expected: "middle segments collapse into ellipsis",
+      kind: "script",
+      content: "const breadcrumbs = await slice.build('Breadcrumbs', {\n  maxItems: 3,\n  items: [\n    { text: 'Docs', path: '/docs' },\n    { text: 'Navigation', path: '/docs/navigation' },\n    { text: 'Routing', path: '/docs/routing' },\n    { text: 'Guards', path: '/docs/routing/guards' }\n  ]\n});\n\nreturn breadcrumbs;",
+      run: async function (component, slice, document, mount) {
+const breadcrumbs = await slice.build('Breadcrumbs', {
+  maxItems: 3,
+  items: [
+    { text: 'Docs', path: '/docs' },
+    { text: 'Navigation', path: '/docs/navigation' },
+    { text: 'Routing', path: '/docs/routing' },
+    { text: 'Guards', path: '/docs/routing/guards' }
+  ]
+});
+
+return breadcrumbs;
+}
+    },
+    {
+      label: "Route tree + currentPath (MultiRoute style)",
+      expected: "trail resolves from children tree",
+      kind: "script",
+      content: "const routeChildren = [\n  {\n    path: '/docs',\n    text: 'Docs',\n    children: [\n      {\n        path: '/navigation',\n        text: 'Navigation',\n        children: [\n          { path: '/breadcrumbs', text: 'Breadcrumbs' }\n        ]\n      }\n    ]\n  }\n];\n\nconst breadcrumbs = await slice.build('Breadcrumbs', {\n  children: routeChildren,\n  currentPath: '/docs/navigation/breadcrumbs'\n});\n\nreturn breadcrumbs;",
+      run: async function (component, slice, document, mount) {
+const routeChildren = [
+  {
+    path: '/docs',
+    text: 'Docs',
+    children: [
+      {
+        path: '/navigation',
+        text: 'Navigation',
+        children: [
+          { path: '/breadcrumbs', text: 'Breadcrumbs' }
+        ]
+      }
+    ]
+  }
+];
+
+const breadcrumbs = await slice.build('Breadcrumbs', {
+  children: routeChildren,
+  currentPath: '/docs/navigation/breadcrumbs'
+});
+
+return breadcrumbs;
+}
+    },
+    {
+      label: "Functional MultiRoute + Demo components",
+      expected: "breadcrumbs and view swap together",
+      kind: "script",
+      content: "const container = document.createElement('section');\ncontainer.style.display = 'grid';\ncontainer.style.gap = '10px';\n\nconst controls = document.createElement('div');\ncontrols.style.display = 'flex';\ncontrols.style.gap = '8px';\ncontrols.style.flexWrap = 'wrap';\n\nconst frame = document.createElement('div');\nframe.style.border = '1px solid color-mix(in srgb, var(--primary-color-shade) 55%, transparent)';\nframe.style.borderRadius = '10px';\nframe.style.padding = '10px';\n\nconst routes = [\n  { path: '/demo/home', component: 'DemoRouteHome' },\n  { path: '/demo/details', component: 'DemoRouteDetails' },\n  { path: '/demo/state', component: 'DemoRouteState' }\n];\n\nconst children = [\n  {\n    path: '/demo',\n    text: 'Demo',\n    children: [\n      {\n        path: '/home',\n        text: 'Home'\n      },\n      {\n        path: '/details',\n        text: 'Details'\n      },\n      {\n        path: '/state',\n        text: 'State'\n      }\n    ]\n  }\n];\n\nconst breadcrumbs = await slice.build('Breadcrumbs', {\n  children,\n  currentPath: '/demo/home'\n});\n\nconst multi = await slice.build('MultiRoute', { routes });\n\nlet demoPath = '/demo/home';\nconst originalMatchRoute = multi.matchRoute.bind(multi);\nmulti.matchRoute = () => originalMatchRoute(demoPath);\n\nconst setDemoPath = async (path) => {\n  demoPath = path;\n  breadcrumbs.currentPath = path;\n  await multi.render();\n};\n\nfor (const route of routes) {\n  const button = await slice.build('Button', {\n    value: route.path.split('/').pop(),\n    onClick: () => setDemoPath(route.path)\n  });\n  controls.appendChild(button);\n}\n\nframe.appendChild(multi);\ncontainer.appendChild(breadcrumbs);\ncontainer.appendChild(controls);\ncontainer.appendChild(frame);\n\nawait setDemoPath('/demo/home');\n\nreturn container;",
+      run: async function (component, slice, document, mount) {
+const container = document.createElement('section');
+container.style.display = 'grid';
+container.style.gap = '10px';
+
+const controls = document.createElement('div');
+controls.style.display = 'flex';
+controls.style.gap = '8px';
+controls.style.flexWrap = 'wrap';
+
+const frame = document.createElement('div');
+frame.style.border = '1px solid color-mix(in srgb, var(--primary-color-shade) 55%, transparent)';
+frame.style.borderRadius = '10px';
+frame.style.padding = '10px';
+
+const routes = [
+  { path: '/demo/home', component: 'DemoRouteHome' },
+  { path: '/demo/details', component: 'DemoRouteDetails' },
+  { path: '/demo/state', component: 'DemoRouteState' }
+];
+
+const children = [
+  {
+    path: '/demo',
+    text: 'Demo',
+    children: [
+      {
+        path: '/home',
+        text: 'Home'
+      },
+      {
+        path: '/details',
+        text: 'Details'
+      },
+      {
+        path: '/state',
+        text: 'State'
+      }
+    ]
+  }
+];
+
+const breadcrumbs = await slice.build('Breadcrumbs', {
+  children,
+  currentPath: '/demo/home'
+});
+
+const multi = await slice.build('MultiRoute', { routes });
+
+let demoPath = '/demo/home';
+const originalMatchRoute = multi.matchRoute.bind(multi);
+multi.matchRoute = () => originalMatchRoute(demoPath);
+
+const setDemoPath = async (path) => {
+  demoPath = path;
+  breadcrumbs.currentPath = path;
+  await multi.render();
+};
+
+for (const route of routes) {
+  const button = await slice.build('Button', {
+    value: route.path.split('/').pop(),
+    onClick: () => setDemoPath(route.path)
+  });
+  controls.appendChild(button);
+}
+
+frame.appendChild(multi);
+container.appendChild(breadcrumbs);
+container.appendChild(controls);
+container.appendChild(frame);
+
+await setDemoPath('/demo/home');
+
+return container;
+}
+    },
+    {
+      label: "Parent links only",
+      expected: "current page is hidden for compact headers",
+      kind: "script",
+      content: "const breadcrumbs = await slice.build('Breadcrumbs', {\n  includeCurrent: false,\n  separator: '>',\n  items: [\n    { text: 'Docs', path: '/docs' },\n    { text: 'Navigation', path: '/docs/navigation' },\n    { text: 'Breadcrumbs', path: '/docs/navigation/breadcrumbs' }\n  ]\n});\n\nreturn breadcrumbs;",
+      run: async function (component, slice, document, mount) {
+const breadcrumbs = await slice.build('Breadcrumbs', {
+  includeCurrent: false,
+  separator: '>',
+  items: [
+    { text: 'Docs', path: '/docs' },
+    { text: 'Navigation', path: '/docs/navigation' },
+    { text: 'Breadcrumbs', path: '/docs/navigation/breadcrumbs' }
+  ]
+});
+
+return breadcrumbs;
+}
+    }
+  ];
   }
 
   async init() {
@@ -154,8 +322,6 @@ export default class BreadcrumbsDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -247,7 +413,10 @@ export default class BreadcrumbsDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -273,8 +442,8 @@ export default class BreadcrumbsDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Breadcrumbs", props),

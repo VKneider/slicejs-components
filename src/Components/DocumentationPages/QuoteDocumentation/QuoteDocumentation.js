@@ -5,7 +5,116 @@ export default class QuoteDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Quotes carousel","expected":"a section header 'Section title' and a carousel of outlined quotes with initials avatars and star ratings: one per view on a phone, two on a tablet, three on a wide screen; arrows, dots, it loops and moves every 7 seconds unless hovered or focused, with a pause button","kind":"script","content":"const quotes = [\n  { text: 'Short example quote text.', author: 'Author 1', jobTitle: 'Role 1', rating: 5 },\n  { text: 'A longer example quote that shows how the text wraps in a card.', author: 'Author 2', jobTitle: 'Role 2', organization: 'Company 2', rating: 5 },\n  { text: 'Another example quote with a different length.', author: 'Author 3', jobTitle: 'Role 3', rating: 4.5 },\n  { text: 'A fourth example quote for the carousel.', author: 'Author 4', jobTitle: 'Role 4', organization: 'Company 4', rating: 5 },\n  { text: 'A fifth example quote.', author: 'Author 5', jobTitle: 'Role 5', rating: 4 }\n];\n\nconst slides = await Promise.all(quotes.map((q) => slice.build('Quote', {\n  ...q,\n  avatar: true,\n  variant: 'outlined',\n  size: 'sm'\n})));\n\nconst section = document.createElement('section');\nsection.style.cssText = 'display:grid;gap:24px;width:100%;min-width:0';\nsection.append(\n  await slice.build('SectionHeader', {\n    align: 'center',\n    eyebrow: 'Section',\n    title: 'Section title',\n    description: 'A short description for this section.'\n  }),\n  await slice.build('ElementCarrousel', {\n    label: 'Quotes',\n    elements: slides,\n    perView: { 0: 1, 560: 2, 900: 3 },\n    gap: 16,\n    arrows: 'outside',\n    loop: true,\n    autoplay: 7000\n  })\n);\nreturn section;"},{"label":"A leading quote","expected":"one large centred quote on a soft background with a big coloured quotation mark, the author's initials, name and title under it, and a link to read more","kind":"script","content":"return await slice.build('Quote', {\n  size: 'lg',\n  align: 'center',\n  variant: 'soft',\n  text: 'An example quote that leads this section.',\n  author: 'Author 1',\n  jobTitle: 'Role 1',\n  organization: 'Company 1',\n  avatar: true,\n  source: 'Read more',\n  href: '/docs'\n});"},{"label":"Quotes in a grid","expected":"three soft quote cards side by side (stacking on small screens), each with stars, text of different length and the author at the bottom aligned across the row","kind":"script","content":"const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;width:100%';\nfor (const quote of [\n  { rating: 5, text: 'Short example quote text.', author: 'Author 1', source: 'Source 1' },\n  { rating: 4, text: 'A longer example quote that shows how the text wraps and how the caption stays aligned across the row.', author: 'Author 2', source: 'Source 2' },\n  { rating: 5, text: 'Another example quote.', author: 'Author 3', source: 'Source 3' }\n]) {\n  grid.append(await slice.build('Quote', { ...quote, variant: 'soft', size: 'sm', mark: false, avatar: true }));\n}\nreturn grid;"},{"label":"A quotation inside an article","expected":"a paragraph of an article followed by a plain neutral quote with its author and source in the caption, and the article continuing after it","kind":"script","content":"const article = document.createElement('article');\narticle.style.cssText = 'display:grid;gap:16px;width:100%;max-width:640px;line-height:1.7';\nconst p = (text) => {\n  const el = document.createElement('p');\n  el.style.margin = '0';\n  el.textContent = text;\n  return el;\n};\narticle.append(\n  p('A paragraph of example text that introduces the quotation below.'),\n  await slice.build('Quote', {\n    tone: 'neutral',\n    text: 'An example quotation inside an article.',\n    author: 'Author 1',\n    source: 'Source 1'\n  }),\n  p('The article continues after the quotation.')\n);\nreturn article;"}];
+     this.scriptScenarios = [
+    {
+      label: "Quotes carousel",
+      expected: "a section header 'Section title' and a carousel of outlined quotes with initials avatars and star ratings: one per view on a phone, two on a tablet, three on a wide screen; arrows, dots, it loops and moves every 7 seconds unless hovered or focused, with a pause button",
+      kind: "script",
+      content: "const quotes = [\n  { text: 'Short example quote text.', author: 'Author 1', jobTitle: 'Role 1', rating: 5 },\n  { text: 'A longer example quote that shows how the text wraps in a card.', author: 'Author 2', jobTitle: 'Role 2', organization: 'Company 2', rating: 5 },\n  { text: 'Another example quote with a different length.', author: 'Author 3', jobTitle: 'Role 3', rating: 4.5 },\n  { text: 'A fourth example quote for the carousel.', author: 'Author 4', jobTitle: 'Role 4', organization: 'Company 4', rating: 5 },\n  { text: 'A fifth example quote.', author: 'Author 5', jobTitle: 'Role 5', rating: 4 }\n];\n\nconst slides = await Promise.all(quotes.map((q) => slice.build('Quote', {\n  ...q,\n  avatar: true,\n  variant: 'outlined',\n  size: 'sm'\n})));\n\nconst section = document.createElement('section');\nsection.style.cssText = 'display:grid;gap:24px;width:100%;min-width:0';\nsection.append(\n  await slice.build('SectionHeader', {\n    align: 'center',\n    eyebrow: 'Section',\n    title: 'Section title',\n    description: 'A short description for this section.'\n  }),\n  await slice.build('ElementCarrousel', {\n    label: 'Quotes',\n    elements: slides,\n    perView: { 0: 1, 560: 2, 900: 3 },\n    gap: 16,\n    arrows: 'outside',\n    loop: true,\n    autoplay: 7000\n  })\n);\nreturn section;",
+      run: async function (component, slice, document, mount) {
+const quotes = [
+  { text: 'Short example quote text.', author: 'Author 1', jobTitle: 'Role 1', rating: 5 },
+  { text: 'A longer example quote that shows how the text wraps in a card.', author: 'Author 2', jobTitle: 'Role 2', organization: 'Company 2', rating: 5 },
+  { text: 'Another example quote with a different length.', author: 'Author 3', jobTitle: 'Role 3', rating: 4.5 },
+  { text: 'A fourth example quote for the carousel.', author: 'Author 4', jobTitle: 'Role 4', organization: 'Company 4', rating: 5 },
+  { text: 'A fifth example quote.', author: 'Author 5', jobTitle: 'Role 5', rating: 4 }
+];
+
+const slides = await Promise.all(quotes.map((q) => slice.build('Quote', {
+  ...q,
+  avatar: true,
+  variant: 'outlined',
+  size: 'sm'
+})));
+
+const section = document.createElement('section');
+section.style.cssText = 'display:grid;gap:24px;width:100%;min-width:0';
+section.append(
+  await slice.build('SectionHeader', {
+    align: 'center',
+    eyebrow: 'Section',
+    title: 'Section title',
+    description: 'A short description for this section.'
+  }),
+  await slice.build('ElementCarrousel', {
+    label: 'Quotes',
+    elements: slides,
+    perView: { 0: 1, 560: 2, 900: 3 },
+    gap: 16,
+    arrows: 'outside',
+    loop: true,
+    autoplay: 7000
+  })
+);
+return section;
+}
+    },
+    {
+      label: "A leading quote",
+      expected: "one large centred quote on a soft background with a big coloured quotation mark, the author's initials, name and title under it, and a link to read more",
+      kind: "script",
+      content: "return await slice.build('Quote', {\n  size: 'lg',\n  align: 'center',\n  variant: 'soft',\n  text: 'An example quote that leads this section.',\n  author: 'Author 1',\n  jobTitle: 'Role 1',\n  organization: 'Company 1',\n  avatar: true,\n  source: 'Read more',\n  href: '/docs'\n});",
+      run: async function (component, slice, document, mount) {
+return await slice.build('Quote', {
+  size: 'lg',
+  align: 'center',
+  variant: 'soft',
+  text: 'An example quote that leads this section.',
+  author: 'Author 1',
+  jobTitle: 'Role 1',
+  organization: 'Company 1',
+  avatar: true,
+  source: 'Read more',
+  href: '/docs'
+});
+}
+    },
+    {
+      label: "Quotes in a grid",
+      expected: "three soft quote cards side by side (stacking on small screens), each with stars, text of different length and the author at the bottom aligned across the row",
+      kind: "script",
+      content: "const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;width:100%';\nfor (const quote of [\n  { rating: 5, text: 'Short example quote text.', author: 'Author 1', source: 'Source 1' },\n  { rating: 4, text: 'A longer example quote that shows how the text wraps and how the caption stays aligned across the row.', author: 'Author 2', source: 'Source 2' },\n  { rating: 5, text: 'Another example quote.', author: 'Author 3', source: 'Source 3' }\n]) {\n  grid.append(await slice.build('Quote', { ...quote, variant: 'soft', size: 'sm', mark: false, avatar: true }));\n}\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;width:100%';
+for (const quote of [
+  { rating: 5, text: 'Short example quote text.', author: 'Author 1', source: 'Source 1' },
+  { rating: 4, text: 'A longer example quote that shows how the text wraps and how the caption stays aligned across the row.', author: 'Author 2', source: 'Source 2' },
+  { rating: 5, text: 'Another example quote.', author: 'Author 3', source: 'Source 3' }
+]) {
+  grid.append(await slice.build('Quote', { ...quote, variant: 'soft', size: 'sm', mark: false, avatar: true }));
+}
+return grid;
+}
+    },
+    {
+      label: "A quotation inside an article",
+      expected: "a paragraph of an article followed by a plain neutral quote with its author and source in the caption, and the article continuing after it",
+      kind: "script",
+      content: "const article = document.createElement('article');\narticle.style.cssText = 'display:grid;gap:16px;width:100%;max-width:640px;line-height:1.7';\nconst p = (text) => {\n  const el = document.createElement('p');\n  el.style.margin = '0';\n  el.textContent = text;\n  return el;\n};\narticle.append(\n  p('A paragraph of example text that introduces the quotation below.'),\n  await slice.build('Quote', {\n    tone: 'neutral',\n    text: 'An example quotation inside an article.',\n    author: 'Author 1',\n    source: 'Source 1'\n  }),\n  p('The article continues after the quotation.')\n);\nreturn article;",
+      run: async function (component, slice, document, mount) {
+const article = document.createElement('article');
+article.style.cssText = 'display:grid;gap:16px;width:100%;max-width:640px;line-height:1.7';
+const p = (text) => {
+  const el = document.createElement('p');
+  el.style.margin = '0';
+  el.textContent = text;
+  return el;
+};
+article.append(
+  p('A paragraph of example text that introduces the quotation below.'),
+  await slice.build('Quote', {
+    tone: 'neutral',
+    text: 'An example quotation inside an article.',
+    author: 'Author 1',
+    source: 'Source 1'
+  }),
+  p('The article continues after the quotation.')
+);
+return article;
+}
+    }
+  ];
   }
 
   async init() {
@@ -164,8 +273,6 @@ export default class QuoteDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -257,7 +364,10 @@ export default class QuoteDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -283,8 +393,8 @@ export default class QuoteDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("ElementCarrousel", props),

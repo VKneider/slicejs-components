@@ -5,7 +5,288 @@ export default class DataListDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Team directory","expected":"a searchable list of people: avatar with status, name, email, city and role with icons, and an Active/Away badge; a City filter and a sort menu; clicking a person opens their card in a Modal","kind":"script","content":"const people = [\n  { id: 1, name: 'José Pérez', email: 'jose@example.com', city: 'Maracaibo', role: 'Engineering', active: true },\n  { id: 2, name: 'Ana López', email: 'ana@example.com', city: 'Caracas', role: 'Design', active: true },\n  { id: 3, name: 'Lucas Molina', email: 'lucas@example.com', city: 'Valencia', role: 'Security', active: false },\n  { id: 4, name: 'María Ruiz', email: 'maria@example.com', city: 'Caracas', role: 'Sales', active: true },\n  { id: 5, name: 'Andrés Bello', email: 'andres@example.com', city: 'Mérida', role: 'Support', active: false },\n  { id: 6, name: 'Sofía Rey', email: 'sofia@example.com', city: 'Maracaibo', role: 'Engineering', active: true }\n];\n\nconst team = await slice.build('DataList', {\n  items: people,\n  title: 'name',\n  description: 'email',\n  avatar: (p) => ({ name: p.name, status: p.active ? 'online' : 'offline' }),\n  meta: [{ value: 'city', icon: 'map-pin' }, { value: 'role', icon: 'briefcase' }],\n  badge: (p) => ({ label: p.active ? 'Active' : 'Away', tone: p.active ? 'success' : 'neutral' }),\n  searchable: true,\n  filters: [{ key: 'city', label: 'City' }],\n  sortOptions: [{ key: 'name', label: 'Name' }, { key: 'city', label: 'City' }],\n  onItemClick: async (person) => {\n    const avatar = await slice.build('Avatar', { name: person.name, size: 'xl', status: person.active ? 'online' : 'offline' });\n    const modal = await slice.build('Modal', {\n      title: person.name, description: `${person.role} · ${person.city}`, size: 'sm', destroyOnClose: true,\n      content: [avatar, person.email], actions: [{ value: 'Close', variant: 'ghost' }]\n    });\n    document.body.append(modal);\n    await modal.show();\n  }\n});\nteam.style.width = '100%';\nreturn team;"},{"label":"Inbox: groups by day, selection and undo","expected":"messages grouped Today / Yesterday / This week, unread ones with a dot badge; each row has Archive on it and a menu with Mark as read and Delete; selecting several shows Mark read and Archive for all; Archive removes the row with an Undo bar","kind":"script","content":"const hour = 3600 * 1000;\nconst now = Date.now();\nconst messages = [\n  { id: 1, from: 'Ana López', subject: 'Release notes for 3.4', preview: 'I wrote the draft, can you check the API part?', at: now - 0.5 * hour, unread: true },\n  { id: 2, from: 'GitHub', subject: '[slice.js] New issue #412', preview: 'Router: params with dots are not parsed', at: now - 3 * hour, unread: true },\n  { id: 3, from: 'Lucas Molina', subject: 'Handbook update', preview: 'The new onboarding page is live.', at: now - 26 * hour, unread: false },\n  { id: 4, from: 'María Ruiz', subject: 'Demo on Friday', preview: 'The client wants to see the dashboard.', at: now - 30 * hour, unread: true },\n  { id: 5, from: 'Billing', subject: 'Invoice October', preview: 'Your invoice is ready.', at: now - 4 * 24 * hour, unread: false }\n];\n\nconst inbox = await slice.build('DataList', {\n  items: messages,\n  title: 'subject',\n  description: 'preview',\n  avatar: (m) => ({ name: m.from }),\n  meta: [{ value: 'from' }],\n  badge: (m) => (m.unread ? { dot: true, label: 'Unread', tone: 'accent' } : null),\n  timestamp: 'at',\n  groupBy: { key: 'at', by: 'day' },\n  selection: 'multiple',\n  maxHeight: '420px',\n  actions: [\n    { label: 'Archive', icon: 'archive', inline: true, iconOnly: true,\n      onClick: ({ item, list }) => list.removeItem(item.id, { undo: true }) },\n    { label: 'Mark as read', icon: 'envelope-open', hidden: (m) => !m.unread,\n      onClick: ({ item, list }) => list.updateItem(item.id, { unread: false }) },\n    'separator',\n    { label: 'Delete', icon: 'trash-bin', danger: true, confirm: { title: 'Delete this message?', text: 'It cannot be recovered.' },\n      onClick: ({ item, list }) => list.removeItem(item.id) }\n  ],\n  bulkActions: [\n    { label: 'Mark read', icon: 'envelope-open', onClick: ({ items, list }) => items.forEach((m) => list.updateItem(m.id, { unread: false })) },\n    { label: 'Archive', icon: 'archive', onClick: ({ keys, list }) => list.removeItem(keys, { undo: true }) }\n  ]\n});\ninbox.style.width = '100%';\nreturn inbox;"},{"label":"Tasks: a CRUD on slice.context","expected":"a task list with views All / To do / Done and their counts, and a 'New task' button; a badge above the list counts the open tasks from the same store; New opens a Modal and adds the task at the top; Edit changes it; Done toggles it; Delete asks first; about one save in four fails on purpose and the change is taken back with a message","kind":"script","content":"if (!slice.context.has('docs-tasks')) {\n  slice.context.create('docs-tasks', { items: [\n    { id: 't1', title: 'Write the release notes', owner: 'Ana López', done: false, tags: ['docs'] },\n    { id: 't2', title: 'Fix the router params bug', owner: 'José Pérez', done: false, tags: ['bug', 'router'] },\n    { id: 't3', title: 'Record the demo video', owner: 'María Ruiz', done: true, tags: ['marketing'] }\n  ] });\n}\n\n// A pretend API that fails now and then, to show the rollback.\nconst api = {\n  save: (task) => new Promise((resolve, reject) => setTimeout(() => (Math.random() < 0.25 ? reject(new Error('Network error')) : resolve(task)), 600))\n};\n\nasync function editor(task = {}) {\n  const title = await slice.build('Input', { label: 'Title', value: task.title ?? '' });\n  const owner = await slice.build('Input', { label: 'Owner', value: task.owner ?? '' });\n  const fields = document.createElement('div');\n  fields.style.cssText = 'display:grid;gap:12px';\n  fields.append(title, owner);\n  const modal = await slice.build('Modal', {\n    title: task.id ? 'Edit task' : 'New task', size: 'sm', destroyOnClose: true, content: fields,\n    actions: [{ value: 'Cancel', variant: 'ghost' }, { value: 'Save', close: 'save' }]\n  });\n  document.body.append(modal);\n  const { returnValue } = await modal.show();\n  if (returnValue !== 'save' || !title.value.trim()) return null;\n  return { title: title.value.trim(), owner: owner.value.trim() };\n}\n\nconst tasks = await slice.build('DataList', {\n  context: 'docs-tasks',\n  title: 'title',\n  avatar: (t) => (t.owner ? { name: t.owner } : null),\n  description: (t) => t.owner || 'Unassigned',\n  tags: 'tags',\n  badge: (t) => (t.done ? { label: 'Done', tone: 'success' } : { label: 'To do', tone: 'warning' }),\n  views: [{ id: 'all', label: 'All' }, { id: 'todo', label: 'To do', filter: (t) => !t.done }, { id: 'done', label: 'Done', filter: (t) => t.done }],\n  searchable: true,\n  createAction: {\n    label: 'New task',\n    onClick: async ({ list }) => {\n      const values = await editor();\n      if (values) list.addItem({ id: `t${Date.now()}`, done: false, tags: [], ...values }, { commit: () => api.save(values) });\n    }\n  },\n  actions: [\n    { label: 'Done', icon: 'check', inline: true, hidden: (t) => t.done,\n      onClick: ({ item, list }) => list.updateItem(item.id, { done: true }, { commit: (after) => api.save(after) }) },\n    { label: 'Edit', icon: 'edit',\n      onClick: async ({ item, list }) => {\n        const values = await editor(item);\n        if (values) list.updateItem(item.id, values, { commit: (after) => api.save(after) });\n      } },\n    { label: 'Reopen', icon: 'refresh', hidden: (t) => !t.done, onClick: ({ item, list }) => list.updateItem(item.id, { done: false }) },\n    'separator',\n    { label: 'Delete', icon: 'trash-bin', danger: true, confirm: 'Delete this task?',\n      onClick: ({ item, list }) => list.removeItem(item.id, { undo: true, commit: () => api.save(item) }) }\n  ],\n  emptyState: { icon: 'check', title: 'No tasks', description: 'Add the first one with New task.' }\n});\n\n// Another component reading the same store: no wiring with the list.\nconst open = await slice.build('Badge', { tone: 'warning', value: 0 });\nslice.context.watch('docs-tasks', open, (count) => { open.value = count; }, (s) => s.items.filter((t) => !t.done).length);\nopen.value = slice.context.getState('docs-tasks').items.filter((t) => !t.done).length;\n\nconst header = document.createElement('div');\nheader.style.cssText = 'display:flex;align-items:center;gap:8px;font-weight:600';\nheader.append('Open tasks', open);\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%';\nbox.append(header, tasks);\nreturn box;"},{"label":"Orders from a server","expected":"orders loaded page by page from a pretend server (a short wait each time, with placeholders the first time); search, a Status filter, sort by date or total, and a pager with '1–10 of 64'; the 'Fail next request' switch makes the next load fail and shows Try again","kind":"script","content":"const statuses = ['Paid', 'Shipped', 'Refunded', 'Pending'];\nconst db = Array.from({ length: 64 }, (_, i) => ({\n  id: 5000 + i,\n  customer: ['Ana López', 'José Pérez', 'María Ruiz', 'Lucas Molina', 'Sofía Rey'][i % 5],\n  total: Math.round((20 + ((i * 37) % 480)) * 100) / 100,\n  status: statuses[i % 4],\n  date: new Date(Date.now() - i * 7 * 3600 * 1000).toISOString()\n}));\nlet failNext = false;\n\n// The \"server\": filters, sorts and pages, like a real API would.\nasync function server({ page, pageSize, search, filters, sort, signal }) {\n  await new Promise((r) => setTimeout(r, 500));\n  if (signal.aborted) throw new DOMException('aborted', 'AbortError');\n  if (failNext) { failNext = false; throw new Error('503 Service Unavailable'); }\n  let rows = db.filter((o) => !search || `${o.id} ${o.customer}`.toLowerCase().includes(search.toLowerCase()));\n  for (const f of filters) rows = rows.filter((o) => f.values.includes(o[f.key]));\n  if (sort) rows = [...rows].sort((a, b) => (a[sort.key] > b[sort.key] ? 1 : -1) * (sort.direction === 'desc' ? -1 : 1));\n  return { items: rows.slice((page - 1) * pageSize, page * pageSize), total: rows.length };\n}\n\nconst money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });\nconst tone = { Paid: 'success', Shipped: 'info', Refunded: 'danger', Pending: 'warning' };\n\nconst orders = await slice.build('DataList', {\n  load: server,\n  title: (o) => `Order #${o.id}`,\n  description: 'customer',\n  icon: 'receipt',\n  value: (o) => money.format(o.total),\n  badge: (o) => ({ label: o.status, tone: tone[o.status] }),\n  timestamp: 'date',\n  searchable: true,\n  filters: [{ key: 'status', label: 'Status', options: statuses }],\n  sortOptions: [{ key: 'date', label: 'Date', direction: 'desc' }, { key: 'total', label: 'Total', direction: 'desc' }],\n  sort: { key: 'date', direction: 'desc' },\n  pagination: { pageSize: 10 },\n  variant: 'separated'\n});\n\nconst fail = await slice.build('Switch', { label: 'Fail next request', onChange: (on) => { failNext = on; } });\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%';\nbox.append(fail, orders);\nreturn box;"},{"label":"Activity feed with infinite scrolling","expected":"a box of activity entries that loads 15 more each time its end comes near, with 'Loading…' while it does, until 'That is everything.'","kind":"script","content":"const verbs = ['commented on', 'closed', 'opened', 'merged', 'reviewed'];\nconst people = ['Ana', 'José', 'María', 'Luis', 'Sofía'];\nconst feed = await slice.build('DataList', {\n  load: async ({ page, pageSize }) => {\n    await new Promise((r) => setTimeout(r, 400));\n    const from = (page - 1) * pageSize;\n    const items = Array.from({ length: Math.max(0, Math.min(pageSize, 70 - from)) }, (_, i) => {\n      const n = from + i;\n      return { id: n, who: people[n % 5], text: `${people[n % 5]} ${verbs[n % 5]} issue #${900 - n}`, at: Date.now() - n * 47 * 60 * 1000 };\n    });\n    return { items, total: 70 };\n  },\n  title: 'text',\n  avatar: (a) => ({ name: a.who, size: 'sm' }),\n  timestamp: 'at',\n  pagination: 'infinite',\n  pageSize: 15,\n  maxHeight: '360px',\n  variant: 'ghost',\n  density: 'compact'\n});\nfeed.style.width = '100%';\nreturn feed;"},{"label":"Files as cards","expected":"a grid of file cards with an icon, the name, its size and date, and a menu with Rename and Delete; Rename changes the card in place","kind":"script","content":"const files = [\n  { id: 'f1', name: 'Q3 report.pdf', icon: 'file-pdf', size: '2.4 MB', kind: 'PDF', at: Date.now() - 2 * 3600e3 },\n  { id: 'f2', name: 'Team photo.jpg', icon: 'image', size: '5.1 MB', kind: 'Image', at: Date.now() - 26 * 3600e3 },\n  { id: 'f3', name: 'Budget 2027.csv', icon: 'file-csv', size: '84 KB', kind: 'Sheet', at: Date.now() - 5 * 86400e3 },\n  { id: 'f4', name: 'Pitch deck.pptx', icon: 'file-ppt', size: '12 MB', kind: 'Slides', at: Date.now() - 9 * 86400e3 },\n  { id: 'f5', name: 'Contract.docx', icon: 'file-word', size: '310 KB', kind: 'Document', at: Date.now() - 40 * 86400e3 }\n];\nconst grid = await slice.build('DataList', {\n  items: files,\n  title: 'name',\n  icon: 'icon',\n  meta: [{ value: 'size' }, { value: 'kind' }],\n  timestamp: 'at',\n  layout: 'grid',\n  minItemWidth: 220,\n  actions: [\n    { label: 'Rename', icon: 'edit', onClick: ({ item, list }) => list.updateItem(item.id, { name: item.name.replace(/(\\.\\w+)$/, ' (renamed)$1') }) },\n    { label: 'Delete', icon: 'trash-bin', danger: true, onClick: ({ item, list }) => list.removeItem(item.id, { undo: true }) }\n  ]\n});\ngrid.style.width = '100%';\nreturn grid;"}];
+     this.scriptScenarios = [
+    {
+      label: "Team directory",
+      expected: "a searchable list of people: avatar with status, name, email, city and role with icons, and an Active/Away badge; a City filter and a sort menu; clicking a person opens their card in a Modal",
+      kind: "script",
+      content: "const people = [\n  { id: 1, name: 'José Pérez', email: 'jose@example.com', city: 'Maracaibo', role: 'Engineering', active: true },\n  { id: 2, name: 'Ana López', email: 'ana@example.com', city: 'Caracas', role: 'Design', active: true },\n  { id: 3, name: 'Lucas Molina', email: 'lucas@example.com', city: 'Valencia', role: 'Security', active: false },\n  { id: 4, name: 'María Ruiz', email: 'maria@example.com', city: 'Caracas', role: 'Sales', active: true },\n  { id: 5, name: 'Andrés Bello', email: 'andres@example.com', city: 'Mérida', role: 'Support', active: false },\n  { id: 6, name: 'Sofía Rey', email: 'sofia@example.com', city: 'Maracaibo', role: 'Engineering', active: true }\n];\n\nconst team = await slice.build('DataList', {\n  items: people,\n  title: 'name',\n  description: 'email',\n  avatar: (p) => ({ name: p.name, status: p.active ? 'online' : 'offline' }),\n  meta: [{ value: 'city', icon: 'map-pin' }, { value: 'role', icon: 'briefcase' }],\n  badge: (p) => ({ label: p.active ? 'Active' : 'Away', tone: p.active ? 'success' : 'neutral' }),\n  searchable: true,\n  filters: [{ key: 'city', label: 'City' }],\n  sortOptions: [{ key: 'name', label: 'Name' }, { key: 'city', label: 'City' }],\n  onItemClick: async (person) => {\n    const avatar = await slice.build('Avatar', { name: person.name, size: 'xl', status: person.active ? 'online' : 'offline' });\n    const modal = await slice.build('Modal', {\n      title: person.name, description: `${person.role} · ${person.city}`, size: 'sm', destroyOnClose: true,\n      content: [avatar, person.email], actions: [{ value: 'Close', variant: 'ghost' }]\n    });\n    document.body.append(modal);\n    await modal.show();\n  }\n});\nteam.style.width = '100%';\nreturn team;",
+      run: async function (component, slice, document, mount) {
+const people = [
+  { id: 1, name: 'José Pérez', email: 'jose@example.com', city: 'Maracaibo', role: 'Engineering', active: true },
+  { id: 2, name: 'Ana López', email: 'ana@example.com', city: 'Caracas', role: 'Design', active: true },
+  { id: 3, name: 'Lucas Molina', email: 'lucas@example.com', city: 'Valencia', role: 'Security', active: false },
+  { id: 4, name: 'María Ruiz', email: 'maria@example.com', city: 'Caracas', role: 'Sales', active: true },
+  { id: 5, name: 'Andrés Bello', email: 'andres@example.com', city: 'Mérida', role: 'Support', active: false },
+  { id: 6, name: 'Sofía Rey', email: 'sofia@example.com', city: 'Maracaibo', role: 'Engineering', active: true }
+];
+
+const team = await slice.build('DataList', {
+  items: people,
+  title: 'name',
+  description: 'email',
+  avatar: (p) => ({ name: p.name, status: p.active ? 'online' : 'offline' }),
+  meta: [{ value: 'city', icon: 'map-pin' }, { value: 'role', icon: 'briefcase' }],
+  badge: (p) => ({ label: p.active ? 'Active' : 'Away', tone: p.active ? 'success' : 'neutral' }),
+  searchable: true,
+  filters: [{ key: 'city', label: 'City' }],
+  sortOptions: [{ key: 'name', label: 'Name' }, { key: 'city', label: 'City' }],
+  onItemClick: async (person) => {
+    const avatar = await slice.build('Avatar', { name: person.name, size: 'xl', status: person.active ? 'online' : 'offline' });
+    const modal = await slice.build('Modal', {
+      title: person.name, description: `${person.role} · ${person.city}`, size: 'sm', destroyOnClose: true,
+      content: [avatar, person.email], actions: [{ value: 'Close', variant: 'ghost' }]
+    });
+    document.body.append(modal);
+    await modal.show();
+  }
+});
+team.style.width = '100%';
+return team;
+}
+    },
+    {
+      label: "Inbox: groups by day, selection and undo",
+      expected: "messages grouped Today / Yesterday / This week, unread ones with a dot badge; each row has Archive on it and a menu with Mark as read and Delete; selecting several shows Mark read and Archive for all; Archive removes the row with an Undo bar",
+      kind: "script",
+      content: "const hour = 3600 * 1000;\nconst now = Date.now();\nconst messages = [\n  { id: 1, from: 'Ana López', subject: 'Release notes for 3.4', preview: 'I wrote the draft, can you check the API part?', at: now - 0.5 * hour, unread: true },\n  { id: 2, from: 'GitHub', subject: '[slice.js] New issue #412', preview: 'Router: params with dots are not parsed', at: now - 3 * hour, unread: true },\n  { id: 3, from: 'Lucas Molina', subject: 'Handbook update', preview: 'The new onboarding page is live.', at: now - 26 * hour, unread: false },\n  { id: 4, from: 'María Ruiz', subject: 'Demo on Friday', preview: 'The client wants to see the dashboard.', at: now - 30 * hour, unread: true },\n  { id: 5, from: 'Billing', subject: 'Invoice October', preview: 'Your invoice is ready.', at: now - 4 * 24 * hour, unread: false }\n];\n\nconst inbox = await slice.build('DataList', {\n  items: messages,\n  title: 'subject',\n  description: 'preview',\n  avatar: (m) => ({ name: m.from }),\n  meta: [{ value: 'from' }],\n  badge: (m) => (m.unread ? { dot: true, label: 'Unread', tone: 'accent' } : null),\n  timestamp: 'at',\n  groupBy: { key: 'at', by: 'day' },\n  selection: 'multiple',\n  maxHeight: '420px',\n  actions: [\n    { label: 'Archive', icon: 'archive', inline: true, iconOnly: true,\n      onClick: ({ item, list }) => list.removeItem(item.id, { undo: true }) },\n    { label: 'Mark as read', icon: 'envelope-open', hidden: (m) => !m.unread,\n      onClick: ({ item, list }) => list.updateItem(item.id, { unread: false }) },\n    'separator',\n    { label: 'Delete', icon: 'trash-bin', danger: true, confirm: { title: 'Delete this message?', text: 'It cannot be recovered.' },\n      onClick: ({ item, list }) => list.removeItem(item.id) }\n  ],\n  bulkActions: [\n    { label: 'Mark read', icon: 'envelope-open', onClick: ({ items, list }) => items.forEach((m) => list.updateItem(m.id, { unread: false })) },\n    { label: 'Archive', icon: 'archive', onClick: ({ keys, list }) => list.removeItem(keys, { undo: true }) }\n  ]\n});\ninbox.style.width = '100%';\nreturn inbox;",
+      run: async function (component, slice, document, mount) {
+const hour = 3600 * 1000;
+const now = Date.now();
+const messages = [
+  { id: 1, from: 'Ana López', subject: 'Release notes for 3.4', preview: 'I wrote the draft, can you check the API part?', at: now - 0.5 * hour, unread: true },
+  { id: 2, from: 'GitHub', subject: '[slice.js] New issue #412', preview: 'Router: params with dots are not parsed', at: now - 3 * hour, unread: true },
+  { id: 3, from: 'Lucas Molina', subject: 'Handbook update', preview: 'The new onboarding page is live.', at: now - 26 * hour, unread: false },
+  { id: 4, from: 'María Ruiz', subject: 'Demo on Friday', preview: 'The client wants to see the dashboard.', at: now - 30 * hour, unread: true },
+  { id: 5, from: 'Billing', subject: 'Invoice October', preview: 'Your invoice is ready.', at: now - 4 * 24 * hour, unread: false }
+];
+
+const inbox = await slice.build('DataList', {
+  items: messages,
+  title: 'subject',
+  description: 'preview',
+  avatar: (m) => ({ name: m.from }),
+  meta: [{ value: 'from' }],
+  badge: (m) => (m.unread ? { dot: true, label: 'Unread', tone: 'accent' } : null),
+  timestamp: 'at',
+  groupBy: { key: 'at', by: 'day' },
+  selection: 'multiple',
+  maxHeight: '420px',
+  actions: [
+    { label: 'Archive', icon: 'archive', inline: true, iconOnly: true,
+      onClick: ({ item, list }) => list.removeItem(item.id, { undo: true }) },
+    { label: 'Mark as read', icon: 'envelope-open', hidden: (m) => !m.unread,
+      onClick: ({ item, list }) => list.updateItem(item.id, { unread: false }) },
+    'separator',
+    { label: 'Delete', icon: 'trash-bin', danger: true, confirm: { title: 'Delete this message?', text: 'It cannot be recovered.' },
+      onClick: ({ item, list }) => list.removeItem(item.id) }
+  ],
+  bulkActions: [
+    { label: 'Mark read', icon: 'envelope-open', onClick: ({ items, list }) => items.forEach((m) => list.updateItem(m.id, { unread: false })) },
+    { label: 'Archive', icon: 'archive', onClick: ({ keys, list }) => list.removeItem(keys, { undo: true }) }
+  ]
+});
+inbox.style.width = '100%';
+return inbox;
+}
+    },
+    {
+      label: "Tasks: a CRUD on slice.context",
+      expected: "a task list with views All / To do / Done and their counts, and a 'New task' button; a badge above the list counts the open tasks from the same store; New opens a Modal and adds the task at the top; Edit changes it; Done toggles it; Delete asks first; about one save in four fails on purpose and the change is taken back with a message",
+      kind: "script",
+      content: "if (!slice.context.has('docs-tasks')) {\n  slice.context.create('docs-tasks', { items: [\n    { id: 't1', title: 'Write the release notes', owner: 'Ana López', done: false, tags: ['docs'] },\n    { id: 't2', title: 'Fix the router params bug', owner: 'José Pérez', done: false, tags: ['bug', 'router'] },\n    { id: 't3', title: 'Record the demo video', owner: 'María Ruiz', done: true, tags: ['marketing'] }\n  ] });\n}\n\n// A pretend API that fails now and then, to show the rollback.\nconst api = {\n  save: (task) => new Promise((resolve, reject) => setTimeout(() => (Math.random() < 0.25 ? reject(new Error('Network error')) : resolve(task)), 600))\n};\n\nasync function editor(task = {}) {\n  const title = await slice.build('Input', { label: 'Title', value: task.title ?? '' });\n  const owner = await slice.build('Input', { label: 'Owner', value: task.owner ?? '' });\n  const fields = document.createElement('div');\n  fields.style.cssText = 'display:grid;gap:12px';\n  fields.append(title, owner);\n  const modal = await slice.build('Modal', {\n    title: task.id ? 'Edit task' : 'New task', size: 'sm', destroyOnClose: true, content: fields,\n    actions: [{ value: 'Cancel', variant: 'ghost' }, { value: 'Save', close: 'save' }]\n  });\n  document.body.append(modal);\n  const { returnValue } = await modal.show();\n  if (returnValue !== 'save' || !title.value.trim()) return null;\n  return { title: title.value.trim(), owner: owner.value.trim() };\n}\n\nconst tasks = await slice.build('DataList', {\n  context: 'docs-tasks',\n  title: 'title',\n  avatar: (t) => (t.owner ? { name: t.owner } : null),\n  description: (t) => t.owner || 'Unassigned',\n  tags: 'tags',\n  badge: (t) => (t.done ? { label: 'Done', tone: 'success' } : { label: 'To do', tone: 'warning' }),\n  views: [{ id: 'all', label: 'All' }, { id: 'todo', label: 'To do', filter: (t) => !t.done }, { id: 'done', label: 'Done', filter: (t) => t.done }],\n  searchable: true,\n  createAction: {\n    label: 'New task',\n    onClick: async ({ list }) => {\n      const values = await editor();\n      if (values) list.addItem({ id: `t${Date.now()}`, done: false, tags: [], ...values }, { commit: () => api.save(values) });\n    }\n  },\n  actions: [\n    { label: 'Done', icon: 'check', inline: true, hidden: (t) => t.done,\n      onClick: ({ item, list }) => list.updateItem(item.id, { done: true }, { commit: (after) => api.save(after) }) },\n    { label: 'Edit', icon: 'edit',\n      onClick: async ({ item, list }) => {\n        const values = await editor(item);\n        if (values) list.updateItem(item.id, values, { commit: (after) => api.save(after) });\n      } },\n    { label: 'Reopen', icon: 'refresh', hidden: (t) => !t.done, onClick: ({ item, list }) => list.updateItem(item.id, { done: false }) },\n    'separator',\n    { label: 'Delete', icon: 'trash-bin', danger: true, confirm: 'Delete this task?',\n      onClick: ({ item, list }) => list.removeItem(item.id, { undo: true, commit: () => api.save(item) }) }\n  ],\n  emptyState: { icon: 'check', title: 'No tasks', description: 'Add the first one with New task.' }\n});\n\n// Another component reading the same store: no wiring with the list.\nconst open = await slice.build('Badge', { tone: 'warning', value: 0 });\nslice.context.watch('docs-tasks', open, (count) => { open.value = count; }, (s) => s.items.filter((t) => !t.done).length);\nopen.value = slice.context.getState('docs-tasks').items.filter((t) => !t.done).length;\n\nconst header = document.createElement('div');\nheader.style.cssText = 'display:flex;align-items:center;gap:8px;font-weight:600';\nheader.append('Open tasks', open);\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%';\nbox.append(header, tasks);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+if (!slice.context.has('docs-tasks')) {
+  slice.context.create('docs-tasks', { items: [
+    { id: 't1', title: 'Write the release notes', owner: 'Ana López', done: false, tags: ['docs'] },
+    { id: 't2', title: 'Fix the router params bug', owner: 'José Pérez', done: false, tags: ['bug', 'router'] },
+    { id: 't3', title: 'Record the demo video', owner: 'María Ruiz', done: true, tags: ['marketing'] }
+  ] });
+}
+
+// A pretend API that fails now and then, to show the rollback.
+const api = {
+  save: (task) => new Promise((resolve, reject) => setTimeout(() => (Math.random() < 0.25 ? reject(new Error('Network error')) : resolve(task)), 600))
+};
+
+async function editor(task = {}) {
+  const title = await slice.build('Input', { label: 'Title', value: task.title ?? '' });
+  const owner = await slice.build('Input', { label: 'Owner', value: task.owner ?? '' });
+  const fields = document.createElement('div');
+  fields.style.cssText = 'display:grid;gap:12px';
+  fields.append(title, owner);
+  const modal = await slice.build('Modal', {
+    title: task.id ? 'Edit task' : 'New task', size: 'sm', destroyOnClose: true, content: fields,
+    actions: [{ value: 'Cancel', variant: 'ghost' }, { value: 'Save', close: 'save' }]
+  });
+  document.body.append(modal);
+  const { returnValue } = await modal.show();
+  if (returnValue !== 'save' || !title.value.trim()) return null;
+  return { title: title.value.trim(), owner: owner.value.trim() };
+}
+
+const tasks = await slice.build('DataList', {
+  context: 'docs-tasks',
+  title: 'title',
+  avatar: (t) => (t.owner ? { name: t.owner } : null),
+  description: (t) => t.owner || 'Unassigned',
+  tags: 'tags',
+  badge: (t) => (t.done ? { label: 'Done', tone: 'success' } : { label: 'To do', tone: 'warning' }),
+  views: [{ id: 'all', label: 'All' }, { id: 'todo', label: 'To do', filter: (t) => !t.done }, { id: 'done', label: 'Done', filter: (t) => t.done }],
+  searchable: true,
+  createAction: {
+    label: 'New task',
+    onClick: async ({ list }) => {
+      const values = await editor();
+      if (values) list.addItem({ id: `t${Date.now()}`, done: false, tags: [], ...values }, { commit: () => api.save(values) });
+    }
+  },
+  actions: [
+    { label: 'Done', icon: 'check', inline: true, hidden: (t) => t.done,
+      onClick: ({ item, list }) => list.updateItem(item.id, { done: true }, { commit: (after) => api.save(after) }) },
+    { label: 'Edit', icon: 'edit',
+      onClick: async ({ item, list }) => {
+        const values = await editor(item);
+        if (values) list.updateItem(item.id, values, { commit: (after) => api.save(after) });
+      } },
+    { label: 'Reopen', icon: 'refresh', hidden: (t) => !t.done, onClick: ({ item, list }) => list.updateItem(item.id, { done: false }) },
+    'separator',
+    { label: 'Delete', icon: 'trash-bin', danger: true, confirm: 'Delete this task?',
+      onClick: ({ item, list }) => list.removeItem(item.id, { undo: true, commit: () => api.save(item) }) }
+  ],
+  emptyState: { icon: 'check', title: 'No tasks', description: 'Add the first one with New task.' }
+});
+
+// Another component reading the same store: no wiring with the list.
+const open = await slice.build('Badge', { tone: 'warning', value: 0 });
+slice.context.watch('docs-tasks', open, (count) => { open.value = count; }, (s) => s.items.filter((t) => !t.done).length);
+open.value = slice.context.getState('docs-tasks').items.filter((t) => !t.done).length;
+
+const header = document.createElement('div');
+header.style.cssText = 'display:flex;align-items:center;gap:8px;font-weight:600';
+header.append('Open tasks', open);
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:12px;width:100%';
+box.append(header, tasks);
+return box;
+}
+    },
+    {
+      label: "Orders from a server",
+      expected: "orders loaded page by page from a pretend server (a short wait each time, with placeholders the first time); search, a Status filter, sort by date or total, and a pager with '1–10 of 64'; the 'Fail next request' switch makes the next load fail and shows Try again",
+      kind: "script",
+      content: "const statuses = ['Paid', 'Shipped', 'Refunded', 'Pending'];\nconst db = Array.from({ length: 64 }, (_, i) => ({\n  id: 5000 + i,\n  customer: ['Ana López', 'José Pérez', 'María Ruiz', 'Lucas Molina', 'Sofía Rey'][i % 5],\n  total: Math.round((20 + ((i * 37) % 480)) * 100) / 100,\n  status: statuses[i % 4],\n  date: new Date(Date.now() - i * 7 * 3600 * 1000).toISOString()\n}));\nlet failNext = false;\n\n// The \"server\": filters, sorts and pages, like a real API would.\nasync function server({ page, pageSize, search, filters, sort, signal }) {\n  await new Promise((r) => setTimeout(r, 500));\n  if (signal.aborted) throw new DOMException('aborted', 'AbortError');\n  if (failNext) { failNext = false; throw new Error('503 Service Unavailable'); }\n  let rows = db.filter((o) => !search || `${o.id} ${o.customer}`.toLowerCase().includes(search.toLowerCase()));\n  for (const f of filters) rows = rows.filter((o) => f.values.includes(o[f.key]));\n  if (sort) rows = [...rows].sort((a, b) => (a[sort.key] > b[sort.key] ? 1 : -1) * (sort.direction === 'desc' ? -1 : 1));\n  return { items: rows.slice((page - 1) * pageSize, page * pageSize), total: rows.length };\n}\n\nconst money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });\nconst tone = { Paid: 'success', Shipped: 'info', Refunded: 'danger', Pending: 'warning' };\n\nconst orders = await slice.build('DataList', {\n  load: server,\n  title: (o) => `Order #${o.id}`,\n  description: 'customer',\n  icon: 'receipt',\n  value: (o) => money.format(o.total),\n  badge: (o) => ({ label: o.status, tone: tone[o.status] }),\n  timestamp: 'date',\n  searchable: true,\n  filters: [{ key: 'status', label: 'Status', options: statuses }],\n  sortOptions: [{ key: 'date', label: 'Date', direction: 'desc' }, { key: 'total', label: 'Total', direction: 'desc' }],\n  sort: { key: 'date', direction: 'desc' },\n  pagination: { pageSize: 10 },\n  variant: 'separated'\n});\n\nconst fail = await slice.build('Switch', { label: 'Fail next request', onChange: (on) => { failNext = on; } });\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;width:100%';\nbox.append(fail, orders);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const statuses = ['Paid', 'Shipped', 'Refunded', 'Pending'];
+const db = Array.from({ length: 64 }, (_, i) => ({
+  id: 5000 + i,
+  customer: ['Ana López', 'José Pérez', 'María Ruiz', 'Lucas Molina', 'Sofía Rey'][i % 5],
+  total: Math.round((20 + ((i * 37) % 480)) * 100) / 100,
+  status: statuses[i % 4],
+  date: new Date(Date.now() - i * 7 * 3600 * 1000).toISOString()
+}));
+let failNext = false;
+
+// The "server": filters, sorts and pages, like a real API would.
+async function server({ page, pageSize, search, filters, sort, signal }) {
+  await new Promise((r) => setTimeout(r, 500));
+  if (signal.aborted) throw new DOMException('aborted', 'AbortError');
+  if (failNext) { failNext = false; throw new Error('503 Service Unavailable'); }
+  let rows = db.filter((o) => !search || `${o.id} ${o.customer}`.toLowerCase().includes(search.toLowerCase()));
+  for (const f of filters) rows = rows.filter((o) => f.values.includes(o[f.key]));
+  if (sort) rows = [...rows].sort((a, b) => (a[sort.key] > b[sort.key] ? 1 : -1) * (sort.direction === 'desc' ? -1 : 1));
+  return { items: rows.slice((page - 1) * pageSize, page * pageSize), total: rows.length };
+}
+
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const tone = { Paid: 'success', Shipped: 'info', Refunded: 'danger', Pending: 'warning' };
+
+const orders = await slice.build('DataList', {
+  load: server,
+  title: (o) => `Order #${o.id}`,
+  description: 'customer',
+  icon: 'receipt',
+  value: (o) => money.format(o.total),
+  badge: (o) => ({ label: o.status, tone: tone[o.status] }),
+  timestamp: 'date',
+  searchable: true,
+  filters: [{ key: 'status', label: 'Status', options: statuses }],
+  sortOptions: [{ key: 'date', label: 'Date', direction: 'desc' }, { key: 'total', label: 'Total', direction: 'desc' }],
+  sort: { key: 'date', direction: 'desc' },
+  pagination: { pageSize: 10 },
+  variant: 'separated'
+});
+
+const fail = await slice.build('Switch', { label: 'Fail next request', onChange: (on) => { failNext = on; } });
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:12px;width:100%';
+box.append(fail, orders);
+return box;
+}
+    },
+    {
+      label: "Activity feed with infinite scrolling",
+      expected: "a box of activity entries that loads 15 more each time its end comes near, with 'Loading…' while it does, until 'That is everything.'",
+      kind: "script",
+      content: "const verbs = ['commented on', 'closed', 'opened', 'merged', 'reviewed'];\nconst people = ['Ana', 'José', 'María', 'Luis', 'Sofía'];\nconst feed = await slice.build('DataList', {\n  load: async ({ page, pageSize }) => {\n    await new Promise((r) => setTimeout(r, 400));\n    const from = (page - 1) * pageSize;\n    const items = Array.from({ length: Math.max(0, Math.min(pageSize, 70 - from)) }, (_, i) => {\n      const n = from + i;\n      return { id: n, who: people[n % 5], text: `${people[n % 5]} ${verbs[n % 5]} issue #${900 - n}`, at: Date.now() - n * 47 * 60 * 1000 };\n    });\n    return { items, total: 70 };\n  },\n  title: 'text',\n  avatar: (a) => ({ name: a.who, size: 'sm' }),\n  timestamp: 'at',\n  pagination: 'infinite',\n  pageSize: 15,\n  maxHeight: '360px',\n  variant: 'ghost',\n  density: 'compact'\n});\nfeed.style.width = '100%';\nreturn feed;",
+      run: async function (component, slice, document, mount) {
+const verbs = ['commented on', 'closed', 'opened', 'merged', 'reviewed'];
+const people = ['Ana', 'José', 'María', 'Luis', 'Sofía'];
+const feed = await slice.build('DataList', {
+  load: async ({ page, pageSize }) => {
+    await new Promise((r) => setTimeout(r, 400));
+    const from = (page - 1) * pageSize;
+    const items = Array.from({ length: Math.max(0, Math.min(pageSize, 70 - from)) }, (_, i) => {
+      const n = from + i;
+      return { id: n, who: people[n % 5], text: `${people[n % 5]} ${verbs[n % 5]} issue #${900 - n}`, at: Date.now() - n * 47 * 60 * 1000 };
+    });
+    return { items, total: 70 };
+  },
+  title: 'text',
+  avatar: (a) => ({ name: a.who, size: 'sm' }),
+  timestamp: 'at',
+  pagination: 'infinite',
+  pageSize: 15,
+  maxHeight: '360px',
+  variant: 'ghost',
+  density: 'compact'
+});
+feed.style.width = '100%';
+return feed;
+}
+    },
+    {
+      label: "Files as cards",
+      expected: "a grid of file cards with an icon, the name, its size and date, and a menu with Rename and Delete; Rename changes the card in place",
+      kind: "script",
+      content: "const files = [\n  { id: 'f1', name: 'Q3 report.pdf', icon: 'file-pdf', size: '2.4 MB', kind: 'PDF', at: Date.now() - 2 * 3600e3 },\n  { id: 'f2', name: 'Team photo.jpg', icon: 'image', size: '5.1 MB', kind: 'Image', at: Date.now() - 26 * 3600e3 },\n  { id: 'f3', name: 'Budget 2027.csv', icon: 'file-csv', size: '84 KB', kind: 'Sheet', at: Date.now() - 5 * 86400e3 },\n  { id: 'f4', name: 'Pitch deck.pptx', icon: 'file-ppt', size: '12 MB', kind: 'Slides', at: Date.now() - 9 * 86400e3 },\n  { id: 'f5', name: 'Contract.docx', icon: 'file-word', size: '310 KB', kind: 'Document', at: Date.now() - 40 * 86400e3 }\n];\nconst grid = await slice.build('DataList', {\n  items: files,\n  title: 'name',\n  icon: 'icon',\n  meta: [{ value: 'size' }, { value: 'kind' }],\n  timestamp: 'at',\n  layout: 'grid',\n  minItemWidth: 220,\n  actions: [\n    { label: 'Rename', icon: 'edit', onClick: ({ item, list }) => list.updateItem(item.id, { name: item.name.replace(/(\\.\\w+)$/, ' (renamed)$1') }) },\n    { label: 'Delete', icon: 'trash-bin', danger: true, onClick: ({ item, list }) => list.removeItem(item.id, { undo: true }) }\n  ]\n});\ngrid.style.width = '100%';\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const files = [
+  { id: 'f1', name: 'Q3 report.pdf', icon: 'file-pdf', size: '2.4 MB', kind: 'PDF', at: Date.now() - 2 * 3600e3 },
+  { id: 'f2', name: 'Team photo.jpg', icon: 'image', size: '5.1 MB', kind: 'Image', at: Date.now() - 26 * 3600e3 },
+  { id: 'f3', name: 'Budget 2027.csv', icon: 'file-csv', size: '84 KB', kind: 'Sheet', at: Date.now() - 5 * 86400e3 },
+  { id: 'f4', name: 'Pitch deck.pptx', icon: 'file-ppt', size: '12 MB', kind: 'Slides', at: Date.now() - 9 * 86400e3 },
+  { id: 'f5', name: 'Contract.docx', icon: 'file-word', size: '310 KB', kind: 'Document', at: Date.now() - 40 * 86400e3 }
+];
+const grid = await slice.build('DataList', {
+  items: files,
+  title: 'name',
+  icon: 'icon',
+  meta: [{ value: 'size' }, { value: 'kind' }],
+  timestamp: 'at',
+  layout: 'grid',
+  minItemWidth: 220,
+  actions: [
+    { label: 'Rename', icon: 'edit', onClick: ({ item, list }) => list.updateItem(item.id, { name: item.name.replace(/(\.\w+)$/, ' (renamed)$1') }) },
+    { label: 'Delete', icon: 'trash-bin', danger: true, onClick: ({ item, list }) => list.removeItem(item.id, { undo: true }) }
+  ]
+});
+grid.style.width = '100%';
+return grid;
+}
+    }
+  ];
   }
 
   async init() {
@@ -456,8 +737,6 @@ export default class DataListDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -549,7 +828,10 @@ export default class DataListDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -575,8 +857,8 @@ export default class DataListDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Avatar", props),

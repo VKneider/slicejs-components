@@ -5,7 +5,124 @@ export default class CalloutDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A lesson with a definition, a tip and a warning","expected":"a short lesson about an example topic: a paragraph, an accent callout 'Definition' explaining the term, a list of three items, a green callout 'Tip' with an inline code example, and a warning 'Common mistake' at the end","kind":"script","content":"const article = document.createElement('article');\narticle.style.cssText = 'display:grid;gap:14px;width:100%;max-width:640px;line-height:1.6';\n\nconst h = document.createElement('h3');\nh.textContent = 'Example topic';\nh.style.margin = '0';\nconst intro = document.createElement('p');\nintro.style.margin = '0';\nintro.textContent = 'An introductory sentence that explains the topic of this example.';\n\nconst definition = await slice.build('Callout', {\n  tone: 'accent', icon: 'book-open', title: 'Definition',\n  text: 'A definition explains the term used on this page in one or two sentences.'\n});\n\nconst list = document.createElement('ul');\nlist.style.cssText = 'margin:0;padding-left:1.2em';\nfor (const [item, meaning] of [['Item 1', 'Description of the first item'], ['Item 2', 'Description of the second item'], ['Item 3', 'Description of the third item']]) {\n  const li = document.createElement('li');\n  const b = document.createElement('code');\n  b.textContent = item;\n  li.append(b, ` ${meaning}`);\n  list.append(li);\n}\n\nconst command = document.createElement('p');\ncommand.textContent = 'An inline example: ';\nconst code = document.createElement('code');\ncode.textContent = 'example --flag value';\ncommand.append(code);\nconst tip = await slice.build('Callout', { tone: 'success', icon: 'lightbulb', title: 'Tip', content: command });\n\nconst mistake = await slice.build('Callout', {\n  tone: 'warning', title: 'Common mistake',\n  text: 'A warning about a common mistake and how to avoid it.'\n});\n\narticle.append(h, intro, definition, list, tip, mistake);\nreturn article;"},{"label":"Before a destructive step","expected":"a settings panel titled 'Delete item'; a danger callout explains what will be lost with a list of three items and a link to export data; below it an input to type the item name and a Delete button that stays disabled until the name matches","kind":"script","content":"const panel = document.createElement('section');\npanel.style.cssText = 'display:grid;gap:14px;width:100%;max-width:520px';\nconst title = document.createElement('h3');\ntitle.textContent = 'Delete item';\ntitle.style.margin = '0';\n\nconst lost = document.createElement('ul');\nfor (const text of ['All related records', 'Every user’s access', 'Any exported copies']) {\n  const li = document.createElement('li');\n  li.textContent = text;\n  lost.append(li);\n}\nconst exportLink = document.createElement('a');\nexportLink.href = '#export';\nexportLink.textContent = 'Export your data first';\nconst warning = await slice.build('Callout', {\n  tone: 'danger', variant: 'outlined', title: 'This cannot be undone',\n  content: [lost, exportLink]\n});\n\nconst name = await slice.build('Input', { label: 'Type \"example-item\" to confirm', placeholder: 'example-item' });\nconst remove = await slice.build('Button', { value: 'Delete item', variant: 'danger', disabled: true });\nname.addEventListener('input', () => { remove.disabled = name.value !== 'example-item'; });\n\npanel.append(title, warning, name, remove);\nreturn panel;"},{"label":"Long text: ghost callouts in an article","expected":"an article paragraph followed by two ghost callouts (only a coloured side bar, no box): an info 'Note' and a neutral quote-like aside without icon","kind":"script","content":"const article = document.createElement('article');\narticle.style.cssText = 'display:grid;gap:14px;width:100%;max-width:640px;line-height:1.7';\nconst p = document.createElement('p');\np.style.margin = '0';\np.textContent = 'A paragraph of example text that introduces the topic and sets up the callouts below.';\narticle.append(\n  p,\n  await slice.build('Callout', { variant: 'ghost', title: 'Note', text: 'A note about how this example is built.' }),\n  await slice.build('Callout', { variant: 'ghost', tone: 'neutral', icon: false, text: 'In short: a short summary of the note.' })\n);\nreturn article;"},{"label":"Tones and variants","expected":"a grid with the six tones in soft, outlined and ghost","kind":"script","content":"const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;width:100%';\nfor (const variant of ['soft', 'outlined', 'ghost']) {\n  for (const tone of ['neutral', 'accent', 'info', 'success', 'warning', 'danger']) {\n    grid.append(await slice.build('Callout', { tone, variant, size: 'sm', title: `${tone} · ${variant}`, text: 'A short passage.' }));\n  }\n}\nreturn grid;"}];
+     this.scriptScenarios = [
+    {
+      label: "A lesson with a definition, a tip and a warning",
+      expected: "a short lesson about an example topic: a paragraph, an accent callout 'Definition' explaining the term, a list of three items, a green callout 'Tip' with an inline code example, and a warning 'Common mistake' at the end",
+      kind: "script",
+      content: "const article = document.createElement('article');\narticle.style.cssText = 'display:grid;gap:14px;width:100%;max-width:640px;line-height:1.6';\n\nconst h = document.createElement('h3');\nh.textContent = 'Example topic';\nh.style.margin = '0';\nconst intro = document.createElement('p');\nintro.style.margin = '0';\nintro.textContent = 'An introductory sentence that explains the topic of this example.';\n\nconst definition = await slice.build('Callout', {\n  tone: 'accent', icon: 'book-open', title: 'Definition',\n  text: 'A definition explains the term used on this page in one or two sentences.'\n});\n\nconst list = document.createElement('ul');\nlist.style.cssText = 'margin:0;padding-left:1.2em';\nfor (const [item, meaning] of [['Item 1', 'Description of the first item'], ['Item 2', 'Description of the second item'], ['Item 3', 'Description of the third item']]) {\n  const li = document.createElement('li');\n  const b = document.createElement('code');\n  b.textContent = item;\n  li.append(b, ` ${meaning}`);\n  list.append(li);\n}\n\nconst command = document.createElement('p');\ncommand.textContent = 'An inline example: ';\nconst code = document.createElement('code');\ncode.textContent = 'example --flag value';\ncommand.append(code);\nconst tip = await slice.build('Callout', { tone: 'success', icon: 'lightbulb', title: 'Tip', content: command });\n\nconst mistake = await slice.build('Callout', {\n  tone: 'warning', title: 'Common mistake',\n  text: 'A warning about a common mistake and how to avoid it.'\n});\n\narticle.append(h, intro, definition, list, tip, mistake);\nreturn article;",
+      run: async function (component, slice, document, mount) {
+const article = document.createElement('article');
+article.style.cssText = 'display:grid;gap:14px;width:100%;max-width:640px;line-height:1.6';
+
+const h = document.createElement('h3');
+h.textContent = 'Example topic';
+h.style.margin = '0';
+const intro = document.createElement('p');
+intro.style.margin = '0';
+intro.textContent = 'An introductory sentence that explains the topic of this example.';
+
+const definition = await slice.build('Callout', {
+  tone: 'accent', icon: 'book-open', title: 'Definition',
+  text: 'A definition explains the term used on this page in one or two sentences.'
+});
+
+const list = document.createElement('ul');
+list.style.cssText = 'margin:0;padding-left:1.2em';
+for (const [item, meaning] of [['Item 1', 'Description of the first item'], ['Item 2', 'Description of the second item'], ['Item 3', 'Description of the third item']]) {
+  const li = document.createElement('li');
+  const b = document.createElement('code');
+  b.textContent = item;
+  li.append(b, ` ${meaning}`);
+  list.append(li);
+}
+
+const command = document.createElement('p');
+command.textContent = 'An inline example: ';
+const code = document.createElement('code');
+code.textContent = 'example --flag value';
+command.append(code);
+const tip = await slice.build('Callout', { tone: 'success', icon: 'lightbulb', title: 'Tip', content: command });
+
+const mistake = await slice.build('Callout', {
+  tone: 'warning', title: 'Common mistake',
+  text: 'A warning about a common mistake and how to avoid it.'
+});
+
+article.append(h, intro, definition, list, tip, mistake);
+return article;
+}
+    },
+    {
+      label: "Before a destructive step",
+      expected: "a settings panel titled 'Delete item'; a danger callout explains what will be lost with a list of three items and a link to export data; below it an input to type the item name and a Delete button that stays disabled until the name matches",
+      kind: "script",
+      content: "const panel = document.createElement('section');\npanel.style.cssText = 'display:grid;gap:14px;width:100%;max-width:520px';\nconst title = document.createElement('h3');\ntitle.textContent = 'Delete item';\ntitle.style.margin = '0';\n\nconst lost = document.createElement('ul');\nfor (const text of ['All related records', 'Every user’s access', 'Any exported copies']) {\n  const li = document.createElement('li');\n  li.textContent = text;\n  lost.append(li);\n}\nconst exportLink = document.createElement('a');\nexportLink.href = '#export';\nexportLink.textContent = 'Export your data first';\nconst warning = await slice.build('Callout', {\n  tone: 'danger', variant: 'outlined', title: 'This cannot be undone',\n  content: [lost, exportLink]\n});\n\nconst name = await slice.build('Input', { label: 'Type \"example-item\" to confirm', placeholder: 'example-item' });\nconst remove = await slice.build('Button', { value: 'Delete item', variant: 'danger', disabled: true });\nname.addEventListener('input', () => { remove.disabled = name.value !== 'example-item'; });\n\npanel.append(title, warning, name, remove);\nreturn panel;",
+      run: async function (component, slice, document, mount) {
+const panel = document.createElement('section');
+panel.style.cssText = 'display:grid;gap:14px;width:100%;max-width:520px';
+const title = document.createElement('h3');
+title.textContent = 'Delete item';
+title.style.margin = '0';
+
+const lost = document.createElement('ul');
+for (const text of ['All related records', 'Every user’s access', 'Any exported copies']) {
+  const li = document.createElement('li');
+  li.textContent = text;
+  lost.append(li);
+}
+const exportLink = document.createElement('a');
+exportLink.href = '#export';
+exportLink.textContent = 'Export your data first';
+const warning = await slice.build('Callout', {
+  tone: 'danger', variant: 'outlined', title: 'This cannot be undone',
+  content: [lost, exportLink]
+});
+
+const name = await slice.build('Input', { label: 'Type "example-item" to confirm', placeholder: 'example-item' });
+const remove = await slice.build('Button', { value: 'Delete item', variant: 'danger', disabled: true });
+name.addEventListener('input', () => { remove.disabled = name.value !== 'example-item'; });
+
+panel.append(title, warning, name, remove);
+return panel;
+}
+    },
+    {
+      label: "Long text: ghost callouts in an article",
+      expected: "an article paragraph followed by two ghost callouts (only a coloured side bar, no box): an info 'Note' and a neutral quote-like aside without icon",
+      kind: "script",
+      content: "const article = document.createElement('article');\narticle.style.cssText = 'display:grid;gap:14px;width:100%;max-width:640px;line-height:1.7';\nconst p = document.createElement('p');\np.style.margin = '0';\np.textContent = 'A paragraph of example text that introduces the topic and sets up the callouts below.';\narticle.append(\n  p,\n  await slice.build('Callout', { variant: 'ghost', title: 'Note', text: 'A note about how this example is built.' }),\n  await slice.build('Callout', { variant: 'ghost', tone: 'neutral', icon: false, text: 'In short: a short summary of the note.' })\n);\nreturn article;",
+      run: async function (component, slice, document, mount) {
+const article = document.createElement('article');
+article.style.cssText = 'display:grid;gap:14px;width:100%;max-width:640px;line-height:1.7';
+const p = document.createElement('p');
+p.style.margin = '0';
+p.textContent = 'A paragraph of example text that introduces the topic and sets up the callouts below.';
+article.append(
+  p,
+  await slice.build('Callout', { variant: 'ghost', title: 'Note', text: 'A note about how this example is built.' }),
+  await slice.build('Callout', { variant: 'ghost', tone: 'neutral', icon: false, text: 'In short: a short summary of the note.' })
+);
+return article;
+}
+    },
+    {
+      label: "Tones and variants",
+      expected: "a grid with the six tones in soft, outlined and ghost",
+      kind: "script",
+      content: "const grid = document.createElement('div');\ngrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;width:100%';\nfor (const variant of ['soft', 'outlined', 'ghost']) {\n  for (const tone of ['neutral', 'accent', 'info', 'success', 'warning', 'danger']) {\n    grid.append(await slice.build('Callout', { tone, variant, size: 'sm', title: `${tone} · ${variant}`, text: 'A short passage.' }));\n  }\n}\nreturn grid;",
+      run: async function (component, slice, document, mount) {
+const grid = document.createElement('div');
+grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;width:100%';
+for (const variant of ['soft', 'outlined', 'ghost']) {
+  for (const tone of ['neutral', 'accent', 'info', 'success', 'warning', 'danger']) {
+    grid.append(await slice.build('Callout', { tone, variant, size: 'sm', title: `${tone} · ${variant}`, text: 'A short passage.' }));
+  }
+}
+return grid;
+}
+    }
+  ];
   }
 
   async init() {
@@ -149,8 +266,6 @@ export default class CalloutDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -242,7 +357,10 @@ export default class CalloutDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -268,8 +386,8 @@ export default class CalloutDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

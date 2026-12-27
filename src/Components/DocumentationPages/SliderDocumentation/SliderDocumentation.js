@@ -5,7 +5,191 @@ export default class SliderDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"basic slider","expected":"a labelled slider at 40","kind":"script","content":"const slider = await slice.build('Slider', {\n  label: 'Volume',\n  value: 40\n});\n\nreturn slider;"},{"label":"onInput vs onChange","expected":"the first line updates while dragging, the second only on release","kind":"script","content":"const live = document.createElement('p');\nconst committed = document.createElement('p');\nlive.textContent = 'onInput: 50';\ncommitted.textContent = 'onChange: 50';\n\nconst slider = await slice.build('Slider', {\n  label: 'Brightness',\n  value: 50,\n  onInput: (value) => { live.textContent = `onInput: ${value}`; },\n  onChange: (value) => { committed.textContent = `onChange: ${value}`; }\n});\n\nconst host = document.createElement('div');\nhost.append(slider, live, committed);\nreturn host;"},{"label":"price range with formatted values","expected":"two thumbs, values shown as dollars","kind":"script","content":"const slider = await slice.build('Slider', {\n  label: 'Price',\n  range: true,\n  min: 0,\n  max: 500,\n  step: 10,\n  value: [80, 320],\n  formatValue: (v) => `$${v}`\n});\n\nreturn slider;"},{"label":"decimal step with a percentage","expected":"0 to 1 in tenths, shown as a percentage","kind":"script","content":"const slider = await slice.build('Slider', {\n  label: 'Opacity',\n  min: 0,\n  max: 1,\n  step: 0.1,\n  value: 0.6,\n  formatValue: (v) => `${Math.round(v * 100)}%`\n});\n\nreturn slider;"},{"label":"marks","expected":"labelled stops under the track; clicking one jumps there","kind":"script","content":"const slider = await slice.build('Slider', {\n  label: 'Quality',\n  min: 0,\n  max: 100,\n  step: 25,\n  value: 50,\n  showValue: false,\n  marks: [\n    { value: 0, label: 'Low' },\n    { value: 50, label: 'Medium' },\n    { value: 100, label: 'High' }\n  ]\n});\n\nreturn slider;"},{"label":"controlled from outside","expected":"the buttons set the value without firing onChange","kind":"script","content":"const slider = await slice.build('Slider', { label: 'Zoom', min: 50, max: 200, step: 10, value: 100, formatValue: (v) => `${v}%` });\n\nconst actions = document.createElement('div');\nactions.style.display = 'flex';\nactions.style.gap = '8px';\n\nfor (const value of [50, 100, 200]) {\n  actions.appendChild(await slice.build('Button', {\n    value: `${value}%`,\n    size: 'sm',\n    variant: 'outlined',\n    onClick: () => { slider.value = value; }\n  }));\n}\n\nconst host = document.createElement('div');\nhost.append(slider, actions);\nreturn host;"},{"label":"variant variations","expected":"default, outlined, soft and plain","kind":"script","content":"const host = document.createElement('div');\nhost.style.display = 'grid';\nhost.style.gridTemplateColumns = 'repeat(auto-fit, minmax(220px, 1fr))';\nhost.style.gap = '12px';\n\nfor (const variant of ['default', 'outlined', 'soft', 'plain']) {\n  host.appendChild(await slice.build('Slider', { label: variant, variant, value: 60 }));\n}\n\nreturn host;"},{"label":"sizes, disabled and custom accent","expected":"sm, md, lg, a disabled slider and an amber one","kind":"script","content":"const host = document.createElement('div');\nhost.style.display = 'grid';\nhost.style.gridTemplateColumns = 'repeat(auto-fit, minmax(220px, 1fr))';\nhost.style.gap = '12px';\n\nfor (const size of ['sm', 'md', 'lg']) {\n  host.appendChild(await slice.build('Slider', { label: `Size ${size}`, size, value: 40 }));\n}\nhost.appendChild(await slice.build('Slider', { label: 'Disabled', value: 60, disabled: true }));\nhost.appendChild(await slice.build('Slider', { label: 'Custom accent', value: 70, customColor: { accent: '#d97706' } }));\n\nreturn host;"},{"label":"inside a Form","expected":"submitting prints the numbers","kind":"script","content":"const result = document.createElement('pre');\n\nconst form = await slice.build('Form', {\n  submitText: 'Save',\n  schema: [\n    { name: 'volume', component: 'Slider', props: { label: 'Volume', value: 30, variant: 'plain' } },\n    { name: 'budget', component: 'Slider', props: { label: 'Budget', range: true, max: 1000, step: 50, value: [200, 600], formatValue: (v) => `$${v}`, variant: 'plain' } }\n  ],\n  onSubmit: (values) => { result.textContent = JSON.stringify(values); }\n});\n\nconst host = document.createElement('div');\nhost.append(form, result);\nreturn host;"}];
+     this.scriptScenarios = [
+    {
+      label: "basic slider",
+      expected: "a labelled slider at 40",
+      kind: "script",
+      content: "const slider = await slice.build('Slider', {\n  label: 'Volume',\n  value: 40\n});\n\nreturn slider;",
+      run: async function (component, slice, document, mount) {
+const slider = await slice.build('Slider', {
+  label: 'Volume',
+  value: 40
+});
+
+return slider;
+}
+    },
+    {
+      label: "onInput vs onChange",
+      expected: "the first line updates while dragging, the second only on release",
+      kind: "script",
+      content: "const live = document.createElement('p');\nconst committed = document.createElement('p');\nlive.textContent = 'onInput: 50';\ncommitted.textContent = 'onChange: 50';\n\nconst slider = await slice.build('Slider', {\n  label: 'Brightness',\n  value: 50,\n  onInput: (value) => { live.textContent = `onInput: ${value}`; },\n  onChange: (value) => { committed.textContent = `onChange: ${value}`; }\n});\n\nconst host = document.createElement('div');\nhost.append(slider, live, committed);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const live = document.createElement('p');
+const committed = document.createElement('p');
+live.textContent = 'onInput: 50';
+committed.textContent = 'onChange: 50';
+
+const slider = await slice.build('Slider', {
+  label: 'Brightness',
+  value: 50,
+  onInput: (value) => { live.textContent = `onInput: ${value}`; },
+  onChange: (value) => { committed.textContent = `onChange: ${value}`; }
+});
+
+const host = document.createElement('div');
+host.append(slider, live, committed);
+return host;
+}
+    },
+    {
+      label: "price range with formatted values",
+      expected: "two thumbs, values shown as dollars",
+      kind: "script",
+      content: "const slider = await slice.build('Slider', {\n  label: 'Price',\n  range: true,\n  min: 0,\n  max: 500,\n  step: 10,\n  value: [80, 320],\n  formatValue: (v) => `$${v}`\n});\n\nreturn slider;",
+      run: async function (component, slice, document, mount) {
+const slider = await slice.build('Slider', {
+  label: 'Price',
+  range: true,
+  min: 0,
+  max: 500,
+  step: 10,
+  value: [80, 320],
+  formatValue: (v) => `$${v}`
+});
+
+return slider;
+}
+    },
+    {
+      label: "decimal step with a percentage",
+      expected: "0 to 1 in tenths, shown as a percentage",
+      kind: "script",
+      content: "const slider = await slice.build('Slider', {\n  label: 'Opacity',\n  min: 0,\n  max: 1,\n  step: 0.1,\n  value: 0.6,\n  formatValue: (v) => `${Math.round(v * 100)}%`\n});\n\nreturn slider;",
+      run: async function (component, slice, document, mount) {
+const slider = await slice.build('Slider', {
+  label: 'Opacity',
+  min: 0,
+  max: 1,
+  step: 0.1,
+  value: 0.6,
+  formatValue: (v) => `${Math.round(v * 100)}%`
+});
+
+return slider;
+}
+    },
+    {
+      label: "marks",
+      expected: "labelled stops under the track; clicking one jumps there",
+      kind: "script",
+      content: "const slider = await slice.build('Slider', {\n  label: 'Quality',\n  min: 0,\n  max: 100,\n  step: 25,\n  value: 50,\n  showValue: false,\n  marks: [\n    { value: 0, label: 'Low' },\n    { value: 50, label: 'Medium' },\n    { value: 100, label: 'High' }\n  ]\n});\n\nreturn slider;",
+      run: async function (component, slice, document, mount) {
+const slider = await slice.build('Slider', {
+  label: 'Quality',
+  min: 0,
+  max: 100,
+  step: 25,
+  value: 50,
+  showValue: false,
+  marks: [
+    { value: 0, label: 'Low' },
+    { value: 50, label: 'Medium' },
+    { value: 100, label: 'High' }
+  ]
+});
+
+return slider;
+}
+    },
+    {
+      label: "controlled from outside",
+      expected: "the buttons set the value without firing onChange",
+      kind: "script",
+      content: "const slider = await slice.build('Slider', { label: 'Zoom', min: 50, max: 200, step: 10, value: 100, formatValue: (v) => `${v}%` });\n\nconst actions = document.createElement('div');\nactions.style.display = 'flex';\nactions.style.gap = '8px';\n\nfor (const value of [50, 100, 200]) {\n  actions.appendChild(await slice.build('Button', {\n    value: `${value}%`,\n    size: 'sm',\n    variant: 'outlined',\n    onClick: () => { slider.value = value; }\n  }));\n}\n\nconst host = document.createElement('div');\nhost.append(slider, actions);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const slider = await slice.build('Slider', { label: 'Zoom', min: 50, max: 200, step: 10, value: 100, formatValue: (v) => `${v}%` });
+
+const actions = document.createElement('div');
+actions.style.display = 'flex';
+actions.style.gap = '8px';
+
+for (const value of [50, 100, 200]) {
+  actions.appendChild(await slice.build('Button', {
+    value: `${value}%`,
+    size: 'sm',
+    variant: 'outlined',
+    onClick: () => { slider.value = value; }
+  }));
+}
+
+const host = document.createElement('div');
+host.append(slider, actions);
+return host;
+}
+    },
+    {
+      label: "variant variations",
+      expected: "default, outlined, soft and plain",
+      kind: "script",
+      content: "const host = document.createElement('div');\nhost.style.display = 'grid';\nhost.style.gridTemplateColumns = 'repeat(auto-fit, minmax(220px, 1fr))';\nhost.style.gap = '12px';\n\nfor (const variant of ['default', 'outlined', 'soft', 'plain']) {\n  host.appendChild(await slice.build('Slider', { label: variant, variant, value: 60 }));\n}\n\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const host = document.createElement('div');
+host.style.display = 'grid';
+host.style.gridTemplateColumns = 'repeat(auto-fit, minmax(220px, 1fr))';
+host.style.gap = '12px';
+
+for (const variant of ['default', 'outlined', 'soft', 'plain']) {
+  host.appendChild(await slice.build('Slider', { label: variant, variant, value: 60 }));
+}
+
+return host;
+}
+    },
+    {
+      label: "sizes, disabled and custom accent",
+      expected: "sm, md, lg, a disabled slider and an amber one",
+      kind: "script",
+      content: "const host = document.createElement('div');\nhost.style.display = 'grid';\nhost.style.gridTemplateColumns = 'repeat(auto-fit, minmax(220px, 1fr))';\nhost.style.gap = '12px';\n\nfor (const size of ['sm', 'md', 'lg']) {\n  host.appendChild(await slice.build('Slider', { label: `Size ${size}`, size, value: 40 }));\n}\nhost.appendChild(await slice.build('Slider', { label: 'Disabled', value: 60, disabled: true }));\nhost.appendChild(await slice.build('Slider', { label: 'Custom accent', value: 70, customColor: { accent: '#d97706' } }));\n\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const host = document.createElement('div');
+host.style.display = 'grid';
+host.style.gridTemplateColumns = 'repeat(auto-fit, minmax(220px, 1fr))';
+host.style.gap = '12px';
+
+for (const size of ['sm', 'md', 'lg']) {
+  host.appendChild(await slice.build('Slider', { label: `Size ${size}`, size, value: 40 }));
+}
+host.appendChild(await slice.build('Slider', { label: 'Disabled', value: 60, disabled: true }));
+host.appendChild(await slice.build('Slider', { label: 'Custom accent', value: 70, customColor: { accent: '#d97706' } }));
+
+return host;
+}
+    },
+    {
+      label: "inside a Form",
+      expected: "submitting prints the numbers",
+      kind: "script",
+      content: "const result = document.createElement('pre');\n\nconst form = await slice.build('Form', {\n  submitText: 'Save',\n  schema: [\n    { name: 'volume', component: 'Slider', props: { label: 'Volume', value: 30, variant: 'plain' } },\n    { name: 'budget', component: 'Slider', props: { label: 'Budget', range: true, max: 1000, step: 50, value: [200, 600], formatValue: (v) => `$${v}`, variant: 'plain' } }\n  ],\n  onSubmit: (values) => { result.textContent = JSON.stringify(values); }\n});\n\nconst host = document.createElement('div');\nhost.append(form, result);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const result = document.createElement('pre');
+
+const form = await slice.build('Form', {
+  submitText: 'Save',
+  schema: [
+    { name: 'volume', component: 'Slider', props: { label: 'Volume', value: 30, variant: 'plain' } },
+    { name: 'budget', component: 'Slider', props: { label: 'Budget', range: true, max: 1000, step: 50, value: [200, 600], formatValue: (v) => `$${v}`, variant: 'plain' } }
+  ],
+  onSubmit: (values) => { result.textContent = JSON.stringify(values); }
+});
+
+const host = document.createElement('div');
+host.append(form, result);
+return host;
+}
+    }
+  ];
   }
 
   async init() {
@@ -167,8 +351,6 @@ export default class SliderDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -260,7 +442,10 @@ export default class SliderDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -286,8 +471,8 @@ export default class SliderDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

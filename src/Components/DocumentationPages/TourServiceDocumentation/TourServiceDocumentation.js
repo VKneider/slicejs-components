@@ -5,7 +5,62 @@ export default class TourServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Workspace introduction — modal tour","expected":"A detailed project workspace. Take the tour introduces navigation, metrics, project creation and project cards, with focus trapping and Back/Next controls.","kind":"script","content":"const demo = await slice.build('TourDemo', { tour: 'overview' });\nconst tour = await slice.build('TourService', { singleton: true, sliceId: 'docsTour' });\nconst data = { demo: demo.sliceId };\n\nconst steps = [\n   { target: demo.targets.nav, placement: 'right', data,\n     title: 'A home for your team', content: 'Projects, people and your weekly overview live together in this workspace.' },\n   { target: demo.targets.metrics, placement: 'bottom', data,\n     title: 'See the big picture', content: 'Keep an eye on active projects, completed tasks and the people moving your work forward.' },\n   { target: demo.targets.create, placement: 'bottom', data,\n     title: 'Give your next idea a home', content: 'Start a project here. Your team can add tasks and work together as it takes shape.' },\n   { target: demo.targets.projects, placement: 'top', data,\n     title: 'Pick up where you left off', content: 'Each card brings together a project’s purpose, status, owner and next deadline.' },\n];\n\ndemo.onLaunch = () => tour.start(steps, { maxCardWidth: 340 });\nreturn demo;"},{"label":"Find your focus — interactive tour","expected":"The same workspace with an interactive walkthrough. Open Filters, change the project status or search, then prepare an export summary without losing access to page controls.","kind":"script","content":"const demo = await slice.build('TourDemo', { tour: 'interactive' });\nconst tour = await slice.build('TourService', { singleton: true, sliceId: 'docsTour' });\nconst data = { demo: demo.sliceId };\n\nconst steps = [\n   { target: () => demo.targets.filters.hidden ? null : demo.targets.filters,\n     anchor: demo.targets.filtersButton, waitFor: () => !demo.targets.filters.hidden,\n     interactive: true, timeout: 30000, placement: 'top', data,\n     title: 'Make room for what matters', content: 'Click Filters in the project toolbar. The page stays interactive while this card waits for the panel.' },\n   { target: demo.targets.status, beforeStep: () => demo.toggleFilters(true), interactive: true, placement: 'top', data,\n     title: 'Narrow your view', content: 'Choose In progress or In review. Search projects to see the cards update immediately.' },\n   { target: demo.targets.export, interactive: true, placement: 'top', data,\n     title: 'Share the essentials', content: 'Click Export summary to prepare a short summary of the projects you can see, then finish.' },\n];\n\ndemo.onLaunch = () => {\n   demo.clearFilters();\n   demo.toggleFilters(false);\n   return tour.start(steps, { maxCardWidth: 340 });\n};\nreturn demo;"}];
+     this.scriptScenarios = [
+    {
+      label: "Workspace introduction — modal tour",
+      expected: "A detailed project workspace. Take the tour introduces navigation, metrics, project creation and project cards, with focus trapping and Back/Next controls.",
+      kind: "script",
+      content: "const demo = await slice.build('TourDemo', { tour: 'overview' });\nconst tour = await slice.build('TourService', { singleton: true, sliceId: 'docsTour' });\nconst data = { demo: demo.sliceId };\n\nconst steps = [\n   { target: demo.targets.nav, placement: 'right', data,\n     title: 'A home for your team', content: 'Projects, people and your weekly overview live together in this workspace.' },\n   { target: demo.targets.metrics, placement: 'bottom', data,\n     title: 'See the big picture', content: 'Keep an eye on active projects, completed tasks and the people moving your work forward.' },\n   { target: demo.targets.create, placement: 'bottom', data,\n     title: 'Give your next idea a home', content: 'Start a project here. Your team can add tasks and work together as it takes shape.' },\n   { target: demo.targets.projects, placement: 'top', data,\n     title: 'Pick up where you left off', content: 'Each card brings together a project’s purpose, status, owner and next deadline.' },\n];\n\ndemo.onLaunch = () => tour.start(steps, { maxCardWidth: 340 });\nreturn demo;",
+      run: async function (component, slice, document, mount) {
+const demo = await slice.build('TourDemo', { tour: 'overview' });
+const tour = await slice.build('TourService', { singleton: true, sliceId: 'docsTour' });
+const data = { demo: demo.sliceId };
+
+const steps = [
+   { target: demo.targets.nav, placement: 'right', data,
+     title: 'A home for your team', content: 'Projects, people and your weekly overview live together in this workspace.' },
+   { target: demo.targets.metrics, placement: 'bottom', data,
+     title: 'See the big picture', content: 'Keep an eye on active projects, completed tasks and the people moving your work forward.' },
+   { target: demo.targets.create, placement: 'bottom', data,
+     title: 'Give your next idea a home', content: 'Start a project here. Your team can add tasks and work together as it takes shape.' },
+   { target: demo.targets.projects, placement: 'top', data,
+     title: 'Pick up where you left off', content: 'Each card brings together a project’s purpose, status, owner and next deadline.' },
+];
+
+demo.onLaunch = () => tour.start(steps, { maxCardWidth: 340 });
+return demo;
+}
+    },
+    {
+      label: "Find your focus — interactive tour",
+      expected: "The same workspace with an interactive walkthrough. Open Filters, change the project status or search, then prepare an export summary without losing access to page controls.",
+      kind: "script",
+      content: "const demo = await slice.build('TourDemo', { tour: 'interactive' });\nconst tour = await slice.build('TourService', { singleton: true, sliceId: 'docsTour' });\nconst data = { demo: demo.sliceId };\n\nconst steps = [\n   { target: () => demo.targets.filters.hidden ? null : demo.targets.filters,\n     anchor: demo.targets.filtersButton, waitFor: () => !demo.targets.filters.hidden,\n     interactive: true, timeout: 30000, placement: 'top', data,\n     title: 'Make room for what matters', content: 'Click Filters in the project toolbar. The page stays interactive while this card waits for the panel.' },\n   { target: demo.targets.status, beforeStep: () => demo.toggleFilters(true), interactive: true, placement: 'top', data,\n     title: 'Narrow your view', content: 'Choose In progress or In review. Search projects to see the cards update immediately.' },\n   { target: demo.targets.export, interactive: true, placement: 'top', data,\n     title: 'Share the essentials', content: 'Click Export summary to prepare a short summary of the projects you can see, then finish.' },\n];\n\ndemo.onLaunch = () => {\n   demo.clearFilters();\n   demo.toggleFilters(false);\n   return tour.start(steps, { maxCardWidth: 340 });\n};\nreturn demo;",
+      run: async function (component, slice, document, mount) {
+const demo = await slice.build('TourDemo', { tour: 'interactive' });
+const tour = await slice.build('TourService', { singleton: true, sliceId: 'docsTour' });
+const data = { demo: demo.sliceId };
+
+const steps = [
+   { target: () => demo.targets.filters.hidden ? null : demo.targets.filters,
+     anchor: demo.targets.filtersButton, waitFor: () => !demo.targets.filters.hidden,
+     interactive: true, timeout: 30000, placement: 'top', data,
+     title: 'Make room for what matters', content: 'Click Filters in the project toolbar. The page stays interactive while this card waits for the panel.' },
+   { target: demo.targets.status, beforeStep: () => demo.toggleFilters(true), interactive: true, placement: 'top', data,
+     title: 'Narrow your view', content: 'Choose In progress or In review. Search projects to see the cards update immediately.' },
+   { target: demo.targets.export, interactive: true, placement: 'top', data,
+     title: 'Share the essentials', content: 'Click Export summary to prepare a short summary of the projects you can see, then finish.' },
+];
+
+demo.onLaunch = () => {
+   demo.clearFilters();
+   demo.toggleFilters(false);
+   return tour.start(steps, { maxCardWidth: 340 });
+};
+return demo;
+}
+    }
+  ];
   }
 
   async init() {
@@ -379,8 +434,6 @@ export default class TourServiceDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -472,7 +525,10 @@ export default class TourServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -498,8 +554,8 @@ export default class TourServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("TourDemo", props),

@@ -5,7 +5,100 @@ export default class HeatmapDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A year of activity","expected":"a section header with the total and a calendar of the last 52 weeks in green with month and weekday names, a legend Less…More and a summary; busier on weekdays, quiet on weekends; on a phone it scrolls and starts at the latest weeks","kind":"script","content":"// Deterministic sample data: busier on weekdays, a quiet holiday stretch.\nlet seed = 7;\nconst random = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);\nconst data = [];\nconst end = new Date(2026, 10, 8);\nfor (let i = 0; i < 364; i++) {\n  const day = new Date(end.getFullYear(), end.getMonth(), end.getDate() - i);\n  const weekend = day.getDay() === 0 || day.getDay() === 6;\n  const holiday = day.getMonth() === 7 && day.getDate() < 20;\n  const value = holiday ? 0 : Math.max(0, Math.round((weekend ? 1.2 : 5) * random() * random() * 3 - (weekend ? 1 : 0)));\n  if (value) data.push({ date: day, value });\n}\nconst total = data.reduce((sum, d) => sum + d.value, 0);\nconst section = document.createElement('section');\nsection.style.cssText = 'display:grid;gap:16px;width:100%;min-width:0';\nsection.append(\n  await slice.build('SectionHeader', { size: 'sm', title: `${total.toLocaleString('en')} activity in the last year` }),\n  await slice.build('Heatmap', {\n    end,\n    data,\n    summary: true,\n    label: (cell) => `${cell.value || 'No'} activity on ${cell.date.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}`\n  })\n);\nreturn section;"},{"label":"When do visitors come (hour × weekday)","expected":"a grid of 7 weekdays by 15 hours (8 to 22) in the accent tone with bigger cells; peaks around 9–11 and 19–21 on weekdays; hovering a cell says how many visits; clicking one writes its detail below","kind":"script","content":"const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];\nconst hours = Array.from({ length: 15 }, (_, i) => String(8 + i));\nconst data = [];\ndays.forEach((day, d) => hours.forEach((hour, h) => {\n  const hr = 8 + h;\n  const morning = Math.max(0, 6 - Math.abs(hr - 10) * 2);\n  const evening = Math.max(0, 7 - Math.abs(hr - 20) * 2);\n  const weekend = d >= 5 ? 0.6 : 1;\n  data.push({ row: day, column: hour, value: Math.round((morning + evening + 1) * weekend * 14 + ((d * 7 + h * 3) % 9)) });\n}));\nconst detail = document.createElement('p');\ndetail.style.cssText = 'margin:8px 0 0;font-size:.85rem;opacity:.8';\ndetail.textContent = 'Click a cell to see its detail.';\nconst heatmap = await slice.build('Heatmap', {\n  type: 'grid',\n  rows: days,\n  columns: hours,\n  data,\n  tone: 'accent',\n  cellSize: 26,\n  label: (cell) => `${cell.row} ${cell.column}:00 — ${cell.value} visits`,\n  onCellClick: (cell) => { detail.textContent = `${cell.row} between ${cell.column}:00 and ${Number(cell.column) + 1}:00: ${cell.value} visits.`; }\n});\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%;min-width:0';\nbox.append(heatmap, detail);\nreturn box;"},{"label":"Study days of a semester (thresholds)","expected":"a calendar from September to December starting on Monday, in the info tone, with fixed steps: 1–29 minutes, 30–59, 60–119 and two hours or more; the legend shows the five steps","kind":"script","content":"let seed = 3;\nconst random = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);\nconst data = [];\nfor (let d = new Date(2026, 8, 1); d <= new Date(2026, 11, 15); d.setDate(d.getDate() + 1)) {\n  if (random() < 0.62) data.push({ date: new Date(d), value: Math.round(random() * 150) });\n}\nreturn await slice.build('Heatmap', {\n  start: '2026-09-01',\n  end: '2026-12-15',\n  weekStart: 1,\n  tone: 'info',\n  cellSize: 16,\n  data,\n  thresholds: [1, 30, 60, 120],\n  formatValue: (minutes) => minutes >= 60 ? `${Math.floor(minutes / 60)} h ${minutes % 60} min` : `${minutes} min`\n});"}];
+     this.scriptScenarios = [
+    {
+      label: "A year of activity",
+      expected: "a section header with the total and a calendar of the last 52 weeks in green with month and weekday names, a legend Less…More and a summary; busier on weekdays, quiet on weekends; on a phone it scrolls and starts at the latest weeks",
+      kind: "script",
+      content: "// Deterministic sample data: busier on weekdays, a quiet holiday stretch.\nlet seed = 7;\nconst random = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);\nconst data = [];\nconst end = new Date(2026, 10, 8);\nfor (let i = 0; i < 364; i++) {\n  const day = new Date(end.getFullYear(), end.getMonth(), end.getDate() - i);\n  const weekend = day.getDay() === 0 || day.getDay() === 6;\n  const holiday = day.getMonth() === 7 && day.getDate() < 20;\n  const value = holiday ? 0 : Math.max(0, Math.round((weekend ? 1.2 : 5) * random() * random() * 3 - (weekend ? 1 : 0)));\n  if (value) data.push({ date: day, value });\n}\nconst total = data.reduce((sum, d) => sum + d.value, 0);\nconst section = document.createElement('section');\nsection.style.cssText = 'display:grid;gap:16px;width:100%;min-width:0';\nsection.append(\n  await slice.build('SectionHeader', { size: 'sm', title: `${total.toLocaleString('en')} activity in the last year` }),\n  await slice.build('Heatmap', {\n    end,\n    data,\n    summary: true,\n    label: (cell) => `${cell.value || 'No'} activity on ${cell.date.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}`\n  })\n);\nreturn section;",
+      run: async function (component, slice, document, mount) {
+// Deterministic sample data: busier on weekdays, a quiet holiday stretch.
+let seed = 7;
+const random = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+const data = [];
+const end = new Date(2026, 10, 8);
+for (let i = 0; i < 364; i++) {
+  const day = new Date(end.getFullYear(), end.getMonth(), end.getDate() - i);
+  const weekend = day.getDay() === 0 || day.getDay() === 6;
+  const holiday = day.getMonth() === 7 && day.getDate() < 20;
+  const value = holiday ? 0 : Math.max(0, Math.round((weekend ? 1.2 : 5) * random() * random() * 3 - (weekend ? 1 : 0)));
+  if (value) data.push({ date: day, value });
+}
+const total = data.reduce((sum, d) => sum + d.value, 0);
+const section = document.createElement('section');
+section.style.cssText = 'display:grid;gap:16px;width:100%;min-width:0';
+section.append(
+  await slice.build('SectionHeader', { size: 'sm', title: `${total.toLocaleString('en')} activity in the last year` }),
+  await slice.build('Heatmap', {
+    end,
+    data,
+    summary: true,
+    label: (cell) => `${cell.value || 'No'} activity on ${cell.date.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}`
+  })
+);
+return section;
+}
+    },
+    {
+      label: "When do visitors come (hour × weekday)",
+      expected: "a grid of 7 weekdays by 15 hours (8 to 22) in the accent tone with bigger cells; peaks around 9–11 and 19–21 on weekdays; hovering a cell says how many visits; clicking one writes its detail below",
+      kind: "script",
+      content: "const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];\nconst hours = Array.from({ length: 15 }, (_, i) => String(8 + i));\nconst data = [];\ndays.forEach((day, d) => hours.forEach((hour, h) => {\n  const hr = 8 + h;\n  const morning = Math.max(0, 6 - Math.abs(hr - 10) * 2);\n  const evening = Math.max(0, 7 - Math.abs(hr - 20) * 2);\n  const weekend = d >= 5 ? 0.6 : 1;\n  data.push({ row: day, column: hour, value: Math.round((morning + evening + 1) * weekend * 14 + ((d * 7 + h * 3) % 9)) });\n}));\nconst detail = document.createElement('p');\ndetail.style.cssText = 'margin:8px 0 0;font-size:.85rem;opacity:.8';\ndetail.textContent = 'Click a cell to see its detail.';\nconst heatmap = await slice.build('Heatmap', {\n  type: 'grid',\n  rows: days,\n  columns: hours,\n  data,\n  tone: 'accent',\n  cellSize: 26,\n  label: (cell) => `${cell.row} ${cell.column}:00 — ${cell.value} visits`,\n  onCellClick: (cell) => { detail.textContent = `${cell.row} between ${cell.column}:00 and ${Number(cell.column) + 1}:00: ${cell.value} visits.`; }\n});\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%;min-width:0';\nbox.append(heatmap, detail);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const hours = Array.from({ length: 15 }, (_, i) => String(8 + i));
+const data = [];
+days.forEach((day, d) => hours.forEach((hour, h) => {
+  const hr = 8 + h;
+  const morning = Math.max(0, 6 - Math.abs(hr - 10) * 2);
+  const evening = Math.max(0, 7 - Math.abs(hr - 20) * 2);
+  const weekend = d >= 5 ? 0.6 : 1;
+  data.push({ row: day, column: hour, value: Math.round((morning + evening + 1) * weekend * 14 + ((d * 7 + h * 3) % 9)) });
+}));
+const detail = document.createElement('p');
+detail.style.cssText = 'margin:8px 0 0;font-size:.85rem;opacity:.8';
+detail.textContent = 'Click a cell to see its detail.';
+const heatmap = await slice.build('Heatmap', {
+  type: 'grid',
+  rows: days,
+  columns: hours,
+  data,
+  tone: 'accent',
+  cellSize: 26,
+  label: (cell) => `${cell.row} ${cell.column}:00 — ${cell.value} visits`,
+  onCellClick: (cell) => { detail.textContent = `${cell.row} between ${cell.column}:00 and ${Number(cell.column) + 1}:00: ${cell.value} visits.`; }
+});
+const box = document.createElement('div');
+box.style.cssText = 'width:100%;min-width:0';
+box.append(heatmap, detail);
+return box;
+}
+    },
+    {
+      label: "Study days of a semester (thresholds)",
+      expected: "a calendar from September to December starting on Monday, in the info tone, with fixed steps: 1–29 minutes, 30–59, 60–119 and two hours or more; the legend shows the five steps",
+      kind: "script",
+      content: "let seed = 3;\nconst random = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);\nconst data = [];\nfor (let d = new Date(2026, 8, 1); d <= new Date(2026, 11, 15); d.setDate(d.getDate() + 1)) {\n  if (random() < 0.62) data.push({ date: new Date(d), value: Math.round(random() * 150) });\n}\nreturn await slice.build('Heatmap', {\n  start: '2026-09-01',\n  end: '2026-12-15',\n  weekStart: 1,\n  tone: 'info',\n  cellSize: 16,\n  data,\n  thresholds: [1, 30, 60, 120],\n  formatValue: (minutes) => minutes >= 60 ? `${Math.floor(minutes / 60)} h ${minutes % 60} min` : `${minutes} min`\n});",
+      run: async function (component, slice, document, mount) {
+let seed = 3;
+const random = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+const data = [];
+for (let d = new Date(2026, 8, 1); d <= new Date(2026, 11, 15); d.setDate(d.getDate() + 1)) {
+  if (random() < 0.62) data.push({ date: new Date(d), value: Math.round(random() * 150) });
+}
+return await slice.build('Heatmap', {
+  start: '2026-09-01',
+  end: '2026-12-15',
+  weekStart: 1,
+  tone: 'info',
+  cellSize: 16,
+  data,
+  thresholds: [1, 30, 60, 120],
+  formatValue: (minutes) => minutes >= 60 ? `${Math.floor(minutes / 60)} h ${minutes % 60} min` : `${minutes} min`
+});
+}
+    }
+  ];
   }
 
   async init() {
@@ -164,8 +257,6 @@ export default class HeatmapDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -257,7 +348,10 @@ export default class HeatmapDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -283,8 +377,8 @@ export default class HeatmapDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Heatmap", props),

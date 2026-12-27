@@ -5,7 +5,269 @@ export default class FormDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Run scenario","expected":"","kind":"script","content":"// Live: add and remove phone numbers.\nconst form = await slice.build('Form', {\n  maxWidth: '460px',\n  nextText: 'Save',\n  schema: [\n    { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true },\n    {\n      kind: 'group',\n      name: 'phones',\n      label: 'Phone numbers',\n      itemLabel: 'Phone',\n      min: 1,\n      max: 4,\n      description: 'At least one. We only use these for delivery.',\n      fields: [\n        { name: 'number', label: 'Number', component: 'Input', required: true },\n        { name: 'note', label: 'Note', component: 'Input' },\n      ],\n    },\n  ],\n});\n\nreturn form;"},{"label":"Account form with sections, description & validation","expected":"validates required + email on submit","kind":"script","content":"const form = await slice.build('Form', {\n  submitText: 'Create account',\n  resetText: 'Reset',\n  // Two columns: short fields share a row, long ones opt out with full: true.\n  columns: 2,\n  schema: [\n    { kind: 'section', title: 'Account', description: 'How you sign in' },\n    { kind: 'field', name: 'firstName', label: 'First name', component: 'Input', required: true },\n    { kind: 'field', name: 'lastName', label: 'Last name', component: 'Input', required: true },\n    { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true,\n      description: 'We never share it.',\n      validate: (v) => (/\\S+@\\S+\\.\\S+/.test(v) ? null : 'Enter a valid email') },\n    { kind: 'field', name: 'password', label: 'Password', component: 'Input',\n      required: true, props: { secret: true } },\n    { kind: 'separator' },\n    { kind: 'section', title: 'Preferences' },\n    { kind: 'field', name: 'newsletter', label: 'Email me product news',\n      component: 'Switch', valueProp: 'checked', value: true, full: true },\n    { kind: 'field', name: 'role', label: 'Role', component: 'Select', full: true,\n      props: { visibleProp: 'label', options: [{ label: 'Owner', value: 'owner' }, { label: 'Member', value: 'member' }] } }\n  ],\n  onSubmit: (values) => console.log('submit', values)\n});\n\nreturn form;"},{"label":"Form inside a Modal","expected":"the form lives in the modal body","kind":"script","content":"// variant: 'plain' — the Modal body is already a surface, so a card inside\n// it would be a box in a box.\nconst form = await slice.build('Form', {\n  submitText: 'Save',\n  variant: 'plain',\n  schema: [\n    { kind: 'field', name: 'title', label: 'Title', component: 'Input', required: true },\n    { kind: 'field', name: 'pinned', label: 'Pin to top', component: 'Checkbox', valueProp: 'checked' }\n  ],\n  onSubmit: (values) => { console.log(values); modal.close(); }\n});\n\nconst modal = await slice.build('Modal', { title: 'New note', open: true });\nmodal.appendBody(form);\nreturn modal;"},{"label":"Profile form — Input + Select + Switch","expected":"mixed components, valueProp for the switch","kind":"script","content":"const form = await slice.build('Form', {\n  submitText: 'Save profile',\n  schema: [\n    { kind: 'section', title: 'Profile' },\n    { kind: 'field', name: 'fullName', label: 'Full name', component: 'Input', required: true },\n    { kind: 'field', name: 'role', label: 'Role', component: 'Select', required: true,\n      props: {\n        visibleProp: 'label',\n        searchable: true,\n        options: [\n          { label: 'Owner', value: 'owner' },\n          { label: 'Editor', value: 'editor' },\n          { label: 'Viewer', value: 'viewer' }\n        ]\n      } },\n    { kind: 'separator' },\n    { kind: 'field', name: 'twoFactor', label: 'Enable two-factor auth',\n      component: 'Switch', valueProp: 'checked', value: false }\n  ],\n  onSubmit: (values) => console.log('profile', values)\n});\n\nreturn form;"},{"label":"Cross-field validation (confirm password)","expected":"confirm must match password","kind":"script","content":"const form = await slice.build('Form', {\n  submitText: 'Set password',\n  schema: [\n    { kind: 'field', name: 'password', label: 'Password', component: 'Input',\n      required: true, props: { secret: true } },\n    { kind: 'field', name: 'confirm', label: 'Confirm password', component: 'Input',\n      required: true, props: { secret: true },\n      // the second arg is every current value — use it for cross-field rules\n      validate: (value, values) => (value === values.password ? null : 'Passwords do not match') }\n  ],\n  onSubmit: (values) => console.log('ok', values)\n});\n\nreturn form;"},{"label":"Server-side errors via setError()","expected":"onSubmit can flag a field after an async check","kind":"script","content":"const form = await slice.build('Form', {\n  submitText: 'Claim username',\n  schema: [\n    { kind: 'field', name: 'username', label: 'Username', component: 'Input', required: true,\n      description: 'Try \"admin\" to see a server-side error.' }\n  ],\n  onSubmit: async (values) => {\n    // pretend to hit an API\n    const taken = values.username.toLowerCase() === 'admin';\n    if (taken) {\n      form.setError('username', 'That username is already taken');\n    } else {\n      console.log('available', values.username);\n    }\n  }\n});\n\nreturn form;"},{"label":"Settings form with multiple sections","expected":"grouped fields with separators","kind":"script","content":"const form = await slice.build('Form', {\n  submitText: 'Apply settings',\n  resetText: 'Reset',\n  schema: [\n    { kind: 'section', title: 'Notifications', description: 'How we reach you' },\n    { kind: 'field', name: 'emailNotifs', label: 'Email notifications',\n      component: 'Checkbox', valueProp: 'checked', value: true },\n    { kind: 'field', name: 'smsNotifs', label: 'SMS notifications',\n      component: 'Checkbox', valueProp: 'checked', value: false },\n    { kind: 'separator' },\n    { kind: 'section', title: 'Display' },\n    { kind: 'field', name: 'density', label: 'Density', component: 'Select',\n      props: {\n        visibleProp: 'label',\n        options: [\n          { label: 'Comfortable', value: 'comfortable' },\n          { label: 'Compact', value: 'compact' }\n        ]\n      } }\n  ],\n  onSubmit: (values) => console.log('settings', values)\n});\n\nreturn form;"},{"label":"Multi-page onboarding","expected":"try Next with the fields empty — it refuses and tells you why","kind":"script","content":"const log = document.createElement('p');\nlog.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8em;color:var(--font-secondary-color);margin:0';\n\nconst form = await slice.build('Form', {\n  columns: 2,\n  submitText: 'Create account',\n  nextText: 'Next',\n  schema: [\n    {\n      kind: 'step',\n      label: 'Account',\n      description: 'Where we send your sign-in link.',\n      schema: [\n        { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true,\n          props: { type: 'email' } },\n        { kind: 'field', name: 'password', label: 'Password', component: 'Input',\n          required: true, props: { secret: true } },\n      ],\n    },\n    {\n      kind: 'step',\n      label: 'Profile',\n      description: 'How people see you.',\n      schema: [\n        { kind: 'field', name: 'firstName', label: 'First name', component: 'Input', required: true },\n        { kind: 'field', name: 'lastName', label: 'Last name', component: 'Input', required: true },\n        { kind: 'field', name: 'bio', label: 'Bio', component: 'Input', full: true,\n          description: 'Optional. Shown under your name.' },\n      ],\n    },\n    {\n      kind: 'step',\n      label: 'Preferences',\n      description: 'You can change these later.',\n      schema: [\n        { kind: 'field', name: 'newsletter', label: 'Email me product news',\n          component: 'Switch', valueProp: 'checked', full: true },\n        { kind: 'field', name: 'role', label: 'Role', component: 'Select', full: true,\n          props: { visibleProp: 'label', options: [\n            { label: 'Owner', value: 'owner' },\n            { label: 'Member', value: 'member' },\n          ] } },\n      ],\n    },\n  ],\n  onSubmit: (values) => {\n    log.textContent = 'Submitted: ' + Object.keys(values).join(', ');\n    console.log('submit', values);\n  },\n});\n\nconst wrap = document.createElement('div');\nwrap.appendChild(form);\nwrap.appendChild(log);\nreturn wrap;"}];
+     this.scriptScenarios = [
+    {
+      label: "Run scenario",
+      expected: "",
+      kind: "script",
+      content: "// Live: add and remove phone numbers.\nconst form = await slice.build('Form', {\n  maxWidth: '460px',\n  nextText: 'Save',\n  schema: [\n    { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true },\n    {\n      kind: 'group',\n      name: 'phones',\n      label: 'Phone numbers',\n      itemLabel: 'Phone',\n      min: 1,\n      max: 4,\n      description: 'At least one. We only use these for delivery.',\n      fields: [\n        { name: 'number', label: 'Number', component: 'Input', required: true },\n        { name: 'note', label: 'Note', component: 'Input' },\n      ],\n    },\n  ],\n});\n\nreturn form;",
+      run: async function (component, slice, document, mount) {
+// Live: add and remove phone numbers.
+const form = await slice.build('Form', {
+  maxWidth: '460px',
+  nextText: 'Save',
+  schema: [
+    { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true },
+    {
+      kind: 'group',
+      name: 'phones',
+      label: 'Phone numbers',
+      itemLabel: 'Phone',
+      min: 1,
+      max: 4,
+      description: 'At least one. We only use these for delivery.',
+      fields: [
+        { name: 'number', label: 'Number', component: 'Input', required: true },
+        { name: 'note', label: 'Note', component: 'Input' },
+      ],
+    },
+  ],
+});
+
+return form;
+}
+    },
+    {
+      label: "Account form with sections, description & validation",
+      expected: "validates required + email on submit",
+      kind: "script",
+      content: "const form = await slice.build('Form', {\n  submitText: 'Create account',\n  resetText: 'Reset',\n  // Two columns: short fields share a row, long ones opt out with full: true.\n  columns: 2,\n  schema: [\n    { kind: 'section', title: 'Account', description: 'How you sign in' },\n    { kind: 'field', name: 'firstName', label: 'First name', component: 'Input', required: true },\n    { kind: 'field', name: 'lastName', label: 'Last name', component: 'Input', required: true },\n    { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true,\n      description: 'We never share it.',\n      validate: (v) => (/\\S+@\\S+\\.\\S+/.test(v) ? null : 'Enter a valid email') },\n    { kind: 'field', name: 'password', label: 'Password', component: 'Input',\n      required: true, props: { secret: true } },\n    { kind: 'separator' },\n    { kind: 'section', title: 'Preferences' },\n    { kind: 'field', name: 'newsletter', label: 'Email me product news',\n      component: 'Switch', valueProp: 'checked', value: true, full: true },\n    { kind: 'field', name: 'role', label: 'Role', component: 'Select', full: true,\n      props: { visibleProp: 'label', options: [{ label: 'Owner', value: 'owner' }, { label: 'Member', value: 'member' }] } }\n  ],\n  onSubmit: (values) => console.log('submit', values)\n});\n\nreturn form;",
+      run: async function (component, slice, document, mount) {
+const form = await slice.build('Form', {
+  submitText: 'Create account',
+  resetText: 'Reset',
+  // Two columns: short fields share a row, long ones opt out with full: true.
+  columns: 2,
+  schema: [
+    { kind: 'section', title: 'Account', description: 'How you sign in' },
+    { kind: 'field', name: 'firstName', label: 'First name', component: 'Input', required: true },
+    { kind: 'field', name: 'lastName', label: 'Last name', component: 'Input', required: true },
+    { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true,
+      description: 'We never share it.',
+      validate: (v) => (/\S+@\S+\.\S+/.test(v) ? null : 'Enter a valid email') },
+    { kind: 'field', name: 'password', label: 'Password', component: 'Input',
+      required: true, props: { secret: true } },
+    { kind: 'separator' },
+    { kind: 'section', title: 'Preferences' },
+    { kind: 'field', name: 'newsletter', label: 'Email me product news',
+      component: 'Switch', valueProp: 'checked', value: true, full: true },
+    { kind: 'field', name: 'role', label: 'Role', component: 'Select', full: true,
+      props: { visibleProp: 'label', options: [{ label: 'Owner', value: 'owner' }, { label: 'Member', value: 'member' }] } }
+  ],
+  onSubmit: (values) => console.log('submit', values)
+});
+
+return form;
+}
+    },
+    {
+      label: "Form inside a Modal",
+      expected: "the form lives in the modal body",
+      kind: "script",
+      content: "// variant: 'plain' — the Modal body is already a surface, so a card inside\n// it would be a box in a box.\nconst form = await slice.build('Form', {\n  submitText: 'Save',\n  variant: 'plain',\n  schema: [\n    { kind: 'field', name: 'title', label: 'Title', component: 'Input', required: true },\n    { kind: 'field', name: 'pinned', label: 'Pin to top', component: 'Checkbox', valueProp: 'checked' }\n  ],\n  onSubmit: (values) => { console.log(values); modal.close(); }\n});\n\nconst modal = await slice.build('Modal', { title: 'New note', open: true });\nmodal.appendBody(form);\nreturn modal;",
+      run: async function (component, slice, document, mount) {
+// variant: 'plain' — the Modal body is already a surface, so a card inside
+// it would be a box in a box.
+const form = await slice.build('Form', {
+  submitText: 'Save',
+  variant: 'plain',
+  schema: [
+    { kind: 'field', name: 'title', label: 'Title', component: 'Input', required: true },
+    { kind: 'field', name: 'pinned', label: 'Pin to top', component: 'Checkbox', valueProp: 'checked' }
+  ],
+  onSubmit: (values) => { console.log(values); modal.close(); }
+});
+
+const modal = await slice.build('Modal', { title: 'New note', open: true });
+modal.appendBody(form);
+return modal;
+}
+    },
+    {
+      label: "Profile form — Input + Select + Switch",
+      expected: "mixed components, valueProp for the switch",
+      kind: "script",
+      content: "const form = await slice.build('Form', {\n  submitText: 'Save profile',\n  schema: [\n    { kind: 'section', title: 'Profile' },\n    { kind: 'field', name: 'fullName', label: 'Full name', component: 'Input', required: true },\n    { kind: 'field', name: 'role', label: 'Role', component: 'Select', required: true,\n      props: {\n        visibleProp: 'label',\n        searchable: true,\n        options: [\n          { label: 'Owner', value: 'owner' },\n          { label: 'Editor', value: 'editor' },\n          { label: 'Viewer', value: 'viewer' }\n        ]\n      } },\n    { kind: 'separator' },\n    { kind: 'field', name: 'twoFactor', label: 'Enable two-factor auth',\n      component: 'Switch', valueProp: 'checked', value: false }\n  ],\n  onSubmit: (values) => console.log('profile', values)\n});\n\nreturn form;",
+      run: async function (component, slice, document, mount) {
+const form = await slice.build('Form', {
+  submitText: 'Save profile',
+  schema: [
+    { kind: 'section', title: 'Profile' },
+    { kind: 'field', name: 'fullName', label: 'Full name', component: 'Input', required: true },
+    { kind: 'field', name: 'role', label: 'Role', component: 'Select', required: true,
+      props: {
+        visibleProp: 'label',
+        searchable: true,
+        options: [
+          { label: 'Owner', value: 'owner' },
+          { label: 'Editor', value: 'editor' },
+          { label: 'Viewer', value: 'viewer' }
+        ]
+      } },
+    { kind: 'separator' },
+    { kind: 'field', name: 'twoFactor', label: 'Enable two-factor auth',
+      component: 'Switch', valueProp: 'checked', value: false }
+  ],
+  onSubmit: (values) => console.log('profile', values)
+});
+
+return form;
+}
+    },
+    {
+      label: "Cross-field validation (confirm password)",
+      expected: "confirm must match password",
+      kind: "script",
+      content: "const form = await slice.build('Form', {\n  submitText: 'Set password',\n  schema: [\n    { kind: 'field', name: 'password', label: 'Password', component: 'Input',\n      required: true, props: { secret: true } },\n    { kind: 'field', name: 'confirm', label: 'Confirm password', component: 'Input',\n      required: true, props: { secret: true },\n      // the second arg is every current value — use it for cross-field rules\n      validate: (value, values) => (value === values.password ? null : 'Passwords do not match') }\n  ],\n  onSubmit: (values) => console.log('ok', values)\n});\n\nreturn form;",
+      run: async function (component, slice, document, mount) {
+const form = await slice.build('Form', {
+  submitText: 'Set password',
+  schema: [
+    { kind: 'field', name: 'password', label: 'Password', component: 'Input',
+      required: true, props: { secret: true } },
+    { kind: 'field', name: 'confirm', label: 'Confirm password', component: 'Input',
+      required: true, props: { secret: true },
+      // the second arg is every current value — use it for cross-field rules
+      validate: (value, values) => (value === values.password ? null : 'Passwords do not match') }
+  ],
+  onSubmit: (values) => console.log('ok', values)
+});
+
+return form;
+}
+    },
+    {
+      label: "Server-side errors via setError()",
+      expected: "onSubmit can flag a field after an async check",
+      kind: "script",
+      content: "const form = await slice.build('Form', {\n  submitText: 'Claim username',\n  schema: [\n    { kind: 'field', name: 'username', label: 'Username', component: 'Input', required: true,\n      description: 'Try \"admin\" to see a server-side error.' }\n  ],\n  onSubmit: async (values) => {\n    // pretend to hit an API\n    const taken = values.username.toLowerCase() === 'admin';\n    if (taken) {\n      form.setError('username', 'That username is already taken');\n    } else {\n      console.log('available', values.username);\n    }\n  }\n});\n\nreturn form;",
+      run: async function (component, slice, document, mount) {
+const form = await slice.build('Form', {
+  submitText: 'Claim username',
+  schema: [
+    { kind: 'field', name: 'username', label: 'Username', component: 'Input', required: true,
+      description: 'Try "admin" to see a server-side error.' }
+  ],
+  onSubmit: async (values) => {
+    // pretend to hit an API
+    const taken = values.username.toLowerCase() === 'admin';
+    if (taken) {
+      form.setError('username', 'That username is already taken');
+    } else {
+      console.log('available', values.username);
+    }
+  }
+});
+
+return form;
+}
+    },
+    {
+      label: "Settings form with multiple sections",
+      expected: "grouped fields with separators",
+      kind: "script",
+      content: "const form = await slice.build('Form', {\n  submitText: 'Apply settings',\n  resetText: 'Reset',\n  schema: [\n    { kind: 'section', title: 'Notifications', description: 'How we reach you' },\n    { kind: 'field', name: 'emailNotifs', label: 'Email notifications',\n      component: 'Checkbox', valueProp: 'checked', value: true },\n    { kind: 'field', name: 'smsNotifs', label: 'SMS notifications',\n      component: 'Checkbox', valueProp: 'checked', value: false },\n    { kind: 'separator' },\n    { kind: 'section', title: 'Display' },\n    { kind: 'field', name: 'density', label: 'Density', component: 'Select',\n      props: {\n        visibleProp: 'label',\n        options: [\n          { label: 'Comfortable', value: 'comfortable' },\n          { label: 'Compact', value: 'compact' }\n        ]\n      } }\n  ],\n  onSubmit: (values) => console.log('settings', values)\n});\n\nreturn form;",
+      run: async function (component, slice, document, mount) {
+const form = await slice.build('Form', {
+  submitText: 'Apply settings',
+  resetText: 'Reset',
+  schema: [
+    { kind: 'section', title: 'Notifications', description: 'How we reach you' },
+    { kind: 'field', name: 'emailNotifs', label: 'Email notifications',
+      component: 'Checkbox', valueProp: 'checked', value: true },
+    { kind: 'field', name: 'smsNotifs', label: 'SMS notifications',
+      component: 'Checkbox', valueProp: 'checked', value: false },
+    { kind: 'separator' },
+    { kind: 'section', title: 'Display' },
+    { kind: 'field', name: 'density', label: 'Density', component: 'Select',
+      props: {
+        visibleProp: 'label',
+        options: [
+          { label: 'Comfortable', value: 'comfortable' },
+          { label: 'Compact', value: 'compact' }
+        ]
+      } }
+  ],
+  onSubmit: (values) => console.log('settings', values)
+});
+
+return form;
+}
+    },
+    {
+      label: "Multi-page onboarding",
+      expected: "try Next with the fields empty — it refuses and tells you why",
+      kind: "script",
+      content: "const log = document.createElement('p');\nlog.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8em;color:var(--font-secondary-color);margin:0';\n\nconst form = await slice.build('Form', {\n  columns: 2,\n  submitText: 'Create account',\n  nextText: 'Next',\n  schema: [\n    {\n      kind: 'step',\n      label: 'Account',\n      description: 'Where we send your sign-in link.',\n      schema: [\n        { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true,\n          props: { type: 'email' } },\n        { kind: 'field', name: 'password', label: 'Password', component: 'Input',\n          required: true, props: { secret: true } },\n      ],\n    },\n    {\n      kind: 'step',\n      label: 'Profile',\n      description: 'How people see you.',\n      schema: [\n        { kind: 'field', name: 'firstName', label: 'First name', component: 'Input', required: true },\n        { kind: 'field', name: 'lastName', label: 'Last name', component: 'Input', required: true },\n        { kind: 'field', name: 'bio', label: 'Bio', component: 'Input', full: true,\n          description: 'Optional. Shown under your name.' },\n      ],\n    },\n    {\n      kind: 'step',\n      label: 'Preferences',\n      description: 'You can change these later.',\n      schema: [\n        { kind: 'field', name: 'newsletter', label: 'Email me product news',\n          component: 'Switch', valueProp: 'checked', full: true },\n        { kind: 'field', name: 'role', label: 'Role', component: 'Select', full: true,\n          props: { visibleProp: 'label', options: [\n            { label: 'Owner', value: 'owner' },\n            { label: 'Member', value: 'member' },\n          ] } },\n      ],\n    },\n  ],\n  onSubmit: (values) => {\n    log.textContent = 'Submitted: ' + Object.keys(values).join(', ');\n    console.log('submit', values);\n  },\n});\n\nconst wrap = document.createElement('div');\nwrap.appendChild(form);\nwrap.appendChild(log);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const log = document.createElement('p');
+log.style.cssText = 'font-family:system-ui,sans-serif;font-size:.8em;color:var(--font-secondary-color);margin:0';
+
+const form = await slice.build('Form', {
+  columns: 2,
+  submitText: 'Create account',
+  nextText: 'Next',
+  schema: [
+    {
+      kind: 'step',
+      label: 'Account',
+      description: 'Where we send your sign-in link.',
+      schema: [
+        { kind: 'field', name: 'email', label: 'Email', component: 'Input', required: true,
+          props: { type: 'email' } },
+        { kind: 'field', name: 'password', label: 'Password', component: 'Input',
+          required: true, props: { secret: true } },
+      ],
+    },
+    {
+      kind: 'step',
+      label: 'Profile',
+      description: 'How people see you.',
+      schema: [
+        { kind: 'field', name: 'firstName', label: 'First name', component: 'Input', required: true },
+        { kind: 'field', name: 'lastName', label: 'Last name', component: 'Input', required: true },
+        { kind: 'field', name: 'bio', label: 'Bio', component: 'Input', full: true,
+          description: 'Optional. Shown under your name.' },
+      ],
+    },
+    {
+      kind: 'step',
+      label: 'Preferences',
+      description: 'You can change these later.',
+      schema: [
+        { kind: 'field', name: 'newsletter', label: 'Email me product news',
+          component: 'Switch', valueProp: 'checked', full: true },
+        { kind: 'field', name: 'role', label: 'Role', component: 'Select', full: true,
+          props: { visibleProp: 'label', options: [
+            { label: 'Owner', value: 'owner' },
+            { label: 'Member', value: 'member' },
+          ] } },
+      ],
+    },
+  ],
+  onSubmit: (values) => {
+    log.textContent = 'Submitted: ' + Object.keys(values).join(', ');
+    console.log('submit', values);
+  },
+});
+
+const wrap = document.createElement('div');
+wrap.appendChild(form);
+wrap.appendChild(log);
+return wrap;
+}
+    }
+  ];
   }
 
   async init() {
@@ -462,8 +724,6 @@ export default class FormDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -555,7 +815,10 @@ export default class FormDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -581,8 +844,8 @@ export default class FormDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Form", props),

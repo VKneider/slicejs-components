@@ -5,7 +5,139 @@ export default class RatingDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"A feedback form","expected":"a form titled 'Rate this item' with a required star rating 'How was the item?' that writes the chosen word next to the stars, a second rating 'How clear was the information?' and a comment box; submitting without stars shows the required message, submitting with stars shows a toast with the scores","kind":"script","content":"const toasts = await slice.build('ToastProvider', { singleton: true });\nconst words = ['Poor', 'Fair', 'Good', 'Very good', 'Excellent'];\nconst form = await slice.build('Form', {\n  maxWidth: '480px',\n  submitText: 'Send feedback',\n  schema: [\n    { kind: 'field', name: 'item', label: 'How was the item?', component: 'Rating', required: true,\n      props: { labels: words, showValue: true, size: 'lg' } },\n    { kind: 'field', name: 'clarity', label: 'How clear was the information?', component: 'Rating',\n      props: { labels: words, showValue: true } },\n    { kind: 'field', name: 'comment', label: 'Anything we should change?', component: 'Textarea', full: true }\n  ],\n  onSubmit: (values) => {\n    toasts.show(`Thanks! Item ${values.item}/5${values.clarity ? `, clarity ${values.clarity}/5` : ''}.`);\n  }\n});\nconst title = document.createElement('h3');\ntitle.textContent = 'Rate this item';\ntitle.style.margin = '0 0 8px';\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%';\nbox.append(title, form);\nreturn box;"},{"label":"An average and the reviews under it","expected":"a summary with a big 4.6, read-only stars with four and a half lit and '128 reviews'; a bar per star count; below, two reviews with small read-only stars, an author and a text","kind":"script","content":"const summary = document.createElement('section');\nsummary.style.cssText = 'display:grid;gap:16px;width:100%;max-width:560px';\n\nconst top = document.createElement('div');\ntop.style.cssText = 'display:flex;gap:24px;align-items:center;flex-wrap:wrap';\nconst average = document.createElement('div');\naverage.style.cssText = 'display:grid;justify-items:start;gap:4px';\nconst big = document.createElement('span');\nbig.style.cssText = 'font-size:2.4rem;font-weight:700;line-height:1';\nbig.textContent = '4.6';\nconst count = document.createElement('span');\ncount.style.cssText = 'font-size:.85rem;opacity:.75';\ncount.textContent = '128 reviews';\naverage.append(big, await slice.build('Rating', { value: 4.6, readOnly: true, allowHalf: true }), count);\n\nconst bars = document.createElement('div');\nbars.style.cssText = 'display:grid;gap:4px;flex:1;min-width:200px;font-size:.8rem';\nfor (const [stars, n] of [[5, 96], [4, 21], [3, 6], [2, 3], [1, 2]]) {\n  const row = document.createElement('div');\n  row.style.cssText = 'display:grid;grid-template-columns:2ch 1fr 3ch;gap:8px;align-items:center';\n  const track = document.createElement('span');\n  track.style.cssText = 'height:6px;border-radius:3px;background:color-mix(in srgb, currentColor 12%, transparent);overflow:hidden';\n  const fill = document.createElement('span');\n  fill.style.cssText = `display:block;height:100%;width:${Math.round((n / 128) * 100)}%;background:var(--warning-color)`;\n  track.append(fill);\n  row.append(`${stars}★`, track, String(n));\n  bars.append(row);\n}\ntop.append(average, bars);\n\nconst list = document.createElement('div');\nlist.style.cssText = 'display:grid;gap:14px';\nfor (const [author, score, text] of [\n  ['Reviewer 1', 5, 'A short example review.'],\n  ['Reviewer 2', 4, 'A longer example review that explains the score.']\n]) {\n  const review = document.createElement('article');\n  review.style.cssText = 'display:grid;gap:4px';\n  const head = document.createElement('div');\n  head.style.cssText = 'display:flex;gap:8px;align-items:center;font-size:.85rem;font-weight:600';\n  head.append(await slice.build('Rating', { value: score, readOnly: true, size: 'sm' }), author);\n  const p = document.createElement('p');\n  p.style.margin = '0';\n  p.textContent = text;\n  review.append(head, p);\n  list.append(review);\n}\nsummary.append(top, list);\nreturn summary;"},{"label":"Rate your experience","expected":"a small card 'Your item arrived' with a rating 'How was your experience?'; picking a score thanks you below and, for 1 or 2 stars, asks what went wrong","kind":"script","content":"const card = document.createElement('section');\ncard.style.cssText = 'display:grid;gap:10px;width:100%;max-width:380px;padding:16px;border:1px solid var(--slice-border-raised, #ddd);border-radius:12px';\nconst title = document.createElement('strong');\ntitle.textContent = 'Your item arrived';\nconst reply = document.createElement('p');\nreply.style.cssText = 'margin:0;font-size:.9rem;min-height:1.4em';\nconst rating = await slice.build('Rating', {\n  label: 'How was your experience?',\n  labels: ['Bad', 'Not great', 'OK', 'Good', 'Perfect'],\n  showValue: true,\n  onChange: (value) => {\n    reply.textContent = value === null ? ''\n      : value <= 2 ? 'Sorry about that. What went wrong?'\n      : 'Thanks! Your feedback was saved.';\n  }\n});\ncard.append(title, rating, reply);\nreturn card;"},{"label":"Halves, ten points, icons and tones","expected":"four ratings: one with halves at 3.5, one out of 10 at 7, red hearts at 4 and accent dots at 2, each with its value written next to it","kind":"script","content":"const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:14px;width:100%';\nbox.append(\n  await slice.build('Rating', { label: 'Halves', allowHalf: true, value: 3.5, showValue: true }),\n  await slice.build('Rating', { label: 'Out of 10', max: 10, value: 7, size: 'sm', showValue: true }),\n  await slice.build('Rating', { label: 'How much did you like it?', icon: '♥', tone: 'danger', value: 4 }),\n  await slice.build('Rating', { label: 'Difficulty', icon: '●', tone: 'accent', value: 2, size: 'sm', labels: ['Easy', 'Medium', 'Hard'], max: 3, showValue: true })\n);\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "A feedback form",
+      expected: "a form titled 'Rate this item' with a required star rating 'How was the item?' that writes the chosen word next to the stars, a second rating 'How clear was the information?' and a comment box; submitting without stars shows the required message, submitting with stars shows a toast with the scores",
+      kind: "script",
+      content: "const toasts = await slice.build('ToastProvider', { singleton: true });\nconst words = ['Poor', 'Fair', 'Good', 'Very good', 'Excellent'];\nconst form = await slice.build('Form', {\n  maxWidth: '480px',\n  submitText: 'Send feedback',\n  schema: [\n    { kind: 'field', name: 'item', label: 'How was the item?', component: 'Rating', required: true,\n      props: { labels: words, showValue: true, size: 'lg' } },\n    { kind: 'field', name: 'clarity', label: 'How clear was the information?', component: 'Rating',\n      props: { labels: words, showValue: true } },\n    { kind: 'field', name: 'comment', label: 'Anything we should change?', component: 'Textarea', full: true }\n  ],\n  onSubmit: (values) => {\n    toasts.show(`Thanks! Item ${values.item}/5${values.clarity ? `, clarity ${values.clarity}/5` : ''}.`);\n  }\n});\nconst title = document.createElement('h3');\ntitle.textContent = 'Rate this item';\ntitle.style.margin = '0 0 8px';\nconst box = document.createElement('div');\nbox.style.cssText = 'width:100%';\nbox.append(title, form);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const toasts = await slice.build('ToastProvider', { singleton: true });
+const words = ['Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+const form = await slice.build('Form', {
+  maxWidth: '480px',
+  submitText: 'Send feedback',
+  schema: [
+    { kind: 'field', name: 'item', label: 'How was the item?', component: 'Rating', required: true,
+      props: { labels: words, showValue: true, size: 'lg' } },
+    { kind: 'field', name: 'clarity', label: 'How clear was the information?', component: 'Rating',
+      props: { labels: words, showValue: true } },
+    { kind: 'field', name: 'comment', label: 'Anything we should change?', component: 'Textarea', full: true }
+  ],
+  onSubmit: (values) => {
+    toasts.show(`Thanks! Item ${values.item}/5${values.clarity ? `, clarity ${values.clarity}/5` : ''}.`);
+  }
+});
+const title = document.createElement('h3');
+title.textContent = 'Rate this item';
+title.style.margin = '0 0 8px';
+const box = document.createElement('div');
+box.style.cssText = 'width:100%';
+box.append(title, form);
+return box;
+}
+    },
+    {
+      label: "An average and the reviews under it",
+      expected: "a summary with a big 4.6, read-only stars with four and a half lit and '128 reviews'; a bar per star count; below, two reviews with small read-only stars, an author and a text",
+      kind: "script",
+      content: "const summary = document.createElement('section');\nsummary.style.cssText = 'display:grid;gap:16px;width:100%;max-width:560px';\n\nconst top = document.createElement('div');\ntop.style.cssText = 'display:flex;gap:24px;align-items:center;flex-wrap:wrap';\nconst average = document.createElement('div');\naverage.style.cssText = 'display:grid;justify-items:start;gap:4px';\nconst big = document.createElement('span');\nbig.style.cssText = 'font-size:2.4rem;font-weight:700;line-height:1';\nbig.textContent = '4.6';\nconst count = document.createElement('span');\ncount.style.cssText = 'font-size:.85rem;opacity:.75';\ncount.textContent = '128 reviews';\naverage.append(big, await slice.build('Rating', { value: 4.6, readOnly: true, allowHalf: true }), count);\n\nconst bars = document.createElement('div');\nbars.style.cssText = 'display:grid;gap:4px;flex:1;min-width:200px;font-size:.8rem';\nfor (const [stars, n] of [[5, 96], [4, 21], [3, 6], [2, 3], [1, 2]]) {\n  const row = document.createElement('div');\n  row.style.cssText = 'display:grid;grid-template-columns:2ch 1fr 3ch;gap:8px;align-items:center';\n  const track = document.createElement('span');\n  track.style.cssText = 'height:6px;border-radius:3px;background:color-mix(in srgb, currentColor 12%, transparent);overflow:hidden';\n  const fill = document.createElement('span');\n  fill.style.cssText = `display:block;height:100%;width:${Math.round((n / 128) * 100)}%;background:var(--warning-color)`;\n  track.append(fill);\n  row.append(`${stars}★`, track, String(n));\n  bars.append(row);\n}\ntop.append(average, bars);\n\nconst list = document.createElement('div');\nlist.style.cssText = 'display:grid;gap:14px';\nfor (const [author, score, text] of [\n  ['Reviewer 1', 5, 'A short example review.'],\n  ['Reviewer 2', 4, 'A longer example review that explains the score.']\n]) {\n  const review = document.createElement('article');\n  review.style.cssText = 'display:grid;gap:4px';\n  const head = document.createElement('div');\n  head.style.cssText = 'display:flex;gap:8px;align-items:center;font-size:.85rem;font-weight:600';\n  head.append(await slice.build('Rating', { value: score, readOnly: true, size: 'sm' }), author);\n  const p = document.createElement('p');\n  p.style.margin = '0';\n  p.textContent = text;\n  review.append(head, p);\n  list.append(review);\n}\nsummary.append(top, list);\nreturn summary;",
+      run: async function (component, slice, document, mount) {
+const summary = document.createElement('section');
+summary.style.cssText = 'display:grid;gap:16px;width:100%;max-width:560px';
+
+const top = document.createElement('div');
+top.style.cssText = 'display:flex;gap:24px;align-items:center;flex-wrap:wrap';
+const average = document.createElement('div');
+average.style.cssText = 'display:grid;justify-items:start;gap:4px';
+const big = document.createElement('span');
+big.style.cssText = 'font-size:2.4rem;font-weight:700;line-height:1';
+big.textContent = '4.6';
+const count = document.createElement('span');
+count.style.cssText = 'font-size:.85rem;opacity:.75';
+count.textContent = '128 reviews';
+average.append(big, await slice.build('Rating', { value: 4.6, readOnly: true, allowHalf: true }), count);
+
+const bars = document.createElement('div');
+bars.style.cssText = 'display:grid;gap:4px;flex:1;min-width:200px;font-size:.8rem';
+for (const [stars, n] of [[5, 96], [4, 21], [3, 6], [2, 3], [1, 2]]) {
+  const row = document.createElement('div');
+  row.style.cssText = 'display:grid;grid-template-columns:2ch 1fr 3ch;gap:8px;align-items:center';
+  const track = document.createElement('span');
+  track.style.cssText = 'height:6px;border-radius:3px;background:color-mix(in srgb, currentColor 12%, transparent);overflow:hidden';
+  const fill = document.createElement('span');
+  fill.style.cssText = `display:block;height:100%;width:${Math.round((n / 128) * 100)}%;background:var(--warning-color)`;
+  track.append(fill);
+  row.append(`${stars}★`, track, String(n));
+  bars.append(row);
+}
+top.append(average, bars);
+
+const list = document.createElement('div');
+list.style.cssText = 'display:grid;gap:14px';
+for (const [author, score, text] of [
+  ['Reviewer 1', 5, 'A short example review.'],
+  ['Reviewer 2', 4, 'A longer example review that explains the score.']
+]) {
+  const review = document.createElement('article');
+  review.style.cssText = 'display:grid;gap:4px';
+  const head = document.createElement('div');
+  head.style.cssText = 'display:flex;gap:8px;align-items:center;font-size:.85rem;font-weight:600';
+  head.append(await slice.build('Rating', { value: score, readOnly: true, size: 'sm' }), author);
+  const p = document.createElement('p');
+  p.style.margin = '0';
+  p.textContent = text;
+  review.append(head, p);
+  list.append(review);
+}
+summary.append(top, list);
+return summary;
+}
+    },
+    {
+      label: "Rate your experience",
+      expected: "a small card 'Your item arrived' with a rating 'How was your experience?'; picking a score thanks you below and, for 1 or 2 stars, asks what went wrong",
+      kind: "script",
+      content: "const card = document.createElement('section');\ncard.style.cssText = 'display:grid;gap:10px;width:100%;max-width:380px;padding:16px;border:1px solid var(--slice-border-raised, #ddd);border-radius:12px';\nconst title = document.createElement('strong');\ntitle.textContent = 'Your item arrived';\nconst reply = document.createElement('p');\nreply.style.cssText = 'margin:0;font-size:.9rem;min-height:1.4em';\nconst rating = await slice.build('Rating', {\n  label: 'How was your experience?',\n  labels: ['Bad', 'Not great', 'OK', 'Good', 'Perfect'],\n  showValue: true,\n  onChange: (value) => {\n    reply.textContent = value === null ? ''\n      : value <= 2 ? 'Sorry about that. What went wrong?'\n      : 'Thanks! Your feedback was saved.';\n  }\n});\ncard.append(title, rating, reply);\nreturn card;",
+      run: async function (component, slice, document, mount) {
+const card = document.createElement('section');
+card.style.cssText = 'display:grid;gap:10px;width:100%;max-width:380px;padding:16px;border:1px solid var(--slice-border-raised, #ddd);border-radius:12px';
+const title = document.createElement('strong');
+title.textContent = 'Your item arrived';
+const reply = document.createElement('p');
+reply.style.cssText = 'margin:0;font-size:.9rem;min-height:1.4em';
+const rating = await slice.build('Rating', {
+  label: 'How was your experience?',
+  labels: ['Bad', 'Not great', 'OK', 'Good', 'Perfect'],
+  showValue: true,
+  onChange: (value) => {
+    reply.textContent = value === null ? ''
+      : value <= 2 ? 'Sorry about that. What went wrong?'
+      : 'Thanks! Your feedback was saved.';
+  }
+});
+card.append(title, rating, reply);
+return card;
+}
+    },
+    {
+      label: "Halves, ten points, icons and tones",
+      expected: "four ratings: one with halves at 3.5, one out of 10 at 7, red hearts at 4 and accent dots at 2, each with its value written next to it",
+      kind: "script",
+      content: "const box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:14px;width:100%';\nbox.append(\n  await slice.build('Rating', { label: 'Halves', allowHalf: true, value: 3.5, showValue: true }),\n  await slice.build('Rating', { label: 'Out of 10', max: 10, value: 7, size: 'sm', showValue: true }),\n  await slice.build('Rating', { label: 'How much did you like it?', icon: '♥', tone: 'danger', value: 4 }),\n  await slice.build('Rating', { label: 'Difficulty', icon: '●', tone: 'accent', value: 2, size: 'sm', labels: ['Easy', 'Medium', 'Hard'], max: 3, showValue: true })\n);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:14px;width:100%';
+box.append(
+  await slice.build('Rating', { label: 'Halves', allowHalf: true, value: 3.5, showValue: true }),
+  await slice.build('Rating', { label: 'Out of 10', max: 10, value: 7, size: 'sm', showValue: true }),
+  await slice.build('Rating', { label: 'How much did you like it?', icon: '♥', tone: 'danger', value: 4 }),
+  await slice.build('Rating', { label: 'Difficulty', icon: '●', tone: 'accent', value: 2, size: 'sm', labels: ['Easy', 'Medium', 'Hard'], max: 3, showValue: true })
+);
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -177,8 +309,6 @@ export default class RatingDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -270,7 +400,10 @@ export default class RatingDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -296,8 +429,8 @@ export default class RatingDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Form", props),

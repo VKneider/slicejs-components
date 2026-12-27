@@ -5,7 +5,81 @@ export default class StorageServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Remembered preferences","expected":"two switches, 'Compact list' and 'Show archived', and a line describing the current preferences; changing a switch updates the line at once; reloading the page or opening it in another tab keeps the choices, and a change in the other tab shows here too","kind":"script","content":"const prefs = await slice.build('StorageService', { singleton: true, sliceId: 'docsPrefs', namespace: 'slice-docs' });\n\nconst compact = await slice.build('Switch', {\n  label: 'Compact list',\n  checked: prefs.get('compact', false),\n  onChange: (checked) => prefs.set('compact', checked)\n});\nconst archived = await slice.build('Switch', {\n  label: 'Show archived',\n  checked: prefs.get('archived', false),\n  onChange: (checked) => prefs.set('archived', checked)\n});\n\nconst summary = await slice.build('Badge', { label: '', tone: 'accent' });\nconst paint = () => {\n  const parts = [prefs.get('compact', false) ? 'compact' : 'comfortable', prefs.get('archived', false) ? 'with archived' : 'without archived'];\n  summary.label = `List: ${parts.join(', ')}`;\n};\n// The switches follow other tabs too; the badge repaints on any change.\nprefs.watch('compact', compact, (value) => { compact.checked = value; paint(); }, false);\nprefs.watch('archived', archived, (value) => { archived.checked = value; paint(); }, false);\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;justify-items:start';\nbox.append(compact, archived, summary);\nreturn box;"},{"label":"Draft with expiry","expected":"a text area and a line under it; typing shows 'Draft kept until <time>'; reloading the page within ten minutes brings the text back; 'Discard' empties it and the line says there is no draft","kind":"script","content":"const drafts = await slice.build('StorageService', { singleton: true, sliceId: 'docsDrafts', namespace: 'slice-docs-drafts' });\nconst TEN_MINUTES = 10 * 60_000;\n\nconst status = document.createElement('small');\nstatus.style.cssText = 'opacity:.75';\nconst say = () => {\n  status.textContent = drafts.has('message')\n    ? `Draft kept until ${new Date(Date.now() + TEN_MINUTES).toLocaleTimeString()}`\n    : 'No draft kept.';\n};\n\nconst message = await slice.build('Textarea', {\n  label: 'Message',\n  rows: 4,\n  value: drafts.get('message', ''),\n  onChange: (text) => {\n    if (text.trim()) drafts.set('message', text, { ttl: TEN_MINUTES });\n    else drafts.remove('message');\n    say();\n  }\n});\nconst discard = await slice.build('Button', {\n  value: 'Discard', variant: 'ghost', size: 'sm',\n  onClick: () => { drafts.remove('message'); message.value = ''; say(); }\n});\nsay();\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:8px;width:100%;max-width:480px';\nbox.append(message, status, discard);\nreturn box;"}];
+     this.scriptScenarios = [
+    {
+      label: "Remembered preferences",
+      expected: "two switches, 'Compact list' and 'Show archived', and a line describing the current preferences; changing a switch updates the line at once; reloading the page or opening it in another tab keeps the choices, and a change in the other tab shows here too",
+      kind: "script",
+      content: "const prefs = await slice.build('StorageService', { singleton: true, sliceId: 'docsPrefs', namespace: 'slice-docs' });\n\nconst compact = await slice.build('Switch', {\n  label: 'Compact list',\n  checked: prefs.get('compact', false),\n  onChange: (checked) => prefs.set('compact', checked)\n});\nconst archived = await slice.build('Switch', {\n  label: 'Show archived',\n  checked: prefs.get('archived', false),\n  onChange: (checked) => prefs.set('archived', checked)\n});\n\nconst summary = await slice.build('Badge', { label: '', tone: 'accent' });\nconst paint = () => {\n  const parts = [prefs.get('compact', false) ? 'compact' : 'comfortable', prefs.get('archived', false) ? 'with archived' : 'without archived'];\n  summary.label = `List: ${parts.join(', ')}`;\n};\n// The switches follow other tabs too; the badge repaints on any change.\nprefs.watch('compact', compact, (value) => { compact.checked = value; paint(); }, false);\nprefs.watch('archived', archived, (value) => { archived.checked = value; paint(); }, false);\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:12px;justify-items:start';\nbox.append(compact, archived, summary);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const prefs = await slice.build('StorageService', { singleton: true, sliceId: 'docsPrefs', namespace: 'slice-docs' });
+
+const compact = await slice.build('Switch', {
+  label: 'Compact list',
+  checked: prefs.get('compact', false),
+  onChange: (checked) => prefs.set('compact', checked)
+});
+const archived = await slice.build('Switch', {
+  label: 'Show archived',
+  checked: prefs.get('archived', false),
+  onChange: (checked) => prefs.set('archived', checked)
+});
+
+const summary = await slice.build('Badge', { label: '', tone: 'accent' });
+const paint = () => {
+  const parts = [prefs.get('compact', false) ? 'compact' : 'comfortable', prefs.get('archived', false) ? 'with archived' : 'without archived'];
+  summary.label = `List: ${parts.join(', ')}`;
+};
+// The switches follow other tabs too; the badge repaints on any change.
+prefs.watch('compact', compact, (value) => { compact.checked = value; paint(); }, false);
+prefs.watch('archived', archived, (value) => { archived.checked = value; paint(); }, false);
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:12px;justify-items:start';
+box.append(compact, archived, summary);
+return box;
+}
+    },
+    {
+      label: "Draft with expiry",
+      expected: "a text area and a line under it; typing shows 'Draft kept until <time>'; reloading the page within ten minutes brings the text back; 'Discard' empties it and the line says there is no draft",
+      kind: "script",
+      content: "const drafts = await slice.build('StorageService', { singleton: true, sliceId: 'docsDrafts', namespace: 'slice-docs-drafts' });\nconst TEN_MINUTES = 10 * 60_000;\n\nconst status = document.createElement('small');\nstatus.style.cssText = 'opacity:.75';\nconst say = () => {\n  status.textContent = drafts.has('message')\n    ? `Draft kept until ${new Date(Date.now() + TEN_MINUTES).toLocaleTimeString()}`\n    : 'No draft kept.';\n};\n\nconst message = await slice.build('Textarea', {\n  label: 'Message',\n  rows: 4,\n  value: drafts.get('message', ''),\n  onChange: (text) => {\n    if (text.trim()) drafts.set('message', text, { ttl: TEN_MINUTES });\n    else drafts.remove('message');\n    say();\n  }\n});\nconst discard = await slice.build('Button', {\n  value: 'Discard', variant: 'ghost', size: 'sm',\n  onClick: () => { drafts.remove('message'); message.value = ''; say(); }\n});\nsay();\n\nconst box = document.createElement('div');\nbox.style.cssText = 'display:grid;gap:8px;width:100%;max-width:480px';\nbox.append(message, status, discard);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const drafts = await slice.build('StorageService', { singleton: true, sliceId: 'docsDrafts', namespace: 'slice-docs-drafts' });
+const TEN_MINUTES = 10 * 60_000;
+
+const status = document.createElement('small');
+status.style.cssText = 'opacity:.75';
+const say = () => {
+  status.textContent = drafts.has('message')
+    ? `Draft kept until ${new Date(Date.now() + TEN_MINUTES).toLocaleTimeString()}`
+    : 'No draft kept.';
+};
+
+const message = await slice.build('Textarea', {
+  label: 'Message',
+  rows: 4,
+  value: drafts.get('message', ''),
+  onChange: (text) => {
+    if (text.trim()) drafts.set('message', text, { ttl: TEN_MINUTES });
+    else drafts.remove('message');
+    say();
+  }
+});
+const discard = await slice.build('Button', {
+  value: 'Discard', variant: 'ghost', size: 'sm',
+  onClick: () => { drafts.remove('message'); message.value = ''; say(); }
+});
+say();
+
+const box = document.createElement('div');
+box.style.cssText = 'display:grid;gap:8px;width:100%;max-width:480px';
+box.append(message, status, discard);
+return box;
+}
+    }
+  ];
   }
 
   async init() {
@@ -450,8 +524,6 @@ export default class StorageServiceDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -543,7 +615,10 @@ export default class StorageServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -569,8 +644,8 @@ export default class StorageServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Badge", props),

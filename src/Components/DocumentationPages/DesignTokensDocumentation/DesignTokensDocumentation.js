@@ -5,7 +5,261 @@ export default class DesignTokensDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Live reskin gallery: one component tree, seven project aesthetics","expected":"seven preset buttons (Modern default, Sticker Book, Swiss Editorial, Linear Enterprise, Soft SaaS, Cyber Terminal, Warm Craft) above a scoped stage containing aligned Button, Input, Select, DropDown, Switch, and Checkbox controls plus Card, Alert, Badge, Tabs, and Pagination; clicking any preset swaps colors, radii, borders, elevation, typography, and density live with zero component CSS edits","kind":"script","content":"const PRESETS = {\n  default: { label: 'Modern default', density: null, vars: {} },\n  'sticker-book': {\n    label: 'Sticker Book (Conclave)',\n    density: null,\n    vars: {\n      '--font-primary-color': '#1a1a2e',\n      '--font-secondary-color': '#5b6078',\n      '--primary-color': '#ff6b4a',\n      '--primary-color-rgb': '255, 107, 74',\n      '--primary-background-color': '#fff8ef',\n      '--primary-color-contrast': '#1a1a2e',\n      '--primary-color-shade': '#ffe0d6',\n      '--secondary-color': '#17b8ab',\n      '--secondary-background-color': '#e0f7f4',\n      '--slice-surface': '#fff8ef',\n      '--slice-surface-raised': '#ffffff',\n      '--slice-surface-subtle': '#fff3e9',\n      '--slice-border-width': '2px',\n      '--slice-border-color': '#1a1a2e',\n      '--slice-border-color-strong': '#1a1a2e',\n      '--slice-radius-xs': '4px',\n      '--slice-radius-sm': '8px',\n      '--slice-radius-md': '10px',\n      '--slice-radius-lg': '14px',\n      '--slice-radius-xl': '18px',\n      '--slice-shadow-xs': '2px 2px 0 #1a1a2e',\n      '--slice-shadow-sm': '3px 3px 0 #1a1a2e',\n      '--slice-shadow-md': '4px 4px 0 #1a1a2e',\n      '--slice-focus-shadow': 'none',\n      '--slice-action-border-color': '#1a1a2e',\n      '--slice-action-shadow': '3px 3px 0 #1a1a2e',\n      '--slice-action-shadow-hover': '4px 4px 0 #1a1a2e',\n      '--slice-action-shadow-active': '1px 1px 0 #1a1a2e',\n      '--slice-action-hover-transform': 'translate(-1px, -1px)',\n      '--slice-action-active-transform': 'translate(2px, 2px)',\n      '--slice-action-ripple-display': 'none',\n      '--slice-overlay-border-color': '#1a1a2e',\n    },\n  },\n  'swiss-editorial': {\n    label: 'Swiss Editorial',\n    density: null,\n    vars: {\n      '--font-primary-color': '#09090b',\n      '--font-secondary-color': '#52525b',\n      '--primary-color': '#18181b',\n      '--primary-color-rgb': '24, 24, 27',\n      '--primary-background-color': '#fafafa',\n      '--primary-color-contrast': '#ffffff',\n      '--secondary-color': '#e11d48',\n      '--secondary-background-color': '#f4f4f5',\n      '--slice-surface': '#fafafa',\n      '--slice-surface-raised': '#ffffff',\n      '--slice-surface-subtle': '#f4f4f5',\n      '--slice-border-width': '1px',\n      '--slice-border-color': '#d4d4d8',\n      '--slice-border-color-strong': '#18181b',\n      '--slice-radius-xs': '0px',\n      '--slice-radius-sm': '2px',\n      '--slice-radius-md': '2px',\n      '--slice-radius-lg': '4px',\n      '--slice-radius-xl': '4px',\n      '--slice-radius-full': '2px',\n      '--slice-shadow-xs': 'none',\n      '--slice-shadow-sm': 'none',\n      '--slice-shadow-md': '0 4px 16px rgb(9 9 11 / 0.10)',\n      '--slice-font-display': 'Georgia, \"Times New Roman\", serif',\n      '--slice-action-border-color': '#18181b',\n      '--slice-action-ripple-display': 'none',\n    },\n  },\n  'linear-enterprise': {\n    label: 'Linear Enterprise',\n    density: 'compact',\n    vars: {\n      '--font-primary-color': '#f8fafc',\n      '--font-secondary-color': '#94a3b8',\n      '--primary-color': '#6366f1',\n      '--primary-color-rgb': '99, 102, 241',\n      '--primary-background-color': '#0b1120',\n      '--primary-color-contrast': '#ffffff',\n      '--primary-color-readable': '#a5b4fc',\n      '--success-color-readable': '#4ade80',\n      '--secondary-background-color': '#162032',\n      '--slice-surface': '#0b1120',\n      '--slice-surface-raised': '#111827',\n      '--slice-surface-subtle': '#162032',\n      '--slice-border-color': 'rgb(148 163 184 / 0.20)',\n      '--slice-border-color-strong': 'rgb(148 163 184 / 0.38)',\n      '--slice-radius-xs': '3px',\n      '--slice-radius-sm': '4px',\n      '--slice-radius-md': '6px',\n      '--slice-radius-lg': '8px',\n      '--slice-shadow-md': '0 8px 24px rgb(0 0 0 / 0.55)',\n      '--slice-action-border-color': 'rgb(255 255 255 / 0.12)',\n      '--slice-action-ripple-display': 'none',\n    },\n  },\n  'soft-saas': {\n    label: 'Soft SaaS',\n    density: 'comfortable',\n    vars: {\n      '--font-primary-color': '#0f172a',\n      '--font-secondary-color': '#475569',\n      '--primary-color': '#2563eb',\n      '--primary-color-rgb': '37, 99, 235',\n      '--primary-background-color': '#f4f7fb',\n      '--primary-color-contrast': '#ffffff',\n      '--secondary-background-color': '#e9f1fb',\n      '--slice-surface': '#f4f7fb',\n      '--slice-surface-raised': '#ffffff',\n      '--slice-surface-subtle': '#edf2f8',\n      '--slice-border-color': 'rgb(15 23 42 / 0.10)',\n      '--slice-radius-xs': '8px',\n      '--slice-radius-sm': '10px',\n      '--slice-radius-md': '14px',\n      '--slice-radius-lg': '18px',\n      '--slice-radius-xl': '24px',\n      '--slice-shadow-md': '0 8px 24px rgb(15 23 42 / 0.09), 0 16px 36px -12px rgb(37 99 235 / 0.16)',\n      '--slice-action-radius': '9999px',\n      '--slice-action-shadow': '0 3px 10px -2px rgb(37 99 235 / 0.35)',\n    },\n  },\n  'cyber-terminal': {\n    label: 'Cyber Terminal',\n    density: 'compact',\n    vars: {\n      '--font-primary-color': '#e6edf3',\n      '--font-secondary-color': '#8b949e',\n      '--primary-color': '#22c55e',\n      '--primary-color-rgb': '34, 197, 94',\n      '--primary-background-color': '#05070a',\n      '--primary-color-contrast': '#03150a',\n      '--primary-color-readable': '#4ade80',\n      '--success-color-readable': '#4ade80',\n      '--secondary-background-color': '#0d131b',\n      '--slice-surface': '#05070a',\n      '--slice-surface-raised': '#0b1016',\n      '--slice-surface-subtle': '#111822',\n      '--slice-border-color': '#24303e',\n      '--slice-border-color-strong': 'rgb(34 197 94 / 0.55)',\n      '--slice-radius-xs': '0px',\n      '--slice-radius-sm': '2px',\n      '--slice-radius-md': '2px',\n      '--slice-radius-lg': '4px',\n      '--slice-radius-full': '4px',\n      '--slice-font-sans': 'ui-monospace, \"Cascadia Code\", Consolas, monospace',\n      '--slice-font-display': 'ui-monospace, \"Cascadia Code\", Consolas, monospace',\n      '--slice-shadow-md': '0 8px 24px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(34 197 94 / 0.30)',\n      '--slice-action-border-color': 'rgb(34 197 94 / 0.75)',\n      '--slice-action-ripple-display': 'none',\n    },\n  },\n  'warm-craft': {\n    label: 'Warm Craft',\n    density: null,\n    vars: {\n      '--font-primary-color': '#2c1810',\n      '--font-secondary-color': '#6b4e3d',\n      '--primary-color': '#9a3412',\n      '--primary-color-rgb': '154, 52, 18',\n      '--primary-background-color': '#faf6f0',\n      '--primary-color-contrast': '#fffdf9',\n      '--secondary-background-color': '#f3ece2',\n      '--slice-surface': '#faf6f0',\n      '--slice-surface-raised': '#fffdf9',\n      '--slice-surface-subtle': '#f3ece2',\n      '--slice-border-color': '#e3d7c8',\n      '--slice-radius-md': '10px',\n      '--slice-radius-lg': '14px',\n      '--slice-font-display': 'Georgia, \"Times New Roman\", serif',\n      '--slice-shadow-md': '0 8px 24px rgb(44 24 16 / 0.11)',\n      '--slice-action-ripple-display': 'none',\n    },\n  },\n};\n\nconst ALL_VARS = [...new Set(Object.values(PRESETS).flatMap((p) => Object.keys(p.vars)))];\n\nconst root = document.createElement('div');\nroot.style.cssText = 'display:flex;flex-direction:column;gap:14px;';\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;';\n\nconst stage = document.createElement('div');\nstage.style.cssText = 'display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:var(--slice-radius-lg,12px);background:var(--slice-surface,var(--primary-background-color));color:var(--font-primary-color);border:1px dashed color-mix(in srgb, var(--font-primary-color) 22%, transparent);';\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:10px;';\n\nconst row2 = document.createElement('div');\nrow2.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;';\n\nconst buttons = new Map();\nconst applyPreset = (key) => {\n  const preset = PRESETS[key];\n  for (const v of ALL_VARS) stage.style.removeProperty(v);\n  for (const [k, val] of Object.entries(preset.vars)) stage.style.setProperty(k, val);\n  if (preset.density) stage.setAttribute('data-slice-density', preset.density);\n  else stage.removeAttribute('data-slice-density');\n  for (const [k, b] of buttons) b.variant = k === key ? 'filled' : 'outlined';\n};\n\nfor (const [key, preset] of Object.entries(PRESETS)) {\n  const b = await slice.build('Button', {\n    value: preset.label,\n    size: 'sm',\n    variant: key === 'default' ? 'filled' : 'outlined',\n    onClick: () => applyPreset(key),\n  });\n  buttons.set(key, b);\n  bar.appendChild(b);\n}\n\nconst cta = await slice.build('Button', { value: 'Save changes' });\nconst input = await slice.build('Input', { value: 'design@slicejs.com' });\nconst select = await slice.build('Select', {\n  options: [{ label: 'Production', value: 'prod' }, { label: 'Staging', value: 'stage' }],\n  selected: 'prod',\n});\nconst dropdown = await slice.build('DropDown', {\n  label: 'Actions',\n  options: [{ text: 'Duplicate', callback: () => {} }, { text: 'Export', callback: () => {} }],\n});\nconst sw = await slice.build('Switch', { label: 'Auto-sync', checked: true });\nconst cb = await slice.build('Checkbox', { label: 'Verified', checked: true });\n\nconst card = await slice.build('Card', {\n  title: 'Token-driven surface',\n  text: 'Borders, radii, elevation, density, and display typography respond live to Tier 1 and Tier 2 CSS custom properties.',\n  variant: 'elevated',\n});\nconst alert = await slice.build('Alert', {\n  tone: 'success',\n  title: 'Zero component forks',\n  message: 'All 75 visual components share the same contract and adapt automatically.',\n});\n\nrow.append(cta, input, select, dropdown, sw, cb);\nrow2.append(card, alert);\nstage.append(row, row2);\nroot.append(bar, stage);\nmount(root);"}];
+     this.scriptScenarios = [
+    {
+      label: "Live reskin gallery: one component tree, seven project aesthetics",
+      expected: "seven preset buttons (Modern default, Sticker Book, Swiss Editorial, Linear Enterprise, Soft SaaS, Cyber Terminal, Warm Craft) above a scoped stage containing aligned Button, Input, Select, DropDown, Switch, and Checkbox controls plus Card, Alert, Badge, Tabs, and Pagination; clicking any preset swaps colors, radii, borders, elevation, typography, and density live with zero component CSS edits",
+      kind: "script",
+      content: "const PRESETS = {\n  default: { label: 'Modern default', density: null, vars: {} },\n  'sticker-book': {\n    label: 'Sticker Book (Conclave)',\n    density: null,\n    vars: {\n      '--font-primary-color': '#1a1a2e',\n      '--font-secondary-color': '#5b6078',\n      '--primary-color': '#ff6b4a',\n      '--primary-color-rgb': '255, 107, 74',\n      '--primary-background-color': '#fff8ef',\n      '--primary-color-contrast': '#1a1a2e',\n      '--primary-color-shade': '#ffe0d6',\n      '--secondary-color': '#17b8ab',\n      '--secondary-background-color': '#e0f7f4',\n      '--slice-surface': '#fff8ef',\n      '--slice-surface-raised': '#ffffff',\n      '--slice-surface-subtle': '#fff3e9',\n      '--slice-border-width': '2px',\n      '--slice-border-color': '#1a1a2e',\n      '--slice-border-color-strong': '#1a1a2e',\n      '--slice-radius-xs': '4px',\n      '--slice-radius-sm': '8px',\n      '--slice-radius-md': '10px',\n      '--slice-radius-lg': '14px',\n      '--slice-radius-xl': '18px',\n      '--slice-shadow-xs': '2px 2px 0 #1a1a2e',\n      '--slice-shadow-sm': '3px 3px 0 #1a1a2e',\n      '--slice-shadow-md': '4px 4px 0 #1a1a2e',\n      '--slice-focus-shadow': 'none',\n      '--slice-action-border-color': '#1a1a2e',\n      '--slice-action-shadow': '3px 3px 0 #1a1a2e',\n      '--slice-action-shadow-hover': '4px 4px 0 #1a1a2e',\n      '--slice-action-shadow-active': '1px 1px 0 #1a1a2e',\n      '--slice-action-hover-transform': 'translate(-1px, -1px)',\n      '--slice-action-active-transform': 'translate(2px, 2px)',\n      '--slice-action-ripple-display': 'none',\n      '--slice-overlay-border-color': '#1a1a2e',\n    },\n  },\n  'swiss-editorial': {\n    label: 'Swiss Editorial',\n    density: null,\n    vars: {\n      '--font-primary-color': '#09090b',\n      '--font-secondary-color': '#52525b',\n      '--primary-color': '#18181b',\n      '--primary-color-rgb': '24, 24, 27',\n      '--primary-background-color': '#fafafa',\n      '--primary-color-contrast': '#ffffff',\n      '--secondary-color': '#e11d48',\n      '--secondary-background-color': '#f4f4f5',\n      '--slice-surface': '#fafafa',\n      '--slice-surface-raised': '#ffffff',\n      '--slice-surface-subtle': '#f4f4f5',\n      '--slice-border-width': '1px',\n      '--slice-border-color': '#d4d4d8',\n      '--slice-border-color-strong': '#18181b',\n      '--slice-radius-xs': '0px',\n      '--slice-radius-sm': '2px',\n      '--slice-radius-md': '2px',\n      '--slice-radius-lg': '4px',\n      '--slice-radius-xl': '4px',\n      '--slice-radius-full': '2px',\n      '--slice-shadow-xs': 'none',\n      '--slice-shadow-sm': 'none',\n      '--slice-shadow-md': '0 4px 16px rgb(9 9 11 / 0.10)',\n      '--slice-font-display': 'Georgia, \"Times New Roman\", serif',\n      '--slice-action-border-color': '#18181b',\n      '--slice-action-ripple-display': 'none',\n    },\n  },\n  'linear-enterprise': {\n    label: 'Linear Enterprise',\n    density: 'compact',\n    vars: {\n      '--font-primary-color': '#f8fafc',\n      '--font-secondary-color': '#94a3b8',\n      '--primary-color': '#6366f1',\n      '--primary-color-rgb': '99, 102, 241',\n      '--primary-background-color': '#0b1120',\n      '--primary-color-contrast': '#ffffff',\n      '--primary-color-readable': '#a5b4fc',\n      '--success-color-readable': '#4ade80',\n      '--secondary-background-color': '#162032',\n      '--slice-surface': '#0b1120',\n      '--slice-surface-raised': '#111827',\n      '--slice-surface-subtle': '#162032',\n      '--slice-border-color': 'rgb(148 163 184 / 0.20)',\n      '--slice-border-color-strong': 'rgb(148 163 184 / 0.38)',\n      '--slice-radius-xs': '3px',\n      '--slice-radius-sm': '4px',\n      '--slice-radius-md': '6px',\n      '--slice-radius-lg': '8px',\n      '--slice-shadow-md': '0 8px 24px rgb(0 0 0 / 0.55)',\n      '--slice-action-border-color': 'rgb(255 255 255 / 0.12)',\n      '--slice-action-ripple-display': 'none',\n    },\n  },\n  'soft-saas': {\n    label: 'Soft SaaS',\n    density: 'comfortable',\n    vars: {\n      '--font-primary-color': '#0f172a',\n      '--font-secondary-color': '#475569',\n      '--primary-color': '#2563eb',\n      '--primary-color-rgb': '37, 99, 235',\n      '--primary-background-color': '#f4f7fb',\n      '--primary-color-contrast': '#ffffff',\n      '--secondary-background-color': '#e9f1fb',\n      '--slice-surface': '#f4f7fb',\n      '--slice-surface-raised': '#ffffff',\n      '--slice-surface-subtle': '#edf2f8',\n      '--slice-border-color': 'rgb(15 23 42 / 0.10)',\n      '--slice-radius-xs': '8px',\n      '--slice-radius-sm': '10px',\n      '--slice-radius-md': '14px',\n      '--slice-radius-lg': '18px',\n      '--slice-radius-xl': '24px',\n      '--slice-shadow-md': '0 8px 24px rgb(15 23 42 / 0.09), 0 16px 36px -12px rgb(37 99 235 / 0.16)',\n      '--slice-action-radius': '9999px',\n      '--slice-action-shadow': '0 3px 10px -2px rgb(37 99 235 / 0.35)',\n    },\n  },\n  'cyber-terminal': {\n    label: 'Cyber Terminal',\n    density: 'compact',\n    vars: {\n      '--font-primary-color': '#e6edf3',\n      '--font-secondary-color': '#8b949e',\n      '--primary-color': '#22c55e',\n      '--primary-color-rgb': '34, 197, 94',\n      '--primary-background-color': '#05070a',\n      '--primary-color-contrast': '#03150a',\n      '--primary-color-readable': '#4ade80',\n      '--success-color-readable': '#4ade80',\n      '--secondary-background-color': '#0d131b',\n      '--slice-surface': '#05070a',\n      '--slice-surface-raised': '#0b1016',\n      '--slice-surface-subtle': '#111822',\n      '--slice-border-color': '#24303e',\n      '--slice-border-color-strong': 'rgb(34 197 94 / 0.55)',\n      '--slice-radius-xs': '0px',\n      '--slice-radius-sm': '2px',\n      '--slice-radius-md': '2px',\n      '--slice-radius-lg': '4px',\n      '--slice-radius-full': '4px',\n      '--slice-font-sans': 'ui-monospace, \"Cascadia Code\", Consolas, monospace',\n      '--slice-font-display': 'ui-monospace, \"Cascadia Code\", Consolas, monospace',\n      '--slice-shadow-md': '0 8px 24px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(34 197 94 / 0.30)',\n      '--slice-action-border-color': 'rgb(34 197 94 / 0.75)',\n      '--slice-action-ripple-display': 'none',\n    },\n  },\n  'warm-craft': {\n    label: 'Warm Craft',\n    density: null,\n    vars: {\n      '--font-primary-color': '#2c1810',\n      '--font-secondary-color': '#6b4e3d',\n      '--primary-color': '#9a3412',\n      '--primary-color-rgb': '154, 52, 18',\n      '--primary-background-color': '#faf6f0',\n      '--primary-color-contrast': '#fffdf9',\n      '--secondary-background-color': '#f3ece2',\n      '--slice-surface': '#faf6f0',\n      '--slice-surface-raised': '#fffdf9',\n      '--slice-surface-subtle': '#f3ece2',\n      '--slice-border-color': '#e3d7c8',\n      '--slice-radius-md': '10px',\n      '--slice-radius-lg': '14px',\n      '--slice-font-display': 'Georgia, \"Times New Roman\", serif',\n      '--slice-shadow-md': '0 8px 24px rgb(44 24 16 / 0.11)',\n      '--slice-action-ripple-display': 'none',\n    },\n  },\n};\n\nconst ALL_VARS = [...new Set(Object.values(PRESETS).flatMap((p) => Object.keys(p.vars)))];\n\nconst root = document.createElement('div');\nroot.style.cssText = 'display:flex;flex-direction:column;gap:14px;';\n\nconst bar = document.createElement('div');\nbar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;';\n\nconst stage = document.createElement('div');\nstage.style.cssText = 'display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:var(--slice-radius-lg,12px);background:var(--slice-surface,var(--primary-background-color));color:var(--font-primary-color);border:1px dashed color-mix(in srgb, var(--font-primary-color) 22%, transparent);';\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:10px;';\n\nconst row2 = document.createElement('div');\nrow2.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;';\n\nconst buttons = new Map();\nconst applyPreset = (key) => {\n  const preset = PRESETS[key];\n  for (const v of ALL_VARS) stage.style.removeProperty(v);\n  for (const [k, val] of Object.entries(preset.vars)) stage.style.setProperty(k, val);\n  if (preset.density) stage.setAttribute('data-slice-density', preset.density);\n  else stage.removeAttribute('data-slice-density');\n  for (const [k, b] of buttons) b.variant = k === key ? 'filled' : 'outlined';\n};\n\nfor (const [key, preset] of Object.entries(PRESETS)) {\n  const b = await slice.build('Button', {\n    value: preset.label,\n    size: 'sm',\n    variant: key === 'default' ? 'filled' : 'outlined',\n    onClick: () => applyPreset(key),\n  });\n  buttons.set(key, b);\n  bar.appendChild(b);\n}\n\nconst cta = await slice.build('Button', { value: 'Save changes' });\nconst input = await slice.build('Input', { value: 'design@slicejs.com' });\nconst select = await slice.build('Select', {\n  options: [{ label: 'Production', value: 'prod' }, { label: 'Staging', value: 'stage' }],\n  selected: 'prod',\n});\nconst dropdown = await slice.build('DropDown', {\n  label: 'Actions',\n  options: [{ text: 'Duplicate', callback: () => {} }, { text: 'Export', callback: () => {} }],\n});\nconst sw = await slice.build('Switch', { label: 'Auto-sync', checked: true });\nconst cb = await slice.build('Checkbox', { label: 'Verified', checked: true });\n\nconst card = await slice.build('Card', {\n  title: 'Token-driven surface',\n  text: 'Borders, radii, elevation, density, and display typography respond live to Tier 1 and Tier 2 CSS custom properties.',\n  variant: 'elevated',\n});\nconst alert = await slice.build('Alert', {\n  tone: 'success',\n  title: 'Zero component forks',\n  message: 'All 75 visual components share the same contract and adapt automatically.',\n});\n\nrow.append(cta, input, select, dropdown, sw, cb);\nrow2.append(card, alert);\nstage.append(row, row2);\nroot.append(bar, stage);\nmount(root);",
+      run: async function (component, slice, document, mount) {
+const PRESETS = {
+  default: { label: 'Modern default', density: null, vars: {} },
+  'sticker-book': {
+    label: 'Sticker Book (Conclave)',
+    density: null,
+    vars: {
+      '--font-primary-color': '#1a1a2e',
+      '--font-secondary-color': '#5b6078',
+      '--primary-color': '#ff6b4a',
+      '--primary-color-rgb': '255, 107, 74',
+      '--primary-background-color': '#fff8ef',
+      '--primary-color-contrast': '#1a1a2e',
+      '--primary-color-shade': '#ffe0d6',
+      '--secondary-color': '#17b8ab',
+      '--secondary-background-color': '#e0f7f4',
+      '--slice-surface': '#fff8ef',
+      '--slice-surface-raised': '#ffffff',
+      '--slice-surface-subtle': '#fff3e9',
+      '--slice-border-width': '2px',
+      '--slice-border-color': '#1a1a2e',
+      '--slice-border-color-strong': '#1a1a2e',
+      '--slice-radius-xs': '4px',
+      '--slice-radius-sm': '8px',
+      '--slice-radius-md': '10px',
+      '--slice-radius-lg': '14px',
+      '--slice-radius-xl': '18px',
+      '--slice-shadow-xs': '2px 2px 0 #1a1a2e',
+      '--slice-shadow-sm': '3px 3px 0 #1a1a2e',
+      '--slice-shadow-md': '4px 4px 0 #1a1a2e',
+      '--slice-focus-shadow': 'none',
+      '--slice-action-border-color': '#1a1a2e',
+      '--slice-action-shadow': '3px 3px 0 #1a1a2e',
+      '--slice-action-shadow-hover': '4px 4px 0 #1a1a2e',
+      '--slice-action-shadow-active': '1px 1px 0 #1a1a2e',
+      '--slice-action-hover-transform': 'translate(-1px, -1px)',
+      '--slice-action-active-transform': 'translate(2px, 2px)',
+      '--slice-action-ripple-display': 'none',
+      '--slice-overlay-border-color': '#1a1a2e',
+    },
+  },
+  'swiss-editorial': {
+    label: 'Swiss Editorial',
+    density: null,
+    vars: {
+      '--font-primary-color': '#09090b',
+      '--font-secondary-color': '#52525b',
+      '--primary-color': '#18181b',
+      '--primary-color-rgb': '24, 24, 27',
+      '--primary-background-color': '#fafafa',
+      '--primary-color-contrast': '#ffffff',
+      '--secondary-color': '#e11d48',
+      '--secondary-background-color': '#f4f4f5',
+      '--slice-surface': '#fafafa',
+      '--slice-surface-raised': '#ffffff',
+      '--slice-surface-subtle': '#f4f4f5',
+      '--slice-border-width': '1px',
+      '--slice-border-color': '#d4d4d8',
+      '--slice-border-color-strong': '#18181b',
+      '--slice-radius-xs': '0px',
+      '--slice-radius-sm': '2px',
+      '--slice-radius-md': '2px',
+      '--slice-radius-lg': '4px',
+      '--slice-radius-xl': '4px',
+      '--slice-radius-full': '2px',
+      '--slice-shadow-xs': 'none',
+      '--slice-shadow-sm': 'none',
+      '--slice-shadow-md': '0 4px 16px rgb(9 9 11 / 0.10)',
+      '--slice-font-display': 'Georgia, "Times New Roman", serif',
+      '--slice-action-border-color': '#18181b',
+      '--slice-action-ripple-display': 'none',
+    },
+  },
+  'linear-enterprise': {
+    label: 'Linear Enterprise',
+    density: 'compact',
+    vars: {
+      '--font-primary-color': '#f8fafc',
+      '--font-secondary-color': '#94a3b8',
+      '--primary-color': '#6366f1',
+      '--primary-color-rgb': '99, 102, 241',
+      '--primary-background-color': '#0b1120',
+      '--primary-color-contrast': '#ffffff',
+      '--primary-color-readable': '#a5b4fc',
+      '--success-color-readable': '#4ade80',
+      '--secondary-background-color': '#162032',
+      '--slice-surface': '#0b1120',
+      '--slice-surface-raised': '#111827',
+      '--slice-surface-subtle': '#162032',
+      '--slice-border-color': 'rgb(148 163 184 / 0.20)',
+      '--slice-border-color-strong': 'rgb(148 163 184 / 0.38)',
+      '--slice-radius-xs': '3px',
+      '--slice-radius-sm': '4px',
+      '--slice-radius-md': '6px',
+      '--slice-radius-lg': '8px',
+      '--slice-shadow-md': '0 8px 24px rgb(0 0 0 / 0.55)',
+      '--slice-action-border-color': 'rgb(255 255 255 / 0.12)',
+      '--slice-action-ripple-display': 'none',
+    },
+  },
+  'soft-saas': {
+    label: 'Soft SaaS',
+    density: 'comfortable',
+    vars: {
+      '--font-primary-color': '#0f172a',
+      '--font-secondary-color': '#475569',
+      '--primary-color': '#2563eb',
+      '--primary-color-rgb': '37, 99, 235',
+      '--primary-background-color': '#f4f7fb',
+      '--primary-color-contrast': '#ffffff',
+      '--secondary-background-color': '#e9f1fb',
+      '--slice-surface': '#f4f7fb',
+      '--slice-surface-raised': '#ffffff',
+      '--slice-surface-subtle': '#edf2f8',
+      '--slice-border-color': 'rgb(15 23 42 / 0.10)',
+      '--slice-radius-xs': '8px',
+      '--slice-radius-sm': '10px',
+      '--slice-radius-md': '14px',
+      '--slice-radius-lg': '18px',
+      '--slice-radius-xl': '24px',
+      '--slice-shadow-md': '0 8px 24px rgb(15 23 42 / 0.09), 0 16px 36px -12px rgb(37 99 235 / 0.16)',
+      '--slice-action-radius': '9999px',
+      '--slice-action-shadow': '0 3px 10px -2px rgb(37 99 235 / 0.35)',
+    },
+  },
+  'cyber-terminal': {
+    label: 'Cyber Terminal',
+    density: 'compact',
+    vars: {
+      '--font-primary-color': '#e6edf3',
+      '--font-secondary-color': '#8b949e',
+      '--primary-color': '#22c55e',
+      '--primary-color-rgb': '34, 197, 94',
+      '--primary-background-color': '#05070a',
+      '--primary-color-contrast': '#03150a',
+      '--primary-color-readable': '#4ade80',
+      '--success-color-readable': '#4ade80',
+      '--secondary-background-color': '#0d131b',
+      '--slice-surface': '#05070a',
+      '--slice-surface-raised': '#0b1016',
+      '--slice-surface-subtle': '#111822',
+      '--slice-border-color': '#24303e',
+      '--slice-border-color-strong': 'rgb(34 197 94 / 0.55)',
+      '--slice-radius-xs': '0px',
+      '--slice-radius-sm': '2px',
+      '--slice-radius-md': '2px',
+      '--slice-radius-lg': '4px',
+      '--slice-radius-full': '4px',
+      '--slice-font-sans': 'ui-monospace, "Cascadia Code", Consolas, monospace',
+      '--slice-font-display': 'ui-monospace, "Cascadia Code", Consolas, monospace',
+      '--slice-shadow-md': '0 8px 24px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(34 197 94 / 0.30)',
+      '--slice-action-border-color': 'rgb(34 197 94 / 0.75)',
+      '--slice-action-ripple-display': 'none',
+    },
+  },
+  'warm-craft': {
+    label: 'Warm Craft',
+    density: null,
+    vars: {
+      '--font-primary-color': '#2c1810',
+      '--font-secondary-color': '#6b4e3d',
+      '--primary-color': '#9a3412',
+      '--primary-color-rgb': '154, 52, 18',
+      '--primary-background-color': '#faf6f0',
+      '--primary-color-contrast': '#fffdf9',
+      '--secondary-background-color': '#f3ece2',
+      '--slice-surface': '#faf6f0',
+      '--slice-surface-raised': '#fffdf9',
+      '--slice-surface-subtle': '#f3ece2',
+      '--slice-border-color': '#e3d7c8',
+      '--slice-radius-md': '10px',
+      '--slice-radius-lg': '14px',
+      '--slice-font-display': 'Georgia, "Times New Roman", serif',
+      '--slice-shadow-md': '0 8px 24px rgb(44 24 16 / 0.11)',
+      '--slice-action-ripple-display': 'none',
+    },
+  },
+};
+
+const ALL_VARS = [...new Set(Object.values(PRESETS).flatMap((p) => Object.keys(p.vars)))];
+
+const root = document.createElement('div');
+root.style.cssText = 'display:flex;flex-direction:column;gap:14px;';
+
+const bar = document.createElement('div');
+bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;';
+
+const stage = document.createElement('div');
+stage.style.cssText = 'display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:var(--slice-radius-lg,12px);background:var(--slice-surface,var(--primary-background-color));color:var(--font-primary-color);border:1px dashed color-mix(in srgb, var(--font-primary-color) 22%, transparent);';
+
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:10px;';
+
+const row2 = document.createElement('div');
+row2.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;';
+
+const buttons = new Map();
+const applyPreset = (key) => {
+  const preset = PRESETS[key];
+  for (const v of ALL_VARS) stage.style.removeProperty(v);
+  for (const [k, val] of Object.entries(preset.vars)) stage.style.setProperty(k, val);
+  if (preset.density) stage.setAttribute('data-slice-density', preset.density);
+  else stage.removeAttribute('data-slice-density');
+  for (const [k, b] of buttons) b.variant = k === key ? 'filled' : 'outlined';
+};
+
+for (const [key, preset] of Object.entries(PRESETS)) {
+  const b = await slice.build('Button', {
+    value: preset.label,
+    size: 'sm',
+    variant: key === 'default' ? 'filled' : 'outlined',
+    onClick: () => applyPreset(key),
+  });
+  buttons.set(key, b);
+  bar.appendChild(b);
+}
+
+const cta = await slice.build('Button', { value: 'Save changes' });
+const input = await slice.build('Input', { value: 'design@slicejs.com' });
+const select = await slice.build('Select', {
+  options: [{ label: 'Production', value: 'prod' }, { label: 'Staging', value: 'stage' }],
+  selected: 'prod',
+});
+const dropdown = await slice.build('DropDown', {
+  label: 'Actions',
+  options: [{ text: 'Duplicate', callback: () => {} }, { text: 'Export', callback: () => {} }],
+});
+const sw = await slice.build('Switch', { label: 'Auto-sync', checked: true });
+const cb = await slice.build('Checkbox', { label: 'Verified', checked: true });
+
+const card = await slice.build('Card', {
+  title: 'Token-driven surface',
+  text: 'Borders, radii, elevation, density, and display typography respond live to Tier 1 and Tier 2 CSS custom properties.',
+  variant: 'elevated',
+});
+const alert = await slice.build('Alert', {
+  tone: 'success',
+  title: 'Zero component forks',
+  message: 'All 75 visual components share the same contract and adapt automatically.',
+});
+
+row.append(cta, input, select, dropdown, sw, cb);
+row2.append(card, alert);
+stage.append(row, row2);
+root.append(bar, stage);
+mount(root);
+}
+    }
+  ];
   }
 
   async init() {
@@ -242,8 +496,6 @@ export default class DesignTokensDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -335,7 +587,10 @@ export default class DesignTokensDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -361,8 +616,8 @@ export default class DesignTokensDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Alert", props),

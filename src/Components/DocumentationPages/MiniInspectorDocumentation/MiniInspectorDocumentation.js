@@ -5,7 +5,97 @@ export default class MiniInspectorDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"renders one control per editable prop","expected":"three rows for DemoButton (label, clicks, disabled)","kind":"script","content":"const target = await slice.build('DemoButton', { label: 'A' });\nconst inspector = await slice.build('MiniInspector', { target, title: 'DemoButton' });\n\nconst rows = inspector.querySelectorAll('.mini-inspector__row').length;\nif (rows !== 3) {\n  throw new Error('Expected 3 editable rows, got ' + rows);\n}\n\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.gap = '20px';\nhost.style.alignItems = 'flex-start';\nhost.appendChild(target);\nhost.appendChild(inspector);\nreturn host;"},{"label":"edits flow to the target through its setter","expected":"editing the label field updates the button text","kind":"script","content":"const target = await slice.build('DemoButton', { label: 'Before' });\nconst inspector = await slice.build('MiniInspector', { target });\n\n// The first text input is the string prop (label). Simulate a user edit.\nconst input = inspector.querySelector('input[type=\"text\"]');\ninput.value = 'After';\ninput.dispatchEvent(new Event('input'));\n\nconst shown = target.querySelector('.demo-button__label').textContent;\nif (shown !== 'After') {\n  throw new Error('Setter did not update the target. Got: ' + shown);\n}\n\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.gap = '20px';\nhost.appendChild(target);\nhost.appendChild(inspector);\nreturn host;"},{"label":"accepts a sliceId string as target","expected":"resolves the live component by sliceId","kind":"script","content":"const counter = await slice.build('DemoCounter', { sliceId: 'demo-counter-mi', label: 'Items' });\nconst inspector = await slice.build('MiniInspector', { target: 'demo-counter-mi', title: 'By sliceId' });\n\nconst rows = inspector.querySelectorAll('.mini-inspector__row').length;\nif (rows === 0) {\n  throw new Error('Inspector did not resolve the component from its sliceId');\n}\n\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.gap = '20px';\nhost.appendChild(counter);\nhost.appendChild(inspector);\nreturn host;"},{"label":"boolean prop toggling","expected":"DemoToggle inspected by MiniInspector","kind":"script","content":"const toggle = await slice.build('DemoToggle', { on: false, onText: 'Enabled', offText: 'Disabled' });\nconst inspector = await slice.build('MiniInspector', { target: toggle, title: 'DemoToggle' });\n\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.gap = '20px';\nhost.appendChild(toggle);\nhost.appendChild(inspector);\nreturn host;"}];
+     this.scriptScenarios = [
+    {
+      label: "renders one control per editable prop",
+      expected: "three rows for DemoButton (label, clicks, disabled)",
+      kind: "script",
+      content: "const target = await slice.build('DemoButton', { label: 'A' });\nconst inspector = await slice.build('MiniInspector', { target, title: 'DemoButton' });\n\nconst rows = inspector.querySelectorAll('.mini-inspector__row').length;\nif (rows !== 3) {\n  throw new Error('Expected 3 editable rows, got ' + rows);\n}\n\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.gap = '20px';\nhost.style.alignItems = 'flex-start';\nhost.appendChild(target);\nhost.appendChild(inspector);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const target = await slice.build('DemoButton', { label: 'A' });
+const inspector = await slice.build('MiniInspector', { target, title: 'DemoButton' });
+
+const rows = inspector.querySelectorAll('.mini-inspector__row').length;
+if (rows !== 3) {
+  throw new Error('Expected 3 editable rows, got ' + rows);
+}
+
+const host = document.createElement('div');
+host.style.display = 'flex';
+host.style.gap = '20px';
+host.style.alignItems = 'flex-start';
+host.appendChild(target);
+host.appendChild(inspector);
+return host;
+}
+    },
+    {
+      label: "edits flow to the target through its setter",
+      expected: "editing the label field updates the button text",
+      kind: "script",
+      content: "const target = await slice.build('DemoButton', { label: 'Before' });\nconst inspector = await slice.build('MiniInspector', { target });\n\n// The first text input is the string prop (label). Simulate a user edit.\nconst input = inspector.querySelector('input[type=\"text\"]');\ninput.value = 'After';\ninput.dispatchEvent(new Event('input'));\n\nconst shown = target.querySelector('.demo-button__label').textContent;\nif (shown !== 'After') {\n  throw new Error('Setter did not update the target. Got: ' + shown);\n}\n\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.gap = '20px';\nhost.appendChild(target);\nhost.appendChild(inspector);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const target = await slice.build('DemoButton', { label: 'Before' });
+const inspector = await slice.build('MiniInspector', { target });
+
+// The first text input is the string prop (label). Simulate a user edit.
+const input = inspector.querySelector('input[type="text"]');
+input.value = 'After';
+input.dispatchEvent(new Event('input'));
+
+const shown = target.querySelector('.demo-button__label').textContent;
+if (shown !== 'After') {
+  throw new Error('Setter did not update the target. Got: ' + shown);
+}
+
+const host = document.createElement('div');
+host.style.display = 'flex';
+host.style.gap = '20px';
+host.appendChild(target);
+host.appendChild(inspector);
+return host;
+}
+    },
+    {
+      label: "accepts a sliceId string as target",
+      expected: "resolves the live component by sliceId",
+      kind: "script",
+      content: "const counter = await slice.build('DemoCounter', { sliceId: 'demo-counter-mi', label: 'Items' });\nconst inspector = await slice.build('MiniInspector', { target: 'demo-counter-mi', title: 'By sliceId' });\n\nconst rows = inspector.querySelectorAll('.mini-inspector__row').length;\nif (rows === 0) {\n  throw new Error('Inspector did not resolve the component from its sliceId');\n}\n\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.gap = '20px';\nhost.appendChild(counter);\nhost.appendChild(inspector);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const counter = await slice.build('DemoCounter', { sliceId: 'demo-counter-mi', label: 'Items' });
+const inspector = await slice.build('MiniInspector', { target: 'demo-counter-mi', title: 'By sliceId' });
+
+const rows = inspector.querySelectorAll('.mini-inspector__row').length;
+if (rows === 0) {
+  throw new Error('Inspector did not resolve the component from its sliceId');
+}
+
+const host = document.createElement('div');
+host.style.display = 'flex';
+host.style.gap = '20px';
+host.appendChild(counter);
+host.appendChild(inspector);
+return host;
+}
+    },
+    {
+      label: "boolean prop toggling",
+      expected: "DemoToggle inspected by MiniInspector",
+      kind: "script",
+      content: "const toggle = await slice.build('DemoToggle', { on: false, onText: 'Enabled', offText: 'Disabled' });\nconst inspector = await slice.build('MiniInspector', { target: toggle, title: 'DemoToggle' });\n\nconst host = document.createElement('div');\nhost.style.display = 'flex';\nhost.style.gap = '20px';\nhost.appendChild(toggle);\nhost.appendChild(inspector);\nreturn host;",
+      run: async function (component, slice, document, mount) {
+const toggle = await slice.build('DemoToggle', { on: false, onText: 'Enabled', offText: 'Disabled' });
+const inspector = await slice.build('MiniInspector', { target: toggle, title: 'DemoToggle' });
+
+const host = document.createElement('div');
+host.style.display = 'flex';
+host.style.gap = '20px';
+host.appendChild(toggle);
+host.appendChild(inspector);
+return host;
+}
+    }
+  ];
   }
 
   async init() {
@@ -124,8 +214,6 @@ export default class MiniInspectorDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -217,7 +305,10 @@ export default class MiniInspectorDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -243,8 +334,8 @@ export default class MiniInspectorDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("DemoButton", props),

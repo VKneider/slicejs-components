@@ -5,7 +5,210 @@ export default class ImageCropperDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Full studio cropper with anchored corner/edge handles, straighten, flip & export","expected":"Drag the crop frame across the photo, drag any corner or edge handle to resize without moving the image, zoom with the wheel or slider to pan, straighten or flip, then click Export Crop","kind":"script","content":"const artwork = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"800\" viewBox=\"0 0 1200 800\">\n      <defs>\n         <linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n            <stop offset=\"0%\" stop-color=\"#1e1b4b\"/>\n            <stop offset=\"48%\" stop-color=\"#6d28d9\"/>\n            <stop offset=\"100%\" stop-color=\"#ec4899\"/>\n         </linearGradient>\n         <linearGradient id=\"lake\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n            <stop offset=\"0%\" stop-color=\"#312e81\" stop-opacity=\"0.88\"/>\n            <stop offset=\"100%\" stop-color=\"#0f172a\"/>\n         </linearGradient>\n      </defs>\n      <rect width=\"1200\" height=\"800\" fill=\"url(#sky)\"/>\n      <circle cx=\"880\" cy=\"210\" r=\"105\" fill=\"#fde68a\" opacity=\"0.94\"/>\n      <circle cx=\"880\" cy=\"210\" r=\"155\" fill=\"#fde68a\" opacity=\"0.18\"/>\n      <path d=\"M0 540 L260 320 L510 500 L790 280 L1200 520 L1200 800 L0 800 Z\" fill=\"#1e1b4b\" opacity=\"0.78\"/>\n      <path d=\"M0 610 L350 430 L680 590 L980 440 L1200 580 L1200 800 L0 800 Z\" fill=\"url(#lake)\"/>\n      <rect x=\"0\" y=\"655\" width=\"1200\" height=\"145\" fill=\"rgba(15,23,42,0.55)\"/>\n      <line x1=\"740\" y1=\"685\" x2=\"1020\" y2=\"685\" stroke=\"#fde68a\" stroke-width=\"5\" stroke-opacity=\"0.45\" stroke-linecap=\"round\"/>\n      <line x1=\"780\" y1=\"710\" x2=\"980\" y2=\"710\" stroke=\"#fde68a\" stroke-width=\"4\" stroke-opacity=\"0.30\" stroke-linecap=\"round\"/>\n   </svg>`\n);\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:14px;width:100%;max-width:640px;';\n\nconst cropper = await slice.build('ImageCropper', {\n   src: artwork,\n   aspectRatio: '16:9',\n   height: 320,\n   outputWidth: 640,\n});\n\nconst footer = document.createElement('div');\nfooter.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;';\n\nconst preview = document.createElement('img');\npreview.alt = 'Cropped output preview';\npreview.style.cssText = 'height:72px;border-radius:var(--slice-radius-md,10px);border:var(--slice-border-width,1px) solid var(--slice-border-color,var(--medium-color));display:none;';\n\nconst meta = document.createElement('span');\nmeta.style.cssText = 'font-size:.8rem;color:var(--font-secondary-color);font-family:var(--slice-font-mono,monospace);';\n\nconst exportBtn = await slice.build('Button', {\n   value: 'Export Crop',\n   onClick: () => {\n      const url = cropper.cropToDataURL();\n      if (url) {\n         preview.src = url;\n         preview.style.display = 'block';\n         meta.textContent = `Exported (${cropper.outputFormat}, ${Math.round(url.length / 1024)} KB base64)`;\n      }\n   },\n});\n\nconst freeBtn = await slice.build('Button', {\n   value: 'Free Resize Mode',\n   variant: 'outlined',\n   size: 'sm',\n   onClick: () => {\n      cropper.shape = 'rect';\n      cropper.aspectRatio = 'free';\n   },\n});\n\nfooter.append(exportBtn, freeBtn, preview, meta);\nwrap.append(cropper, footer);\nreturn wrap;"},{"label":"Circular avatar editor with live multi-size preview","expected":"Move or resize the circular crop, zoom in to pan the face, rotate or flip, and watch all three avatar sizes (88px, 56px, 32px) update live","kind":"script","content":"const portrait = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"800\" viewBox=\"0 0 800 800\">\n      <defs>\n         <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n            <stop offset=\"0%\" stop-color=\"#0ea5e9\"/>\n            <stop offset=\"100%\" stop-color=\"#6366f1\"/>\n         </linearGradient>\n      </defs>\n      <rect width=\"800\" height=\"800\" fill=\"url(#bg)\"/>\n      <circle cx=\"400\" cy=\"310\" r=\"145\" fill=\"#fde68a\"/>\n      <path d=\"M160 760 C160 560 640 560 640 760 Z\" fill=\"#1e293b\"/>\n      <circle cx=\"352\" cy=\"295\" r=\"14\" fill=\"#0f172a\"/>\n      <circle cx=\"448\" cy=\"295\" r=\"14\" fill=\"#0f172a\"/>\n      <path d=\"M352 355 Q400 398 448 355\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"14\" stroke-linecap=\"round\"/>\n   </svg>`\n);\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:grid;grid-template-columns:minmax(260px,1fr) minmax(170px,220px);gap:16px;align-items:start;width:100%;max-width:680px;';\n\nlet rafId = 0;\nconst side = document.createElement('div');\nside.style.cssText = 'display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:var(--slice-radius-md,12px);border:var(--slice-border-width,1px) solid var(--slice-border-color,var(--medium-color));background:var(--slice-surface-subtle,var(--secondary-background-color));';\n\nconst title = document.createElement('strong');\ntitle.style.cssText = 'font-size:.82rem;color:var(--font-primary-color);';\ntitle.textContent = 'Live avatar previews';\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;';\nconst imgs = [88, 56, 32].map((sz) => {\n   const img = document.createElement('img');\n   img.alt = `${sz}px avatar preview`;\n   img.style.cssText = `width:${sz}px;height:${sz}px;border-radius:9999px;object-fit:cover;border:2px solid var(--primary-color);background:var(--primary-background-color);`;\n   row.appendChild(img);\n   return img;\n});\n\nlet cropper;\nconst syncPreview = () => {\n   if (!cropper) return;\n   const url = cropper.cropToDataURL({ width: 176 });\n   if (!url) return;\n   for (const img of imgs) img.src = url;\n};\n\nconst schedulePreview = () => {\n   if (rafId) return;\n   rafId = requestAnimationFrame(() => {\n      rafId = 0;\n      syncPreview();\n   });\n};\n\ncropper = await slice.build('ImageCropper', {\n   src: portrait,\n   shape: 'circle',\n   height: 270,\n   outputWidth: 256,\n   outputFormat: 'image/png',\n   onChange: schedulePreview,\n});\n\nconst applyBtn = await slice.build('Button', {\n   value: 'Refresh Preview',\n   size: 'sm',\n   variant: 'outlined',\n   onClick: syncPreview,\n});\n\nside.append(title, row, applyBtn);\nwrap.append(cropper, side);\nsetTimeout(syncPreview, 150);\nreturn wrap;"},{"label":"Empty drop-zone & local file loading","expected":"Drop any image file onto the stage, click Choose image, or click Load Sample Photo to test loadFile()","kind":"script","content":"const sample = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"500\" viewBox=\"0 0 800 500\">\n      <defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#10b981\"/><stop offset=\"100%\" stop-color=\"#0284c7\"/></linearGradient></defs>\n      <rect width=\"800\" height=\"500\" fill=\"url(#g)\"/>\n      <text x=\"50%\" y=\"52%\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"system-ui,sans-serif\" font-size=\"44\" font-weight=\"700\">Loaded into Cropper</text>\n   </svg>`\n);\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;width:100%;max-width:560px;';\n\nconst cropper = await slice.build('ImageCropper', {\n   src: '',\n   aspectRatio: '4:3',\n   height: 240,\n   allowUpload: true,\n});\n\nconst actions = document.createElement('div');\nactions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\nactions.appendChild(await slice.build('Button', {\n   value: 'Load Sample Photo',\n   size: 'sm',\n   variant: 'outlined',\n   onClick: () => { cropper.src = sample; },\n}));\nactions.appendChild(await slice.build('Button', {\n   value: 'Clear Stage',\n   size: 'sm',\n   variant: 'ghost',\n   onClick: () => { cropper.src = ''; },\n}));\n\nwrap.append(cropper, actions);\nreturn wrap;"}];
+     this.scriptScenarios = [
+    {
+      label: "Full studio cropper with anchored corner/edge handles, straighten, flip & export",
+      expected: "Drag the crop frame across the photo, drag any corner or edge handle to resize without moving the image, zoom with the wheel or slider to pan, straighten or flip, then click Export Crop",
+      kind: "script",
+      content: "const artwork = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"800\" viewBox=\"0 0 1200 800\">\n      <defs>\n         <linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n            <stop offset=\"0%\" stop-color=\"#1e1b4b\"/>\n            <stop offset=\"48%\" stop-color=\"#6d28d9\"/>\n            <stop offset=\"100%\" stop-color=\"#ec4899\"/>\n         </linearGradient>\n         <linearGradient id=\"lake\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n            <stop offset=\"0%\" stop-color=\"#312e81\" stop-opacity=\"0.88\"/>\n            <stop offset=\"100%\" stop-color=\"#0f172a\"/>\n         </linearGradient>\n      </defs>\n      <rect width=\"1200\" height=\"800\" fill=\"url(#sky)\"/>\n      <circle cx=\"880\" cy=\"210\" r=\"105\" fill=\"#fde68a\" opacity=\"0.94\"/>\n      <circle cx=\"880\" cy=\"210\" r=\"155\" fill=\"#fde68a\" opacity=\"0.18\"/>\n      <path d=\"M0 540 L260 320 L510 500 L790 280 L1200 520 L1200 800 L0 800 Z\" fill=\"#1e1b4b\" opacity=\"0.78\"/>\n      <path d=\"M0 610 L350 430 L680 590 L980 440 L1200 580 L1200 800 L0 800 Z\" fill=\"url(#lake)\"/>\n      <rect x=\"0\" y=\"655\" width=\"1200\" height=\"145\" fill=\"rgba(15,23,42,0.55)\"/>\n      <line x1=\"740\" y1=\"685\" x2=\"1020\" y2=\"685\" stroke=\"#fde68a\" stroke-width=\"5\" stroke-opacity=\"0.45\" stroke-linecap=\"round\"/>\n      <line x1=\"780\" y1=\"710\" x2=\"980\" y2=\"710\" stroke=\"#fde68a\" stroke-width=\"4\" stroke-opacity=\"0.30\" stroke-linecap=\"round\"/>\n   </svg>`\n);\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:14px;width:100%;max-width:640px;';\n\nconst cropper = await slice.build('ImageCropper', {\n   src: artwork,\n   aspectRatio: '16:9',\n   height: 320,\n   outputWidth: 640,\n});\n\nconst footer = document.createElement('div');\nfooter.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;';\n\nconst preview = document.createElement('img');\npreview.alt = 'Cropped output preview';\npreview.style.cssText = 'height:72px;border-radius:var(--slice-radius-md,10px);border:var(--slice-border-width,1px) solid var(--slice-border-color,var(--medium-color));display:none;';\n\nconst meta = document.createElement('span');\nmeta.style.cssText = 'font-size:.8rem;color:var(--font-secondary-color);font-family:var(--slice-font-mono,monospace);';\n\nconst exportBtn = await slice.build('Button', {\n   value: 'Export Crop',\n   onClick: () => {\n      const url = cropper.cropToDataURL();\n      if (url) {\n         preview.src = url;\n         preview.style.display = 'block';\n         meta.textContent = `Exported (${cropper.outputFormat}, ${Math.round(url.length / 1024)} KB base64)`;\n      }\n   },\n});\n\nconst freeBtn = await slice.build('Button', {\n   value: 'Free Resize Mode',\n   variant: 'outlined',\n   size: 'sm',\n   onClick: () => {\n      cropper.shape = 'rect';\n      cropper.aspectRatio = 'free';\n   },\n});\n\nfooter.append(exportBtn, freeBtn, preview, meta);\nwrap.append(cropper, footer);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const artwork = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+   `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+      <defs>
+         <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e1b4b"/>
+            <stop offset="48%" stop-color="#6d28d9"/>
+            <stop offset="100%" stop-color="#ec4899"/>
+         </linearGradient>
+         <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#312e81" stop-opacity="0.88"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+         </linearGradient>
+      </defs>
+      <rect width="1200" height="800" fill="url(#sky)"/>
+      <circle cx="880" cy="210" r="105" fill="#fde68a" opacity="0.94"/>
+      <circle cx="880" cy="210" r="155" fill="#fde68a" opacity="0.18"/>
+      <path d="M0 540 L260 320 L510 500 L790 280 L1200 520 L1200 800 L0 800 Z" fill="#1e1b4b" opacity="0.78"/>
+      <path d="M0 610 L350 430 L680 590 L980 440 L1200 580 L1200 800 L0 800 Z" fill="url(#lake)"/>
+      <rect x="0" y="655" width="1200" height="145" fill="rgba(15,23,42,0.55)"/>
+      <line x1="740" y1="685" x2="1020" y2="685" stroke="#fde68a" stroke-width="5" stroke-opacity="0.45" stroke-linecap="round"/>
+      <line x1="780" y1="710" x2="980" y2="710" stroke="#fde68a" stroke-width="4" stroke-opacity="0.30" stroke-linecap="round"/>
+   </svg>`
+);
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'display:flex;flex-direction:column;gap:14px;width:100%;max-width:640px;';
+
+const cropper = await slice.build('ImageCropper', {
+   src: artwork,
+   aspectRatio: '16:9',
+   height: 320,
+   outputWidth: 640,
+});
+
+const footer = document.createElement('div');
+footer.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;';
+
+const preview = document.createElement('img');
+preview.alt = 'Cropped output preview';
+preview.style.cssText = 'height:72px;border-radius:var(--slice-radius-md,10px);border:var(--slice-border-width,1px) solid var(--slice-border-color,var(--medium-color));display:none;';
+
+const meta = document.createElement('span');
+meta.style.cssText = 'font-size:.8rem;color:var(--font-secondary-color);font-family:var(--slice-font-mono,monospace);';
+
+const exportBtn = await slice.build('Button', {
+   value: 'Export Crop',
+   onClick: () => {
+      const url = cropper.cropToDataURL();
+      if (url) {
+         preview.src = url;
+         preview.style.display = 'block';
+         meta.textContent = `Exported (${cropper.outputFormat}, ${Math.round(url.length / 1024)} KB base64)`;
+      }
+   },
+});
+
+const freeBtn = await slice.build('Button', {
+   value: 'Free Resize Mode',
+   variant: 'outlined',
+   size: 'sm',
+   onClick: () => {
+      cropper.shape = 'rect';
+      cropper.aspectRatio = 'free';
+   },
+});
+
+footer.append(exportBtn, freeBtn, preview, meta);
+wrap.append(cropper, footer);
+return wrap;
+}
+    },
+    {
+      label: "Circular avatar editor with live multi-size preview",
+      expected: "Move or resize the circular crop, zoom in to pan the face, rotate or flip, and watch all three avatar sizes (88px, 56px, 32px) update live",
+      kind: "script",
+      content: "const portrait = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"800\" viewBox=\"0 0 800 800\">\n      <defs>\n         <linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n            <stop offset=\"0%\" stop-color=\"#0ea5e9\"/>\n            <stop offset=\"100%\" stop-color=\"#6366f1\"/>\n         </linearGradient>\n      </defs>\n      <rect width=\"800\" height=\"800\" fill=\"url(#bg)\"/>\n      <circle cx=\"400\" cy=\"310\" r=\"145\" fill=\"#fde68a\"/>\n      <path d=\"M160 760 C160 560 640 560 640 760 Z\" fill=\"#1e293b\"/>\n      <circle cx=\"352\" cy=\"295\" r=\"14\" fill=\"#0f172a\"/>\n      <circle cx=\"448\" cy=\"295\" r=\"14\" fill=\"#0f172a\"/>\n      <path d=\"M352 355 Q400 398 448 355\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"14\" stroke-linecap=\"round\"/>\n   </svg>`\n);\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:grid;grid-template-columns:minmax(260px,1fr) minmax(170px,220px);gap:16px;align-items:start;width:100%;max-width:680px;';\n\nlet rafId = 0;\nconst side = document.createElement('div');\nside.style.cssText = 'display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:var(--slice-radius-md,12px);border:var(--slice-border-width,1px) solid var(--slice-border-color,var(--medium-color));background:var(--slice-surface-subtle,var(--secondary-background-color));';\n\nconst title = document.createElement('strong');\ntitle.style.cssText = 'font-size:.82rem;color:var(--font-primary-color);';\ntitle.textContent = 'Live avatar previews';\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;';\nconst imgs = [88, 56, 32].map((sz) => {\n   const img = document.createElement('img');\n   img.alt = `${sz}px avatar preview`;\n   img.style.cssText = `width:${sz}px;height:${sz}px;border-radius:9999px;object-fit:cover;border:2px solid var(--primary-color);background:var(--primary-background-color);`;\n   row.appendChild(img);\n   return img;\n});\n\nlet cropper;\nconst syncPreview = () => {\n   if (!cropper) return;\n   const url = cropper.cropToDataURL({ width: 176 });\n   if (!url) return;\n   for (const img of imgs) img.src = url;\n};\n\nconst schedulePreview = () => {\n   if (rafId) return;\n   rafId = requestAnimationFrame(() => {\n      rafId = 0;\n      syncPreview();\n   });\n};\n\ncropper = await slice.build('ImageCropper', {\n   src: portrait,\n   shape: 'circle',\n   height: 270,\n   outputWidth: 256,\n   outputFormat: 'image/png',\n   onChange: schedulePreview,\n});\n\nconst applyBtn = await slice.build('Button', {\n   value: 'Refresh Preview',\n   size: 'sm',\n   variant: 'outlined',\n   onClick: syncPreview,\n});\n\nside.append(title, row, applyBtn);\nwrap.append(cropper, side);\nsetTimeout(syncPreview, 150);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const portrait = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+   `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+      <defs>
+         <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0ea5e9"/>
+            <stop offset="100%" stop-color="#6366f1"/>
+         </linearGradient>
+      </defs>
+      <rect width="800" height="800" fill="url(#bg)"/>
+      <circle cx="400" cy="310" r="145" fill="#fde68a"/>
+      <path d="M160 760 C160 560 640 560 640 760 Z" fill="#1e293b"/>
+      <circle cx="352" cy="295" r="14" fill="#0f172a"/>
+      <circle cx="448" cy="295" r="14" fill="#0f172a"/>
+      <path d="M352 355 Q400 398 448 355" fill="none" stroke="#0f172a" stroke-width="14" stroke-linecap="round"/>
+   </svg>`
+);
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'display:grid;grid-template-columns:minmax(260px,1fr) minmax(170px,220px);gap:16px;align-items:start;width:100%;max-width:680px;';
+
+let rafId = 0;
+const side = document.createElement('div');
+side.style.cssText = 'display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:var(--slice-radius-md,12px);border:var(--slice-border-width,1px) solid var(--slice-border-color,var(--medium-color));background:var(--slice-surface-subtle,var(--secondary-background-color));';
+
+const title = document.createElement('strong');
+title.style.cssText = 'font-size:.82rem;color:var(--font-primary-color);';
+title.textContent = 'Live avatar previews';
+
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;';
+const imgs = [88, 56, 32].map((sz) => {
+   const img = document.createElement('img');
+   img.alt = `${sz}px avatar preview`;
+   img.style.cssText = `width:${sz}px;height:${sz}px;border-radius:9999px;object-fit:cover;border:2px solid var(--primary-color);background:var(--primary-background-color);`;
+   row.appendChild(img);
+   return img;
+});
+
+let cropper;
+const syncPreview = () => {
+   if (!cropper) return;
+   const url = cropper.cropToDataURL({ width: 176 });
+   if (!url) return;
+   for (const img of imgs) img.src = url;
+};
+
+const schedulePreview = () => {
+   if (rafId) return;
+   rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      syncPreview();
+   });
+};
+
+cropper = await slice.build('ImageCropper', {
+   src: portrait,
+   shape: 'circle',
+   height: 270,
+   outputWidth: 256,
+   outputFormat: 'image/png',
+   onChange: schedulePreview,
+});
+
+const applyBtn = await slice.build('Button', {
+   value: 'Refresh Preview',
+   size: 'sm',
+   variant: 'outlined',
+   onClick: syncPreview,
+});
+
+side.append(title, row, applyBtn);
+wrap.append(cropper, side);
+setTimeout(syncPreview, 150);
+return wrap;
+}
+    },
+    {
+      label: "Empty drop-zone & local file loading",
+      expected: "Drop any image file onto the stage, click Choose image, or click Load Sample Photo to test loadFile()",
+      kind: "script",
+      content: "const sample = 'data:image/svg+xml;utf8,' + encodeURIComponent(\n   `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"500\" viewBox=\"0 0 800 500\">\n      <defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#10b981\"/><stop offset=\"100%\" stop-color=\"#0284c7\"/></linearGradient></defs>\n      <rect width=\"800\" height=\"500\" fill=\"url(#g)\"/>\n      <text x=\"50%\" y=\"52%\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"system-ui,sans-serif\" font-size=\"44\" font-weight=\"700\">Loaded into Cropper</text>\n   </svg>`\n);\n\nconst wrap = document.createElement('div');\nwrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;width:100%;max-width:560px;';\n\nconst cropper = await slice.build('ImageCropper', {\n   src: '',\n   aspectRatio: '4:3',\n   height: 240,\n   allowUpload: true,\n});\n\nconst actions = document.createElement('div');\nactions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\nactions.appendChild(await slice.build('Button', {\n   value: 'Load Sample Photo',\n   size: 'sm',\n   variant: 'outlined',\n   onClick: () => { cropper.src = sample; },\n}));\nactions.appendChild(await slice.build('Button', {\n   value: 'Clear Stage',\n   size: 'sm',\n   variant: 'ghost',\n   onClick: () => { cropper.src = ''; },\n}));\n\nwrap.append(cropper, actions);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const sample = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+   `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
+      <rect width="800" height="500" fill="url(#g)"/>
+      <text x="50%" y="52%" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="44" font-weight="700">Loaded into Cropper</text>
+   </svg>`
+);
+
+const wrap = document.createElement('div');
+wrap.style.cssText = 'display:flex;flex-direction:column;gap:10px;width:100%;max-width:560px;';
+
+const cropper = await slice.build('ImageCropper', {
+   src: '',
+   aspectRatio: '4:3',
+   height: 240,
+   allowUpload: true,
+});
+
+const actions = document.createElement('div');
+actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';
+actions.appendChild(await slice.build('Button', {
+   value: 'Load Sample Photo',
+   size: 'sm',
+   variant: 'outlined',
+   onClick: () => { cropper.src = sample; },
+}));
+actions.appendChild(await slice.build('Button', {
+   value: 'Clear Stage',
+   size: 'sm',
+   variant: 'ghost',
+   onClick: () => { cropper.src = ''; },
+}));
+
+wrap.append(cropper, actions);
+return wrap;
+}
+    }
+  ];
   }
 
   async init() {
@@ -110,8 +313,6 @@ export default class ImageCropperDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -203,7 +404,10 @@ export default class ImageCropperDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -229,8 +433,8 @@ export default class ImageCropperDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

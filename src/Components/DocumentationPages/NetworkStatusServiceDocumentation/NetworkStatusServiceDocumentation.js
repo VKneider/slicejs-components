@@ -5,7 +5,109 @@ export default class NetworkStatusServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Live status monitor and offline queue","expected":"Toggle offline mode to queue actions, deduplicate by key, and watch them auto-flush when back online","kind":"script","content":"const net = await slice.build('NetworkStatusService', {\n   sliceId: 'demo-net-queue',\n   autoFlush: true,\n});\n\nconst badge = document.createElement('div');\nbadge.style.cssText = 'display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600;border:1px solid var(--medium-color);margin-bottom:12px;';\n\nconst logBox = document.createElement('pre');\nlogBox.style.cssText = 'margin:10px 0 0;padding:10px 12px;border-radius:8px;background:var(--secondary-background-color);border:1px solid var(--medium-color);font-size:.8rem;line-height:1.45;max-height:150px;overflow:auto;color:var(--font-primary-color);';\n\nconst entries = [];\nconst appendLog = (line) => {\n   entries.unshift(`[${new Date().toLocaleTimeString()}] ${line}`);\n   logBox.textContent = entries.slice(0, 8).join('\\n');\n};\n\nconst renderBadge = (s) => {\n   const color = s.online ? 'var(--success-color)' : 'var(--danger-color)';\n   badge.style.borderColor = color;\n   badge.style.color = color;\n   badge.textContent = `${s.online ? 'ONLINE' : 'OFFLINE'} · status: ${s.status} · queued: ${s.pendingCount}`;\n};\n\nnet.watch((s) => renderBadge(s));\n\nlet counter = 0;\nconst controls = document.createElement('div');\ncontrols.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\n\ncontrols.appendChild(await slice.build('Button', {\n   value: 'Simulate Offline',\n   variant: 'outlined',\n   onClick: () => {\n      window.dispatchEvent(new Event('offline'));\n      appendLog('Simulated browser offline event.');\n   },\n}));\n\ncontrols.appendChild(await slice.build('Button', {\n   value: 'Enqueue Draft Save',\n   onClick: () => {\n      const version = ++counter;\n      appendLog(`Enqueued draft v${version} (key: \"draft\").`);\n      net.enqueue(async () => {\n         appendLog(`Executed draft v${version}!`);\n         return version;\n      }, { key: 'draft' });\n      renderBadge(net.getStatus());\n   },\n}));\n\ncontrols.appendChild(await slice.build('Button', {\n   value: 'Simulate Online (Auto-Flush)',\n   onClick: () => {\n      window.dispatchEvent(new Event('online'));\n      appendLog('Simulated browser online event — draining queue...');\n   },\n}));\n\nconst wrap = document.createElement('div');\nwrap.appendChild(badge);\nwrap.appendChild(controls);\nwrap.appendChild(logBox);\nreturn wrap;"},{"label":"On-demand reachability check","expected":"Run checkNow() to inspect the current connectivity snapshot and timestamp","kind":"script","content":"const net = await slice.build('NetworkStatusService', {\n   sliceId: 'demo-net-check',\n});\n\nconst pre = document.createElement('pre');\npre.style.cssText = 'margin:10px 0 0;padding:10px 12px;border-radius:8px;background:var(--secondary-background-color);border:1px solid var(--medium-color);font-size:.8rem;color:var(--font-primary-color);';\npre.textContent = JSON.stringify(net.getStatus(), null, 2);\n\nconst btn = await slice.build('Button', {\n   value: 'Run checkNow()',\n   onClick: async () => {\n      const snapshot = await net.checkNow();\n      pre.textContent = JSON.stringify(snapshot, null, 2);\n   },\n});\n\nconst wrap = document.createElement('div');\nwrap.appendChild(btn);\nwrap.appendChild(pre);\nreturn wrap;"}];
+     this.scriptScenarios = [
+    {
+      label: "Live status monitor and offline queue",
+      expected: "Toggle offline mode to queue actions, deduplicate by key, and watch them auto-flush when back online",
+      kind: "script",
+      content: "const net = await slice.build('NetworkStatusService', {\n   sliceId: 'demo-net-queue',\n   autoFlush: true,\n});\n\nconst badge = document.createElement('div');\nbadge.style.cssText = 'display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600;border:1px solid var(--medium-color);margin-bottom:12px;';\n\nconst logBox = document.createElement('pre');\nlogBox.style.cssText = 'margin:10px 0 0;padding:10px 12px;border-radius:8px;background:var(--secondary-background-color);border:1px solid var(--medium-color);font-size:.8rem;line-height:1.45;max-height:150px;overflow:auto;color:var(--font-primary-color);';\n\nconst entries = [];\nconst appendLog = (line) => {\n   entries.unshift(`[${new Date().toLocaleTimeString()}] ${line}`);\n   logBox.textContent = entries.slice(0, 8).join('\\n');\n};\n\nconst renderBadge = (s) => {\n   const color = s.online ? 'var(--success-color)' : 'var(--danger-color)';\n   badge.style.borderColor = color;\n   badge.style.color = color;\n   badge.textContent = `${s.online ? 'ONLINE' : 'OFFLINE'} · status: ${s.status} · queued: ${s.pendingCount}`;\n};\n\nnet.watch((s) => renderBadge(s));\n\nlet counter = 0;\nconst controls = document.createElement('div');\ncontrols.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\n\ncontrols.appendChild(await slice.build('Button', {\n   value: 'Simulate Offline',\n   variant: 'outlined',\n   onClick: () => {\n      window.dispatchEvent(new Event('offline'));\n      appendLog('Simulated browser offline event.');\n   },\n}));\n\ncontrols.appendChild(await slice.build('Button', {\n   value: 'Enqueue Draft Save',\n   onClick: () => {\n      const version = ++counter;\n      appendLog(`Enqueued draft v${version} (key: \"draft\").`);\n      net.enqueue(async () => {\n         appendLog(`Executed draft v${version}!`);\n         return version;\n      }, { key: 'draft' });\n      renderBadge(net.getStatus());\n   },\n}));\n\ncontrols.appendChild(await slice.build('Button', {\n   value: 'Simulate Online (Auto-Flush)',\n   onClick: () => {\n      window.dispatchEvent(new Event('online'));\n      appendLog('Simulated browser online event — draining queue...');\n   },\n}));\n\nconst wrap = document.createElement('div');\nwrap.appendChild(badge);\nwrap.appendChild(controls);\nwrap.appendChild(logBox);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const net = await slice.build('NetworkStatusService', {
+   sliceId: 'demo-net-queue',
+   autoFlush: true,
+});
+
+const badge = document.createElement('div');
+badge.style.cssText = 'display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600;border:1px solid var(--medium-color);margin-bottom:12px;';
+
+const logBox = document.createElement('pre');
+logBox.style.cssText = 'margin:10px 0 0;padding:10px 12px;border-radius:8px;background:var(--secondary-background-color);border:1px solid var(--medium-color);font-size:.8rem;line-height:1.45;max-height:150px;overflow:auto;color:var(--font-primary-color);';
+
+const entries = [];
+const appendLog = (line) => {
+   entries.unshift(`[${new Date().toLocaleTimeString()}] ${line}`);
+   logBox.textContent = entries.slice(0, 8).join('\n');
+};
+
+const renderBadge = (s) => {
+   const color = s.online ? 'var(--success-color)' : 'var(--danger-color)';
+   badge.style.borderColor = color;
+   badge.style.color = color;
+   badge.textContent = `${s.online ? 'ONLINE' : 'OFFLINE'} · status: ${s.status} · queued: ${s.pendingCount}`;
+};
+
+net.watch((s) => renderBadge(s));
+
+let counter = 0;
+const controls = document.createElement('div');
+controls.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';
+
+controls.appendChild(await slice.build('Button', {
+   value: 'Simulate Offline',
+   variant: 'outlined',
+   onClick: () => {
+      window.dispatchEvent(new Event('offline'));
+      appendLog('Simulated browser offline event.');
+   },
+}));
+
+controls.appendChild(await slice.build('Button', {
+   value: 'Enqueue Draft Save',
+   onClick: () => {
+      const version = ++counter;
+      appendLog(`Enqueued draft v${version} (key: "draft").`);
+      net.enqueue(async () => {
+         appendLog(`Executed draft v${version}!`);
+         return version;
+      }, { key: 'draft' });
+      renderBadge(net.getStatus());
+   },
+}));
+
+controls.appendChild(await slice.build('Button', {
+   value: 'Simulate Online (Auto-Flush)',
+   onClick: () => {
+      window.dispatchEvent(new Event('online'));
+      appendLog('Simulated browser online event — draining queue...');
+   },
+}));
+
+const wrap = document.createElement('div');
+wrap.appendChild(badge);
+wrap.appendChild(controls);
+wrap.appendChild(logBox);
+return wrap;
+}
+    },
+    {
+      label: "On-demand reachability check",
+      expected: "Run checkNow() to inspect the current connectivity snapshot and timestamp",
+      kind: "script",
+      content: "const net = await slice.build('NetworkStatusService', {\n   sliceId: 'demo-net-check',\n});\n\nconst pre = document.createElement('pre');\npre.style.cssText = 'margin:10px 0 0;padding:10px 12px;border-radius:8px;background:var(--secondary-background-color);border:1px solid var(--medium-color);font-size:.8rem;color:var(--font-primary-color);';\npre.textContent = JSON.stringify(net.getStatus(), null, 2);\n\nconst btn = await slice.build('Button', {\n   value: 'Run checkNow()',\n   onClick: async () => {\n      const snapshot = await net.checkNow();\n      pre.textContent = JSON.stringify(snapshot, null, 2);\n   },\n});\n\nconst wrap = document.createElement('div');\nwrap.appendChild(btn);\nwrap.appendChild(pre);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const net = await slice.build('NetworkStatusService', {
+   sliceId: 'demo-net-check',
+});
+
+const pre = document.createElement('pre');
+pre.style.cssText = 'margin:10px 0 0;padding:10px 12px;border-radius:8px;background:var(--secondary-background-color);border:1px solid var(--medium-color);font-size:.8rem;color:var(--font-primary-color);';
+pre.textContent = JSON.stringify(net.getStatus(), null, 2);
+
+const btn = await slice.build('Button', {
+   value: 'Run checkNow()',
+   onClick: async () => {
+      const snapshot = await net.checkNow();
+      pre.textContent = JSON.stringify(snapshot, null, 2);
+   },
+});
+
+const wrap = document.createElement('div');
+wrap.appendChild(btn);
+wrap.appendChild(pre);
+return wrap;
+}
+    }
+  ];
   }
 
   async init() {
@@ -135,8 +237,6 @@ export default class NetworkStatusServiceDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -228,7 +328,10 @@ export default class NetworkStatusServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -254,8 +357,8 @@ export default class NetworkStatusServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

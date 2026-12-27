@@ -5,7 +5,55 @@ export default class UndoRedoServiceDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"Interactive undo/redo text history","expected":"Type or click preset actions, then Undo and Redo through the history stack","kind":"script","content":"const history = await slice.build('UndoRedoService', { sliceId: 'demo-undoredo', maxHistory: 20 });\nhistory.initState('Initial draft');\n\nconst display = document.createElement('div');\ndisplay.style.cssText = 'padding:12px;border-radius:8px;border:1px solid var(--medium-color);background:var(--secondary-background-color);font-weight:600;margin-bottom:10px;color:var(--font-primary-color);';\n\nconst meta = document.createElement('p');\nmeta.style.cssText = 'margin:0 0 10px;font-size:.82rem;color:var(--font-secondary-color);';\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\n\nlet step = 1;\nconst addBtn = await slice.build('Button', {\n   value: 'Append Revision',\n   onClick: () => history.push(`Revision #${step++}`, { label: `Rev ${step - 1}` }),\n});\nconst undoBtn = await slice.build('Button', {\n   value: 'Undo',\n   variant: 'outlined',\n   onClick: () => history.undo(),\n});\nconst redoBtn = await slice.build('Button', {\n   value: 'Redo',\n   variant: 'outlined',\n   onClick: () => history.redo(),\n});\n\nhistory.watch((snap) => {\n   display.textContent = String(snap.current ?? '');\n   meta.textContent = `Undo steps: ${snap.undoCount} · Redo steps: ${snap.redoCount}`;\n   undoBtn.disabled = !snap.canUndo;\n   redoBtn.disabled = !snap.canRedo;\n});\n\nrow.append(addBtn, undoBtn, redoBtn);\nconst wrap = document.createElement('div');\nwrap.append(display, meta, row);\nreturn wrap;"}];
+     this.scriptScenarios = [
+    {
+      label: "Interactive undo/redo text history",
+      expected: "Type or click preset actions, then Undo and Redo through the history stack",
+      kind: "script",
+      content: "const history = await slice.build('UndoRedoService', { sliceId: 'demo-undoredo', maxHistory: 20 });\nhistory.initState('Initial draft');\n\nconst display = document.createElement('div');\ndisplay.style.cssText = 'padding:12px;border-radius:8px;border:1px solid var(--medium-color);background:var(--secondary-background-color);font-weight:600;margin-bottom:10px;color:var(--font-primary-color);';\n\nconst meta = document.createElement('p');\nmeta.style.cssText = 'margin:0 0 10px;font-size:.82rem;color:var(--font-secondary-color);';\n\nconst row = document.createElement('div');\nrow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';\n\nlet step = 1;\nconst addBtn = await slice.build('Button', {\n   value: 'Append Revision',\n   onClick: () => history.push(`Revision #${step++}`, { label: `Rev ${step - 1}` }),\n});\nconst undoBtn = await slice.build('Button', {\n   value: 'Undo',\n   variant: 'outlined',\n   onClick: () => history.undo(),\n});\nconst redoBtn = await slice.build('Button', {\n   value: 'Redo',\n   variant: 'outlined',\n   onClick: () => history.redo(),\n});\n\nhistory.watch((snap) => {\n   display.textContent = String(snap.current ?? '');\n   meta.textContent = `Undo steps: ${snap.undoCount} · Redo steps: ${snap.redoCount}`;\n   undoBtn.disabled = !snap.canUndo;\n   redoBtn.disabled = !snap.canRedo;\n});\n\nrow.append(addBtn, undoBtn, redoBtn);\nconst wrap = document.createElement('div');\nwrap.append(display, meta, row);\nreturn wrap;",
+      run: async function (component, slice, document, mount) {
+const history = await slice.build('UndoRedoService', { sliceId: 'demo-undoredo', maxHistory: 20 });
+history.initState('Initial draft');
+
+const display = document.createElement('div');
+display.style.cssText = 'padding:12px;border-radius:8px;border:1px solid var(--medium-color);background:var(--secondary-background-color);font-weight:600;margin-bottom:10px;color:var(--font-primary-color);';
+
+const meta = document.createElement('p');
+meta.style.cssText = 'margin:0 0 10px;font-size:.82rem;color:var(--font-secondary-color);';
+
+const row = document.createElement('div');
+row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';
+
+let step = 1;
+const addBtn = await slice.build('Button', {
+   value: 'Append Revision',
+   onClick: () => history.push(`Revision #${step++}`, { label: `Rev ${step - 1}` }),
+});
+const undoBtn = await slice.build('Button', {
+   value: 'Undo',
+   variant: 'outlined',
+   onClick: () => history.undo(),
+});
+const redoBtn = await slice.build('Button', {
+   value: 'Redo',
+   variant: 'outlined',
+   onClick: () => history.redo(),
+});
+
+history.watch((snap) => {
+   display.textContent = String(snap.current ?? '');
+   meta.textContent = `Undo steps: ${snap.undoCount} · Redo steps: ${snap.redoCount}`;
+   undoBtn.disabled = !snap.canUndo;
+   redoBtn.disabled = !snap.canRedo;
+});
+
+row.append(addBtn, undoBtn, redoBtn);
+const wrap = document.createElement('div');
+wrap.append(display, meta, row);
+return wrap;
+}
+    }
+  ];
   }
 
   async init() {
@@ -78,8 +126,6 @@ export default class UndoRedoServiceDocumentation extends HTMLElement {
     if (!Array.isArray(this.scriptScenarios) || this.scriptScenarios.length === 0) return;
     const host = this.querySelector('.documentation-content');
     if (!host) return;
-
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
       // Render where the author put the :::script blocks.
       //
@@ -172,7 +218,10 @@ export default class UndoRedoServiceDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -198,8 +247,8 @@ export default class UndoRedoServiceDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("Button", props),

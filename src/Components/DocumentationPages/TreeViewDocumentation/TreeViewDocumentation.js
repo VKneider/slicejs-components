@@ -5,7 +5,180 @@ export default class TreeViewDocumentation extends HTMLElement {
     slice.controller.setComponentProps(this, props);
      this.debuggerProps = [];
      this._inlineLinks = [];
-     this.scriptScenarios = [{"label":"File explorer","expected":"folders with icons, a badge, a description, a disabled file and a ⋯ menu on hover","kind":"script","content":"const result = document.createElement('p');\nresult.textContent = 'Right-click a row, or hover it and use ⋯.';\n\nconst tree = await slice.build('TreeView', {\n  ariaLabel: 'Files',\n  indicator: 'pill',\n  items: [\n    {\n      label: 'src', icon: 'folder', expanded: true, items: [\n        {\n          label: 'components', icon: 'folder', expanded: true, items: [\n            { label: 'Button.js', icon: 'file-code', badge: 'M' },\n            { label: 'Table.js', icon: 'file-code', description: 'Edited 2 minutes ago' },\n            { label: 'Legacy.js', icon: 'file-code', disabled: true }\n          ]\n        },\n        { label: 'utils', icon: 'folder', items: [{ label: 'format.js', icon: 'file-code' }] },\n        { label: 'index.js', icon: 'file' }\n      ]\n    },\n    { label: 'package.json', icon: 'file' }\n  ],\n  nodeActions: (item) => [\n    { label: 'Rename', icon: 'pen', onClick: () => { result.textContent = `Rename ${item.label}`; } },\n    { label: 'Duplicate', icon: 'file-copy' },\n    'separator',\n    { label: 'Delete', icon: 'trash-bin', danger: true, onClick: () => { result.textContent = `Delete ${item.label}`; } }\n  ],\n  onClick: (row) => { result.textContent = `Opened ${row.value}`; }\n});\n\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(tree, result);\nreturn box;"},{"label":"Checkboxes and search","expected":"type to filter; checking a folder checks its files and a partly checked folder shows a dash","kind":"script","content":"const result = document.createElement('p');\nconst tree = await slice.build('TreeView', {\n  selection: 'multiple',\n  searchable: true,\n  searchPlaceholder: 'Filter permissions…',\n  expanded: 'all',\n  selected: ['users.read'],\n  items: [\n    {\n      label: 'Users', id: 'users', items: [\n        { label: 'Read users', id: 'users.read' },\n        { label: 'Create users', id: 'users.create' },\n        { label: 'Delete users', id: 'users.delete' }\n      ]\n    },\n    {\n      label: 'Billing', id: 'billing', items: [\n        { label: 'See invoices', id: 'billing.read' },\n        { label: 'Change plan', id: 'billing.plan' }\n      ]\n    }\n  ],\n  onSelectionChange: (keys) => { result.textContent = `Checked: ${keys.join(', ') || 'nothing'}`; }\n});\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(tree, result);\nreturn box;"},{"label":"Branches loaded on demand","expected":"each region loads its countries the first time it opens","kind":"script","content":"const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\nconst countries = {\n  Americas: ['Argentina', 'Brasil', 'Colombia', 'México', 'Venezuela'],\n  Europe: ['España', 'France', 'Italia'],\n  Asia: ['Japan', 'Korea', 'Vietnam']\n};\nconst tree = await slice.build('TreeView', {\n  items: Object.keys(countries).map((region) => ({\n    label: region,\n    icon: 'globe',\n    items: async () => {\n      await wait(700);\n      return countries[region].map((name) => ({ label: name }));\n    }\n  }))\n});\nreturn tree;"},{"label":"Drag and drop","expected":"drag rows to reorder them or drop them inside another folder","kind":"script","content":"const log = document.createElement('p');\nlog.textContent = 'Drag a row onto another one.';\nconst tree = await slice.build('TreeView', {\n  draggable: true,\n  expanded: 'all',\n  items: [\n    { label: 'Inbox', id: 'inbox', icon: 'inbox', items: [{ label: 'Invoice March', id: 'm1' }, { label: 'Team lunch', id: 'm2' }] },\n    { label: 'Archive', id: 'archive', icon: 'archive', items: [] },\n    { label: 'Notes', id: 'notes', icon: 'file' }\n  ],\n  onMove: ({ item, target, position }) => {\n    log.textContent = `${item.label} → ${position} ${target.label}`;\n  }\n});\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(tree, log);\nreturn box;"},{"label":"20,000 nodes, virtual","expected":"200 open folders of 99 files each scroll smoothly inside a fixed height","kind":"script","content":"const items = Array.from({ length: 200 }, (_, i) => ({\n  label: `Folder ${i + 1}`,\n  icon: 'folder',\n  expanded: true,\n  items: Array.from({ length: 99 }, (_, j) => ({ label: `File ${i + 1}.${j + 1}` }))\n}));\nconst tree = await slice.build('TreeView', { items, virtual: true, maxHeight: '320px', size: 'sm' });\ntree.style.width = '100%';\nreturn tree;"},{"label":"Navigation sidebar","expected":"the current page is marked with a bar; clicking a page marks it","kind":"script","content":"const tree = await slice.build('TreeView', {\n  indicator: 'bar',\n  activePath: '/docs/navigation/treeview',\n  followRoute: false,\n  items: [\n    { value: 'Data', items: [{ value: 'Table', path: '/docs/data/table' }] },\n    {\n      value: 'Navigation', items: [\n        { value: 'Navbar', path: '/docs/navigation/navbar' },\n        { value: 'DropDown', path: '/docs/navigation/dropdown' },\n        { value: 'TreeView', path: '/docs/navigation/treeview' }\n      ]\n    }\n  ],\n  onClick: (row) => { tree.setActiveTreeItem(row); }\n});\nreturn tree;"}];
+     this.scriptScenarios = [
+    {
+      label: "File explorer",
+      expected: "folders with icons, a badge, a description, a disabled file and a ⋯ menu on hover",
+      kind: "script",
+      content: "const result = document.createElement('p');\nresult.textContent = 'Right-click a row, or hover it and use ⋯.';\n\nconst tree = await slice.build('TreeView', {\n  ariaLabel: 'Files',\n  indicator: 'pill',\n  items: [\n    {\n      label: 'src', icon: 'folder', expanded: true, items: [\n        {\n          label: 'components', icon: 'folder', expanded: true, items: [\n            { label: 'Button.js', icon: 'file-code', badge: 'M' },\n            { label: 'Table.js', icon: 'file-code', description: 'Edited 2 minutes ago' },\n            { label: 'Legacy.js', icon: 'file-code', disabled: true }\n          ]\n        },\n        { label: 'utils', icon: 'folder', items: [{ label: 'format.js', icon: 'file-code' }] },\n        { label: 'index.js', icon: 'file' }\n      ]\n    },\n    { label: 'package.json', icon: 'file' }\n  ],\n  nodeActions: (item) => [\n    { label: 'Rename', icon: 'pen', onClick: () => { result.textContent = `Rename ${item.label}`; } },\n    { label: 'Duplicate', icon: 'file-copy' },\n    'separator',\n    { label: 'Delete', icon: 'trash-bin', danger: true, onClick: () => { result.textContent = `Delete ${item.label}`; } }\n  ],\n  onClick: (row) => { result.textContent = `Opened ${row.value}`; }\n});\n\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(tree, result);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const result = document.createElement('p');
+result.textContent = 'Right-click a row, or hover it and use ⋯.';
+
+const tree = await slice.build('TreeView', {
+  ariaLabel: 'Files',
+  indicator: 'pill',
+  items: [
+    {
+      label: 'src', icon: 'folder', expanded: true, items: [
+        {
+          label: 'components', icon: 'folder', expanded: true, items: [
+            { label: 'Button.js', icon: 'file-code', badge: 'M' },
+            { label: 'Table.js', icon: 'file-code', description: 'Edited 2 minutes ago' },
+            { label: 'Legacy.js', icon: 'file-code', disabled: true }
+          ]
+        },
+        { label: 'utils', icon: 'folder', items: [{ label: 'format.js', icon: 'file-code' }] },
+        { label: 'index.js', icon: 'file' }
+      ]
+    },
+    { label: 'package.json', icon: 'file' }
+  ],
+  nodeActions: (item) => [
+    { label: 'Rename', icon: 'pen', onClick: () => { result.textContent = `Rename ${item.label}`; } },
+    { label: 'Duplicate', icon: 'file-copy' },
+    'separator',
+    { label: 'Delete', icon: 'trash-bin', danger: true, onClick: () => { result.textContent = `Delete ${item.label}`; } }
+  ],
+  onClick: (row) => { result.textContent = `Opened ${row.value}`; }
+});
+
+const box = document.createElement('div');
+box.style.width = '100%';
+box.append(tree, result);
+return box;
+}
+    },
+    {
+      label: "Checkboxes and search",
+      expected: "type to filter; checking a folder checks its files and a partly checked folder shows a dash",
+      kind: "script",
+      content: "const result = document.createElement('p');\nconst tree = await slice.build('TreeView', {\n  selection: 'multiple',\n  searchable: true,\n  searchPlaceholder: 'Filter permissions…',\n  expanded: 'all',\n  selected: ['users.read'],\n  items: [\n    {\n      label: 'Users', id: 'users', items: [\n        { label: 'Read users', id: 'users.read' },\n        { label: 'Create users', id: 'users.create' },\n        { label: 'Delete users', id: 'users.delete' }\n      ]\n    },\n    {\n      label: 'Billing', id: 'billing', items: [\n        { label: 'See invoices', id: 'billing.read' },\n        { label: 'Change plan', id: 'billing.plan' }\n      ]\n    }\n  ],\n  onSelectionChange: (keys) => { result.textContent = `Checked: ${keys.join(', ') || 'nothing'}`; }\n});\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(tree, result);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const result = document.createElement('p');
+const tree = await slice.build('TreeView', {
+  selection: 'multiple',
+  searchable: true,
+  searchPlaceholder: 'Filter permissions…',
+  expanded: 'all',
+  selected: ['users.read'],
+  items: [
+    {
+      label: 'Users', id: 'users', items: [
+        { label: 'Read users', id: 'users.read' },
+        { label: 'Create users', id: 'users.create' },
+        { label: 'Delete users', id: 'users.delete' }
+      ]
+    },
+    {
+      label: 'Billing', id: 'billing', items: [
+        { label: 'See invoices', id: 'billing.read' },
+        { label: 'Change plan', id: 'billing.plan' }
+      ]
+    }
+  ],
+  onSelectionChange: (keys) => { result.textContent = `Checked: ${keys.join(', ') || 'nothing'}`; }
+});
+const box = document.createElement('div');
+box.style.width = '100%';
+box.append(tree, result);
+return box;
+}
+    },
+    {
+      label: "Branches loaded on demand",
+      expected: "each region loads its countries the first time it opens",
+      kind: "script",
+      content: "const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\nconst countries = {\n  Americas: ['Argentina', 'Brasil', 'Colombia', 'México', 'Venezuela'],\n  Europe: ['España', 'France', 'Italia'],\n  Asia: ['Japan', 'Korea', 'Vietnam']\n};\nconst tree = await slice.build('TreeView', {\n  items: Object.keys(countries).map((region) => ({\n    label: region,\n    icon: 'globe',\n    items: async () => {\n      await wait(700);\n      return countries[region].map((name) => ({ label: name }));\n    }\n  }))\n});\nreturn tree;",
+      run: async function (component, slice, document, mount) {
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const countries = {
+  Americas: ['Argentina', 'Brasil', 'Colombia', 'México', 'Venezuela'],
+  Europe: ['España', 'France', 'Italia'],
+  Asia: ['Japan', 'Korea', 'Vietnam']
+};
+const tree = await slice.build('TreeView', {
+  items: Object.keys(countries).map((region) => ({
+    label: region,
+    icon: 'globe',
+    items: async () => {
+      await wait(700);
+      return countries[region].map((name) => ({ label: name }));
+    }
+  }))
+});
+return tree;
+}
+    },
+    {
+      label: "Drag and drop",
+      expected: "drag rows to reorder them or drop them inside another folder",
+      kind: "script",
+      content: "const log = document.createElement('p');\nlog.textContent = 'Drag a row onto another one.';\nconst tree = await slice.build('TreeView', {\n  draggable: true,\n  expanded: 'all',\n  items: [\n    { label: 'Inbox', id: 'inbox', icon: 'inbox', items: [{ label: 'Invoice March', id: 'm1' }, { label: 'Team lunch', id: 'm2' }] },\n    { label: 'Archive', id: 'archive', icon: 'archive', items: [] },\n    { label: 'Notes', id: 'notes', icon: 'file' }\n  ],\n  onMove: ({ item, target, position }) => {\n    log.textContent = `${item.label} → ${position} ${target.label}`;\n  }\n});\nconst box = document.createElement('div');\nbox.style.width = '100%';\nbox.append(tree, log);\nreturn box;",
+      run: async function (component, slice, document, mount) {
+const log = document.createElement('p');
+log.textContent = 'Drag a row onto another one.';
+const tree = await slice.build('TreeView', {
+  draggable: true,
+  expanded: 'all',
+  items: [
+    { label: 'Inbox', id: 'inbox', icon: 'inbox', items: [{ label: 'Invoice March', id: 'm1' }, { label: 'Team lunch', id: 'm2' }] },
+    { label: 'Archive', id: 'archive', icon: 'archive', items: [] },
+    { label: 'Notes', id: 'notes', icon: 'file' }
+  ],
+  onMove: ({ item, target, position }) => {
+    log.textContent = `${item.label} → ${position} ${target.label}`;
+  }
+});
+const box = document.createElement('div');
+box.style.width = '100%';
+box.append(tree, log);
+return box;
+}
+    },
+    {
+      label: "20,000 nodes, virtual",
+      expected: "200 open folders of 99 files each scroll smoothly inside a fixed height",
+      kind: "script",
+      content: "const items = Array.from({ length: 200 }, (_, i) => ({\n  label: `Folder ${i + 1}`,\n  icon: 'folder',\n  expanded: true,\n  items: Array.from({ length: 99 }, (_, j) => ({ label: `File ${i + 1}.${j + 1}` }))\n}));\nconst tree = await slice.build('TreeView', { items, virtual: true, maxHeight: '320px', size: 'sm' });\ntree.style.width = '100%';\nreturn tree;",
+      run: async function (component, slice, document, mount) {
+const items = Array.from({ length: 200 }, (_, i) => ({
+  label: `Folder ${i + 1}`,
+  icon: 'folder',
+  expanded: true,
+  items: Array.from({ length: 99 }, (_, j) => ({ label: `File ${i + 1}.${j + 1}` }))
+}));
+const tree = await slice.build('TreeView', { items, virtual: true, maxHeight: '320px', size: 'sm' });
+tree.style.width = '100%';
+return tree;
+}
+    },
+    {
+      label: "Navigation sidebar",
+      expected: "the current page is marked with a bar; clicking a page marks it",
+      kind: "script",
+      content: "const tree = await slice.build('TreeView', {\n  indicator: 'bar',\n  activePath: '/docs/navigation/treeview',\n  followRoute: false,\n  items: [\n    { value: 'Data', items: [{ value: 'Table', path: '/docs/data/table' }] },\n    {\n      value: 'Navigation', items: [\n        { value: 'Navbar', path: '/docs/navigation/navbar' },\n        { value: 'DropDown', path: '/docs/navigation/dropdown' },\n        { value: 'TreeView', path: '/docs/navigation/treeview' }\n      ]\n    }\n  ],\n  onClick: (row) => { tree.setActiveTreeItem(row); }\n});\nreturn tree;",
+      run: async function (component, slice, document, mount) {
+const tree = await slice.build('TreeView', {
+  indicator: 'bar',
+  activePath: '/docs/navigation/treeview',
+  followRoute: false,
+  items: [
+    { value: 'Data', items: [{ value: 'Table', path: '/docs/data/table' }] },
+    {
+      value: 'Navigation', items: [
+        { value: 'Navbar', path: '/docs/navigation/navbar' },
+        { value: 'DropDown', path: '/docs/navigation/dropdown' },
+        { value: 'TreeView', path: '/docs/navigation/treeview' }
+      ]
+    }
+  ],
+  onClick: (row) => { tree.setActiveTreeItem(row); }
+});
+return tree;
+}
+    }
+  ];
   }
 
   async init() {
@@ -154,8 +327,6 @@ export default class TreeViewDocumentation extends HTMLElement {
     const host = this.querySelector('.documentation-content');
     if (!host) return;
 
-    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
       // Render where the author put the :::script blocks.
       //
       // The markdown parser already emits one <div class="script-block"> at the
@@ -247,7 +418,10 @@ export default class TreeViewDocumentation extends HTMLElement {
         };
 
         try {
-          const fn = new AsyncFunction('component', 'slice', 'document', 'mount', scenario.content);
+          const fn = scenario.run;
+          if (typeof fn !== 'function') {
+            throw new TypeError('Precompiled scenario runner is missing.');
+          }
           const result = await fn(this, safeSlice, document, mount);
 
           if (result instanceof Node) {
@@ -273,8 +447,8 @@ export default class TreeViewDocumentation extends HTMLElement {
       if (!inPlace) host.appendChild(section);
   }
   // Static dependency hints for the production bundler (DependencyAnalyzer).
-  // Live :::script demos run via AsyncFunction from stringified source, so
-  // listing their slice.build() targets here keeps them in dist/bundles.
+  // Listing every slice.build() target from :::script scenarios keeps them in
+  // dist/bundles even when a demo constructs names dynamically or runs lazily.
   static _bundleScriptDependencies(props) {
     return [
       () => slice.build("TreeView", props)
