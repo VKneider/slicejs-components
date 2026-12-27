@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "catalog": "slicejs-components",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "revision": "master",
-  "commit": "754e1fe",
+  "commit": "e7e6c27",
   "repository": "VKneider/slicejs-components",
   "rawBaseUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components",
   "components": {
@@ -18,8 +18,18 @@
         "Service/BroadcastService/BroadcastService.js": "287ca2adb5090e2401f35e2427bea8ed97bdf2ed3aecb700b94be20c44737e81"
       },
       "contentHash": "fb2524394f0fe6ac67c9ac42bf242a0a4be90e38c97e84bf2ba707d5f118ae6a",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Service/DataGridEngine": {
       "name": "DataGridEngine",
@@ -214,8 +224,18 @@
         "Service/GestureService/GestureService.js": "d50988e4bdb2da9b93ebf8a4349bad1426a7ac21c1b44aaedf83aaafb683ecfc"
       },
       "contentHash": "6b930a450b00f29d8c7737094cf3ecbdba2480758726210a21d7f62325094a3c",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Service/HtmlService": {
       "name": "HtmlService",
@@ -252,8 +272,18 @@
         "Service/IdleService/IdleService.js": "49ef519e188ff29fa8b375060fbe3ab2844b196e22c1a02f2b62bd1c0b24f719"
       },
       "contentHash": "54af1ce7a70d2768734e2b0bf6e5fbc75e68ce14c5e3d9a57ecbebf5cc228337",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Service/IndexedDbManager": {
       "name": "IndexedDbManager",
@@ -329,8 +359,18 @@
         "Service/MediaCaptureService/MediaCaptureService.js": "c93b35999d26fb2d013e8025a8b7e64ff2b789332b9ea7a50e9240076448525f"
       },
       "contentHash": "8689f0402f737b715f8fcfb3723f65e73c199ef0ae5ccc15dc5cc0c22ad95796",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Service/NetworkStatusService": {
       "name": "NetworkStatusService",
@@ -346,8 +386,18 @@
         "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
       },
       "contentHash": "a64fc781903fb5623ccdbd0b84082b865943e8ec00ebe16ed91d4bffb1e20400",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Service/PullToRefreshService": {
       "name": "PullToRefreshService",
@@ -363,8 +413,18 @@
         "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
       },
       "contentHash": "03c6e8103dffe19ada78241957e57fd55415aacd75d050a34840e1f2d97c3ace",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Service/QueryService": {
       "name": "QueryService",
@@ -515,8 +575,18 @@
         "Service/TaskQueueService/TaskQueueService.js": "c4ed0dae8562821cbe3693ad8a12f42e062831b48e7d0b59421a568989673294"
       },
       "contentHash": "ed07f5b7418ef5b81e5d82dcf50675e708576e8b00ddface10751160a21f7149",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Service/ToastProvider": {
       "name": "ToastProvider",
@@ -644,8 +714,18 @@
         "Service/UndoRedoService/UndoRedoService.js": "44d9426ed11a4daebe10e561c1fb65d00c22e6f8c77e9ccfb57c68fc59d650e9"
       },
       "contentHash": "ca6e92efe50a708b4c33261fe8ba970ba322329c3a5cc8bf54dff6a0f7cea353",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Service/UnsavedChangesGuard": {
       "name": "UnsavedChangesGuard",
@@ -687,8 +767,18 @@
         "Service/ViewportService/ViewportService.js": "663bf9c9a9f70e56504fb41b415d64b8611f5701a936265c0ca4a7e030a57040"
       },
       "contentHash": "b96a2b69f1c017d462db259c7f8d6bc750f170e9b73e54e723af124b048e7ce9",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Service/WebCapabilitiesService": {
       "name": "WebCapabilitiesService",
@@ -701,6 +791,37 @@
         "Service/WebCapabilitiesService/WebCapabilitiesService.js": "38dec86f90eaca56475dd2835a0a5cadd5f9c77bc60017b4aefd637b3e455c6f"
       },
       "contentHash": "56a5ef4a6280606413cb4a45788dbdd2e9942900eef9fa421534a3607d0aa76d",
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
+    },
+    "Visual/AgentSetup": {
+      "name": "AgentSetup",
+      "category": "Visual",
+      "files": [
+        "AgentSetup.css",
+        "AgentSetup.html",
+        "AgentSetup.js"
+      ],
+      "sharedFiles": [
+        "shared/text/texts.js"
+      ],
+      "fileHashes": {
+        "Visual/AgentSetup/AgentSetup.css": "15a743158591b749f5a9177ad4e9235b33f7709c7f93ae09980178ab031a9453",
+        "Visual/AgentSetup/AgentSetup.html": "7b991af85f12b62d0eeab42ba7f6fa5083d2cece621d36ecb797e14eeb4c95d6",
+        "Visual/AgentSetup/AgentSetup.js": "6bcda402f64cb613fc6720cf64bb8be44310b7b1c9fb19c7e0caf776a241ac92",
+        "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
+      },
+      "contentHash": "bc0da98fca0ea3518eb8613d53d0431400e388eeed4f333526c7838e7d897481",
       "lastChanged": null,
       "recentChanges": []
     },
@@ -720,11 +841,16 @@
       },
       "contentHash": "9d800160e678700663c53c1e3ad269ad28c4c4b3673f301d1a91ede2d7f97054",
       "lastChanged": {
-        "commit": "9a9581b",
-        "date": "2026-10-25",
-        "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "9a9581b",
           "date": "2026-10-25",
@@ -755,11 +881,16 @@
       },
       "contentHash": "e5386df06f6e11ef34f7d6e870e56fe3535b9f9d53678a64428d5a7dfad568b4",
       "lastChanged": {
-        "commit": "09b699d",
-        "date": "2026-12-06",
-        "subject": "feat: add landing and navigation components"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "09b699d",
           "date": "2026-12-06",
@@ -786,11 +917,16 @@
       },
       "contentHash": "dae11ba83706f7aef87b72fd00c3e8a0e6b4ddcc0ae5db9043bd9e873faceccb",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -822,11 +958,16 @@
       },
       "contentHash": "675b66e1ea146156880dfb84881a9d3b7d325425b2695e236cdbe7ebd50b7e58",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -855,11 +996,16 @@
       },
       "contentHash": "3f45db24b037d77a1591f0d362d92e277af0e00e7616696483a75441908c97b2",
       "lastChanged": {
-        "commit": "9a9581b",
-        "date": "2026-10-25",
-        "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "9a9581b",
           "date": "2026-10-25",
@@ -898,11 +1044,16 @@
       },
       "contentHash": "3ab70032af729ac323cd7f5597dcc110bbbf7f581131ec92600557dc1d9213cb",
       "lastChanged": {
-        "commit": "6ac4ff7",
-        "date": "2026-10-28",
-        "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "6ac4ff7",
           "date": "2026-10-28",
@@ -922,11 +1073,6 @@
           "commit": "ef5c05e",
           "date": "2026-10-14",
           "subject": "fix(BottomNav): the bar resized itself around an action button, and the logo drew nothing"
-        },
-        {
-          "commit": "e3724d9",
-          "date": "2026-10-13",
-          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
         }
       ]
     },
@@ -949,11 +1095,16 @@
       },
       "contentHash": "8d44fb12a9a12519f818faa3b8eda3dbc3db8056573d7a19db176fc7b28a7244",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -988,18 +1139,28 @@
         "shared/props.js"
       ],
       "fileHashes": {
-        "Visual/Button/Button.css": "6f98808486b97c3159c99e6bb1f857d596afd76ca92da4590b9e900a16b93fe0",
+        "Visual/Button/Button.css": "fa2fed161b1a9d0ee4161472ec950ef6d84f86b5751ef4beda5e4a88c26472ca",
         "Visual/Button/Button.html": "a3c514720473be1012abcf10b276c6de6ae116f8449d1f80ef1bf6eb8db62c08",
         "Visual/Button/Button.js": "f6f6f4ee59a2d28dc36064bc65e34f55e03b647e7663ab01a4893b3108bb2b69",
         "shared/props.js": "544b14669d8963ed12c4c8d18b1560ee1d032fab4bd2528dba082d3b6d346568"
       },
-      "contentHash": "1e3aedf21f5180c8db9a81d6b7eedfff2755590c4111423f8c633dc9e5d3956c",
+      "contentHash": "f61e255978ec438ec38a2d69d408c6e39b1852f359cd8104eaf976642f11ea0b",
       "lastChanged": {
-        "commit": "50b1d26",
-        "date": "2026-12-13",
-        "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+        "commit": "738b14b",
+        "date": "2026-12-26",
+        "subject": "perf(quality): optimize hero AVIF/WebP, fix button contrast, PWA icons/manifest, progressive hydration, and security headers"
       },
       "recentChanges": [
+        {
+          "commit": "738b14b",
+          "date": "2026-12-26",
+          "subject": "perf(quality): optimize hero AVIF/WebP, fix button contrast, PWA icons/manifest, progressive hydration, and security headers"
+        },
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "50b1d26",
           "date": "2026-12-13",
@@ -1014,16 +1175,6 @@
           "commit": "4885ad0",
           "date": "2026-10-22",
           "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
-        },
-        {
-          "commit": "cdd3c55",
-          "date": "2026-10-18",
-          "subject": "style: one control-spacing token, and the floating label that needed it"
-        },
-        {
-          "commit": "2cb6d64",
-          "date": "2026-10-14",
-          "subject": "spike: a density scale, and the recipe table it would be validated against"
         }
       ]
     },
@@ -1046,11 +1197,16 @@
       },
       "contentHash": "544608406fd717311b2e6dab72e23516ed2475db93db2b53794606a2209db5d1",
       "lastChanged": {
-        "commit": "388a5a0",
-        "date": "2026-11-10",
-        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "388a5a0",
           "date": "2026-11-10",
@@ -1077,11 +1233,16 @@
       },
       "contentHash": "f9d2cd24b55ea8b50ab1361a3f279adddc54c5b6b1a73e6e58021367265dbfec",
       "lastChanged": {
-        "commit": "6ac4ff7",
-        "date": "2026-10-28",
-        "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "6ac4ff7",
           "date": "2026-10-28",
@@ -1101,11 +1262,6 @@
           "commit": "4885ad0",
           "date": "2026-10-22",
           "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
-        },
-        {
-          "commit": "d181c61",
-          "date": "2026-10-13",
-          "subject": "fix(Card): five bugs, plus a content-driven height and a header icon"
         }
       ]
     },
@@ -1125,11 +1281,16 @@
       },
       "contentHash": "c5b58feba4d7c18108f29256cffc45be77f78cfea769af4a30e2c2ab7c1b5deb",
       "lastChanged": {
-        "commit": "4885ad0",
-        "date": "2026-10-22",
-        "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "4885ad0",
           "date": "2026-10-22",
@@ -1149,11 +1310,6 @@
           "commit": "f828f6e",
           "date": "2026-07-08",
           "subject": "fix: minor bugs"
-        },
-        {
-          "commit": "4d92149",
-          "date": "2026-06-11",
-          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
         }
       ]
     },
@@ -1173,11 +1329,16 @@
       },
       "contentHash": "f032a05486d688b4d9cd8219dc8eba837188cc9e7e27c08a050680bda3ec24ce",
       "lastChanged": {
-        "commit": "e937bd9",
-        "date": "2026-10-13",
-        "subject": "feat(Visual): promote five components from Conclave"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "e937bd9",
           "date": "2026-10-13",
@@ -1195,17 +1356,32 @@
       ],
       "sharedFiles": [],
       "fileHashes": {
-        "Visual/CodeVisualizer/CodeVisualizer.css": "3b8461c0e597e14ec71381b6e48d17025b8adf66b35ab42a22403a93b30d63b4",
+        "Visual/CodeVisualizer/CodeVisualizer.css": "1a9b2fb2cdb21c6bca7f40f784d9d2eefbceb873b5ed7dd1aeda65a61c488140",
         "Visual/CodeVisualizer/CodeVisualizer.html": "dfcaa8cf471cebe372c7734bf04f34f1d964af69abcce9f632b281916db5c267",
         "Visual/CodeVisualizer/CodeVisualizer.js": "b0d3a50ebfbb86fc31dfc7c40eb507886e139f9b2376e1583d04464f222710c9"
       },
-      "contentHash": "87bda793abd5f33f1fcf0bc544880acdbd59b7f6abc02a942566a0894c020a9a",
+      "contentHash": "7d863be62d13bffa894fab8f4724acd958ebb23086938544a029f4ccf66fc5ac",
       "lastChanged": {
-        "commit": "9597a52",
-        "date": "2026-10-27",
-        "subject": "chore(lint): adopt the shared Slice ESLint config"
+        "commit": "585353a",
+        "date": "2026-12-26",
+        "subject": "fix(docs): replace .local URLs in Image demo to avoid Chrome local-network prompt and improve CodeVisualizer light contrast"
       },
       "recentChanges": [
+        {
+          "commit": "585353a",
+          "date": "2026-12-26",
+          "subject": "fix(docs): replace .local URLs in Image demo to avoid Chrome local-network prompt and improve CodeVisualizer light contrast"
+        },
+        {
+          "commit": "22151e4",
+          "date": "2026-12-26",
+          "subject": "perf(a11y): load Google Fonts asynchronously and raise LIGHT CodeVisualizer contrast"
+        },
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "9597a52",
           "date": "2026-10-27",
@@ -1215,21 +1391,6 @@
           "commit": "8e98bc4",
           "date": "2026-10-22",
           "subject": "refactor: enhance ToolTip and ToolTipProvider documentation"
-        },
-        {
-          "commit": "4d92149",
-          "date": "2026-06-11",
-          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
-        },
-        {
-          "commit": "9ae0e99",
-          "date": "2026-06-01",
-          "subject": "feat: add testing pipeline for project and components for slice.js visual library with pnpm and playwright e2e fixtures"
-        },
-        {
-          "commit": "c4558c2",
-          "date": "2026-05-27",
-          "subject": "Fix PropsTable: always-visible layout and correct props passing"
         }
       ]
     },
@@ -1254,11 +1415,16 @@
       },
       "contentHash": "d8e9403b65dce6e34fa9564852b9bcd066c39e51ec4ae9d91faf59a2fd8e0750",
       "lastChanged": {
-        "commit": "9a9581b",
-        "date": "2026-10-25",
-        "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "9a9581b",
           "date": "2026-10-25",
@@ -1292,11 +1458,16 @@
       },
       "contentHash": "fe080a2ac34bfcbdb7f1d6ac6757081d99a2deeb84f719e3bcba5a677d0527c7",
       "lastChanged": {
-        "commit": "4d92149",
-        "date": "2026-06-11",
-        "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "4d92149",
           "date": "2026-06-11",
@@ -1326,11 +1497,16 @@
       },
       "contentHash": "c67edc0d31442ca2a6c6767e84e772bec008e58a13ecde2a123f54d52f648590",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -1381,11 +1557,16 @@
       },
       "contentHash": "a4313c7906f2146daa7548b9706285419fcfac4e55d22813bf304356af25ad2e",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -1431,11 +1612,16 @@
       },
       "contentHash": "8a5b7fb9063a02a029a4216f539d0063e3c1c92d38641c4a35ba3909cce19332",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -1474,11 +1660,16 @@
       },
       "contentHash": "fc6fe393f67310a19d58b87cd6400bdfb7c8dad29b919667dc4257fe720686e6",
       "lastChanged": {
-        "commit": "4d92149",
-        "date": "2026-06-11",
-        "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "4d92149",
           "date": "2026-06-11",
@@ -1521,11 +1712,16 @@
       },
       "contentHash": "46de5541bab9a57865b4620fbaa7ad5290561d4f8facefb4acc4f65cabe9016c",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -1545,11 +1741,6 @@
           "commit": "9da792a",
           "date": "2026-10-26",
           "subject": "feat(service): FetchManager as the HTTP client, QueryService for server state"
-        },
-        {
-          "commit": "9a9581b",
-          "date": "2026-10-25",
-          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
         }
       ]
     },
@@ -1572,11 +1763,16 @@
       },
       "contentHash": "23bdb945b58d682e42cf7c0d6ecaf6db0ef34ca9f959d62384b228797b0cef9b",
       "lastChanged": {
-        "commit": "9a9581b",
-        "date": "2026-10-25",
-        "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "9a9581b",
           "date": "2026-10-25",
@@ -1596,11 +1792,6 @@
           "commit": "597a44f",
           "date": "2026-05-31",
           "subject": "feat: refactor components, standardized onClick prop names and new components"
-        },
-        {
-          "commit": "87bdc47",
-          "date": "2025-10-27",
-          "subject": "Add initial route configuration and visual component routes"
         }
       ]
     },
@@ -1629,11 +1820,16 @@
       },
       "contentHash": "0dbbac2aa3815ec27b72e7fa78e3ab7282d8b62a491322b056d8c4d3e7f86d4c",
       "lastChanged": {
-        "commit": "d01a5e2",
-        "date": "2026-11-17",
-        "subject": "feat(components): add DockLayout, SplitPane and Grid masonry"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "d01a5e2",
           "date": "2026-11-17",
@@ -1662,11 +1858,16 @@
       },
       "contentHash": "8e72b526d3570229054cc9e82dd8392c8c75134263b66b7ed9766383d561be99",
       "lastChanged": {
-        "commit": "50b1d26",
-        "date": "2026-12-13",
-        "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "50b1d26",
           "date": "2026-12-13",
@@ -1686,11 +1887,6 @@
           "commit": "f8e0eec",
           "date": "2026-10-29",
           "subject": "feat(components): ship en/es built-in texts through slice.translator"
-        },
-        {
-          "commit": "4885ad0",
-          "date": "2026-10-22",
-          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
         }
       ]
     },
@@ -1713,11 +1909,16 @@
       },
       "contentHash": "7ed1d36db401c6ae51ae026c8885bb7d8b8f5a7b0592335aa266b6d15cfbd518",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -1737,11 +1938,6 @@
           "commit": "4d92149",
           "date": "2026-06-11",
           "subject": "refactor: component css structure, added display to each component container host and fixed modal"
-        },
-        {
-          "commit": "597a44f",
-          "date": "2026-05-31",
-          "subject": "feat: refactor components, standardized onClick prop names and new components"
         }
       ]
     },
@@ -1761,11 +1957,16 @@
       },
       "contentHash": "6311f5f7528bc8983561efe3a19d54ba8c943104efd81ff248de7edee476874d",
       "lastChanged": {
-        "commit": "8fe5f7b",
-        "date": "2026-10-22",
-        "subject": "feat: enhance Details component with accordion functionality and improved accessibility"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "8fe5f7b",
           "date": "2026-10-22",
@@ -1797,11 +1998,16 @@
       },
       "contentHash": "83e5cc34eb58870aff696fee6adeb7810c94cf62b5ea4e48aa710a491c13d2c0",
       "lastChanged": {
-        "commit": "50b1d26",
-        "date": "2026-12-13",
-        "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "50b1d26",
           "date": "2026-12-13",
@@ -1830,11 +2036,16 @@
       },
       "contentHash": "b93e6b372b49d100587baf7d5c1f418230897e5fe8fb43461756f1f712d23996",
       "lastChanged": {
-        "commit": "388a5a0",
-        "date": "2026-11-10",
-        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "388a5a0",
           "date": "2026-11-10",
@@ -1865,11 +2076,16 @@
       },
       "contentHash": "3e99bfdc610d319700013e8bed055eb856e92a320de6c5e20943d1d01d556252",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -1911,11 +2127,16 @@
       },
       "contentHash": "f1f01f605c00bbe634ebf69d5189e91f14e11177c7c4d93ff6e7323433504e6e",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -1935,11 +2156,6 @@
           "commit": "d72b89c",
           "date": "2026-10-14",
           "subject": "feat(Form): repeatable groups, and the invalid state that was invisible"
-        },
-        {
-          "commit": "9162288",
-          "date": "2026-10-13",
-          "subject": "feat(Form): multi-page forms with { kind: 'step' }"
         }
       ]
     },
@@ -1964,11 +2180,16 @@
       },
       "contentHash": "efefa144d13bc333365ea66a70092d9a1a4f5f327e5c92a35365eebb2a13f77d",
       "lastChanged": {
-        "commit": "d01a5e2",
-        "date": "2026-11-17",
-        "subject": "feat(components): add DockLayout, SplitPane and Grid masonry"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "d01a5e2",
           "date": "2026-11-17",
@@ -1988,11 +2209,6 @@
           "commit": "4d92149",
           "date": "2026-06-11",
           "subject": "refactor: component css structure, added display to each component container host and fixed modal"
-        },
-        {
-          "commit": "597a44f",
-          "date": "2026-05-31",
-          "subject": "feat: refactor components, standardized onClick prop names and new components"
         }
       ]
     },
@@ -2017,11 +2233,16 @@
       },
       "contentHash": "159fe323ac84c305614586b46c1d3056a1c40bbeec4e8c26316780a7c639e441",
       "lastChanged": {
-        "commit": "388a5a0",
-        "date": "2026-11-10",
-        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "388a5a0",
           "date": "2026-11-10",
@@ -2097,8 +2318,18 @@
         "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
       },
       "contentHash": "8c9d4de2134ad3e3d454cea567cdc316b636797b1b7bd932dfa416b03df6ea8f",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Visual/ImageCompare": {
       "name": "ImageCompare",
@@ -2115,8 +2346,18 @@
         "Visual/ImageCompare/ImageCompare.js": "b53a273f4200e950d92cf57d5017bf8a16dd041d41b4f40867796bbeb38f021e"
       },
       "contentHash": "db4d185852cac6ce4a49e1501460368f73a9ca4c158710142fc4ab5b832ec343",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Visual/ImageCropper": {
       "name": "ImageCropper",
@@ -2136,8 +2377,18 @@
         "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
       },
       "contentHash": "a01c6f91080da93b50fb738a500843d5ae386d87e41761a67485ed53cc335cfb",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Visual/Input": {
       "name": "Input",
@@ -2162,11 +2413,16 @@
       },
       "contentHash": "3f2895114b41369cfa277cb24fd3b60a62c07525e006ecbcf517d91e8a963cae",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -2186,11 +2442,6 @@
           "commit": "cdd3c55",
           "date": "2026-10-18",
           "subject": "style: one control-spacing token, and the floating label that needed it"
-        },
-        {
-          "commit": "2cb6d64",
-          "date": "2026-10-14",
-          "subject": "spike: a density scale, and the recipe table it would be validated against"
         }
       ]
     },
@@ -2213,11 +2464,16 @@
       },
       "contentHash": "5b60250569bd7990372331cbd38a8e52669ad9941b91ad02ead41d2e777b5b26",
       "lastChanged": {
-        "commit": "388a5a0",
-        "date": "2026-11-10",
-        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "388a5a0",
           "date": "2026-11-10",
@@ -2246,11 +2502,16 @@
       },
       "contentHash": "d13f0563550066dbd71cd954a0e80dc4d5f46c25d7fce73465566ae601b743d0",
       "lastChanged": {
-        "commit": "388a5a0",
-        "date": "2026-11-10",
-        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "388a5a0",
           "date": "2026-11-10",
@@ -2289,11 +2550,16 @@
       },
       "contentHash": "8a0d8542e390339272d7c70d898fc2859e675015a58a901f06cedee71c7ce033",
       "lastChanged": {
-        "commit": "388a5a0",
-        "date": "2026-11-10",
-        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "388a5a0",
           "date": "2026-11-10",
@@ -2366,11 +2632,16 @@
       },
       "contentHash": "ec856e96bb76e5c7382990c23b714c973e80da50d3f8ec4b51a7105cb7126bb4",
       "lastChanged": {
-        "commit": "50b1d26",
-        "date": "2026-12-13",
-        "subject": "feat(components): add ErrorState, Button.loading, DropDown custom icon mounting and ToolTipProvider.init"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "50b1d26",
           "date": "2026-12-13",
@@ -2390,11 +2661,6 @@
           "commit": "49e1da8",
           "date": "2026-10-26",
           "subject": "feat(loading): fade out instead of cutting to the page"
-        },
-        {
-          "commit": "9a9581b",
-          "date": "2026-10-25",
-          "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
         }
       ]
     },
@@ -2425,11 +2691,16 @@
       },
       "contentHash": "0cd91e5dc8bf865abaceea0529455bf2f847d523dd36cc40d0a3c6038666e15d",
       "lastChanged": {
-        "commit": "09b699d",
-        "date": "2026-12-06",
-        "subject": "feat: add landing and navigation components"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "09b699d",
           "date": "2026-12-06",
@@ -2462,11 +2733,16 @@
       },
       "contentHash": "9da3e71d27e4d86add5880472b9c86af74347fcb80344e1df6bca328517cf4bf",
       "lastChanged": {
-        "commit": "09b699d",
-        "date": "2026-12-06",
-        "subject": "feat: add landing and navigation components"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "09b699d",
           "date": "2026-12-06",
@@ -2490,11 +2766,16 @@
       },
       "contentHash": "8c90a5703b1a55478e2097c4575472c5d1d9724a58ebdd0f2beb9b0babb0713f",
       "lastChanged": {
-        "commit": "4d92149",
-        "date": "2026-06-11",
-        "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "4d92149",
           "date": "2026-06-11",
@@ -2528,11 +2809,16 @@
       },
       "contentHash": "239475aa3f49d668cfaced00e3e8baae7ceaab502a86035b4fd0314b60b9ddff",
       "lastChanged": {
-        "commit": "388a5a0",
-        "date": "2026-11-10",
-        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "388a5a0",
           "date": "2026-11-10",
@@ -2552,11 +2838,6 @@
           "commit": "8e98bc4",
           "date": "2026-10-22",
           "subject": "refactor: enhance ToolTip and ToolTipProvider documentation"
-        },
-        {
-          "commit": "4885ad0",
-          "date": "2026-10-22",
-          "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
         }
       ]
     },
@@ -2572,11 +2853,16 @@
       },
       "contentHash": "09b38d425baccb7efc45e330ba4d27725964a8848808775c5cab326a4036c11b",
       "lastChanged": {
-        "commit": "d551512",
-        "date": "2026-12-13",
-        "subject": "feat(components): atomic MultiRoute swap + Pattern A refresh, ToolTipProvider title suppression, and app-route Loading defaults"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "d551512",
           "date": "2026-12-13",
@@ -2596,11 +2882,6 @@
           "commit": "e3724d9",
           "date": "2026-10-13",
           "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
-        },
-        {
-          "commit": "a422dca",
-          "date": "2026-06-23",
-          "subject": "fix(leaks): close MainMenu leaks + mark cached routes; e2e for new features"
         }
       ]
     },
@@ -2623,11 +2904,16 @@
       },
       "contentHash": "0ea821409c59eb6d6a94e2421fc46daf286b5989ffa1faf56aeaaaf3ee355d5d",
       "lastChanged": {
-        "commit": "388a5a0",
-        "date": "2026-11-10",
-        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "388a5a0",
           "date": "2026-11-10",
@@ -2647,11 +2933,6 @@
           "commit": "4885ad0",
           "date": "2026-10-22",
           "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
-        },
-        {
-          "commit": "e3724d9",
-          "date": "2026-10-13",
-          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
         }
       ]
     },
@@ -2674,11 +2955,16 @@
       },
       "contentHash": "a93221117890a8a48b4994eeb2a9883650f95b76c2919a422ba1eeabc195570c",
       "lastChanged": {
-        "commit": "e91e23b",
-        "date": "2026-10-29",
-        "subject": "feat(not-found): receive the home label through t.ref"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "e91e23b",
           "date": "2026-10-29",
@@ -2698,11 +2984,6 @@
           "commit": "e3724d9",
           "date": "2026-10-13",
           "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
-        },
-        {
-          "commit": "d408b47",
-          "date": "2026-06-08",
-          "subject": "feat: implement NotFound component with styling and functionality for 404 error page"
         }
       ]
     },
@@ -2731,11 +3012,16 @@
       },
       "contentHash": "a4b7c35551d532045014c47b64f33124bf82d65f6ebb21c647e90dd11580daf7",
       "lastChanged": {
-        "commit": "f647572",
-        "date": "2026-11-17",
-        "subject": "feat(components): add OverflowList and TransferList"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f647572",
           "date": "2026-11-17",
@@ -2764,11 +3050,16 @@
       },
       "contentHash": "d74a66a913b86d5e9ab3e63f203c48cecac5cbac472d5d56099ee7a4c1e0f233",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -2788,11 +3079,6 @@
           "commit": "8e98bc4",
           "date": "2026-10-22",
           "subject": "refactor: enhance ToolTip and ToolTipProvider documentation"
-        },
-        {
-          "commit": "4d92149",
-          "date": "2026-06-11",
-          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
         }
       ]
     },
@@ -2814,8 +3100,18 @@
         "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
       },
       "contentHash": "89024c5a52c7bc95aa8d450e6862616aa0429c2215d42452850438f2d7f547ed",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Visual/ProgressBar": {
       "name": "ProgressBar",
@@ -2838,11 +3134,16 @@
       },
       "contentHash": "68a5c5dc58bf8b61e3de78257285a57c7413ef4a4bcc2511c0006c5f06908eef",
       "lastChanged": {
-        "commit": "72bb5d0",
-        "date": "2026-11-13",
-        "subject": "feat(components): add TourService, ProgressBar and the unified Stepper"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "72bb5d0",
           "date": "2026-11-13",
@@ -2866,11 +3167,16 @@
       },
       "contentHash": "177768c1001a7986c99beac3ce2b4533b2d517fd9d7675882636299f1d0cbc5c",
       "lastChanged": {
-        "commit": "4d92149",
-        "date": "2026-06-11",
-        "subject": "refactor: component css structure, added display to each component container host and fixed modal"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "4d92149",
           "date": "2026-06-11",
@@ -2904,11 +3210,16 @@
       },
       "contentHash": "1103d255d86f03a05ba0b7183d1d861a4312fdf92a09acbffbe817746072cc67",
       "lastChanged": {
-        "commit": "388a5a0",
-        "date": "2026-11-10",
-        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "388a5a0",
           "date": "2026-11-10",
@@ -2932,11 +3243,16 @@
       },
       "contentHash": "fd6f4a118c744b2fd2a00c05c42d3bedf9620b627ba81bcced689ee587a86c70",
       "lastChanged": {
-        "commit": "388a5a0",
-        "date": "2026-11-10",
-        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "388a5a0",
           "date": "2026-11-10",
@@ -2968,11 +3284,16 @@
       },
       "contentHash": "699e14cc8a54e3a5cf2938a520d3d75cb1dfb356fe3e8344a2e49926deeb27de",
       "lastChanged": {
-        "commit": "388a5a0",
-        "date": "2026-11-10",
-        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "388a5a0",
           "date": "2026-11-10",
@@ -2992,11 +3313,16 @@
       },
       "contentHash": "7908ae7b27fc6fcf79b1ee43caf9e041bf03bfe2ed21cb7c9e236ac74d6f16d1",
       "lastChanged": {
-        "commit": "6ac4ff7",
-        "date": "2026-10-28",
-        "subject": "feat(routing): read the app path and links from slice.path and slice.href"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "6ac4ff7",
           "date": "2026-10-28",
@@ -3016,11 +3342,6 @@
           "commit": "5b1e91b",
           "date": "2026-05-29",
           "subject": "feat: add improvements demo components"
-        },
-        {
-          "commit": "87bdc47",
-          "date": "2025-10-27",
-          "subject": "Add initial route configuration and visual component routes"
         }
       ]
     },
@@ -3047,11 +3368,16 @@
       },
       "contentHash": "1db5ab645e8b9bc63f89a0e8b6344024d0382ad6e2de231a2bb37b988bfbaef8",
       "lastChanged": {
-        "commit": "09b699d",
-        "date": "2026-12-06",
-        "subject": "feat: add landing and navigation components"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "09b699d",
           "date": "2026-12-06",
@@ -3080,11 +3406,16 @@
       },
       "contentHash": "f4f6310c82f02661c056046fb7debdc8140d7688b96253b9d109584d6aeaef0e",
       "lastChanged": {
-        "commit": "388a5a0",
-        "date": "2026-11-10",
-        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "388a5a0",
           "date": "2026-11-10",
@@ -3111,11 +3442,16 @@
       },
       "contentHash": "46347bd4f0c6c27a701ad9b049de99b1b016ac0c6340701235e2b012bf599716",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -3135,11 +3471,6 @@
           "commit": "491e030",
           "date": "2026-10-13",
           "subject": "feat(Form): a layout system, and the hardcoded control margins that broke it"
-        },
-        {
-          "commit": "e416f56",
-          "date": "2026-10-13",
-          "subject": "fix(Select): the label crossfaded through the placeholder while searching"
         }
       ]
     },
@@ -3164,11 +3495,16 @@
       },
       "contentHash": "602aa60a95f457282ada9afab32869eeaf1d1237ea0d0e90abec291029f64dff",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -3204,8 +3540,18 @@
         "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
       },
       "contentHash": "3ca5cd75c083505f5a8b9dc0bf3ba474faed597f7e243f1c2d7fed498bb12e7f",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Visual/Slider": {
       "name": "Slider",
@@ -3223,11 +3569,16 @@
       },
       "contentHash": "5ac2a1c78a1ab9de88583245a30c67476860f7b52a2ee632a180b676b2d5e4bb",
       "lastChanged": {
-        "commit": "3a068db",
-        "date": "2026-10-21",
-        "subject": "feat: Enhance Switch component with variant and size props, update accessibility features"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "3a068db",
           "date": "2026-10-21",
@@ -3260,11 +3611,16 @@
       },
       "contentHash": "4c3de3c6f4045bdd9d8edf27a039f99f43bdd1aea6957c11be1256e64946ad14",
       "lastChanged": {
-        "commit": "d01a5e2",
-        "date": "2026-11-17",
-        "subject": "feat(components): add DockLayout, SplitPane and Grid masonry"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "d01a5e2",
           "date": "2026-11-17",
@@ -3295,11 +3651,16 @@
       },
       "contentHash": "05e978362d698a2d2fcee4b958cca03ecac8145e322bd78755e050df84e3e577",
       "lastChanged": {
-        "commit": "72bb5d0",
-        "date": "2026-11-13",
-        "subject": "feat(components): add TourService, ProgressBar and the unified Stepper"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "72bb5d0",
           "date": "2026-11-13",
@@ -3322,8 +3683,18 @@
         "Visual/SwipeActionItem/SwipeActionItem.js": "8ff607b5dbdbd33dc0c89441b612ebb90583dff39fe188453dc9112957a6ec20"
       },
       "contentHash": "f10db03571e777646a985f2091b575ab467bf6f6279c126b19870cb4f4b35012",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+      },
+      "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        }
+      ]
     },
     "Visual/Switch": {
       "name": "Switch",
@@ -3341,11 +3712,16 @@
       },
       "contentHash": "70a504f0dcd875beca556bd85da85c00db44d013435cbe7bc7b9559588c6ea72",
       "lastChanged": {
-        "commit": "3a068db",
-        "date": "2026-10-21",
-        "subject": "feat: Enhance Switch component with variant and size props, update accessibility features"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "3a068db",
           "date": "2026-10-21",
@@ -3365,11 +3741,6 @@
           "commit": "597a44f",
           "date": "2026-05-31",
           "subject": "feat: refactor components, standardized onClick prop names and new components"
-        },
-        {
-          "commit": "c4558c2",
-          "date": "2026-05-27",
-          "subject": "Fix PropsTable: always-visible layout and correct props passing"
         }
       ]
     },
@@ -3400,11 +3771,16 @@
       },
       "contentHash": "eff21c7b7edde067c7ccb3497c150342786fae8dfbd834d42598abcbe923c04f",
       "lastChanged": {
-        "commit": "35fbb0f",
-        "date": "2026-10-29",
-        "subject": "test(texts): freeze EN/ES parity and harden the Table operator layer"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "35fbb0f",
           "date": "2026-10-29",
@@ -3424,11 +3800,6 @@
           "commit": "9597a52",
           "date": "2026-10-27",
           "subject": "chore(lint): adopt the shared Slice ESLint config"
-        },
-        {
-          "commit": "9da792a",
-          "date": "2026-10-26",
-          "subject": "feat(service): FetchManager as the HTTP client, QueryService for server state"
         }
       ]
     },
@@ -3455,11 +3826,16 @@
       },
       "contentHash": "d5060b4f09bdb665e1a19bc678b134cc8fbd6b332d77707c2141d338efd9d230",
       "lastChanged": {
-        "commit": "d01a5e2",
-        "date": "2026-11-17",
-        "subject": "feat(components): add DockLayout, SplitPane and Grid masonry"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "d01a5e2",
           "date": "2026-11-17",
@@ -3479,11 +3855,6 @@
           "commit": "4885ad0",
           "date": "2026-10-22",
           "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
-        },
-        {
-          "commit": "e3724d9",
-          "date": "2026-10-13",
-          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
         }
       ]
     },
@@ -3510,11 +3881,16 @@
       },
       "contentHash": "9af6a4bbe406cc20716affd199d8a0f25d5c86ceaf810468af155411b14adecc",
       "lastChanged": {
-        "commit": "9a9581b",
-        "date": "2026-10-25",
-        "subject": "fix: update Badge variant to tone in input.md; enhance Loading documentation with detailed usage scenarios and examples; improve Table documentation with CRUD operations and editable cells; enable debugger in sliceConfig.json"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "9a9581b",
           "date": "2026-10-25",
@@ -3534,11 +3910,6 @@
           "commit": "cdd3c55",
           "date": "2026-10-18",
           "subject": "style: one control-spacing token, and the floating label that needed it"
-        },
-        {
-          "commit": "491e030",
-          "date": "2026-10-13",
-          "subject": "feat(Form): a layout system, and the hardcoded control margins that broke it"
         }
       ]
     },
@@ -3561,11 +3932,16 @@
       },
       "contentHash": "608b105fd11549a43a32aed9f41db8f9c52a74e8912940285e92bced3a382fda",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -3602,11 +3978,16 @@
       },
       "contentHash": "13c5f95a504fd73ef1d2a6f697ee97841037d7feaa52f7464b3a350edd2840dd",
       "lastChanged": {
-        "commit": "f8e0eec",
-        "date": "2026-10-29",
-        "subject": "feat(components): ship en/es built-in texts through slice.translator"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "f8e0eec",
           "date": "2026-10-29",
@@ -3647,11 +4028,16 @@
       },
       "contentHash": "c97392c57dd8ee847405d77c2a60dc045ead0b8d7c7111caf94739e6bd872e30",
       "lastChanged": {
-        "commit": "388a5a0",
-        "date": "2026-11-10",
-        "subject": "feat(components): add the content blocks library and rebuild the docs shell"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "388a5a0",
           "date": "2026-11-10",
@@ -3678,11 +4064,16 @@
       },
       "contentHash": "b7e12860f5eaefc03f99b5c63808ce071dcc268d3d8b9ecc0913b79f73a74f90",
       "lastChanged": {
-        "commit": "7eccec2",
-        "date": "2026-12-13",
-        "subject": "chore: mark body-portaled Toast and ToolTip CSS selectors with slice:unscoped"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "7eccec2",
           "date": "2026-12-13",
@@ -3702,11 +4093,6 @@
           "commit": "4885ad0",
           "date": "2026-10-22",
           "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
-        },
-        {
-          "commit": "e3724d9",
-          "date": "2026-10-13",
-          "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
         }
       ]
     },
@@ -3729,11 +4115,16 @@
       },
       "contentHash": "4536d99d8b9a06839310ca6ae20633dbfac72c41f2edb3ef024825ac01ba45c2",
       "lastChanged": {
-        "commit": "7eccec2",
-        "date": "2026-12-13",
-        "subject": "chore: mark body-portaled Toast and ToolTip CSS selectors with slice:unscoped"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "7eccec2",
           "date": "2026-12-13",
@@ -3753,11 +4144,6 @@
           "commit": "e3724d9",
           "date": "2026-10-13",
           "subject": "fix: correctness bugs, lifecycle leaks and theme tokenisation across components"
-        },
-        {
-          "commit": "4d92149",
-          "date": "2026-06-11",
-          "subject": "refactor: component css structure, added display to each component container host and fixed modal"
         }
       ]
     },
@@ -3784,11 +4170,16 @@
       },
       "contentHash": "bdc6fe4aaf28615e629a41dc4244641b513bf3c7ce5f200bc949b8a1920fdc18",
       "lastChanged": {
-        "commit": "72bb5d0",
-        "date": "2026-11-13",
-        "subject": "feat(components): add TourService, ProgressBar and the unified Stepper"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "72bb5d0",
           "date": "2026-11-13",
@@ -3821,11 +4212,16 @@
       },
       "contentHash": "9a0d1a5abdb8003788783b7b9fc5d59fb149f319579b9110823b443b024b0885",
       "lastChanged": {
-        "commit": "c43ca58",
-        "date": "2026-11-18",
-        "subject": "feat(transfer-list): add compact density variant"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "c43ca58",
           "date": "2026-11-18",
@@ -3854,11 +4250,16 @@
       },
       "contentHash": "2d3681b225489660f5c8ca841f606403f1e2a6b0ee6684b3801562284b008c89",
       "lastChanged": {
-        "commit": "a0f715e",
-        "date": "2026-10-14",
-        "subject": "feat(TreeView): a way to be SHOWN expanded, not only navigated to"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "a0f715e",
           "date": "2026-10-14",
@@ -3878,11 +4279,6 @@
           "commit": "4d92149",
           "date": "2026-06-11",
           "subject": "refactor: component css structure, added display to each component container host and fixed modal"
-        },
-        {
-          "commit": "b0c8f63",
-          "date": "2026-06-09",
-          "subject": "feat: add tooltipprovider, enhance components styling and change app pattern to app  shell"
         }
       ]
     },
@@ -3905,11 +4301,16 @@
       },
       "contentHash": "0655579a01668774aeb41021a1eab7b1349c55fb3dc49a506c77dc84cb5c97de",
       "lastChanged": {
-        "commit": "e8b6a15",
-        "date": "2026-11-18",
-        "subject": "fix(TreeView): keep the list scroll position when the router re-mounts the page"
+        "commit": "359f5ed",
+        "date": "2026-12-23",
+        "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
       },
       "recentChanges": [
+        {
+          "commit": "359f5ed",
+          "date": "2026-12-23",
+          "subject": "feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath"
+        },
         {
           "commit": "e8b6a15",
           "date": "2026-11-18",
@@ -3929,11 +4330,6 @@
           "commit": "4885ad0",
           "date": "2026-10-22",
           "subject": "Enhance documentation for Textarea, ToastProvider, Toast, TooltipProvider, and TreeView components"
-        },
-        {
-          "commit": "a0f715e",
-          "date": "2026-10-14",
-          "subject": "feat(TreeView): a way to be SHOWN expanded, not only navigated to"
         }
       ]
     },

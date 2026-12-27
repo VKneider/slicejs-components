@@ -313,6 +313,7 @@ export const MIGRATED_COMPONENTS = Object.freeze([
   'ThemeSelector',
   'ThemeSwitcher',
   // Phase 3C — Data display, editorial & docs primitives
+  'AgentSetup',
   'CodeVisualizer',
   'ComponentShowcase',
   'DemoBox',

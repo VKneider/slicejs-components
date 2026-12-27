@@ -1,4 +1,6 @@
 const components = {
+  "AgentSetup": "Visual",
+  "AgentSetupDocumentation": "DocumentationPages",
   "Alert": "Visual",
   "AlertDocumentation": "DocumentationPages",
   "AnimatedBackground": "Visual",

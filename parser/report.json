@@ -1,6 +1,10 @@
 {
   "generated": [
     {
+      "filePath": "src/markdown/agent-setup.md",
+      "component": "AgentSetupDocumentation"
+    },
+    {
       "filePath": "src/markdown/alert.md",
       "component": "AlertDocumentation"
     },

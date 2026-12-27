@@ -2,6 +2,7 @@
 // Flat route-to-component mappings for bundle analyzer.
 const docRoutes = [
   { path: '/docs', component: 'DocumentationLibraryHome' },
+  { path: '/docs/display/agent-setup', component: 'AgentSetupDocumentation' },
   { path: '/docs/feedback/alert', component: 'AlertDocumentation' },
   { path: '/docs/display/animated-background', component: 'AnimatedBackgroundDocumentation' },
   { path: '/docs/display/avatar-group', component: 'AvatarGroupDocumentation' },

@@ -143,6 +143,17 @@ const docsIndex = [
     tags: ['code', 'syntax', 'highlight', 'display']
   },
   {
+    title: 'AgentSetup',
+    route: '/docs/display/agent-setup',
+    description: 'Compact CLI command and AI agent setup prompt switcher with one-click clipboard copy, collapsible prompt preview, and full prop customization.',
+    section: 'Display',
+    group: 'Code',
+    order: 20,
+    navLabel: 'AgentSetup',
+    component: 'AgentSetupDocumentation',
+    tags: ['agent', 'prompt', 'cli', 'copy', 'setup', 'onboarding', 'display', 'code']
+  },
+  {
     title: 'SectionHeader',
     route: '/docs/display/section-header',
     description: 'The top of a section — eyebrow, a real heading, a description and actions such as "View all" or "Contact me". Start or centre aligned, three sizes, linkable with an anchor.',

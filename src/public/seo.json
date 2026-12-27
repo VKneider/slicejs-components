@@ -357,6 +357,64 @@
         }
       ]
     },
+    "/docs/display/agent-setup": {
+      "title": "AgentSetup | Slice.js",
+      "description": "Compact CLI command and AI agent setup prompt switcher with one-click clipboard copy, collapsible prompt preview, and full prop customization.",
+      "robots": {
+        "index": true,
+        "follow": true
+      },
+      "sitemap": {
+        "lastmod": null,
+        "priority": "0.7",
+        "changefreq": "monthly"
+      },
+      "jsonLd": [
+        {
+          "@type": "TechArticle",
+          "headline": "AgentSetup | Slice.js",
+          "description": "Compact CLI command and AI agent setup prompt switcher with one-click clipboard copy, collapsible prompt preview, and full prop customization.",
+          "url": "https://components.slicejs.com/docs/display/agent-setup",
+          "author": {
+            "@type": "Organization",
+            "name": "vkneider.dev"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Slice.js"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://components.slicejs.com"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Components Library",
+              "item": "https://components.slicejs.com/docs"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "display",
+              "item": "https://components.slicejs.com/docs/display"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "agent-setup",
+              "item": "https://components.slicejs.com/docs/display/agent-setup"
+            }
+          ]
+        }
+      ]
+    },
     "/docs/display/animated-background": {
       "title": "AnimatedBackground | Slice.js",
       "description": "Seven CSS motion styles—aurora, mesh, orbs, beams, grid, waves and spotlight—with theme palettes, pause controls and automatic motion suspension.",
@@ -2221,7 +2279,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": "2026-12-23",
+        "lastmod": "2026-12-26",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -2279,7 +2337,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": null,
+        "lastmod": "2026-12-26",
         "priority": "0.7",
         "changefreq": "monthly"
       },

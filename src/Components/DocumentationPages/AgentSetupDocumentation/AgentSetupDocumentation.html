@@ -1,0 +1,28 @@
+<div class="documentation-content agentsetupdocumentation">
+
+<div class="doc-title-bar">
+  <h1 id="agentsetup">
+    <span class="doc-title-text">AgentSetup</span>
+    <span class="doc-status" data-block-id="doc-block-1"></span>
+  </h1>
+  <span class="copy-md-slot" data-copy-md></span>
+</div>
+<h2 id="overview">Overview</h2>
+<p><code>AgentSetup</code> is a compact onboarding bar built for the modern <strong>CLI + AI Agent Prompt</strong> workflow: let developers copy a one-line <code>npx</code> / CLI command or switch to a ready-to-paste setup prompt for AI coding agents (Claude Code, Cursor, Codex, OpenCode) without cluttering a hero section.</p>
+<p>Although designed for Slice.js agent setup, every tab, command, prompt, icon, prefix, and label is customizable via props so any project can adopt it for its own CLI, SDK, or MCP onboarding.</p>
+<h3 id="when-to-use-it">When to use it</h3>
+<ul><li><strong>Landing heroes and quick-start CTAs</strong>: offer both a terminal install command and an AI agent setup prompt in a single compact surface.</li><li><strong>SDK, CLI, or MCP onboarding pages</strong>: present <code>CLI</code>, <code>Agent Skill</code>, and <code>AI Prompt</code> tabs side by side with a stable Copy button that never shifts position across tabs.</li><li><strong>Package manager or setup switchers</strong>: pass custom <code>items</code> for <code>npm</code>, <code>pnpm</code>, and an AI prompt.</li></ul>
+<h3 id="when-not-to-use-it">When not to use it</h3>
+<ul><li><strong>Multi-line syntax-highlighted source code</strong>: use <span data-inline-link="0"></span>.</li><li><strong>General page navigation or rich interactive panels</strong>: use <span data-inline-link="1"></span>.</li></ul>
+<h2 id="core-behavior">Core Behavior</h2>
+<ul><li><strong>Two ways to configure</strong>:<ul><li><strong>Shorthand</strong>: pass <code>command</code> and <code>prompt</code> for an automatic two-tab <code>CLI</code> + <code>AI Prompt</code> switcher.</li><li><strong>Custom <code>items</code></strong>: pass an array of <code>{ id, label, content, kind?, prefix?, icon?, hint?, copyLabel? }</code> for any number of tabs (<code>kind: 'command' | 'prompt'</code>).</li></ul></li><li><strong>One-click full copy</strong>: copying on a <code>command</code> tab copies only the command (never the <code>$</code> prefix). Copying on a <code>prompt</code> tab always copies the complete prompt even when collapsed.</li><li><strong>Compact hero ergonomics</strong>: long or multi-line prompts collapse cleanly to 3 lines when <code>collapsible: true</code> (default) with an accessible <code>Show full prompt</code> / <code>Show less</code> toggle (<code>aria-expanded</code>).</li><li><strong>Accessibility</strong>: implements WAI-ARIA <code>tablist</code> / <code>tab</code> / <code>tabpanel</code> with roving <code>tabindex</code>, <code>ArrowLeft</code>/<code>ArrowRight</code>/<code>Home</code>/<code>End</code> keyboard navigation, and an <code>aria-live="polite"</code> status announcement on copy.</li><li><strong>Built-in i18n</strong>: ships English and Spanish defaults under <code>slice.agentSetup</code> and accepts per-instance overrides through the <code>texts</code> prop.</li></ul>
+<h2 id="live-preview">Live Preview</h2>
+<div class="component-block" data-block-id="doc-block-2"></div>
+<h2 id="examples">Examples</h2>
+<div class="script-block" data-block-id="doc-block-3"></div>
+<div class="script-block" data-block-id="doc-block-4"></div>
+<h2 id="pitfalls">Pitfalls</h2>
+<div class="callout-block" data-block-id="doc-block-5"></div>
+<div class="related-block" data-block-id="doc-block-6"></div>
+<div class="component-block" data-block-id="doc-block-7"></div>
+</div>

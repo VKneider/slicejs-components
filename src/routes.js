@@ -11,6 +11,7 @@ const routes = [
   { path: '/docs/data/pagination', component: 'App', metadata: { title: "Pagination | Slice.js" } },
   { path: '/docs/data/table', component: 'App', metadata: { title: "Table | Slice.js" } },
   { path: '/docs/developer/mini-inspector', component: 'App', metadata: { title: "MiniInspector | Slice.js" } },
+  { path: '/docs/display/agent-setup', component: 'App', metadata: { title: "AgentSetup | Slice.js" } },
   { path: '/docs/display/animated-background', component: 'App', metadata: { title: "AnimatedBackground | Slice.js" } },
   { path: '/docs/display/avatar', component: 'App', metadata: { title: "Avatar | Slice.js" } },
   { path: '/docs/display/avatar-group', component: 'App', metadata: { title: "AvatarGroup | Slice.js" } },

@@ -8,6 +8,29 @@
   "rawBaseUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components",
   "documents": [
     {
+      "id": "agent-setup",
+      "title": "AgentSetup",
+      "kind": "Visual",
+      "component": "AgentSetup",
+      "sourcePath": "src/markdown/agent-setup.md",
+      "route": "/docs/display/agent-setup",
+      "section": "Display",
+      "group": "Code",
+      "order": 20,
+      "description": "Compact CLI command and AI agent setup prompt switcher with one-click clipboard copy, collapsible prompt preview, and full prop customization.",
+      "tags": [
+        "agent",
+        "prompt",
+        "cli",
+        "copy",
+        "setup",
+        "onboarding",
+        "display",
+        "code"
+      ],
+      "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/agent-setup.md"
+    },
+    {
       "id": "alert",
       "title": "Alert",
       "kind": "Visual",

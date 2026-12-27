@@ -123,67 +123,16 @@ slice-visual-library-home .cta-buttons {
   margin-bottom: 1.25rem;
 }
 
-/* Shared CLI Copy Bar */
-slice-visual-library-home .vl-cli-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  max-width: 100%;
-  padding: 5px 5px 5px 14px;
-  border-radius: var(--slice-radius-md, 8px);
-  background: var(--secondary-background-color);
-  border: 1px solid var(--slice-border-color, var(--primary-color-shade));
+/* AgentSetup slots (hero + closing CTA) */
+slice-visual-library-home .vl-hero-setup-slot {
+  width: 100%;
+  max-width: 520px;
 }
 
-slice-visual-library-home .vl-cli-cmd {
-  font-family: var(--slice-font-mono, var(--font-family-code));
-  font-size: 0.84rem;
-  color: var(--font-primary-color);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-slice-visual-library-home .vl-cli-copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 0 11px;
-  border-radius: var(--slice-radius-sm, 6px);
-  border: 1px solid var(--slice-border-color, var(--primary-color-shade));
-  background: var(--primary-background-color);
-  color: var(--font-primary-color);
-  font-family: var(--slice-font-sans, var(--font-family));
-  font-size: 0.78rem;
-  font-weight: 500;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: border-color 140ms ease, color 140ms ease, transform 120ms ease;
-}
-
-slice-visual-library-home .vl-cli-copy:hover {
-  border-color: var(--primary-color);
-  color: var(--primary-color);
-}
-
-slice-visual-library-home .vl-cli-copy:active {
-  transform: scale(0.96);
-}
-
-slice-visual-library-home .vl-cli-copy:focus-visible {
-  outline: var(--slice-focus-ring-width, 2px) solid var(--primary-color);
-  outline-offset: 2px;
-}
-
-slice-visual-library-home .vl-cli-copy.is-copied {
-  border-color: var(--success-color);
-  color: var(--success-color);
-}
-
-slice-visual-library-home .vl-cli-copy-icon {
-  display: inline-flex;
-  align-items: center;
+slice-visual-library-home .vl-cta-setup-slot {
+  flex: 1 1 360px;
+  min-width: 0;
+  max-width: 520px;
 }
 
 /* Bespoke 4:3 Hero Artwork */
@@ -528,8 +477,10 @@ slice-visual-library-home .vl-cta-desc {
 slice-visual-library-home .vl-cta-controls {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
+  flex: 1 1 420px;
+  justify-content: flex-end;
 }
 
 /* ── Footer ───────────────────────────────────────────────────────────────── */
@@ -630,7 +581,6 @@ slice-visual-library-home .vl-footer-link:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  slice-visual-library-home .vl-cli-copy,
   slice-visual-library-home .vl-cat-card,
   slice-visual-library-home .vl-footer-link {
     transition: none;

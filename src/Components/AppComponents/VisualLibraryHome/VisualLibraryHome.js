@@ -1,7 +1,41 @@
 import documentationRoutes from '../ComponentsPage/documentationRoutes.generated.js';
 
-const COPY_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
-const CHECK_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+const COMPONENTS_AGENT_PROMPT = [
+   'Set up Slice.js Components in this Slice.js project following the official copy-and-own workflow:',
+   '1. Install the official agent skill with `npx slicejs-cli skill add` so component contracts and lifecycle rules are loaded.',
+   '2. Connect `slicejs-mcp` (`npx -y slicejs-mcp`) and query `slice_components_list_docs` / `slice_components_get_doc` (or run `slice browse`) before building custom UI.',
+   '3. Install needed Visual components and browser Services into `src/Components/` with `npx slicejs-cli get <Component>` (for example: `Button Card Input Table FetchManager`).',
+   '4. Customize appearance through the three-tier `--slice-*` CSS tokens in your theme files instead of editing `node_modules`.'
+].join('\n');
+
+function buildComponentsSetupItems(cliCommand) {
+   return [
+      {
+         id: 'cli',
+         label: 'CLI',
+         kind: 'command',
+         icon: 'terminal',
+         content: cliCommand,
+         hint: 'Copies component HTML, CSS, JS, and transitive dependencies into src/Components/.'
+      },
+      {
+         id: 'skill',
+         label: 'Agent Skill',
+         kind: 'command',
+         icon: 'code',
+         content: 'npx slicejs-cli skill add',
+         hint: 'Installs the official slice-js-developer skill into .claude/skills/.'
+      },
+      {
+         id: 'prompt',
+         label: 'AI Prompt',
+         kind: 'prompt',
+         icon: 'wand-magic-sparkles',
+         content: COMPONENTS_AGENT_PROMPT,
+         hint: 'Paste into Claude Code, Cursor, Codex, OpenCode, or any AI coding agent.'
+      }
+   ];
+}
 
 const SERVICES_HIGHLIGHTS = [
    {
@@ -123,7 +157,6 @@ export default class VisualLibraryHome extends HTMLElement {
       slice.attachTemplate(this);
       slice.controller.setComponentProps(this, props);
       this.debuggerProps = [];
-      this._copyTimers = new Map();
       this._onThemeChanged = null;
       this._themeSub = null;
       this._disposed = false;
@@ -143,7 +176,6 @@ export default class VisualLibraryHome extends HTMLElement {
          this._syncArtwork(payload?.theme || payload?.themeName);
       }, { component: this });
 
-      this._bindCopyButtons();
       this._setupInternalLinks();
 
       this._hydrateBelowFold([
@@ -222,10 +254,6 @@ export default class VisualLibraryHome extends HTMLElement {
          slice.events.unsubscribe('theme:change', this._themeSub);
          this._themeSub = null;
       }
-      for (const timer of this._copyTimers.values()) {
-         clearTimeout(timer);
-      }
-      this._copyTimers.clear();
       if (slice.controller?.destroyByContainer) {
          slice.controller.destroyByContainer(this);
       }
@@ -254,9 +282,10 @@ export default class VisualLibraryHome extends HTMLElement {
 
    async _buildHeroCtas() {
       const ctaHost = this.querySelector('.cta-buttons');
+      const setupHost = this.querySelector('.vl-hero-setup-slot');
       if (!ctaHost) return;
 
-      const [browseButton, themeButton, githubButton] = await Promise.all([
+      const [browseButton, themeButton, githubButton, heroSetup] = await Promise.all([
          slice.build('Button', {
             value: 'Explore Components',
             variant: 'filled',
@@ -277,10 +306,21 @@ export default class VisualLibraryHome extends HTMLElement {
                '_blank',
                'noopener,noreferrer'
             )
-         })
+         }),
+         setupHost
+            ? slice.build('AgentSetup', {
+                 variant: 'outlined',
+                 size: 'sm',
+                 ariaLabel: 'Install Slice.js components or copy AI agent prompt',
+                 items: buildComponentsSetupItems('npx slicejs-cli get Button Card Input')
+              })
+            : null
       ]);
 
       ctaHost.append(browseButton, themeButton, githubButton);
+      if (setupHost && heroSetup) {
+         setupHost.appendChild(heroSetup);
+      }
    }
 
    async _buildSpecimen() {
@@ -556,6 +596,7 @@ export default class VisualLibraryHome extends HTMLElement {
 
    async _buildWorkflowAndCta() {
       const headerSlot = this.querySelector('.vl-workflow-header-slot');
+      const ctaSetupSlot = this.querySelector('.vl-cta-setup-slot');
       const ctaBtnSlot = this.querySelector('.vl-cta-btn-slot');
 
       if (headerSlot) {
@@ -569,6 +610,16 @@ export default class VisualLibraryHome extends HTMLElement {
          headerSlot.appendChild(header);
       }
 
+      if (ctaSetupSlot) {
+         const ctaSetup = await slice.build('AgentSetup', {
+            variant: 'outlined',
+            size: 'sm',
+            ariaLabel: 'Install Slice.js components or copy AI agent prompt',
+            items: buildComponentsSetupItems('npx slicejs-cli get Button Card Table')
+         });
+         ctaSetupSlot.appendChild(ctaSetup);
+      }
+
       if (ctaBtnSlot) {
          const btn = await slice.build('Button', {
             value: 'Explore Components',
@@ -577,39 +628,6 @@ export default class VisualLibraryHome extends HTMLElement {
          });
          ctaBtnSlot.appendChild(btn);
       }
-   }
-
-   _bindCopyButtons() {
-      const statusSlot = this.querySelector('.vl-cli-status');
-      this.querySelectorAll('[data-cli-copy]').forEach((btn) => {
-         const iconSlot = btn.querySelector('.vl-cli-copy-icon');
-         const labelSlot = btn.querySelector('.vl-cli-copy-label');
-         const cmd = btn.closest('.vl-cli-bar')?.querySelector('.vl-cli-cmd')?.textContent?.trim() || 'npx slicejs-cli get Button Card Input';
-         if (iconSlot) iconSlot.innerHTML = COPY_SVG;
-
-         btn.addEventListener('click', async () => {
-            try {
-               await navigator.clipboard?.writeText(cmd);
-            } catch {
-               // Ignore clipboard permission errors
-            }
-            if (iconSlot) iconSlot.innerHTML = CHECK_SVG;
-            if (labelSlot) labelSlot.textContent = 'Copied';
-            if (statusSlot) statusSlot.textContent = 'Command copied to clipboard.';
-            btn.classList.add('is-copied');
-
-            const prev = this._copyTimers.get(btn);
-            if (prev) clearTimeout(prev);
-            const timer = setTimeout(() => {
-               if (iconSlot) iconSlot.innerHTML = COPY_SVG;
-               if (labelSlot) labelSlot.textContent = 'Copy';
-               if (statusSlot) statusSlot.textContent = '';
-               btn.classList.remove('is-copied');
-               this._copyTimers.delete(btn);
-            }, 1800);
-            this._copyTimers.set(btn, timer);
-         });
-      });
    }
 
    _setupInternalLinks() {

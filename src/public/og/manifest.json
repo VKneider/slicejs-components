@@ -8,11 +8,11 @@
   },
   "images": {
     "/": {
-      "path": "/og/home-7096004992.jpg",
+      "path": "/og/home-a9748fce5e.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 73336,
+      "bytes": 71909,
       "kind": "page"
     },
     "/docs": {
@@ -61,6 +61,14 @@
       "height": 630,
       "type": "image/png",
       "bytes": 35035,
+      "kind": "demo"
+    },
+    "/docs/display/agent-setup": {
+      "path": "/og/docs-display-agent-setup-89b567c3b5.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "bytes": 54751,
       "kind": "demo"
     },
     "/docs/display/animated-background": {
@@ -312,11 +320,11 @@
       "kind": "demo"
     },
     "/docs/guides/data-components": {
-      "path": "/og/docs-guides-data-components-01e7b7b2d1.jpg",
+      "path": "/og/docs-guides-data-components-55504fa068.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 102352,
+      "bytes": 102803,
       "kind": "page"
     },
     "/docs/guides/design-tokens": {
@@ -328,11 +336,11 @@
       "kind": "demo"
     },
     "/docs/guides/theme-presets": {
-      "path": "/og/docs-guides-theme-presets-5f164f95cd.png",
+      "path": "/og/docs-guides-theme-presets-a15b8ddd8e.png",
       "width": 1200,
       "height": 630,
       "type": "image/png",
-      "bytes": 69012,
+      "bytes": 69008,
       "kind": "demo"
     },
     "/docs/input/button": {
@@ -456,11 +464,11 @@
       "kind": "demo"
     },
     "/docs/input/theme-selector": {
-      "path": "/og/docs-input-theme-selector-65c3d6cb10.jpg",
+      "path": "/og/docs-input-theme-selector-fff0b74f55.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 82433,
+      "bytes": 82834,
       "kind": "page"
     },
     "/docs/input/theme-switcher": {
@@ -488,11 +496,11 @@
       "kind": "demo"
     },
     "/docs/internal/markdown-parser-rules": {
-      "path": "/og/docs-internal-markdown-parser-rules-fb7e1e1004.jpg",
+      "path": "/og/docs-internal-markdown-parser-rules-7f5f4e96a2.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 78245,
+      "bytes": 78614,
       "kind": "page"
     },
     "/docs/layout/card": {
@@ -688,11 +696,11 @@
       "kind": "demo"
     },
     "/docs/services/fetch-manager": {
-      "path": "/og/docs-services-fetch-manager-a1544ad756.jpg",
+      "path": "/og/docs-services-fetch-manager-678baaa048.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 86136,
+      "bytes": 86516,
       "kind": "page"
     },
     "/docs/services/file-download-service": {
@@ -776,11 +784,11 @@
       "kind": "demo"
     },
     "/docs/services/realtime-service": {
-      "path": "/og/docs-services-realtime-service-22b1d15df2.jpg",
+      "path": "/og/docs-services-realtime-service-91e75b2582.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 82821,
+      "bytes": 83216,
       "kind": "page"
     },
     "/docs/services/shortcut-service": {
@@ -856,11 +864,11 @@
       "kind": "demo"
     },
     "/docs/services/viewport-service": {
-      "path": "/og/docs-services-viewport-service-74d088870f.jpg",
+      "path": "/og/docs-services-viewport-service-3d585946d9.jpg",
       "width": 1200,
       "height": 630,
       "type": "image/jpeg",
-      "bytes": 92124,
+      "bytes": 92490,
       "kind": "page"
     },
     "/docs/services/web-capabilities-service": {

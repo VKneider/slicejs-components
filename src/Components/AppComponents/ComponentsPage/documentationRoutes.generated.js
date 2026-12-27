@@ -63,6 +63,16 @@ const documentationRoutes = {
     path: '/docs/display',
     items: [
       {
+        title: 'CodeVisualizer',
+        path: '/docs/display/code-visualizer',
+        component: 'CodeVisualizerDocumentation'
+      },
+      {
+        title: 'AgentSetup',
+        path: '/docs/display/agent-setup',
+        component: 'AgentSetupDocumentation'
+      },
+      {
         title: 'SectionHeader',
         path: '/docs/display/section-header',
         component: 'SectionHeaderDocumentation'
@@ -171,11 +181,6 @@ const documentationRoutes = {
         title: 'Chip',
         path: '/docs/display/chip',
         component: 'ChipDocumentation'
-      },
-      {
-        title: 'CodeVisualizer',
-        path: '/docs/display/code-visualizer',
-        component: 'CodeVisualizerDocumentation'
       },
       {
         title: 'ConfirmActionModal',
