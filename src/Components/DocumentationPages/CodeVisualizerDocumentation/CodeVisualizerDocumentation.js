@@ -7,10 +7,10 @@ export default class CodeVisualizerDocumentation extends HTMLElement {
      this._inlineLinks = [];
      this.scriptScenarios = [
     {
-      label: "JavaScript highlighting",
-      expected: "renders JS code with keyword and string colors",
+      label: "JavaScript with line numbers and highlighted lines",
+      expected: "renders JS code with line gutter and highlighted lines 2-3",
       kind: "script",
-      content: "const code = await slice.build('CodeVisualizer', {\n  value: `function greet(name) {\n  const message = \"Hello, \" + name;\n  console.log(message);\n  return message;\n}\n\ngreet(\"World\");`,\n  language: 'javascript'\n});\n\nreturn code;",
+      content: "const code = await slice.build('CodeVisualizer', {\n  value: `function greet(name) {\n  const message = \"Hello, \" + name;\n  console.log(message);\n  return message;\n}\n\ngreet(\"World\");`,\n  language: 'javascript',\n  showLineNumbers: true,\n  highlightLines: '2-3'\n});\n\nreturn code;",
       run: async function (component, slice, document, mount) {
 const code = await slice.build('CodeVisualizer', {
   value: `function greet(name) {
@@ -20,19 +20,58 @@ const code = await slice.build('CodeVisualizer', {
 }
 
 greet("World");`,
-  language: 'javascript'
+  language: 'javascript',
+  showLineNumbers: true,
+  highlightLines: '2-3'
 });
 
 return code;
 }
     },
     {
-      label: "HTML highlighting",
-      expected: "renders HTML code with tag and attribute colors",
+      label: "Python and SQL highlighting",
+      expected: "renders Python and SQL blocks with language-specific keywords and comments",
       kind: "script",
-      content: "const code = await slice.build('CodeVisualizer', {\n  value: `<div class=\"container\">\n  <h1>Title</h1>\n  <p>Description here</p>\n</div>`,\n  language: 'html'\n});\n\nreturn code;",
+      content: "const wrapper = document.createElement('div');\nwrapper.style.display = 'grid';\nwrapper.style.gap = '12px';\n\nconst py = await slice.build('CodeVisualizer', {\n  value: `def binary_search(arr, target):\n    # O(log n) search\n    lo, hi = 0, len(arr) - 1\n    return lo, hi`,\n  language: 'python',\n  showLineNumbers: true,\n  highlightLines: '3'\n});\n\nconst sql = await slice.build('CodeVisualizer', {\n  value: `SELECT id, name, COUNT(*) AS total\nFROM courses\nWHERE active = 1 -- only published\nGROUP BY id, name;`,\n  language: 'sql',\n  showLineNumbers: true\n});\n\nwrapper.append(py, sql);\nreturn wrapper;",
       run: async function (component, slice, document, mount) {
-const code = await slice.build('CodeVisualizer', {
+const wrapper = document.createElement('div');
+wrapper.style.display = 'grid';
+wrapper.style.gap = '12px';
+
+const py = await slice.build('CodeVisualizer', {
+  value: `def binary_search(arr, target):
+    # O(log n) search
+    lo, hi = 0, len(arr) - 1
+    return lo, hi`,
+  language: 'python',
+  showLineNumbers: true,
+  highlightLines: '3'
+});
+
+const sql = await slice.build('CodeVisualizer', {
+  value: `SELECT id, name, COUNT(*) AS total
+FROM courses
+WHERE active = 1 -- only published
+GROUP BY id, name;`,
+  language: 'sql',
+  showLineNumbers: true
+});
+
+wrapper.append(py, sql);
+return wrapper;
+}
+    },
+    {
+      label: "HTML and CSS highlighting",
+      expected: "renders HTML tags/attributes and CSS selectors/properties",
+      kind: "script",
+      content: "const wrapper = document.createElement('div');\nwrapper.style.display = 'grid';\nwrapper.style.gap = '12px';\n\nconst html = await slice.build('CodeVisualizer', {\n  value: `<div class=\"container\">\n  <h1>Title</h1>\n  <p>Description here</p>\n</div>`,\n  language: 'html'\n});\n\nconst css = await slice.build('CodeVisualizer', {\n  value: `.container {\n  display: flex;\n  gap: 1rem;\n  background: #f9fafb;\n  border-radius: 8px;\n}`,\n  language: 'css'\n});\n\nwrapper.append(html, css);\nreturn wrapper;",
+      run: async function (component, slice, document, mount) {
+const wrapper = document.createElement('div');
+wrapper.style.display = 'grid';
+wrapper.style.gap = '12px';
+
+const html = await slice.build('CodeVisualizer', {
   value: `<div class="container">
   <h1>Title</h1>
   <p>Description here</p>
@@ -40,27 +79,18 @@ const code = await slice.build('CodeVisualizer', {
   language: 'html'
 });
 
-return code;
-}
-    },
-    {
-      label: "CSS highlighting",
-      expected: "renders CSS with selector and property colors",
-      kind: "script",
-      content: "const code = await slice.build('CodeVisualizer', {\n  value: `.container {\n  display: flex;\n  gap: 1rem;\n  padding: 2rem;\n  background: #f9fafb;\n  border-radius: 8px;\n}`,\n  language: 'css'\n});\n\nreturn code;",
-      run: async function (component, slice, document, mount) {
-const code = await slice.build('CodeVisualizer', {
+const css = await slice.build('CodeVisualizer', {
   value: `.container {
   display: flex;
   gap: 1rem;
-  padding: 2rem;
   background: #f9fafb;
   border-radius: 8px;
 }`,
   language: 'css'
 });
 
-return code;
+wrapper.append(html, css);
+return wrapper;
 }
     },
     {
@@ -82,7 +112,7 @@ return code;
 
   async init() {
     this.markdownPath = "code-visualizer.md";
-    this.markdownContent = "---\ntitle: CodeVisualizer\nroute: /docs/display/code-visualizer\nnavLabel: CodeVisualizer\nsection: Display\ngroup: Code\norder: 10\ndescription: CodeVisualizer documentation with syntax highlighting and copy scenarios.\ncomponent: CodeVisualizerDocumentation\ngenerate: true\ntags: [code, syntax, highlight, display]\n---\n\n# CodeVisualizer\n\n## Overview\n`CodeVisualizer` displays syntax-highlighted code blocks with a copy-to-clipboard button. Supports JavaScript, HTML, and CSS highlighting with token-based colorization.\n\n## API and Behavior\n- Accepts `value` (code string) and `language` (`javascript`, `html`, `css`, or `js`).\n- Syntax highlighting is applied client-side via token extraction.\n- Copy button writes the raw unformatted code to the clipboard.\n- Button shows visual feedback on success or error.\n\n## Live Preview\n:::component name=\"CodeVisualizer\"\n{\n  \"value\": \"const answer = 42;\\nconsole.log(answer);\",\n  \"language\": \"javascript\"\n}\n:::\n\n## Prop Scenarios\n:::script label=\"JavaScript highlighting\" expected=\"renders JS code with keyword and string colors\"\nconst code = await slice.build('CodeVisualizer', {\n  value: `function greet(name) {\n  const message = \"Hello, \" + name;\n  console.log(message);\n  return message;\n}\n\ngreet(\"World\");`,\n  language: 'javascript'\n});\n\nreturn code;\n:::\n\n:::script label=\"HTML highlighting\" expected=\"renders HTML code with tag and attribute colors\"\nconst code = await slice.build('CodeVisualizer', {\n  value: `<div class=\"container\">\n  <h1>Title</h1>\n  <p>Description here</p>\n</div>`,\n  language: 'html'\n});\n\nreturn code;\n:::\n\n:::script label=\"CSS highlighting\" expected=\"renders CSS with selector and property colors\"\nconst code = await slice.build('CodeVisualizer', {\n  value: `.container {\n  display: flex;\n  gap: 1rem;\n  padding: 2rem;\n  background: #f9fafb;\n  border-radius: 8px;\n}`,\n  language: 'css'\n});\n\nreturn code;\n:::\n\n:::script label=\"Unknown language fallback\" expected=\"renders plain escaped code without colors\"\nconst code = await slice.build('CodeVisualizer', {\n  value: 'some raw text without highlighting',\n  language: 'text'\n});\n\nreturn code;\n:::\n\n## Best Practices\n:::tip\nUse `CodeVisualizer` inside documentation pages or tutorials to show inline code examples with copy support.\n:::\n\n## Pitfalls\n:::warning\nLanguage must match exactly (`javascript`, `html`, or `css`). Unknown languages render unhighlighted escaped text.\n:::\n\n:::related\n- [Json viewer](/docs/display/json-viewer) - Data instead of source.\n- [Html service](/docs/services/html-service) - Markup that must be sanitized first.\n- [Table](/docs/data/table) - Code in a cell.\n:::\n";
+    this.markdownContent = "---\ntitle: CodeVisualizer\nroute: /docs/display/code-visualizer\nnavLabel: CodeVisualizer\nsection: Display\ngroup: Code\norder: 10\ndescription: CodeVisualizer documentation with multi-language syntax highlighting, line numbers, line highlighting, and copy scenarios.\ncomponent: CodeVisualizerDocumentation\ngenerate: true\ntags: [code, syntax, highlight, display, python, sql, typescript]\n---\n\n# CodeVisualizer\n\n## Overview\n`CodeVisualizer` displays syntax-highlighted code blocks with a one-click copy-to-clipboard button, optional line numbers, and line-range highlighting. It uses a zero-dependency single-pass tokenizer mapped to Slice theme tokens across 10 languages plus plain text fallback.\n\n## API and Behavior\n- `value` (`string`): raw source code displayed and copied verbatim to the clipboard.\n- `language` (`string`, default `'javascript'`): supports `javascript` (`js`), `typescript` (`ts`), `python` (`py`), `sql`, `java`, `csharp` (`cs`), `bash` (`sh`), `html`, `css`, `json`, and `plain` (`text`).\n- `showLineNumbers` (`boolean`, default `false`): renders a non-selectable line-number gutter on the left.\n- `highlightLines` (`string`, default `''`): comma-separated 1-based line numbers or ranges (for example `\"2, 4-6\"`) emphasized with a primary accent bar and soft tint.\n- Reactive setters re-render automatically when `value`, `language`, `showLineNumbers`, or `highlightLines` change after mount.\n\n## Live Preview\n:::component name=\"CodeVisualizer\"\n{\n  \"value\": \"const answer = 42;\\nconsole.log(answer);\",\n  \"language\": \"javascript\",\n  \"showLineNumbers\": true,\n  \"highlightLines\": \"2\"\n}\n:::\n\n## Prop Scenarios\n:::script label=\"JavaScript with line numbers and highlighted lines\" expected=\"renders JS code with line gutter and highlighted lines 2-3\"\nconst code = await slice.build('CodeVisualizer', {\n  value: `function greet(name) {\n  const message = \"Hello, \" + name;\n  console.log(message);\n  return message;\n}\n\ngreet(\"World\");`,\n  language: 'javascript',\n  showLineNumbers: true,\n  highlightLines: '2-3'\n});\n\nreturn code;\n:::\n\n:::script label=\"Python and SQL highlighting\" expected=\"renders Python and SQL blocks with language-specific keywords and comments\"\nconst wrapper = document.createElement('div');\nwrapper.style.display = 'grid';\nwrapper.style.gap = '12px';\n\nconst py = await slice.build('CodeVisualizer', {\n  value: `def binary_search(arr, target):\n    # O(log n) search\n    lo, hi = 0, len(arr) - 1\n    return lo, hi`,\n  language: 'python',\n  showLineNumbers: true,\n  highlightLines: '3'\n});\n\nconst sql = await slice.build('CodeVisualizer', {\n  value: `SELECT id, name, COUNT(*) AS total\nFROM courses\nWHERE active = 1 -- only published\nGROUP BY id, name;`,\n  language: 'sql',\n  showLineNumbers: true\n});\n\nwrapper.append(py, sql);\nreturn wrapper;\n:::\n\n:::script label=\"HTML and CSS highlighting\" expected=\"renders HTML tags/attributes and CSS selectors/properties\"\nconst wrapper = document.createElement('div');\nwrapper.style.display = 'grid';\nwrapper.style.gap = '12px';\n\nconst html = await slice.build('CodeVisualizer', {\n  value: `<div class=\"container\">\n  <h1>Title</h1>\n  <p>Description here</p>\n</div>`,\n  language: 'html'\n});\n\nconst css = await slice.build('CodeVisualizer', {\n  value: `.container {\n  display: flex;\n  gap: 1rem;\n  background: #f9fafb;\n  border-radius: 8px;\n}`,\n  language: 'css'\n});\n\nwrapper.append(html, css);\nreturn wrapper;\n:::\n\n:::script label=\"Unknown language fallback\" expected=\"renders plain escaped code without colors\"\nconst code = await slice.build('CodeVisualizer', {\n  value: 'some raw text without highlighting',\n  language: 'text'\n});\n\nreturn code;\n:::\n\n## Best Practices\n:::tip\nEnable `showLineNumbers: true` and `highlightLines: \"2, 4-6\"` in tutorials, lectures, and code reviews to draw attention to key statements without altering the copied clipboard text.\n:::\n\n## Pitfalls\n:::warning\nUnknown language identifiers fall back cleanly to escaped plain text. Pass a supported language alias (`js`, `ts`, `py`, `sql`, `java`, `cs`, `sh`, `html`, `css`, `json`) for syntax token colors.\n:::\n\n:::related\n- [Json viewer](/docs/display/json-viewer) - Data instead of source.\n- [Html service](/docs/services/html-service) - Markup that must be sanitized first.\n- [Table](/docs/data/table) - Code in a cell.\n:::\n";
     if (true) {
       await this.setupCopyButton();
     }
@@ -90,9 +120,9 @@ return code;
          const container = this.querySelector('[data-block-id="doc-block-1"]');
          if (container) {
             let props = {};
-            if ("{\n  \"value\": \"const answer = 42;\\nconsole.log(answer);\",\n  \"language\": \"javascript\"\n}") {
+            if ("{\n  \"value\": \"const answer = 42;\\nconsole.log(answer);\",\n  \"language\": \"javascript\",\n  \"showLineNumbers\": true,\n  \"highlightLines\": \"2\"\n}") {
                try {
-                  props = JSON.parse("{\n  \"value\": \"const answer = 42;\\nconsole.log(answer);\",\n  \"language\": \"javascript\"\n}");
+                  props = JSON.parse("{\n  \"value\": \"const answer = 42;\\nconsole.log(answer);\",\n  \"language\": \"javascript\",\n  \"showLineNumbers\": true,\n  \"highlightLines\": \"2\"\n}");
                } catch (error) {
                   console.warn('Invalid component props JSON:', error);
                }
@@ -106,7 +136,7 @@ return code;
          if (container) {
             const body = document.createElement('div');
             body.className = 'doc-callout-body';
-            body.innerHTML = "<p>Use <code>CodeVisualizer</code> inside documentation pages or tutorials to show inline code examples with copy support.</p>";
+            body.innerHTML = "<p>Enable <code>showLineNumbers: true</code> and <code>highlightLines: \"2, 4-6\"</code> in tutorials, lectures, and code reviews to draw attention to key statements without altering the copied clipboard text.</p>";
             const callout = await slice.build('Callout', {
                tone: "success",
                variant: "soft",
@@ -121,7 +151,7 @@ return code;
          if (container) {
             const body = document.createElement('div');
             body.className = 'doc-callout-body';
-            body.innerHTML = "<p>Language must match exactly (<code>javascript</code>, <code>html</code>, or <code>css</code>). Unknown languages render unhighlighted escaped text.</p>";
+            body.innerHTML = "<p>Unknown language identifiers fall back cleanly to escaped plain text. Pass a supported language alias (<code>js</code>, <code>ts</code>, <code>py</code>, <code>sql</code>, <code>java</code>, <code>cs</code>, <code>sh</code>, <code>html</code>, <code>css</code>, <code>json</code>) for syntax token colors.</p>";
             const callout = await slice.build('Callout', {
                tone: "warning",
                variant: "soft",
@@ -162,6 +192,21 @@ return code;
             if (grid) container.appendChild(grid);
          }
       }
+      {
+         const container = this.querySelector('[data-block-id="doc-block-9"]');
+         if (container) {
+            let props = {};
+            if ("{\"props\":[{\"path\":\"value\",\"type\":\"string\",\"required\":false,\"default\":\"\",\"allowedValues\":[]},{\"path\":\"language\",\"type\":\"string\",\"required\":false,\"default\":\"javascript\",\"allowedValues\":[]},{\"path\":\"showLineNumbers\",\"type\":\"boolean\",\"required\":false,\"default\":\"false\",\"allowedValues\":[]},{\"path\":\"highlightLines\",\"type\":\"string\",\"required\":false,\"default\":\"\",\"allowedValues\":[]}]}") {
+               try {
+                  props = JSON.parse("{\"props\":[{\"path\":\"value\",\"type\":\"string\",\"required\":false,\"default\":\"\",\"allowedValues\":[]},{\"path\":\"language\",\"type\":\"string\",\"required\":false,\"default\":\"javascript\",\"allowedValues\":[]},{\"path\":\"showLineNumbers\",\"type\":\"boolean\",\"required\":false,\"default\":\"false\",\"allowedValues\":[]},{\"path\":\"highlightLines\",\"type\":\"string\",\"required\":false,\"default\":\"\",\"allowedValues\":[]}]}");
+               } catch (error) {
+                  console.warn('Invalid component props JSON:', error);
+               }
+            }
+            const component = await slice.build('PropsTable', props);
+            container.appendChild(component);
+         }
+       }
     await this.renderScriptScenarios();
   }
 

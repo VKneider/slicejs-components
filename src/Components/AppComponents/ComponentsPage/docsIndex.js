@@ -134,13 +134,13 @@ const docsIndex = [
   {
     title: 'CodeVisualizer',
     route: '/docs/display/code-visualizer',
-    description: 'CodeVisualizer documentation with syntax highlighting and copy scenarios.',
+    description: 'CodeVisualizer documentation with multi-language syntax highlighting, line numbers, line highlighting, and copy scenarios.',
     section: 'Display',
     group: 'Code',
     order: 10,
     navLabel: 'CodeVisualizer',
     component: 'CodeVisualizerDocumentation',
-    tags: ['code', 'syntax', 'highlight', 'display']
+    tags: ['code', 'syntax', 'highlight', 'display', 'python', 'sql', 'typescript']
   },
   {
     title: 'AgentSetup',

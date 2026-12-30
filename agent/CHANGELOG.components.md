@@ -1,11 +1,12 @@
 # Slice.js Components — Per-Component Changelog
 
-> Generated automatically from `agent/registry-manifest.json` (catalog `v2.2.0`, commit `e7e6c27`). Do not edit manually.
+> Generated automatically from `agent/registry-manifest.json` (catalog `v2.2.0`, commit `a5d6b08`). Do not edit manually.
 
 ## Recently Updated Components
 
 | Component | Category | Last Changed | Commit | Summary |
 | --- | --- | --- | --- | --- |
+| **AgentSetup** | Visual | 2026-12-27 | `1e7a9a6` | feat(AgentSetup): add reusable CLI and AI agent prompt setup component and adopt in landing |
 | **Button** | Visual | 2026-12-26 | `738b14b` | perf(quality): optimize hero AVIF/WebP, fix button contrast, PWA icons/manifest, progressive hydration, and security headers |
 | **CodeVisualizer** | Visual | 2026-12-26 | `585353a` | fix(docs): replace .local URLs in Image demo to avoid Chrome local-network prompt and improve CodeVisualizer light contrast |
 | **Alert** | Visual | 2026-12-23 | `359f5ed` | feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath |
@@ -20,13 +21,12 @@
 | **Card** | Visual | 2026-12-23 | `359f5ed` | feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath |
 | **Checkbox** | Visual | 2026-12-23 | `359f5ed` | feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath |
 | **Chip** | Visual | 2026-12-23 | `359f5ed` | feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath |
-| **ColorPicker** | Visual | 2026-12-23 | `359f5ed` | feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath |
 
 ## Visual Components (81)
 
-### AgentSetup (`bc0da98fca0e`)
+### AgentSetup (`bc0da98fca0e` · updated 2026-12-27)
 
-- No recorded component history.
+- `2026-12-27` (`1e7a9a6`): feat(AgentSetup): add reusable CLI and AI agent prompt setup component and adopt in landing
 
 ### Alert (`9d800160e678` · updated 2026-12-23)
 
@@ -108,7 +108,7 @@
 - `2026-12-23` (`359f5ed`): feat(components): release v2.2.0 with three-tier token design system, new Visual/Service components, and MultiRoute parentPath
 - `2026-10-13` (`e937bd9`): feat(Visual): promote five components from Conclave
 
-### CodeVisualizer (`7d863be62d13` · updated 2026-12-26)
+### CodeVisualizer (`3fa8bdb53207` · updated 2026-12-26)
 
 - `2026-12-26` (`585353a`): fix(docs): replace .local URLs in Image demo to avoid Chrome local-network prompt and improve CodeVisualizer light contrast
 - `2026-12-26` (`22151e4`): perf(a11y): load Google Fonts asynchronously and raise LIGHT CodeVisualizer contrast

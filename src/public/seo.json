@@ -365,7 +365,7 @@
         "follow": true
       },
       "sitemap": {
-        "lastmod": null,
+        "lastmod": "2026-12-27",
         "priority": "0.7",
         "changefreq": "monthly"
       },
@@ -765,7 +765,7 @@
     },
     "/docs/display/code-visualizer": {
       "title": "CodeVisualizer | Slice.js",
-      "description": "CodeVisualizer documentation with syntax highlighting and copy scenarios.",
+      "description": "CodeVisualizer documentation with multi-language syntax highlighting, line numbers, line highlighting, and copy scenarios.",
       "robots": {
         "index": true,
         "follow": true
@@ -779,7 +779,7 @@
         {
           "@type": "TechArticle",
           "headline": "CodeVisualizer | Slice.js",
-          "description": "CodeVisualizer documentation with syntax highlighting and copy scenarios.",
+          "description": "CodeVisualizer documentation with multi-language syntax highlighting, line numbers, line highlighting, and copy scenarios.",
           "url": "https://components.slicejs.com/docs/display/code-visualizer",
           "author": {
             "@type": "Organization",

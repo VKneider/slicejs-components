@@ -3,7 +3,7 @@
   "catalog": "slicejs-components",
   "version": "2.2.0",
   "revision": "master",
-  "commit": "e7e6c27",
+  "commit": "a5d6b08",
   "repository": "VKneider/slicejs-components",
   "rawBaseUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components",
   "components": {
@@ -822,8 +822,18 @@
         "shared/text/texts.js": "6580113245b187155cae93e716f77c68a6f06d380bc34c505699ab25ef4f5df3"
       },
       "contentHash": "bc0da98fca0ea3518eb8613d53d0431400e388eeed4f333526c7838e7d897481",
-      "lastChanged": null,
-      "recentChanges": []
+      "lastChanged": {
+        "commit": "1e7a9a6",
+        "date": "2026-12-27",
+        "subject": "feat(AgentSetup): add reusable CLI and AI agent prompt setup component and adopt in landing"
+      },
+      "recentChanges": [
+        {
+          "commit": "1e7a9a6",
+          "date": "2026-12-27",
+          "subject": "feat(AgentSetup): add reusable CLI and AI agent prompt setup component and adopt in landing"
+        }
+      ]
     },
     "Visual/Alert": {
       "name": "Alert",
@@ -1350,17 +1360,19 @@
       "name": "CodeVisualizer",
       "category": "Visual",
       "files": [
+        "codeHighlight.js",
         "CodeVisualizer.css",
         "CodeVisualizer.html",
         "CodeVisualizer.js"
       ],
       "sharedFiles": [],
       "fileHashes": {
-        "Visual/CodeVisualizer/CodeVisualizer.css": "1a9b2fb2cdb21c6bca7f40f784d9d2eefbceb873b5ed7dd1aeda65a61c488140",
+        "Visual/CodeVisualizer/codeHighlight.js": "3fb33b2a802136665ead2ba8090210895bca74fe372bdc23f4feac7905aaf755",
+        "Visual/CodeVisualizer/CodeVisualizer.css": "cfbb22ec2d41cd201c825c26397786f530bcc8631d0a87de8804615943083fe4",
         "Visual/CodeVisualizer/CodeVisualizer.html": "dfcaa8cf471cebe372c7734bf04f34f1d964af69abcce9f632b281916db5c267",
-        "Visual/CodeVisualizer/CodeVisualizer.js": "b0d3a50ebfbb86fc31dfc7c40eb507886e139f9b2376e1583d04464f222710c9"
+        "Visual/CodeVisualizer/CodeVisualizer.js": "b1f2c746d195c3d2a18a83f68781a1c7c7fe338f0f10f39dc25fa6faabb358a5"
       },
-      "contentHash": "7d863be62d13bffa894fab8f4724acd958ebb23086938544a029f4ccf66fc5ac",
+      "contentHash": "3fa8bdb53207ce0920e94714f00e73daaf185a09b5ea29053004aa6905382bf7",
       "lastChanged": {
         "commit": "585353a",
         "date": "2026-12-26",

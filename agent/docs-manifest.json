@@ -330,12 +330,15 @@
       "section": "Display",
       "group": "Code",
       "order": 10,
-      "description": "CodeVisualizer documentation with syntax highlighting and copy scenarios.",
+      "description": "CodeVisualizer documentation with multi-language syntax highlighting, line numbers, line highlighting, and copy scenarios.",
       "tags": [
         "code",
         "syntax",
         "highlight",
-        "display"
+        "display",
+        "python",
+        "sql",
+        "typescript"
       ],
       "rawUrl": "https://raw.githubusercontent.com/VKneider/slicejs-components/master/src/markdown/code-visualizer.md"
     },

@@ -161,6 +161,42 @@ slice-codevisualizer .codevisualizer .code-color {
   color: var(--slice-code-visualizer-text);
 }
 
+/* Optional line numbers & highlighted lines */
+slice-codevisualizer .codevisualizer code.has-line-wrappers {
+  display: flex;
+  flex-direction: column;
+}
+
+slice-codevisualizer .codevisualizer .code-line {
+  display: flex;
+  align-items: baseline;
+  min-height: 1.5em;
+  padding: 0 8px 0 4px;
+  border-left: 3px solid transparent;
+  box-sizing: border-box;
+}
+
+slice-codevisualizer .codevisualizer .code-line.is-highlighted {
+  background: color-mix(in srgb, var(--primary-color, #7c3aed) 14%, transparent);
+  border-left-color: var(--primary-color, #7c3aed);
+}
+
+slice-codevisualizer .codevisualizer .code-line-number {
+  display: inline-block;
+  min-width: 2.25em;
+  padding-right: 12px;
+  text-align: right;
+  color: var(--medium-color, #6b7280);
+  opacity: 0.72;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+slice-codevisualizer .codevisualizer .code-line-content {
+  flex: 1 1 auto;
+  white-space: pre;
+}
+
 /* Responsive layout */
 @media screen and (max-width: 768px) {
   slice-codevisualizer .codevisualizer_container {

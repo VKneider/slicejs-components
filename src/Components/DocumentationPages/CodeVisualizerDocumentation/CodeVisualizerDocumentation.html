@@ -7,9 +7,9 @@
   <span class="copy-md-slot" data-copy-md></span>
 </div>
 <h2 id="overview">Overview</h2>
-<p><code>CodeVisualizer</code> displays syntax-highlighted code blocks with a copy-to-clipboard button. Supports JavaScript, HTML, and CSS highlighting with token-based colorization.</p>
+<p><code>CodeVisualizer</code> displays syntax-highlighted code blocks with a one-click copy-to-clipboard button, optional line numbers, and line-range highlighting. It uses a zero-dependency single-pass tokenizer mapped to Slice theme tokens across 10 languages plus plain text fallback.</p>
 <h2 id="api-and-behavior">API and Behavior</h2>
-<ul><li>Accepts <code>value</code> (code string) and <code>language</code> (<code>javascript</code>, <code>html</code>, <code>css</code>, or <code>js</code>).</li><li>Syntax highlighting is applied client-side via token extraction.</li><li>Copy button writes the raw unformatted code to the clipboard.</li><li>Button shows visual feedback on success or error.</li></ul>
+<ul><li><code>value</code> (<code>string</code>): raw source code displayed and copied verbatim to the clipboard.</li><li><code>language</code> (<code>string</code>, default <code>'javascript'</code>): supports <code>javascript</code> (<code>js</code>), <code>typescript</code> (<code>ts</code>), <code>python</code> (<code>py</code>), <code>sql</code>, <code>java</code>, <code>csharp</code> (<code>cs</code>), <code>bash</code> (<code>sh</code>), <code>html</code>, <code>css</code>, <code>json</code>, and <code>plain</code> (<code>text</code>).</li><li><code>showLineNumbers</code> (<code>boolean</code>, default <code>false</code>): renders a non-selectable line-number gutter on the left.</li><li><code>highlightLines</code> (<code>string</code>, default <code>''</code>): comma-separated 1-based line numbers or ranges (for example <code>"2, 4-6"</code>) emphasized with a primary accent bar and soft tint.</li><li>Reactive setters re-render automatically when <code>value</code>, <code>language</code>, <code>showLineNumbers</code>, or <code>highlightLines</code> change after mount.</li></ul>
 <h2 id="live-preview">Live Preview</h2>
 <div class="component-block" data-block-id="doc-block-1"></div>
 <h2 id="prop-scenarios">Prop Scenarios</h2>
@@ -22,4 +22,5 @@
 <h2 id="pitfalls">Pitfalls</h2>
 <div class="callout-block" data-block-id="doc-block-7"></div>
 <div class="related-block" data-block-id="doc-block-8"></div>
+<div class="component-block" data-block-id="doc-block-9"></div>
 </div>
