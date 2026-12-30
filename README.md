@@ -2,6 +2,7 @@
   <img src="src/public/images/Slice.js-logo.svg" alt="Slice.js logo" width="150" />
   <h1>Slice.js Components</h1>
   <p>Official Visual and Service Components Library and Documentation Registry for Slice.js</p>
+  <p>By <a href="https://vkneider.dev"><strong>Victor Kneider</strong> (vkneider.dev)</a></p>
   <p>
     <a href="https://components.slicejs.com"><strong>Explore the docs »</strong></a>
     <br />
@@ -182,8 +183,13 @@ We welcome contributions to the component library and documentation. Full guide:
 
 Distributed under the MIT License. See `LICENSE` for more information.
 
+## Author
+
+Created and maintained by [Victor Kneider](https://vkneider.dev) (`vkneider.dev`).
+
 ## Links
 
+- Author: https://vkneider.dev
 - 📘 Documentation: https://components.slicejs.com
 - 🐙 GitHub: https://github.com/VKneider/slicejs-components
 - 🧩 Framework: https://github.com/VKneider/slice.js

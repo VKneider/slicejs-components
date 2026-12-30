@@ -522,6 +522,26 @@ slice-visual-library-home .vl-footer-tagline {
   color: var(--font-secondary-color);
 }
 
+slice-visual-library-home .vl-footer-author {
+  color: var(--font-primary-color);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--slice-border-color, var(--primary-color-shade));
+  text-underline-offset: 3px;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+slice-visual-library-home .vl-footer-author:hover {
+  color: var(--primary-color);
+  text-decoration-color: currentColor;
+}
+
+slice-visual-library-home .vl-footer-author:focus-visible {
+  outline: var(--slice-focus-ring-width, 2px) solid var(--primary-color);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 slice-visual-library-home .vl-footer-links {
   display: flex;
   align-items: center;
@@ -582,6 +602,7 @@ slice-visual-library-home .vl-footer-link:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   slice-visual-library-home .vl-cat-card,
+  slice-visual-library-home .vl-footer-author,
   slice-visual-library-home .vl-footer-link {
     transition: none;
   }
